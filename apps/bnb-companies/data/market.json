@@ -1,7 +1,7 @@
 {
   "currency": "USD",
   "source": "Daily closes from Yahoo Finance",
-  "updatedAt": "2026-12-03T21:17:40.801Z",
+  "updatedAt": "2026-12-04T10:53:18.365Z",
   "quotes": {
     "BNC": {
       "close": 2.72,
@@ -14,7 +14,7 @@
       "source": "Yahoo Finance"
     },
     "BNBX": {
-      "close": 0.057,
+      "close": 0.06,
       "date": "2026-12-03",
       "source": "Yahoo Finance"
     },
