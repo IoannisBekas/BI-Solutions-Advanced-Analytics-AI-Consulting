@@ -1,36 +1,36 @@
 {
   "currency": "USD",
   "source": "Daily closes from Yahoo Finance",
-  "updatedAt": "2026-12-09T06:20:08.055Z",
+  "updatedAt": "2026-12-10T10:06:41.092Z",
   "quotes": {
     "MSTR": {
-      "close": 64.4,
-      "date": "2026-12-08",
+      "close": 70.1,
+      "date": "2026-12-09",
       "source": "Yahoo Finance"
     },
     "ASST": {
-      "close": 9.78,
-      "date": "2026-12-08",
+      "close": 10.52,
+      "date": "2026-12-09",
       "source": "Yahoo Finance"
     },
     "XXI": {
-      "close": 3.48,
-      "date": "2026-12-08",
+      "close": 3.79,
+      "date": "2026-12-09",
       "source": "Yahoo Finance"
     },
     "RIOT": {
-      "close": 17.15,
-      "date": "2026-12-08",
+      "close": 18.88,
+      "date": "2026-12-09",
       "source": "Yahoo Finance"
     },
     "CLSK": {
-      "close": 4.725,
-      "date": "2026-12-08",
+      "close": 5.33,
+      "date": "2026-12-09",
       "source": "Yahoo Finance"
     },
     "MARA": {
-      "close": 4.74,
-      "date": "2026-12-08",
+      "close": 5.52,
+      "date": "2026-12-09",
       "source": "Yahoo Finance"
     }
   }
