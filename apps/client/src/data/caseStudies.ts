@@ -29,6 +29,7 @@ export interface CaseStudy {
   evidenceSource?: "github" | "linkedin";
   evidenceCtaLabel?: string;
   evidenceHref: string;
+  dashboardHref?: string;
   evidenceDescription: string;
   relatedService: {
     label: string;
@@ -129,6 +130,8 @@ export const caseStudies: CaseStudy[] = [
     evidenceLabel: "View the project notes on GitHub",
     evidenceHref:
       "https://github.com/IoannisBekas/PowerBI-Dashboards/blob/main/UNICEF%20OIAI%20Country-Office%20Audit%20Reports.md",
+    dashboardHref:
+      "https://app.powerbi.com/view?r=eyJrIjoiMjI5NDc0MzItZjFjOC00YTBjLWI2ZDMtMzZjOGEzNWUzNDQ1IiwidCI6IjkyZTRkODIxLTQ0ZGYtNGFkYS04MGI1LWQyZjFkYzliMWZlNSIsImMiOjl9",
     evidenceDescription:
       "The public project notes document the report pages, filters, mock-data status, and interactive demonstration.",
     relatedService: {
@@ -183,6 +186,8 @@ export const caseStudies: CaseStudy[] = [
     evidenceLabel: "View the project notes on GitHub",
     evidenceHref:
       "https://github.com/IoannisBekas/PowerBI-Dashboards/blob/main/IAEA%20-%20Global%20Water%20Analysis%20Laboratory%20Network.md",
+    dashboardHref:
+      "https://app.powerbi.com/view?r=eyJrIjoiMzQ0ODJiOWMtNmZlMS00ZGY3LWFmYjktNDQ0MWU4M2FjOTNhIiwidCI6IjkyZTRkODIxLTQ0ZGYtNGFkYS04MGI1LWQyZjFkYzliMWZlNSIsImMiOjl9",
     evidenceDescription:
       "The public project notes document the filters, measurements, representative-data status, and interactive demonstration.",
     relatedService: {
@@ -237,6 +242,8 @@ export const caseStudies: CaseStudy[] = [
     evidenceLabel: "View the project notes on GitHub",
     evidenceHref:
       "https://github.com/IoannisBekas/PowerBI-Dashboards/blob/main/World%20Bank%20HR%20Dashboard.md",
+    dashboardHref:
+      "https://app.powerbi.com/view?r=eyJrIjoiNzJhZTc4NDMtNzliOS00Y2U0LWI1ZmItYzNkYjFkNTJjNzI5IiwidCI6IjkyZTRkODIxLTQ0ZGYtNGFkYS04MGI1LWQyZjFkYzliMWZlNSIsImMiOjl9",
     evidenceDescription:
       "The public project notes document the report pages, recruitment logic, synthetic-data status, and interactive demonstration.",
     relatedService: {

@@ -3,6 +3,10 @@ type PageTranslationOverrides = Record<string, { el: string; de: string }>;
 // Curated corrections for phrases where literal machine translation changes the
 // business meaning. These are applied after the generated translation catalogue.
 export const pageTranslationOverrides: PageTranslationOverrides = {
+  "Open the live dashboard": {
+    el: "Άνοιγμα του live dashboard",
+    de: "Live-Dashboard öffnen",
+  },
   "Risenfire workforce & capacity reporting": {"el": "Αναφορές φόρτου και διαθεσιμότητας προσωπικού για τη Risenfire", "de": "Personal- und Kapazitätsreporting für Risenfire"},
   "Client project · Public delivery account": {"el": "Έργο πελάτη · Δημόσια παρουσίαση υλοποίησης", "de": "Kundenprojekt · Öffentlicher Projektbericht"},
   "A Power BI workload and availability dashboard connecting operational data from Common Data Service / Dataverse to a centralized reporting layer for team capacity, scheduled work, and project workload.": {"el": "Dashboard Power BI για τον φόρτο και τη διαθεσιμότητα προσωπικού, που συνδέει δεδομένα από Common Data Service / Dataverse με κεντρικές αναφορές δυναμικότητας ομάδας, προγραμματισμένης εργασίας και φόρτου έργων.", "de": "Ein Power-BI-Dashboard für Arbeitslast und Verfügbarkeit, das Betriebsdaten aus Common Data Service / Dataverse mit zentralen Berichten zu Teamkapazität, geplanter Arbeit und Projektauslastung verbindet."},

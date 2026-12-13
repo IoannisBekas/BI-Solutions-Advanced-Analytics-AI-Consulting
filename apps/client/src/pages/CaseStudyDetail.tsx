@@ -21,6 +21,7 @@ export default function CaseStudyDetail() {
   }
 
   const path = `/case-studies/${caseStudy.slug}`;
+  const heroEvidenceHref = caseStudy.dashboardHref ?? caseStudy.evidenceHref;
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
@@ -120,18 +121,20 @@ export default function CaseStudyDetail() {
                   className="h-12 rounded-full border-gray-300 px-7"
                 >
                   <a
-                    href={caseStudy.evidenceHref}
+                    href={heroEvidenceHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() =>
                       trackEvent("proof_source_click", {
                         case_study: caseStudy.slug,
-                        source: caseStudy.evidenceSource ?? "github",
-                        target: caseStudy.evidenceHref,
+                        source: caseStudy.dashboardHref ? "live_dashboard" : (caseStudy.evidenceSource ?? "github"),
+                        target: heroEvidenceHref,
                       })
                     }
                   >
-                    {caseStudy.evidenceCtaLabel ?? "View technical source"}
+                    {caseStudy.dashboardHref
+                      ? "Open the live dashboard"
+                      : (caseStudy.evidenceCtaLabel ?? "View technical source")}
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 </Button>
