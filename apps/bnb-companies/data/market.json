@@ -1,26 +1,26 @@
 {
   "currency": "USD",
   "source": "Daily closes from Yahoo Finance",
-  "updatedAt": "2026-12-12T11:39:52.438Z",
+  "updatedAt": "2026-12-15T15:54:04.410Z",
   "quotes": {
     "BNC": {
-      "close": 2.46,
-      "date": "2026-12-11",
+      "close": 2.28,
+      "date": "2026-12-14",
       "source": "Yahoo Finance"
     },
     "NA": {
-      "close": 1.16,
-      "date": "2026-12-11",
+      "close": 1.21,
+      "date": "2026-12-14",
       "source": "Yahoo Finance"
     },
     "BNBX": {
       "close": 0.04,
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "source": "Yahoo Finance"
     },
     "LIMN": {
-      "close": 3.905,
-      "date": "2026-12-11",
+      "close": 5.025,
+      "date": "2026-12-14",
       "source": "Yahoo Finance"
     }
   }
