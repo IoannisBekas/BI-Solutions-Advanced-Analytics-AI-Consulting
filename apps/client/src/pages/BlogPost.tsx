@@ -39,15 +39,15 @@ const ARTICLE_AUTHOR = {
 function getRelatedService(category: string, locale: Locale) {
   if (category.includes("BI")) {
     return {
-      href: locale === "de" ? "/services#business-intelligence-semantic-modeling" : "/services/power-bi-consulting",
-      label: locale === "el" ? "Συμβουλευτική Power BI" : "Explore BI & Power BI services",
+      href: "/services/power-bi-consulting",
+      label: locale === "el" ? "Συμβουλευτική Power BI" : locale === "de" ? "Power BI-Beratung entdecken" : "Explore BI & Power BI services",
     };
   }
 
   if (category.includes("AI") || category.includes("MLOps")) {
     return {
-      href: locale === "de" ? "/services#advanced-analytics-ai" : "/services/ai-automation",
-      label: locale === "el" ? "Αυτοματοποίηση ροών εργασίας με AI" : "Explore AI consulting",
+      href: "/services/ai-automation",
+      label: locale === "el" ? "Αυτοματοποίηση ροών εργασίας με AI" : locale === "de" ? "KI-Beratung entdecken" : "Explore AI consulting",
     };
   }
 
@@ -106,8 +106,8 @@ function renderRichText(line: string, locale: Locale) {
         <a
           key={`link-${nodes.length}`}
           href={href}
-          target="_blank"
-          rel="noopener noreferrer"
+          target={href.startsWith("/") ? undefined : "_blank"}
+          rel={href.startsWith("/") ? undefined : "noopener noreferrer"}
           className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:text-gray-600"
         >
           {label}
@@ -139,12 +139,12 @@ function renderBoldText(value: string, keyOffset: number): ReactNode[] {
     });
 }
 
-const greekServiceDetailPaths = new Map([
-  ["business-intelligence-semantic-modeling", "/el/services/power-bi-consulting"],
-  ["power-bi-consulting", "/el/services/power-bi-consulting"],
-  ["ai-automation-consulting", "/el/services/ai-automation"],
-  ["ai-consulting-greece", "/el/services/ai-automation"],
-  ["ai-automation", "/el/services/ai-automation"],
+const serviceDetailPaths = new Map([
+  ["business-intelligence-semantic-modeling", "/services/power-bi-consulting"],
+  ["power-bi-consulting", "/services/power-bi-consulting"],
+  ["ai-automation-consulting", "/services/ai-automation"],
+  ["ai-consulting-greece", "/services/ai-automation"],
+  ["ai-automation", "/services/ai-automation"],
 ]);
 
 function sanitizeHref(value: string, locale: Locale) {
@@ -152,16 +152,14 @@ function sanitizeHref(value: string, locale: Locale) {
     const siteOrigin = getPublicSiteOrigin();
     const parsed = new URL(value, siteOrigin);
     if (parsed.protocol === "http:" || parsed.protocol === "https:" || parsed.protocol === "mailto:") {
+      if ((parsed.origin === siteOrigin || parsed.origin === CANONICAL_SITE_ORIGIN) &&
+          /^\/(?:blog|case-studies)\//.test(parsed.pathname)) {
+        return withSiteBase(localePrefix(locale) + parsed.pathname + parsed.search + parsed.hash);
+      }
       const serviceMatch = parsed.pathname.match(/^\/services\/([^/]+)\/?$/);
-      if (serviceMatch) {
-        const greekServicePath = greekServiceDetailPaths.get(serviceMatch[1]);
-        if (
-          locale === "el" &&
-          greekServicePath &&
-          (parsed.origin === siteOrigin || parsed.origin === CANONICAL_SITE_ORIGIN)
-        ) {
-          return withSiteBase(greekServicePath);
-        }
+      if (serviceMatch && (parsed.origin === siteOrigin || parsed.origin === CANONICAL_SITE_ORIGIN)) {
+        const detail = serviceDetailPaths.get(serviceMatch[1]);
+        if (detail) return withSiteBase(localePrefix(locale) + detail + parsed.search + parsed.hash);
 
         const serviceAnchors: Record<string, string> = {
           "ai-consulting-greece": "advanced-analytics-ai",
@@ -171,7 +169,7 @@ function sanitizeHref(value: string, locale: Locale) {
           "website-web-app-development": "website-app-development",
         };
         const anchor = serviceAnchors[serviceMatch[1]] ?? serviceMatch[1];
-        return `${parsed.origin}${localePrefix(locale)}/services#${anchor}`;
+        return withSiteBase(`${localePrefix(locale)}/services#${anchor}`);
       }
 
       return parsed.toString();
@@ -404,7 +402,7 @@ export default function BlogPost() {
 
         <section className="site-container mt-12">
           <ScrollReveal width="100%">
-            <article className="content-panel reading-panel ">
+            <article className="content-panel reading-panel [overflow-wrap:anywhere]">
               <div className="prose prose-gray mx-auto max-w-[74ch]">
                 {renderContent(localizedContent, locale)}
               </div>

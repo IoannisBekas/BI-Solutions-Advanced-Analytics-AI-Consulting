@@ -76,7 +76,7 @@ function expectedSchemaType(routePath) {
   if (routePath === "/") return "ProfessionalService";
   if (routePath === "/about") return "Person";
   if (routePath === "/services") return "Service";
-  if (routePath.startsWith("/services/")) return "Service";
+  if (/^\/(?:services|us|ca)\//.test(routePath)) return "Service";
   if (routePath.startsWith("/blog/")) return "BlogPosting";
   if (routePath.startsWith("/case-studies/")) return "CreativeWork";
   if (routePath === "/projects" || routePath.startsWith("/projects/category/")) return "CollectionPage";
@@ -104,6 +104,12 @@ const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
     loc: match[1].match(/<loc>([^<]+)<\/loc>/)?.[1]?.trim(),
   }),
 );
+for (const name of ["sitemap.xml", "robots.txt", "llms.txt"]) {
+  const clean = (text) => text.replace(/\r\n/g, "\n");
+  if (clean(read(path.join(builtPublic, name))) !== clean(read(path.join(publicSource, name)))) {
+    fail("Built " + name + " differs from source. Rebuild before publishing.");
+  }
+}
 const sitemapUrls = sitemapEntries.map((entry) => entry.loc).filter(Boolean);
 
 if (sitemapUrls.length === 0) fail("The sitemap contains no URLs.");
@@ -113,6 +119,7 @@ const availableLocalesByPath = new Map(inventory.routes
   .filter((route) => route.render === "react")
   .map((route) => [route.path, route.locales]));
 const localeGroups = new Map();
+const expectedLinks = new Map();
 for (const entry of sitemapEntries) {
   if (!entry.loc) fail("A sitemap entry is missing <loc>.");
   const url = new URL(entry.loc);
@@ -145,6 +152,7 @@ for (const entry of sitemapEntries) {
     ...availableLocales.map((candidate) => [localeTags[candidate], localizedUrl(basePath, candidate)]),
     ["x-default", localizedUrl(basePath, "en")],
   ]);
+  expectedLinks.set(entry.loc, expectedAlternates);
   if (alternates.length !== expectedAlternates.size) {
     fail(`${entry.loc} must have ${expectedAlternates.size} reciprocal hreflang entries.`);
   }
@@ -171,6 +179,7 @@ const buildBase = moduleScript.includes("/assets/")
   ? new URL(moduleScript, siteOrigin).pathname.split("/assets/")[0]
   : "";
 
+const internallyLinked = new Set();
 for (const canonicalUrl of sitemapUrls) {
   const url = new URL(canonicalUrl);
   if (url.origin !== siteOrigin) fail(`Unexpected sitemap origin: ${canonicalUrl}`);
@@ -178,6 +187,14 @@ for (const canonicalUrl of sitemapUrls) {
   const routePath = url.pathname === "/" ? "/" : url.pathname.replace(/\/$/, "");
   const relativePath = routePath === "/" ? "index.html" : path.join(routePath.slice(1), "index.html");
   const html = read(path.join(builtPublic, relativePath));
+  for (const [anchor] of html.matchAll(/<a\b[^>]*\shref="[^"]+"[^>]*>/gi)) {
+    const target = new URL(attribute(anchor, "href"), canonicalUrl);
+    if (target.origin !== siteOrigin) continue;
+    const pathname = buildBase && target.pathname.startsWith(buildBase + "/")
+      ? target.pathname.slice(buildBase.length) : target.pathname;
+    const linkedPath = pathname.replace(/\/$/, "") || "/";
+    if (linkedPath !== routePath) internallyLinked.add(linkedPath);
+  }
   const canonicalTag = extractAttributeTag(html, "link", "rel", "canonical");
   const robotsTag = extractAttributeTag(html, "meta", "name", "robots");
   const descriptionTag = extractAttributeTag(html, "meta", "name", "description");
@@ -205,12 +222,15 @@ for (const canonicalUrl of sitemapUrls) {
     fail(`${routePath} has an incorrect canonical URL.`);
   }
   const { path: basePath } = splitLocalizedPath(routePath);
-  if (/^\/services\/(?:power-bi-consulting|ai-automation)$/.test(basePath)) {
-    const expected = new Map([
-      ["en", localizedUrl(basePath, "en")],
-      ["el-GR", localizedUrl(basePath, "el")],
-      ["x-default", localizedUrl(basePath, "en")],
-    ]);
+  if (expectedLinks.has(canonicalUrl)) {
+    const expected = new Map(expectedLinks.get(canonicalUrl));
+    const lang = { en: "en", de: "de-DE", el: "el-GR" }[splitLocalizedPath(routePath).locale];
+    if (attribute(html.match(/<html\b[^>]+>/i)?.[0], "lang") !== lang) {
+      fail(routePath + " declares an unexpected document language.");
+    }
+    if (attribute(extractAttributeTag(html, "meta", "property", "og:url"), "content") !== canonicalUrl) {
+      fail(routePath + " has incorrect Open Graph URL.");
+    }
     const alternates = (html.match(/<link\b[^>]*>/gi) || [])
       .filter((tag) => attribute(tag, "rel") === "alternate");
     for (const tag of alternates) {
@@ -243,6 +263,13 @@ for (const canonicalUrl of sitemapUrls) {
   const expectedType = expectedSchemaType(basePath);
   if (expectedType && !schemaTypes.has(expectedType)) {
     fail(`${routePath} is missing ${expectedType} structured data.`);
+  }
+}
+
+for (const url of expectedLinks.keys()) {
+  const page = new URL(url).pathname.replace(/\/$/, "") || "/";
+  if (page !== "/" && !internallyLinked.has(page)) {
+    fail(page + " has no incoming HTML links from other sitemap pages.");
   }
 }
 

@@ -12,9 +12,13 @@ import { trackEvent, trackLeadConversion } from "@/lib/analytics";
 import { CONTACT_ENDPOINT, DEFAULT_CONTACT_ENDPOINT, isContactSubmissionAcknowledged } from "@/lib/contact";
 import { campaignAttribution } from "@/lib/leadAttribution";
 import {
+  type BudgetCurrency,
+  budgetSymbols,
+  formatBudgetRange,
   projectNeedGroups,
   projectNeedOptions,
   projectTimingOptions,
+  resolveBudgetCurrency,
   resolveProjectNeed,
   resolveProjectTiming,
 } from "@/lib/projectIntent";
@@ -54,7 +58,7 @@ type FormValues = {
   description: string;
   timing: string;
   budget: string;
-  currency: "EUR" | "USD";
+  currency: BudgetCurrency;
   timeZone: string;
   consent: boolean;
 };
@@ -388,7 +392,7 @@ export default function StartProject() {
   }), [copy.schemaDescription, copy.schemaName, locale]);
   const [form, setForm] = useState<FormValues>(initialFormValues);
   const [status, setStatus] = useState<SubmissionStatus>("idle");
-  const [isUsInquiry, setIsUsInquiry] = useState(false);
+  const [market, setMarket] = useState<"US" | "CA" | null>(null);
   const [isIntroRequest, setIsIntroRequest] = useState(false);
   const [inquiryReference, setInquiryReference] = useState("");
   const submission = useRef({ payload: "", id: "" });
@@ -397,13 +401,15 @@ export default function StartProject() {
   const hasTrackedValidationError = useRef(false);
   const attribution = useRef({ source: "direct", context: "start-project-page" });
   const isMentorship = form.need === "career-mentorship";
-  const usService = locale === "en" && isUsInquiry
+  const northAmericanService = locale === "en" && market
     ? form.need === "business-intelligence" ? "Power BI" : form.need === "ai-automation" ? "AI automation" : ""
     : "";
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    setIsUsInquiry(params.get("market") === "US");
+    const requestedMarket = params.get("market")?.toUpperCase();
+    if (requestedMarket === "US" || requestedMarket === "CA") setMarket(requestedMarket);
+    const currency = resolveBudgetCurrency(params.get("currency"));
     setIsIntroRequest(params.get("meeting") === "intro");
     const service = params.get("service")?.trim().toLowerCase() || "";
     const product = params.get("product")?.trim().toLowerCase() || "";
@@ -417,12 +423,12 @@ export default function StartProject() {
     const matchingTiming = resolveProjectTiming(params.get("timing"));
 
     campaign.current = campaignAttribution(window.location.search);
-    if (matchingNeed || matchingTiming || params.get("currency") === "USD") {
+    if (matchingNeed || matchingTiming || currency !== initialFormValues.currency) {
       setForm((current) => ({
         ...current,
         need: matchingNeed?.value ?? current.need,
         timing: matchingTiming?.label ?? current.timing,
-        currency: params.get("currency") === "USD" ? "USD" : "EUR",
+        currency,
       }));
     }
 
@@ -487,13 +493,14 @@ export default function StartProject() {
     const selectedNeed =
       projectNeedOptions.find((option) => option.value === form.need)?.label ??
       (form.need || "Not provided");
+    const budget = formatBudgetRange(form.budget, form.currency);
     const message = [
       `Company or career stage: ${form.company.trim() || "Not provided"}`,
       `Enquiry type: ${selectedNeed}`,
       `Desired timing: ${form.timing || "Not provided"}`,
       isMentorship
         ? "Budget range: Not requested"
-        : `Budget range: ${form.budget ? form.budget.replaceAll("€", form.currency === "USD" ? "US$" : "€") : "Not provided"} (${form.currency})`,
+        : `Budget range: ${budget || "Not provided"} (${form.currency})`,
       `Time zone: ${form.timeZone || "Not provided"}`,
       ...(isIntroRequest ? ["Requested next step: Introductory call"] : []),
       "Privacy consent: Yes",
@@ -502,6 +509,7 @@ export default function StartProject() {
       form.description,
       "",
       "Submission context:",
+      ...(market ? [`Landing market: ${market}`] : []),
       `Source: ${attribution.current.source}`,
       `Context: ${attribution.current.context}`,
       `Page: ${window.location.pathname}`,
@@ -542,7 +550,7 @@ export default function StartProject() {
         desired_timing: form.timing,
         budget_range: isMentorship
           ? "not_requested"
-          : form.budget || "not_provided",
+          : budget || "not_provided",
         budget_currency: form.currency,
         source: attribution.current.source,
         context: attribution.current.context,
@@ -576,15 +584,15 @@ export default function StartProject() {
               {isMentorship ? copy.mentorshipEyebrow : copy.projectEyebrow}
             </p>
             <h1 className="page-title mt-6">
-              {isIntroRequest ? introCopy.title : usService ? `Tell us about your ${usService} project.` : isMentorship
+              {isIntroRequest ? introCopy.title : northAmericanService ? `Tell us about your ${northAmericanService} project.` : isMentorship
                 ? copy.mentorshipTitle
                 : copy.projectTitle}
             </h1>
             <p className="body-lead reading-width mt-6 text-gray-600">
-              {isIntroRequest ? introCopy.body : usService ? "Share the problem, your current tools, and what a useful result would look like. Add a planning budget and time zone if you know them. We’ll review the fit and discuss the scope and next steps by email." : copy.introduction}
+              {isIntroRequest ? introCopy.body : northAmericanService ? "Share the problem, your current tools, and what a useful result would look like. Add a planning budget and time zone if you know them. We’ll review the fit and discuss the scope and next steps by email." : copy.introduction}
             </p>
 
-            {!isIntroRequest && !usService && <div className="mt-10 space-y-4">
+            {!isIntroRequest && !northAmericanService && <div className="mt-10 space-y-4">
               <div className="surface-card card-padding">
                 <h2 className="text-base font-semibold">{copy.startingPointTitle}</h2>
                 <p className="mt-1 text-sm leading-relaxed text-gray-600">
@@ -775,7 +783,7 @@ export default function StartProject() {
                               <option value="">{copy.preferNot}</option>
                               {budgetOptions.map((option) => (
                                 <option key={option} value={option}>
-                                  {copy.budgets[option].replaceAll("€", form.currency === "USD" ? "US$" : "€")}
+                                  {formatBudgetRange(copy.budgets[option], form.currency)}
                                 </option>
                               ))}
                             </select>
@@ -788,9 +796,13 @@ export default function StartProject() {
                           <label className="block text-sm font-medium text-gray-800">
                             {extraCopy.currency}
                             <select name="currency" value={form.currency} className={fieldClassName}
-                              onChange={(event) => setForm((current) => ({ ...current, currency: event.target.value as "EUR" | "USD", budget: "" }))}>
-                              <option value="USD">USD (US$)</option>
-                              <option value="EUR">EUR (€)</option>
+                              onChange={(event) => {
+                                const currency = resolveBudgetCurrency(event.target.value);
+                                setForm((current) => ({ ...current, currency, budget: "" }));
+                              }}>
+                              {Object.entries(budgetSymbols).map(([code, symbol]) => (
+                                <option key={code} value={code}>{code} ({symbol})</option>
+                              ))}
                             </select>
                           </label>
                           <p className="mt-2 text-sm leading-relaxed text-gray-500">{extraCopy.budgetHint}</p>

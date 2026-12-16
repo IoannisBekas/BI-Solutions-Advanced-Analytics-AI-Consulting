@@ -10,14 +10,19 @@ import { Button } from "@/components/ui/button";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { trackEvent } from "@/lib/analytics";
-import { LOCALE_TAGS } from "@/i18n/config";
+import { LOCALE_TAGS, pathForLocale } from "@/i18n/config";
+import { consultancy, founder, organizationId } from "@/components/seo/consultancy";
+import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
 
-const organizationId = "https://www.bisolutions.group/#organization";
-const founderId = "https://www.bisolutions.group/about#ioannis-bekas";
-const companyLinkedIn = "https://www.linkedin.com/company/bi-solutions-group-bekas/";
+const nextSteps = {
+  en: { founder: "Meet Ioannis Bekas", example: "Power BI for Risenfire in Canada", bi: "Power BI consulting", ai: "AI workflow automation" },
+  el: { founder: "Γνωρίστε τον Ιωάννη Μπέκα", example: "Power BI για τη Risenfire στον Καναδά", bi: "Συμβουλευτική Power BI", ai: "Αυτοματισμοί με AI" },
+  de: { founder: "Ioannis Bekas kennenlernen", example: "Power BI für Risenfire in Kanada", bi: "Power BI-Beratung", ai: "KI-Automatisierung" },
+};
 
 export default function Home() {
   const { t, locale } = useLocale();
+  const links = nextSteps[locale];
   return (
     <div
       className="min-h-screen bg-background font-sans text-foreground"
@@ -27,7 +32,6 @@ export default function Home() {
         title={t.home.seoTitle}
         description={t.home.seoDescription}
         path="/"
-        keywords={["Power BI consulting", "Power BI performance review", "BI Solutions Group", "AI workflow automation"]}
         structuredData={[
           {
             "@context": "https://schema.org",
@@ -35,63 +39,26 @@ export default function Home() {
             "@id": "https://www.bisolutions.group/#website",
             name: "BI Solutions Group",
             url: "https://www.bisolutions.group/",
-            inLanguage: LOCALE_TAGS[locale],
+            inLanguage: Object.values(LOCALE_TAGS),
             publisher: { "@id": organizationId },
             about: ["Power BI consulting", "semantic modeling", "AI workflow automation"],
           },
           {
             "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            "@id": organizationId,
-            name: "BI Solutions Group",
-            alternateName: "BI Solutions",
-            url: "https://www.bisolutions.group/",
-            logo: "https://www.bisolutions.group/bi-solutions-logo.png",
-            image: "https://www.bisolutions.group/bi-solutions-logo.png",
-            description:
-              "Founder-led Power BI model and performance reviews, reporting design, and AI workflow automation for teams worldwide.",
-            areaServed: "Worldwide",
-            founder: { "@id": founderId },
-            knowsAbout: ["Power BI", "DAX", "semantic modeling", "data engineering", "AI workflow automation"],
-            sameAs: [
-              companyLinkedIn,
-              "https://github.com/IoannisBekas",
-              "https://www.instagram.com/bisolutions.group/",
-            ],
+            ...consultancy(locale),
+            description: t.home.seoDescription,
             makesOffer: [
-              {
+              [links.bi, "/services/power-bi-consulting"],
+              [links.ai, "/services/ai-automation"],
+            ].map(([name, path]) => {
+              const url = CANONICAL_SITE_ORIGIN + pathForLocale(path, locale);
+              return {
                 "@type": "Offer",
-                itemOffered: {
-                  "@type": "Service",
-                  name: "Power BI model and performance review",
-                  url: "https://www.bisolutions.group/services/power-bi-consulting",
-                },
-              },
-              {
-                "@type": "Offer",
-                itemOffered: {
-                  "@type": "Service",
-                  name: "AI workflow automation",
-                  url: "https://www.bisolutions.group/services/ai-automation",
-                },
-              },
-            ],
+                itemOffered: { "@type": "Service", "@id": url + "#service", name, url },
+              };
+            }),
           },
-          {
-            "@context": "https://schema.org",
-            "@type": "Person",
-            "@id": founderId,
-            name: "Ioannis Bekas",
-            jobTitle: "Data Scientist & AI Developer",
-            url: "https://www.bisolutions.group/about",
-            worksFor: { "@id": organizationId },
-            sameAs: [
-              "https://linkedin.com/in/ioannisbekas",
-              "https://github.com/IoannisBekas",
-              companyLinkedIn,
-            ],
-            knowsAbout: ["Power BI", "semantic modeling", "data governance", "AI consulting", "advanced analytics"],
-          },
+          { "@context": "https://schema.org", ...founder(locale) },
         ]}
       />
       <Navbar />
@@ -116,10 +83,16 @@ export default function Home() {
                     <h2 className="section-title mt-4">
                       What are you trying to improve?
                     </h2>
-                    <p className="mt-5 text-lg leading-relaxed text-gray-400">
-                      Share the reporting problem, AI workflow, data foundation,
-                      or digital product you need to move forward.
-                    </p>
+                    <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-base text-gray-300">
+                      {[
+                        [links.bi, "/services/power-bi-consulting"],
+                        [links.ai, "/services/ai-automation"],
+                        [links.example, "/case-studies/risenfire-workforce-reporting"],
+                        [links.founder, "/about"],
+                      ].map(([label, href]) => (
+                        <Link key={href} href={href} className="inline-flex min-h-10 items-center underline decoration-white/40 underline-offset-4 hover:text-white">{label}</Link>
+                      ))}
+                    </div>
                   </div>
                   <Button
                     asChild

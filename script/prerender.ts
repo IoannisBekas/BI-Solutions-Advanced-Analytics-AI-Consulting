@@ -7,8 +7,6 @@ import { getDeployBasePath } from "./deployBase";
 import { buildPreHydrationScript, protectUntranslatedHtml } from "./translation-protection.mjs";
 import {
   DEFAULT_LOCALE,
-  LOCALES,
-  localePrefix,
   splitLocaleFromPath,
 } from "../apps/client/src/i18n/config";
 import {
@@ -18,7 +16,7 @@ import {
 import { pageTranslations } from "../apps/client/src/i18n/pageTranslations.generated";
 
 setPageTranslations(pageTranslations);
-const { publicRedirects, redirectDocument } = createRequire(import.meta.url)("./sitemap.cjs");
+const { publicRedirects, redirectDocument, assertSitemapCoverage } = createRequire(import.meta.url)("./sitemap.cjs");
 
 // Kept in sync with apps/client/src/components/seo/ssrHead.ts. Declared here
 // too because the SSR bundle is loaded dynamically, without type info.
@@ -51,39 +49,11 @@ const ROOT_DIV = '<div id="root"></div>';
 /** Prerender sitemap marketing routes; static treasury dashboards are copied by build.ts. */
 async function readRoutesFromSitemap() {
   const xml = await readFile(SITEMAP_PATH, "utf-8");
-  const routes = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
-    (match) => new URL(match[1].trim()).pathname,
-  );
-  const normalized = routes
-    .filter((route) => !/^\/(?:bnb-companies|sol-companies|btc-companies)\/?$/.test(route))
-    .map((route) =>
-      route !== "/" && route.endsWith("/") ? route.slice(0, -1) : route,
-    );
-
-  // The sitemap already lists the localised homepages, so prefixing every entry
-  // blindly would emit /el/el and /de/el. Localise only the unprefixed routes.
-  const canonicalRoutes = normalized.filter(
-    (route) => splitLocaleFromPath(route).locale === DEFAULT_LOCALE,
-  );
-
-  // General site routes ship under every locale prefix. US acquisition pages
-  // are English-only and link directly to the English inquiry flow.
-  // Links inside a locale carry that prefix, so a route without a prerendered
-  // file 404s on static hosting — the visitor is bounced through 404.html and a
-  // crawler simply records a dead link. Untranslated pages still serve English
-  // copy and canonicalise to the English URL, so nothing is indexed twice;
-  // hreflang stays limited to TRANSLATED_ROUTES.
-  const localised = canonicalRoutes.filter((route) =>
-    !route.startsWith("/us/") &&
-    route !== "/case-studies/risenfire-workforce-reporting" &&
-    !/^\/services\/(?:power-bi-consulting|ai-automation|power-bi-performance-audit|dataverse-power-bi-reporting|microsoft-fabric-migration|ai-document-processing)$/.test(route),
-  ).flatMap((route) =>
-    LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).map(
-      (locale) => `${localePrefix(locale)}${route === "/" ? "" : route}`,
-    ),
-  );
-
-  return [...new Set([...normalized, ...localised])];
+  const routes = assertSitemapCoverage(xml) as Array<{ path: string; render: string }>;
+  // Only serve the translations declared by the inventory. Missing languages
+  // have explicit redirects in public-redirects.json where required.
+  return routes.filter((route) => route.render === "react")
+    .map(({ path }) => path.replace(/\/$/, "") || "/");
 }
 
 function escapeHtmlAttribute(value: string) {
@@ -214,11 +184,12 @@ function stripDefaultHeadTags(html: string) {
 }
 
 function renderTemplate(template: string, page: PrerenderedPage) {
-  let html = template.replace(ROOT_DIV, `<div id="root">${page.appHtml}</div>`);
+  let html = template.replace(ROOT_DIV, () => `<div id="root">${page.appHtml}</div>`);
 
   if (page.head) {
     html = stripDefaultHeadTags(html);
-    html = html.replace("</head>", `  ${buildHeadBlock(page.head)}\n</head>`);
+    const head = buildHeadBlock(page.head);
+    html = html.replace("</head>", () => `  ${head}\n</head>`);
     html = html.replace(
       /<html\s+lang="[^"]*"/i,
       `<html lang="${escapeHtmlAttribute(page.head.htmlLang)}"`,
@@ -269,7 +240,10 @@ export async function prerenderClient() {
         localized.attributeReversions,
       )}`,
     };
-    let routeTemplate = template;
+    // The cinematic hero only appears on localized homepages.
+    let routeTemplate = splitLocaleFromPath(route).path === "/" ? template : template.replace(
+      /<link\b(?=[^>]*\brel="preload")(?=[^>]*\bhref="[^"]*scroll-world-v4\/posters\/clip-01\.webp")[^>]*>\s*/i, "",
+    );
     if (route === "/el/online-paraggelies") {
       // Campaign content is prerendered: its styles must arrive before the first paint,
       // rather than waiting for the lazy page's JavaScript to load.
@@ -289,7 +263,6 @@ export async function prerenderClient() {
         .filter((css) => !template.includes(`href="${base}${css}"`))
         .map((css) => `<link rel="stylesheet" href="${base}${css}" />`).join("\n");
       routeTemplate = routeTemplate
-        .replace(/<link\b(?=[^>]*\brel="preload")(?=[^>]*\bhref="[^"]*scroll-world-v4\/posters\/clip-01\.webp")[^>]*>\s*/i, "")
         .replaceAll("display=swap", "display=optional")
         .replace("</head>", `${links}\n</head>`);
     }

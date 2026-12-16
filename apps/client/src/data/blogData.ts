@@ -138,62 +138,39 @@ Selected delivery examples and case-study material are the proof layer for this 
   },
   {
     slug: "power-bi-consulting-dashboards-business-infrastructure",
-    seoTitle: "BI Consulting: Dashboards as Infrastructure",
-    title:
-      "BI Consulting: When Dashboards Become Business Infrastructure",
+    seoTitle: "Power BI Consulting for Dashboard Audits and Repairs",
+    title: "What a Power BI consultant checks before a dashboard rebuild",
     excerpt:
-      "Business intelligence work becomes strategic when dashboards stop being isolated reports and start operating as trusted business infrastructure.",
-    content: `Many companies treat BI as a reporting tool. That is understandable, but it is also limiting. Once leadership uses dashboards to review performance, allocate resources, monitor risk, or explain results, those dashboards become part of the company's operating infrastructure.
+      "Before you rebuild a dashboard, trace a reporting discrepancy through source data, refresh timing and DAX. See what to request from a Power BI consultant.",
+    content: `A Power BI consultant can help when a dashboard disagrees with Excel, takes too long to open or stops updating. Start with one decision that depends on the report. Ask for a reproducible explanation of the problem, a proposed fix and a way to verify it.
 
-At that point, the question changes. It is no longer "can we build a report?" It becomes "can we trust this reporting layer, maintain it, and scale it without confusion?"
+## Why Excel shows 36 free hours and Power BI shows 44
 
-## The hidden cost of informal BI
+Consider a fictional scheduling example. A manager needs to assign a 40-hour project. The team has 120 working hours available next week before bookings. Power BI shows 76 hours booked, leaving **44 hours**. An Excel export shows 84 hours booked, leaving **36 hours**.
 
-Informal BI usually starts with good intentions. A team connects a few data sources, builds useful pages, and shares the report. Over time, more measures are added, more filters appear, more people depend on the output, and the model becomes harder to understand.
+**Reconcile the records.** Compare the same team, week and booking statuses in both files. Match the booking IDs. In this example, one eight-hour assignment appears only in Excel.
 
-The risk is not only technical. Business teams may start making decisions from numbers that are inconsistently defined, slowly refreshed, or hard to reconcile with finance and operations. A dashboard can look professional while still hiding weak metric design.
+**Check the timestamps.** The model loaded its data at 08:00. The planner added the booking at 08:20 and exported the spreadsheet at 08:30. Both calculations are correct for their respective snapshots.
 
-## What BI consulting should improve
+> **Acceptance test.** Refresh the model after the new booking, with no further changes. Both reports should show 36 free hours. The team is four hours short. Display the data cutoff beside the capacity figure so the planner can check it before promising a delivery date.
 
-Good BI consulting improves the reporting system, not just the visual layer. That includes data modeling, measure logic, naming conventions, refresh design, access control, documentation, and stakeholder alignment across tools such as Power BI, Tableau, Looker, and similar platforms.
+## What to check if the difference persists
 
-The dedicated <a href="/services/business-intelligence-semantic-modeling" class="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:text-gray-600">business intelligence and semantic modeling service</a> covers this scope directly. The focus is on dashboards and semantic models that teams can trust, reuse, and maintain.
+If records still differ at the same cutoff, compare source filters, access permissions and transformations. If both reports contain the same rows, inspect relationships and DAX. A <a href="/blog/semantic-modeling-power-bi-clean-models">worked semantic modeling example</a> shows how a single order can inflate sales when it spans several rows.
 
-## The role of semantic models
+## What to request from a Power BI consultant
 
-The semantic model is where reporting logic becomes reusable business logic. If the model is clean, dashboards become easier to build and easier to explain. If the model is messy, every report becomes a negotiation over which number is correct.
+Ask for a short record of the source, the affected reports, the cause and the proposed change. Agree who will validate the fix, who monitors the next scheduled refresh and what happens if it fails. For a slow report, compare loading times using the same filters and test conditions.
 
-BI consulting should therefore treat semantic modeling as a first-class activity. It is the part of the work that makes dashboards less fragile and more valuable over time.
+## A Power BI project in Ontario, Canada
 
-## From reporting output to decision support
+In a separate client project, BI Solutions Group connected Microsoft Dataverse to a Power BI semantic model for Risenfire and configured scheduled refreshes. The <a href="/case-studies/risenfire-workforce-reporting">Risenfire case study</a> describes how the dashboard brings availability, assigned hours and remaining project work together. The illustrative figures above are unrelated to the client’s data.
 
-The best dashboards do not simply display data. They help people decide what to do next. That requires context, clear KPIs, stable definitions, and a design that matches how the business reviews performance.
-
-When BI becomes business infrastructure, maintenance and governance matter as much as design. That is the difference between a dashboard that impresses once and a reporting system that keeps working.
-
-## What to audit before rebuilding dashboards
-
-Before a dashboard rebuild, the team should audit the business questions, data sources, model relationships, measures, refresh cadence, access rules, and current pain points. The most useful review is not a screenshot review. It is a system review that explains why the current reporting layer is slow, confusing, duplicated, or hard to trust.
-
-For BI consulting in Greece, this often means helping business teams move from Excel-driven reporting and manually refreshed files into a clearer model. The work may still produce attractive dashboards in Power BI, Tableau, Looker, or another reporting tool, but the deeper value is stable reporting logic that managers can use repeatedly.
-
-## How BI Solutions approaches BI improvement
-
-BI Solutions looks at BI through three layers: the data foundation, the semantic model, and the user experience. The data foundation answers where the numbers come from. The semantic model defines the business logic. The user experience decides whether leaders can interpret the output without extra explanation.
-
-This is why <a href="/services/business-intelligence-semantic-modeling" class="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:text-gray-600">BI and semantic modeling</a> should be treated together. If the model is weak, better visuals only hide the problem. If the model is strong, each new report becomes easier to build, explain, and govern.
-
-## FAQ
-
-**When does a company need BI consulting?** A company needs help when dashboards are slow, KPIs are disputed, refreshes fail, users export everything back to Excel, or too many reports repeat the same logic differently.
-
-**Does BI consulting only mean Power BI?** No. Power BI is one important platform, but the same consulting scope can support Tableau, Looker, Excel-based reporting, semantic models, and broader business intelligence workflows.
-
-**What is the difference between a report and a semantic model?** A report is the visual layer. The semantic model is the reusable business logic behind the report: tables, relationships, measures, calculations, and definitions.`,
+For a <a href="/services/power-bi-consulting">Power BI consulting engagement</a> with Ioannis Bekas, start with the decision, the expected result and the discrepancy. A short description is enough for the first conversation.`,
     author: "BI Solutions",
     date: "April 21, 2026",
-    updatedDate: "April 22, 2026",
-    readTime: "8 min read",
+    updatedDate: "December 16, 2026",
+    readTime: "3 min read",
     category: "BI & Analytics",
     tags: [
       "Power BI",
@@ -206,62 +183,43 @@ This is why <a href="/services/business-intelligence-semantic-modeling" class="t
   },
   {
     slug: "semantic-modeling-power-bi-clean-models",
-    seoTitle: "Semantic Modeling in Power BI",
-    title:
-      "Semantic Modeling in Power BI: Why Clean Models Matter More Than Pretty Reports",
+    seoTitle: "Power BI Semantic Modeling with a DAX Example",
+    title: "How to model orders in Power BI without counting sales twice",
     excerpt:
-      "Pretty dashboards can hide weak models. Clean semantic modeling is what makes Power BI reports faster, clearer, and easier to govern.",
-    content: `A Power BI report can look impressive while the underlying model is quietly creating problems. Slow visuals, duplicated measures, unclear naming, ambiguous relationships, and inconsistent KPI definitions usually start below the report canvas.
+      "Build a Power BI semantic model from three order lines. Check sales and order counts with two DAX measures, then test what changes when you filter by product.",
+    content: `A Power BI semantic model defines what each row represents, how tables connect and how measures calculate a result. When a sales total looks too high, the first question to ask is whether each row represents an entire order or one item in it.
 
-This is why semantic modeling matters. The model is the layer where raw data becomes business meaning. If that layer is weak, every dashboard built on top of it inherits the weakness.
+## How €150 in sales turns into €250
 
-## What clean modeling changes
+These figures are illustrative. Order A contains €60 of coffee and €40 of tea. Order B contains €50 of coffee. The order system shows two orders worth €150 in total.
 
-Clean semantic models make reports easier to trust. Tables have a clear purpose. Measures are named consistently. Relationships are understandable. Business definitions live in one place instead of being recreated across pages and reports.
+Join the order headers to the three lines and the €100 total for order A appears twice. Adding the header totals now gives €100 + €100 + €50 = €250. The duplicated €100 tells you exactly which order to inspect.
 
-This also improves performance. A model that is structured around the analytical question can reduce unnecessary complexity, improve DAX readability, and make future changes easier to test.
+## Two DAX measures for the same table
 
-## The business problem behind model quality
+Keep one row per item in OrderLines. Give each row an order ID, a product ID and the net amount for that line. Connect Products to OrderLines by product ID, with each ID appearing once in Products. Use the product name from Products as the filter.
 
-Model quality is not only a developer concern. It affects business users directly. When two teams calculate revenue, margin, headcount, or pipeline differently, meetings become slower and decisions become weaker.
+**Net sales.** Define Net Sales = SUM(OrderLines[NetAmount]). The three line amounts add up to €150. Filtering for coffee leaves €60 + €50 = €110.
 
-Clean semantic modeling reduces that friction. It gives teams a shared language for metrics and creates a more stable foundation for dashboards, automated reporting, and executive review.
+**Order count.** Define Orders = DISTINCTCOUNT(OrderLines[OrderID]). Both orders contain coffee, while only A contains tea. The product rows show two and one. The total is still two because A belongs to both rows.
 
-## Review before the model spreads
-
-Power BI environments often become difficult when weak patterns are copied into more reports. A measure naming issue becomes a convention. A confusing table structure becomes the default. A quick workaround becomes business logic.
-
-The <a href="/services/business-intelligence-semantic-modeling" class="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:text-gray-600">BI and semantic modeling service</a> is designed to catch those problems early and make the reporting layer easier to scale.
-
-## Better models create better conversations
-
-The point of a semantic model is not technical elegance for its own sake. The point is better decision-making. When the model is clean, teams spend less time debating definitions and more time interpreting performance.
-
-That is why clean models often matter more than pretty reports. Visual design helps people read the story, but the model determines whether the story is reliable.
+> Check that every line has a valid order ID. Microsoft documents how <a href="https://learn.microsoft.com/en-us/dax/sum-function-dax">SUM</a> adds column values and why <a href="https://learn.microsoft.com/en-us/dax/distinctcount-function-dax">DISTINCTCOUNT</a> also counts a blank value. An empty ID can introduce a fictitious order.
 
 ## A practical semantic model review checklist
 
-A useful review should inspect table naming, relationship direction, inactive relationships, measure folders, duplicate calculations, date table design, role-playing dimensions, security rules, and performance-sensitive DAX patterns. It should also check whether business users can understand the model without asking the original developer to explain every decision.
+**Check the source.** Identify the fields that make a row unique, such as order ID and line number. Compare the number of rows before and after each join. Investigate unexpected increases before changing a measure.
 
-This review is especially valuable before a model spreads across multiple dashboards. Once teams copy unclear logic into new reports, the cost of cleanup increases. A structured semantic model review turns model quality into a repeatable process instead of a one-off expert opinion.
+**Test the filters.** Compare an unfiltered total, one product and one order against the source. Repeat with a date filter. Agree whether a sale belongs to the order date, shipment date or invoice date and record that rule in a <a href="/blog/kpi-dictionary-business-intelligence">KPI dictionary</a>.
 
-## When to refactor a Power BI model
+**Keep the test cases.** Save the expected totals alongside the model. After a refresh or a change to a relationship, rerun the same checks before sharing the report.
 
-Refactoring becomes worth it when new measures take too long to build, report performance is poor, users disagree about definitions, or the same business logic appears in several places. Refactoring should not be cosmetic. It should make the model easier to maintain, easier to explain, and safer to reuse.
+## When to ask for a model review
 
-For teams that want a dedicated workflow, <a href="/power-bi-solutions/workspace/" class="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:text-gray-600">Power BI Solutions</a> is positioned around semantic model analysis, diagnostics, and AI-assisted guidance for model improvement.
-
-## FAQ
-
-**What is semantic modeling in Power BI?** It is the design of tables, relationships, measures, and definitions that turn raw data into reusable business meaning.
-
-**Can a dashboard be good if the model is bad?** It can look good temporarily, but it becomes harder to maintain, validate, and scale as more users depend on it.
-
-**Should semantic model work happen before dashboard design?** Usually yes. Clear modeling decisions make dashboard design faster and reduce the chance of rebuilding visuals later.`,
+If several reports share the same discrepancy, bring one example with the expected total, the actual total and the filters used. A <a href="/services/power-bi-consulting">Power BI consulting review</a> can trace the difference from the source through Power Query, relationships and DAX to the final visual.`,
     author: "BI Solutions",
     date: "April 20, 2026",
-    updatedDate: "April 22, 2026",
-    readTime: "7 min read",
+    updatedDate: "December 16, 2026",
+    readTime: "3 min read",
     category: "BI & Analytics",
     tags: [
       "Semantic Modeling",
@@ -831,45 +789,41 @@ For Power BI projects, this also connects to semantic modeling. If a requirement
   },
   {
     slug: "kpi-dictionary-business-intelligence",
-    seoTitle: "The KPI Dictionary in Business Intelligence",
-    title: "KPI Dictionary: The Small BI Asset That Prevents Big Reporting Arguments",
+    seoTitle: "KPI Dictionary Template and a Worked Example",
+    title: "How to build a KPI dictionary your team can use",
     excerpt:
-      "A KPI dictionary gives teams shared definitions for metrics, owners, formulas, and business context before dashboards multiply.",
-    content: `Most reporting arguments are not about the chart. They are about the definition behind the number. Revenue, margin, active customer, pipeline, utilization, and churn can all mean different things across teams.
+      "Copy a KPI dictionary template for Power BI or Excel. See why the same delivery records can produce an on-time rate of 87.5% or 91.3%.",
+    content: `A KPI dictionary is a shared reference for how a team defines, calculates and checks each performance indicator. A useful entry lets a second person reproduce the figure from the same records without calling the analyst who built the report.
 
-## A dictionary creates shared language
+## A KPI dictionary template you can copy
 
-A KPI dictionary documents the metric name, business definition, formula, source, owner, refresh cadence, and acceptable use. It does not need to be complicated to be valuable.
+Use the following fields as column headings in a spreadsheet. Keep one row per metric and give each definition a version number.
 
-Inside <a href="/services/business-intelligence-semantic-modeling" class="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:text-gray-600">business intelligence and semantic modeling</a>, this dictionary becomes the bridge between business teams and technical reporting logic.
+> KPI name | Decision | Unit | Formula | Inclusions | Exclusions | Time period | Source fields | Refresh schedule | Owner | Report measure | Version and effective date
 
-## Start with the top metrics
+## Example entry for on-time delivery
 
-Do not document every metric first. Start with the metrics used in leadership meetings and recurring dashboards. The goal is to reduce ambiguity where decisions are made.
+**Business rule.** The dispatch manager wants to know whether the team met its delivery commitments last month. Count each shipment due that month once. Exclude shipments cancelled before the promised deadline. Keep overdue shipments that are still open.
 
-## What a useful KPI dictionary includes
+**Formula.** Divide the number of on-time deliveries by the number of eligible shipments due that month. Multiply by 100. If none were due, display “No shipments due” and leave the percentage blank.
 
-Each KPI should have a business definition, formula, source system, refresh rule, owner, related dimensions, and known caveats. If the metric appears in Power BI, Tableau, Looker, or Excel, the dictionary should also point to where the logic is implemented.
+**Source and owner.** Use shipment ID, promised deadline, delivery time and cancellation time from the dispatch system. Compare times in the same time zone. The dispatch manager approves the definition. The Power BI measure “On-time delivery %” refreshes with the daily data load.
 
-The strongest dictionaries are not separate documents that become outdated. They connect to semantic models, report documentation, and review habits so metric changes are visible.
+## Why the same records give two different percentages
 
-## KPI ownership prevents silent drift
+In this illustrative month, 50 shipments were due and two were cancelled before their deadlines. Of the 48 remaining, 42 arrived on time, four arrived late and two were still open. The agreed KPI is **42 ÷ 48 = 87.5%**.
 
-Metrics drift when no one owns them. A finance team may change a revenue rule, sales may add a new pipeline stage, or operations may redefine completed work. Without ownership, dashboards keep showing numbers that look official but no longer match the business.
+Filter out blank delivery dates and the two open shipments disappear. Now the calculation is **42 ÷ 46 ≈ 91.3%**. That answers a different question about completed deliveries. Save both calculations as a test so a future filter change is easy to spot.
 
-A simple owner field gives teams a route for questions and changes. That is often enough to prevent recurring reporting arguments.
+## How to maintain a KPI dictionary in Power BI
 
-## FAQ
+Link each entry to its measure in the <a href="/blog/semantic-modeling-power-bi-clean-models">Power BI semantic model</a>. When the owner approves a change, record the effective date and whether past months will be recalculated. Compare the old and new results for one closed month before publishing.
 
-**What is a KPI dictionary?** It is a shared reference that defines metrics, formulas, sources, owners, refresh rules, and business context.
-
-**Which KPIs should be documented first?** Start with leadership metrics, board reporting numbers, revenue metrics, operational KPIs, and any metric used across multiple dashboards.
-
-**How does a KPI dictionary improve Power BI?** It helps analysts build reusable measures, align semantic models with business language, and reduce conflicting report logic.`,
+If two teams still disagree, choose one disputed KPI for a <a href="/services/power-bi-consulting">Power BI review</a>. Bring the two definitions and a few anonymized records that one team includes and the other excludes.`,
     author: "BI Solutions",
     date: "April 1, 2026",
-    updatedDate: "April 22, 2026",
-    readTime: "5 min read",
+    updatedDate: "December 16, 2026",
+    readTime: "3 min read",
     category: "BI & Analytics",
     tags: ["KPI Dictionary", "Metrics", "Business Intelligence", "Semantic Models", "Governance"],
     featuredImage: serviceSemanticModelImage,

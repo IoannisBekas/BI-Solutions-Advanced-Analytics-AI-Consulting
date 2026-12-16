@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import { DirectContactPanel, IntroCallLink } from "@/components/contact/DirectContact";
+import { consultancy } from "@/components/seo/consultancy";
 import { Seo } from "@/components/seo/Seo";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,7 @@ const offers = {
   "power-bi": {
     path: "/us/power-bi-consulting",
     title: "Power BI Consulting for US Teams",
-    description: "Remote Power BI consulting for US teams: dashboards, DAX, data modeling and reporting fixes. Share your requirements for a scoped project or ongoing support.",
+    description: "Fix slow dashboards, reconcile KPIs and repair refresh issues with Power BI consultant Ioannis Bekas. Remote delivery for US teams with a documented handoff.",
     eyebrow: "Power BI · US teams · Remote delivery",
     headline: "Power BI consulting for US teams.",
     promise: "Make reporting reliable. Give your team time back.",
@@ -39,7 +40,7 @@ const offers = {
   "ai-automation": {
     path: "/us/ai-automation",
     title: "AI Automation Consulting for US Teams",
-    description: "AI automation consulting for US teams. Scope document workflows, internal assistants and RAG search with human review, evaluation and a practical handoff.",
+    description: "Automate document intake and internal search with Ioannis Bekas. Scope an AI pilot for your US team with test cases, human review and a documented handoff.",
     eyebrow: "AI automation · US teams · Remote delivery",
     headline: "AI automation for work that repeats.",
     promise: "Start with one useful workflow. Build from evidence.",
@@ -75,11 +76,12 @@ export default function USConsulting({ service }: { service: keyof typeof offers
   const inquiryClick = () => trackEvent("us_service_inquiry_click", { service, market: "US" });
   return (
     <div className="min-h-screen bg-[#faf9f6] text-gray-950">
-      <Seo title={offer.title} description={offer.description} path={offer.path} structuredData={{
+      <Seo title={offer.title} description={offer.description} path={offer.path} translatedLocales={["en"]} structuredData={{
         "@context": "https://schema.org", "@type": "Service", name: offer.title,
+        "@id": `https://www.bisolutions.group${offer.path}#service`,
         description: offer.description, url: `https://www.bisolutions.group${offer.path}`,
         areaServed: { "@type": "Country", name: "United States" },
-        provider: { "@type": "Organization", name: "BI Solutions Group", url: "https://www.bisolutions.group/" },
+        provider: consultancy(locale),
       }} />
       <header className="border-b border-gray-200 bg-white">
         <div className="site-container flex items-center justify-between gap-4 py-5">
@@ -114,7 +116,7 @@ export default function USConsulting({ service }: { service: keyof typeof offers
             <div className="p-6 sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">Your consulting partner</p>
               <h2 className="article-heading mt-3">Ioannis Bekas</h2>
-              <p className="mt-3 text-sm leading-relaxed text-gray-600">Founder of BI Solutions Group. Data, analytics, and AI consulting with a clear scope, direct communication, and documented delivery.</p>
+              <p className="mt-3 text-sm leading-relaxed text-gray-600">Ioannis leads BI Solutions Group from Greece. Agree on US time zone overlap, who will review the work and how your team will maintain it after delivery.</p>
               <Link href="/about" className="mt-5 inline-flex items-center text-sm font-semibold underline underline-offset-4">Read experience and background<ChevronRight className="ml-1 h-4 w-4" /></Link>
             </div>
           </aside>
@@ -185,6 +187,7 @@ export default function USConsulting({ service }: { service: keyof typeof offers
             {service === "power-bi" ? (
               <>
                 <Link href="/services/power-bi-performance-audit" className="font-semibold underline underline-offset-4">Power BI performance audit</Link>
+                <Link href="/ca/power-bi-consulting" className="font-semibold underline underline-offset-4">Canadian capacity planning example</Link>
                 <Link href="/services/dataverse-power-bi-reporting" className="font-semibold underline underline-offset-4">Dataverse to Power BI reporting</Link>
               </>
             ) : (

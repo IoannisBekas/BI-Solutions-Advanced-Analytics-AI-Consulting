@@ -10,7 +10,9 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useHydrated } from "@/hooks/useHydrated";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
-import type { Locale } from "@/i18n/config";
+import { LOCALE_TAGS, pathForLocale, type Locale } from "@/i18n/config";
+import { consultancy, directories, founder, founderId } from "@/components/seo/consultancy";
+import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
 
 interface Section {
   id: string;
@@ -48,8 +50,8 @@ const aboutCopy: Record<Locale, {
   companyLinkedIn: string;
 }> = {
   en: {
-    seoTitle: "About Ioannis Bekas and BI Solutions",
-    seoDescription: "Learn about Ioannis Bekas, BI Solutions Group, and the background behind the company’s analytics, AI, and data strategy practice.",
+    seoTitle: "Ioannis Bekas | Power BI & AI Consultant in Greece",
+    seoDescription: "Meet Ioannis Bekas, founder of BI Solutions Group. See his experience in Power BI, data engineering and AI automation for European and North American teams.",
     schemaJobTitle: "Data Scientist & AI Developer",
     schemaDescription: "Founder of BI Solutions Group, working across business intelligence, applied AI, data strategy, and analytics engineering.",
     schemaTopics: ["Business intelligence", "Power BI", "Semantic modeling", "Applied AI", "Data strategy", "Analytics engineering"],
@@ -58,7 +60,7 @@ const aboutCopy: Record<Locale, {
     founderProfile: "Founder profile",
     role: "Data Scientist & AI Developer",
     introduction: "Data Scientist & AI Developer with 9+ years of experience delivering high-impact analytical, customer-insight, and product-innovation work. Responsible for managing projects and implementing solutions.",
-    businessIdentity: "BI Solutions Group is a consulting practice based in Greece, founded by Ioannis Bekas. It provides business intelligence, applied AI, and data consulting through remote delivery for teams in Greece and internationally.",
+    businessIdentity: "I founded BI Solutions Group in Greece. I work remotely with teams across Europe, the United States and Canada on Power BI dashboards, data models and AI workflows. For Risenfire in Ontario, I connected Dataverse to Power BI so managers could see available hours and project workloads.",
     contactButton: "Get in Touch",
     experienceTitle: "Experience",
     experience: [
@@ -87,7 +89,7 @@ const aboutCopy: Record<Locale, {
     companyLinkedIn: "Company LinkedIn",
   },
   el: {
-    seoTitle: "Σχετικά με τον Ιωάννη Μπέκα και τη BI Solutions",
+    seoTitle: "Ιωάννης Μπέκας | Σύμβουλος Power BI και AI",
     seoDescription: "Γνωρίστε τον Ιωάννη Μπέκα, την BI Solutions Group και την εμπειρία πίσω από τις υπηρεσίες ανάλυσης δεδομένων, AI και στρατηγικής δεδομένων.",
     schemaJobTitle: "Επιστήμονας δεδομένων και προγραμματιστής AI",
     schemaDescription: "Ιδρυτής της BI Solutions Group με αντικείμενο την επιχειρηματική ευφυΐα, την εφαρμοσμένη AI, τη στρατηγική δεδομένων και τη μηχανική ανάλυσης δεδομένων.",
@@ -97,7 +99,7 @@ const aboutCopy: Record<Locale, {
     founderProfile: "Προφίλ ιδρυτή",
     role: "Επιστήμονας δεδομένων και προγραμματιστής AI",
     introduction: "Επιστήμονας δεδομένων και προγραμματιστής AI με περισσότερα από 9 χρόνια εμπειρίας σε έργα ανάλυσης, κατανόησης πελατών και καινοτομίας προϊόντων, με ευθύνη διαχείρισης έργων και υλοποίησης λύσεων.",
-    businessIdentity: "Η BI Solutions Group είναι μια συμβουλευτική επιχείρηση με έδρα την Ελλάδα, την οποία ίδρυσε ο Ιωάννης Μπέκας. Παρέχει συμβουλευτικές υπηρεσίες επιχειρηματικής ευφυΐας, εφαρμοσμένης τεχνητής νοημοσύνης και δεδομένων, εξ αποστάσεως, σε ομάδες στην Ελλάδα και διεθνώς.",
+    businessIdentity: "Είμαι ο Ιωάννης Μπέκας, ιδρυτής της BI Solutions Group. Με έδρα την Ελλάδα, συνεργάζομαι εξ αποστάσεως με ομάδες στην Ευρώπη, τις ΗΠΑ και τον Καναδά. Για τη Risenfire στο Οντάριο συνέδεσα το Dataverse με το Power BI, ώστε οι υπεύθυνοι να βλέπουν τις διαθέσιμες ώρες της ομάδας και τον φόρτο ανά έργο.",
     contactButton: "Επικοινωνήστε",
     experienceTitle: "Εμπειρία",
     experience: [
@@ -126,7 +128,7 @@ const aboutCopy: Record<Locale, {
     companyLinkedIn: "LinkedIn εταιρείας",
   },
   de: {
-    seoTitle: "Über Ioannis Bekas und BI Solutions",
+    seoTitle: "Ioannis Bekas | Berater für Power BI und KI",
     seoDescription: "Erfahren Sie mehr über Ioannis Bekas, BI Solutions Group und die Erfahrung hinter der Analytics-, KI- und Datenstrategie-Beratung.",
     schemaJobTitle: "Data Scientist & KI-Entwickler",
     schemaDescription: "Gründer der BI Solutions Group mit Schwerpunkt auf Business Intelligence, angewandter KI, Datenstrategie und Analytics Engineering.",
@@ -136,7 +138,7 @@ const aboutCopy: Record<Locale, {
     founderProfile: "Gründerprofil",
     role: "Data Scientist & KI-Entwickler",
     introduction: "Data Scientist und KI-Entwickler mit mehr als 9 Jahren Erfahrung in wirkungsvollen Analytics-, Customer-Insight- und Produktinnovationsprojekten sowie in Projektleitung und Lösungsumsetzung.",
-    businessIdentity: "BI Solutions Group ist eine von Ioannis Bekas gegründete Beratung mit Sitz in Griechenland. Sie unterstützt Teams in Griechenland und international per Remote-Zusammenarbeit bei Business Intelligence, angewandter KI und Datenprojekten.",
+    businessIdentity: "Ich habe die BI Solutions Group in Griechenland gegründet. Von hier aus begleite ich Teams in Europa, den USA und Kanada bei Power BI- und KI-Projekten. Für Risenfire in Ontario habe ich Dataverse mit Power BI verbunden, damit die Projektleitung freie Stunden und die Auslastung je Projekt einsehen kann.",
     contactButton: "Kontakt aufnehmen",
     experienceTitle: "Erfahrung",
     experience: [
@@ -251,20 +253,24 @@ export default function About() {
         image={founderPhoto}
         structuredData={{
           "@context": "https://schema.org",
-          "@type": "Person",
-          "@id": "https://www.bisolutions.group/about#ioannis-bekas",
-          name: "Ioannis Bekas",
-          jobTitle: copy.schemaJobTitle,
-          url: `https://www.bisolutions.group${locale === "en" ? "" : `/${locale}`}/about`,
-          description: copy.schemaDescription,
-          worksFor: {
-            "@id": "https://www.bisolutions.group/#organization",
-          },
-          sameAs: [
-            "https://www.linkedin.com/in/ioannisbekas/",
-            "https://github.com/IoannisBekas",
+          "@graph": [
+            {
+              "@type": "ProfilePage",
+              "@id": CANONICAL_SITE_ORIGIN + pathForLocale("/about", locale) + "#profile",
+              url: CANONICAL_SITE_ORIGIN + pathForLocale("/about", locale),
+              name: copy.seoTitle,
+              inLanguage: LOCALE_TAGS[locale],
+              mainEntity: { "@id": founderId },
+            },
+            {
+              ...founder(locale),
+              jobTitle: copy.schemaJobTitle,
+              description: copy.schemaDescription,
+              image: new URL(founderPhoto, CANONICAL_SITE_ORIGIN).href,
+              knowsAbout: copy.schemaTopics,
+            },
+            consultancy(locale),
           ],
-          knowsAbout: copy.schemaTopics,
         }}
       />
       <Navbar />
@@ -347,6 +353,14 @@ export default function About() {
                     <p className="text-base text-gray-600 leading-relaxed mb-8">
                       {copy.businessIdentity}
                     </p>
+                    <div className="mb-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium underline-offset-4">
+                      <a className="underline" href={localizedHref("/case-studies/risenfire-workforce-reporting")}>
+                        {locale === "el" ? "Το έργο της Risenfire" : locale === "de" ? "Fallstudie Risenfire" : "Risenfire case study"}
+                      </a>
+                      {Object.entries(directories).map(([name, url]) => (
+                        <a key={url} className="underline" href={url} rel="noreferrer" target="_blank">{name}</a>
+                      ))}
+                    </div>
 
                     <div className="flex flex-wrap gap-4">
                       <Button

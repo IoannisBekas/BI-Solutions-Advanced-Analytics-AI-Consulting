@@ -333,7 +333,6 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 767px) {
   .services-hero__index { display: none; }
-  .services-page[data-view="compact"] .services-hero__description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -27,6 +27,7 @@ const DirectPayment = lazy(() => import("@/pages/DirectPayment"));
 const ProjectDeposit = lazy(() => import("@/pages/ProjectDeposit"));
 const AiLearningProducts = lazy(() => import("@/pages/AiLearningProducts"));
 const RestaurantOrdering = lazy(() => import("@/pages/RestaurantOrdering"));
+const CanadaConsulting = lazy(() => import("@/pages/CanadaConsulting"));
 const USConsulting = lazy(() => import("@/pages/USConsulting"));
 const PrivacyPolicy = lazy(() => import("@/pages/legal/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("@/pages/legal/TermsOfService"));
@@ -132,6 +133,7 @@ function Router({ ssrPath, locale, isPaymentPage }: { ssrPath?: string; locale: 
             <Route path="/services/dataverse-power-bi-reporting"><ServiceDetail slug="dataverse-power-bi-reporting" /></Route>
             <Route path="/services/microsoft-fabric-migration"><ServiceDetail slug="microsoft-fabric-migration" /></Route>
             <Route path="/services/ai-document-processing"><ServiceDetail slug="ai-document-processing" /></Route>
+            <Route path="/ca/power-bi-consulting" component={CanadaConsulting} />
             <Route path="/us/power-bi-consulting"><USConsulting service="power-bi" /></Route>
             <Route path="/us/ai-automation"><USConsulting service="ai-automation" /></Route>
             <Route path="/services/:slug">

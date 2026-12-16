@@ -52,15 +52,20 @@ test("the release adds the approved service, restaurant, client case and portfol
   const portfolioAdditions = projectPaths.flatMap((projectPath) => [projectPath, `/el${projectPath}`, `/de${projectPath}`]);
   assert.deepEqual(additions.sort(), [
     "/case-studies/risenfire-workforce-reporting",
+    "/el/case-studies/risenfire-workforce-reporting",
+    "/de/case-studies/risenfire-workforce-reporting",
     "/el/online-paraggelies",
     "/services/ai-automation",
     "/el/services/ai-automation",
+    "/de/services/ai-automation",
     "/services/power-bi-consulting",
     "/el/services/power-bi-consulting",
+    "/de/services/power-bi-consulting",
     "/services/power-bi-performance-audit",
     "/services/dataverse-power-bi-reporting",
     "/services/microsoft-fabric-migration",
     "/services/ai-document-processing",
+    "/ca/power-bi-consulting",
     "/tools",
     "/el/tools",
     "/de/tools",
@@ -89,19 +94,32 @@ test("duplicate sitemap URLs and duplicate inventory routes fail", () => {
   assert.throws(() => assertSitemapCoverage(buildSitemap(changed), changed), /Duplicate routes/);
 });
 
-test("focused services have English and Greek alternates while US pages retain their own canonical URLs", () => {
+test("focused services and Risenfire have reciprocal English, Greek and German alternates", () => {
   const routes = canonicalRoutes();
-  for (const slug of ["power-bi-consulting", "ai-automation"]) {
-    const focused = routes.filter((route) => route.path.endsWith(`/services/${slug}`));
-    assert.deepEqual(focused.map((route) => route.path), [`/services/${slug}`, `/el/services/${slug}`]);
+  for (const path of ["/services/power-bi-consulting", "/services/ai-automation", "/case-studies/risenfire-workforce-reporting"]) {
+    const focused = routes.filter((route) => route.path.endsWith(path));
+    assert.deepEqual(focused.map((route) => route.path), [path, `/el${path}`, `/de${path}`]);
     for (const route of focused) {
       assert.deepEqual(route.alternates, [
-        { hreflang: "en", href: `${inventory.origin}/services/${slug}` },
-        { hreflang: "el-GR", href: `${inventory.origin}/el/services/${slug}` },
-        { hreflang: "x-default", href: `${inventory.origin}/services/${slug}` },
+        { hreflang: "en", href: `${inventory.origin}${path}` },
+        { hreflang: "el-GR", href: `${inventory.origin}/el${path}` },
+        { hreflang: "de-DE", href: `${inventory.origin}/de${path}` },
+        { hreflang: "x-default", href: `${inventory.origin}${path}` },
       ]);
     }
-    assert.ok(routes.some((route) => route.path === `/us/${slug}` && route.locale === "en"));
+  }
+});
+
+test("US and specialist service pages retain their own English canonical URLs", () => {
+  const routes = canonicalRoutes();
+  for (const path of [
+    "/us/power-bi-consulting", "/us/ai-automation",
+    "/services/power-bi-performance-audit", "/services/dataverse-power-bi-reporting",
+    "/services/microsoft-fabric-migration", "/services/ai-document-processing",
+  ]) {
+    const versions = routes.filter((route) => route.path.endsWith(path));
+    assert.deepEqual(versions.map((route) => route.path), [path]);
+    assert.equal(versions[0].locale, "en");
   }
 });
 

@@ -1,3 +1,5 @@
+import { captureSearchReferral, clearSearchReferral, referralFields, storedSearchReferral } from "./referralTracking";
+
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
@@ -93,8 +95,22 @@ export function applyMeasurementConsent(consent: MeasurementConsent) {
   else initializeMeasurement();
 }
 
-export function hasAnalyticsConsent() {
+function hasAnalyticsConsent() {
   return readMeasurementConsent()?.analytics === true;
+}
+
+// Run on document load and consent changes, never on client-side route changes.
+export function syncSearchAttribution() {
+  if (!isProductionMeasurementHost()) return;
+  if (!hasAnalyticsConsent()) {
+    clearSearchReferral();
+    return;
+  }
+  const referral = captureSearchReferral();
+  if (referral) {
+    const fields = referralFields(referral);
+    trackEvent(fields.referral_channel === "ai_search" ? "ai_search_referral" : "search_referral", fields);
+  }
 }
 
 // Only call after a successful enquiry response; never pass form contents.
@@ -120,6 +136,11 @@ export type AnalyticsParams = Record<
   string | number | boolean | null | undefined
 >;
 
+const attributedEvents = new Set([
+  "contact_click", "contact_form_start", "contact_form_submit",
+  "restaurant_form_start", "restaurant_form_submit",
+]);
+
 export function trackEvent(
   name: string,
   params: AnalyticsParams = {},
@@ -135,7 +156,12 @@ export function trackEvent(
   const eventName = name.replace(/[^A-Za-z0-9_]/g, "_");
   try {
     initializeMeasurement();
-    (window as AnalyticsWindow).gtag?.("event", eventName, { ...params, send_to: GA_ID });
+    const referral = attributedEvents.has(eventName) ? storedSearchReferral() : null;
+    (window as AnalyticsWindow).gtag?.("event", eventName, {
+      ...params,
+      ...(referral && referralFields(referral)),
+      send_to: GA_ID,
+    });
   } catch {
     // Optional measurement must not interrupt navigation or form submission.
   }

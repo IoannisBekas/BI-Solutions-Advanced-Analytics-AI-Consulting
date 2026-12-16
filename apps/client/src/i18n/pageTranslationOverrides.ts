@@ -3,6 +3,219 @@ type PageTranslationOverrides = Record<string, { el: string; de: string }>;
 // Curated corrections for phrases where literal machine translation changes the
 // business meaning. These are applied after the generated translation catalogue.
 export const pageTranslationOverrides: PageTranslationOverrides = {
+  // Worked examples in the Power BI and KPI guides.
+  "December 16, 2026": {
+    el: "16 Δεκεμβρίου 2026",
+    de: "16. Dezember 2026",
+  },
+  "3 min read": {
+    el: "3 λεπτά ανάγνωσης",
+    de: "3 Min. Lesezeit",
+  },
+  "Power BI Consulting for Dashboard Audits and Repairs": {
+    el: "Συμβουλευτική Power BI και έλεγχος αναφορών",
+    de: "Power BI-Beratung für Datenprüfung und Fehlerbehebung",
+  },
+  "What a Power BI consultant checks before a dashboard rebuild": {
+    el: "Τι ελέγχει ένας σύμβουλος Power BI πριν ανασχεδιάσει μια αναφορά",
+    de: "Was ein Power BI-Berater vor dem Umbau eines Dashboards prüft",
+  },
+  "Before you rebuild a dashboard, trace a reporting discrepancy through source data, refresh timing and DAX. See what to request from a Power BI consultant.": {
+    el: "Πριν αλλάξετε το dashboard σας, ελέγξτε την πηγή, την ώρα ανανέωσης και τους τύπους DAX. Δείτε τι να ζητήσετε από έναν σύμβουλο Power BI.",
+    de: "Prüfen Sie vor dem Umbau eines Dashboards die Datenquelle, den Aktualisierungszeitpunkt und DAX. Was sollte eine Power BI-Beratung liefern?",
+  },
+  "A Power BI consultant can help when a dashboard disagrees with Excel, takes too long to open or stops updating. Start with one decision that depends on the report. Ask for a reproducible explanation of the problem, a proposed fix and a way to verify it.": {
+    el: "Ένας σύμβουλος Power BI μπορεί να βοηθήσει όταν μια αναφορά διαφωνεί με το Excel, αργεί να ανοίξει ή σταματά να ενημερώνεται. Ξεκινήστε από μία απόφαση που εξαρτάται από την αναφορά. Ζητήστε να δείτε πώς αναπαράγεται το πρόβλημα, ποια λύση προτείνεται και πώς θα την ελέγξετε.",
+    de: "Ein Power BI-Berater kann helfen, wenn ein Dashboard von Excel abweicht, zu langsam lädt oder keine neuen Daten mehr zeigt. Beginnen Sie mit einer konkreten Entscheidung, die vom Bericht abhängt. Lassen Sie sich zeigen, wie sich der Fehler reproduzieren, beheben und anschließend überprüfen lässt.",
+  },
+  "Why Excel shows 36 free hours and Power BI shows 44": {
+    el: "Γιατί το Excel δείχνει 36 διαθέσιμες ώρες και το Power BI 44",
+    de: "Warum Excel 36 freie Stunden anzeigt und Power BI 44",
+  },
+  "Consider a fictional scheduling example. A manager needs to assign a 40-hour project. The team has 120 working hours available next week before bookings. Power BI shows 76 hours booked, leaving **44 hours**. An Excel export shows 84 hours booked, leaving **36 hours**.": {
+    el: "Ας δούμε ένα υποθετικό παράδειγμα προγραμματισμού. Ένας υπεύθυνος θέλει να αναθέσει έργο 40 ωρών. Η ομάδα έχει συνολικά 120 ώρες εργασίας την επόμενη εβδομάδα. Στο Power BI έχουν δεσμευτεί 76 ώρες και απομένουν **44 ώρες**. Στο αρχείο Excel έχουν δεσμευτεί 84 και απομένουν **36 ώρες**.",
+    de: "Ein fiktives Beispiel aus der Einsatzplanung. Eine Führungskraft möchte ein Projekt mit 40 Stunden einplanen. Das Team hat nächste Woche insgesamt 120 Arbeitsstunden. Power BI zeigt 76 gebuchte Stunden, also **44 freie Stunden**. Im Excel-Export sind 84 Stunden gebucht, damit bleiben **36 freie Stunden**.",
+  },
+  "**Reconcile the records.** Compare the same team, week and booking statuses in both files. Match the booking IDs. In this example, one eight-hour assignment appears only in Excel.": {
+    el: "**Αντιπαραβάλετε τις εγγραφές.** Επιλέξτε την ίδια ομάδα, εβδομάδα και κατάσταση ανάθεσης στις δύο αναφορές. Συγκρίνετε τους κωδικούς των αναθέσεων. Στο παράδειγμα, μία ανάθεση οκτώ ωρών εμφανίζεται μόνο στο Excel.",
+    de: "**Datensätze abgleichen.** Wählen Sie für Team, Woche und Buchungsstatus dieselben Filter. Gleichen Sie die Buchungsnummern ab. In diesem Beispiel erscheint ein einziger Einsatz mit acht Stunden nur in Excel.",
+  },
+  "**Check the timestamps.** The model loaded its data at 08:00. The planner added the booking at 08:20 and exported the spreadsheet at 08:30. Both calculations are correct for their respective snapshots.": {
+    el: "**Ελέγξτε τις ώρες ενημέρωσης.** Το μοντέλο φόρτωσε δεδομένα στις 08:00. Ο υπεύθυνος πρόσθεσε την ανάθεση στις 08:20 και εξήγαγε το αρχείο στις 08:30. Και οι δύο υπολογισμοί είναι σωστοί για τη χρονική στιγμή που αντιπροσωπεύουν.",
+    de: "**Zeitstempel prüfen.** Das Modell lud die Daten um 08:00 Uhr. Die Disposition erfasste den Einsatz um 08:20 Uhr und exportierte die Tabelle um 08:30 Uhr. Beide Berechnungen stimmen für den jeweiligen Datenstand.",
+  },
+  "**Acceptance test.** Refresh the model after the new booking, with no further changes. Both reports should show 36 free hours. The team is four hours short. Display the data cutoff beside the capacity figure so the planner can check it before promising a delivery date.": {
+    el: "**Έλεγχος αποδοχής.** Ανανεώστε το μοντέλο μετά τη νέα ανάθεση χωρίς άλλες αλλαγές. Και οι δύο αναφορές πρέπει να δείχνουν 36 διαθέσιμες ώρες. Για το έργο λείπουν τέσσερις ώρες. Εμφανίστε την ώρα της τελευταίας ενημέρωσης δίπλα στη διαθεσιμότητα, ώστε ο υπεύθυνος να το ελέγχει πριν δεσμευτεί για ημερομηνία παράδοσης.",
+    de: "**Abnahmetest.** Aktualisieren Sie das Modell nach der neuen Buchung ohne weitere Änderungen. Beide Berichte sollten 36 freie Stunden zeigen. Für das Projekt fehlen vier Stunden. Zeigen Sie den Datenstand neben der Kapazität an, damit die Disposition ihn vor einer Terminzusage prüfen kann.",
+  },
+  "What to check if the difference persists": {
+    el: "Τι ελέγχουμε αν η διαφορά παραμένει",
+    de: "Was tun, wenn die Abweichung bleibt?",
+  },
+  "If records still differ at the same cutoff, compare source filters, access permissions and transformations. If both reports contain the same rows, inspect relationships and DAX. A <a href=\"/blog/semantic-modeling-power-bi-clean-models\">worked semantic modeling example</a> shows how a single order can inflate sales when it spans several rows.": {
+    el: "Αν οι εγγραφές εξακολουθούν να διαφέρουν για την ίδια χρονική στιγμή, συγκρίνετε τα φίλτρα της πηγής, τα δικαιώματα πρόσβασης και τους μετασχηματισμούς. Αν οι γραμμές είναι ίδιες, ελέγξτε τις σχέσεις και τους τύπους DAX. Στο <a href=\"/blog/semantic-modeling-power-bi-clean-models\">παράδειγμα σημασιολογικού μοντέλου</a> θα δείτε πώς μία παραγγελία με πολλά είδη μπορεί να διογκώσει τις πωλήσεις.",
+    de: "Unterscheiden sich die Datensätze zum selben Stichtag, vergleichen Sie Quellfilter, Berechtigungen und Umformungen. Sind die Zeilen identisch, prüfen Sie Tabellenbeziehungen und DAX. Das <a href=\"/blog/semantic-modeling-power-bi-clean-models\">Rechenbeispiel zur semantischen Modellierung</a> zeigt, wie ein einzelner Auftrag mit mehreren Positionen den Umsatz verfälschen kann.",
+  },
+  "What to request from a Power BI consultant": {
+    el: "Τι να ζητήσετε από έναν σύμβουλο Power BI",
+    de: "Welche Ergebnisse Sie von einer Power BI-Beratung erwarten können",
+  },
+  "Ask for a short record of the source, the affected reports, the cause and the proposed change. Agree who will validate the fix, who monitors the next scheduled refresh and what happens if it fails. For a slow report, compare loading times using the same filters and test conditions.": {
+    el: "Ζητήστε μια σύντομη καταγραφή της πηγής, των αναφορών που επηρεάζονται, της αιτίας και της προτεινόμενης αλλαγής. Συμφωνήστε ποιος θα επιβεβαιώσει τη διόρθωση, ποιος θα ελέγξει την επόμενη προγραμματισμένη ανανέωση και τι θα γίνει αν αποτύχει. Αν η αναφορά αργεί, συγκρίνετε τους χρόνους φόρτωσης με ίδια φίλτρα και συνθήκες δοκιμής.",
+    de: "Bitten Sie um eine kurze Dokumentation von Quelle, betroffenen Berichten, Ursache und vorgeschlagener Änderung. Vereinbaren Sie, wer die Korrektur abnimmt, die nächste geplante Aktualisierung überwacht und bei einem Fehler eingreift. Vergleichen Sie bei einem langsamen Bericht die Ladezeiten mit denselben Filtern unter gleichen Testbedingungen.",
+  },
+  "A Power BI project in Ontario, Canada": {
+    el: "Έργο Power BI στο Οντάριο του Καναδά",
+    de: "Ein Power BI-Projekt in Ontario, Kanada",
+  },
+  "In a separate client project, BI Solutions Group connected Microsoft Dataverse to a Power BI semantic model for Risenfire and configured scheduled refreshes. The <a href=\"/case-studies/risenfire-workforce-reporting\">Risenfire case study</a> describes how the dashboard brings availability, assigned hours and remaining project work together. The illustrative figures above are unrelated to the client’s data.": {
+    el: "Σε ξεχωριστό έργο για τη Risenfire, η BI Solutions Group συνέδεσε το Microsoft Dataverse με σημασιολογικό μοντέλο Power BI και ρύθμισε την προγραμματισμένη ανανέωση. Η <a href=\"/case-studies/risenfire-workforce-reporting\">μελέτη περίπτωσης της Risenfire</a> δείχνει πώς η αναφορά συνδυάζει τη διαθεσιμότητα, τις ανατεθειμένες ώρες και τον υπόλοιπο φόρτο ανά έργο. Οι υποθετικοί αριθμοί του παραδείγματος δεν αφορούν τον πελάτη.",
+    de: "In einem eigenständigen Kundenprojekt hat BI Solutions Group für Risenfire Microsoft Dataverse an ein semantisches Modell in Power BI angebunden und die planmäßige Aktualisierung eingerichtet. Die <a href=\"/case-studies/risenfire-workforce-reporting\">Fallstudie zu Risenfire</a> zeigt, wie Verfügbarkeit, gebuchte Stunden und verbleibender Projektaufwand in einem Dashboard zusammenkommen. Die fiktiven Zahlen oben haben keinen Bezug zu den Kundendaten.",
+  },
+  "For a <a href=\"/services/power-bi-consulting\">Power BI consulting engagement</a> with Ioannis Bekas, start with the decision, the expected result and the discrepancy. A short description is enough for the first conversation.": {
+    el: "Για να συζητήσετε ένα έργο <a href=\"/services/power-bi-consulting\">συμβουλευτικής Power BI</a> με τον Ιωάννη Μπέκα, περιγράψτε την απόφαση, το αναμενόμενο αποτέλεσμα και την απόκλιση. Μια σύντομη περιγραφή αρκεί για την πρώτη συζήτηση.",
+    de: "Für eine <a href=\"/services/power-bi-consulting\">Power BI-Beratung</a> mit Ioannis Bekas beschreiben Sie die Entscheidung, den erwarteten Wert und die Abweichung. Für das erste Gespräch reicht eine kurze Schilderung.",
+  },
+  "Power BI Semantic Modeling with a DAX Example": {
+    el: "Σημασιολογικό μοντέλο Power BI με παράδειγμα DAX",
+    de: "Semantisches Modell in Power BI mit DAX-Beispiel",
+  },
+  "How to model orders in Power BI without counting sales twice": {
+    el: "Πώς να αποφύγετε τη διπλή μέτρηση πωλήσεων στο Power BI",
+    de: "Aufträge in Power BI modellieren und doppelte Umsätze vermeiden",
+  },
+  "Build a Power BI semantic model from three order lines. Check sales and order counts with two DAX measures, then test what changes when you filter by product.": {
+    el: "Δείτε πώς τρεις γραμμές παραγγελιών γίνονται μοντέλο Power BI. Ελέγξτε με δύο μέτρα DAX τις πωλήσεις και το πλήθος παραγγελιών ανά προϊόν και συνολικά.",
+    de: "Drei Auftragspositionen, zwei DAX-Measures. Prüfen Sie im semantischen Modell von Power BI, wie sich Produktfilter auf Umsatz und Auftragszahl auswirken.",
+  },
+  "A Power BI semantic model defines what each row represents, how tables connect and how measures calculate a result. When a sales total looks too high, the first question to ask is whether each row represents an entire order or one item in it.": {
+    el: "Το σημασιολογικό μοντέλο στο Power BI ορίζει τι αντιπροσωπεύει κάθε γραμμή, πώς συνδέονται οι πίνακες και πώς υπολογίζονται τα μέτρα. Αν οι πωλήσεις φαίνονται υπερβολικά υψηλές, ελέγξτε πρώτα αν κάθε γραμμή αφορά ολόκληρη την παραγγελία ή ένα είδος της.",
+    de: "Ein semantisches Modell in Power BI legt fest, wofür eine Zeile steht, wie Tabellen zusammenhängen und wie Measures ein Ergebnis berechnen. Erscheint der Umsatz zu hoch, prüfen Sie zuerst, ob jede Zeile einen ganzen Auftrag oder eine einzelne Position enthält.",
+  },
+  "How €150 in sales turns into €250": {
+    el: "Πώς οι πωλήσεις των 150 € εμφανίζονται ως 250 €",
+    de: "Wie aus 150 € Umsatz plötzlich 250 € werden",
+  },
+  "These figures are illustrative. Order A contains €60 of coffee and €40 of tea. Order B contains €50 of coffee. The order system shows two orders worth €150 in total.": {
+    el: "Τα ποσά είναι υποθετικά. Η παραγγελία Α περιλαμβάνει καφέ αξίας 60 € και τσάι αξίας 40 €. Η παραγγελία Β περιλαμβάνει καφέ αξίας 50 €. Το σύστημα καταγράφει δύο παραγγελίες συνολικής αξίας 150 €.",
+    de: "Alle Zahlen sind fiktiv. Auftrag A umfasst Kaffee für 60 € und Tee für 40 €. Auftrag B enthält Kaffee für 50 €. Im Auftragssystem stehen zwei Aufträge mit einem Gesamtwert von 150 €.",
+  },
+  "Join the order headers to the three lines and the €100 total for order A appears twice. Adding the header totals now gives €100 + €100 + €50 = €250. The duplicated €100 tells you exactly which order to inspect.": {
+    el: "Αν συνδέσετε τα σύνολα των παραγγελιών με τις τρεις γραμμές ειδών, το ποσό των 100 € της Α εμφανίζεται δύο φορές. Αν αθροίσετε αυτή τη στήλη, παίρνετε 100 € + 100 € + 50 € = 250 €. Η διαφορά των 100 € δείχνει ποια παραγγελία να ελέγξετε.",
+    de: "Verknüpfen Sie die Auftragsköpfe mit den drei Positionen, erscheint der Gesamtbetrag von Auftrag A zweimal. Die Summe der Auftragswerte ergibt nun 100 € + 100 € + 50 € = 250 €. Die Differenz von 100 € zeigt, welchen Auftrag Sie prüfen sollten.",
+  },
+  "Two DAX measures for the same table": {
+    el: "Δύο μέτρα DAX για τον ίδιο πίνακα",
+    de: "Zwei DAX-Measures für dieselbe Tabelle",
+  },
+  "Keep one row per item in OrderLines. Give each row an order ID, a product ID and the net amount for that line. Connect Products to OrderLines by product ID, with each ID appearing once in Products. Use the product name from Products as the filter.": {
+    el: "Στον πίνακα OrderLines κρατήστε μία γραμμή ανά είδος της παραγγελίας, με κωδικό παραγγελίας, κωδικό προϊόντος και καθαρή αξία γραμμής. Συνδέστε τον πίνακα Products με τον OrderLines μέσω του κωδικού προϊόντος. Κάθε κωδικός πρέπει να εμφανίζεται μία φορά στον Products. Ως φίλτρο χρησιμοποιήστε το όνομα προϊόντος από τον Products.",
+    de: "Legen Sie in OrderLines für jede Position eine Zeile mit Auftragsnummer, Produktnummer und Nettobetrag an. Verbinden Sie Products über die Produktnummer mit OrderLines. Jede Nummer darf in Products nur einmal vorkommen. Filtern Sie nach dem Produktnamen aus Products.",
+  },
+  "**Net sales.** Define Net Sales = SUM(OrderLines[NetAmount]). The three line amounts add up to €150. Filtering for coffee leaves €60 + €50 = €110.": {
+    el: "**Καθαρές πωλήσεις.** Ορίστε το μέτρο Net Sales = SUM(OrderLines[NetAmount]). Το άθροισμα των τριών γραμμών είναι 150 €. Αν επιλέξετε μόνο καφέ, μένουν 60 € + 50 € = 110 €.",
+    de: "**Nettoumsatz.** Legen Sie das Measure Net Sales = SUM(OrderLines[NetAmount]) an. Die drei Positionen ergeben 150 €. Mit dem Filter für Kaffee bleiben 60 € + 50 € = 110 €.",
+  },
+  "**Order count.** Define Orders = DISTINCTCOUNT(OrderLines[OrderID]). Both orders contain coffee, while only A contains tea. The product rows show two and one. The total is still two because A belongs to both rows.": {
+    el: "**Πλήθος παραγγελιών.** Ορίστε το μέτρο Orders = DISTINCTCOUNT(OrderLines[OrderID]). Και οι δύο παραγγελίες έχουν καφέ, ενώ μόνο η Α έχει τσάι. Οι γραμμές των προϊόντων δείχνουν 2 και 1. Το σύνολο παραμένει 2, επειδή η Α συμμετέχει και στις δύο γραμμές.",
+    de: "**Anzahl der Aufträge.** Definieren Sie Orders = DISTINCTCOUNT(OrderLines[OrderID]). Beide Aufträge enthalten Kaffee, nur A enthält Tee. Die Produktzeilen zeigen 2 und 1. Die Gesamtzahl bleibt 2, weil A in beiden Zeilen vorkommt.",
+  },
+  "Check that every line has a valid order ID. Microsoft documents how <a href=\"https://learn.microsoft.com/en-us/dax/sum-function-dax\">SUM</a> adds column values and why <a href=\"https://learn.microsoft.com/en-us/dax/distinctcount-function-dax\">DISTINCTCOUNT</a> also counts a blank value. An empty ID can introduce a fictitious order.": {
+    el: "Ελέγξτε αν κάθε γραμμή έχει έγκυρο κωδικό παραγγελίας. Η Microsoft εξηγεί πώς η <a href=\"https://learn.microsoft.com/en-us/dax/sum-function-dax\">SUM</a> αθροίζει τις τιμές μιας στήλης και γιατί η <a href=\"https://learn.microsoft.com/en-us/dax/distinctcount-function-dax\">DISTINCTCOUNT</a> μετρά και την κενή τιμή. Ένας κενός κωδικός μπορεί να προσθέσει μια ανύπαρκτη παραγγελία.",
+    de: "Prüfen Sie, ob jede Position eine gültige Auftragsnummer hat. Microsoft erläutert, wie <a href=\"https://learn.microsoft.com/en-us/dax/sum-function-dax\">SUM</a> Spaltenwerte addiert und warum <a href=\"https://learn.microsoft.com/en-us/dax/distinctcount-function-dax\">DISTINCTCOUNT</a> auch einen leeren Wert mitzählt. Eine fehlende Nummer kann so einen zusätzlichen Auftrag vortäuschen.",
+  },
+  "A practical semantic model review checklist": {
+    el: "Πρακτικός έλεγχος του σημασιολογικού μοντέλου",
+    de: "Checkliste für die Modellprüfung",
+  },
+  "**Check the source.** Identify the fields that make a row unique, such as order ID and line number. Compare the number of rows before and after each join. Investigate unexpected increases before changing a measure.": {
+    el: "**Ελέγξτε την πηγή.** Εντοπίστε τα πεδία που προσδιορίζουν μοναδικά μια γραμμή, όπως ο κωδικός παραγγελίας και ο αριθμός γραμμής. Συγκρίνετε το πλήθος των γραμμών πριν και μετά από κάθε ένωση. Διερευνήστε τυχόν απρόσμενη αύξηση πριν αλλάξετε το μέτρο.",
+    de: "**Datenquelle prüfen.** Bestimmen Sie, welche Felder eine Zeile eindeutig kennzeichnen, etwa Auftragsnummer und Positionsnummer. Vergleichen Sie die Zeilenzahl vor und nach jeder Verknüpfung. Klären Sie unerwartete Zuwächse, bevor Sie ein Measure ändern.",
+  },
+  "**Test the filters.** Compare an unfiltered total, one product and one order against the source. Repeat with a date filter. Agree whether a sale belongs to the order date, shipment date or invoice date and record that rule in a <a href=\"/blog/kpi-dictionary-business-intelligence\">KPI dictionary</a>.": {
+    el: "**Δοκιμάστε τα φίλτρα.** Συγκρίνετε με την πηγή το γενικό σύνολο, ένα προϊόν και μία παραγγελία. Επαναλάβετε με φίλτρο ημερομηνίας. Συμφωνήστε αν η πώληση καταχωρίζεται με την ημερομηνία παραγγελίας, αποστολής ή τιμολόγησης και καταγράψτε τον κανόνα στο <a href=\"/blog/kpi-dictionary-business-intelligence\">λεξικό KPI</a>.",
+    de: "**Filter testen.** Vergleichen Sie Gesamtsumme, ein Produkt und einen einzelnen Auftrag mit der Quelle. Wiederholen Sie den Test mit einem Datumsfilter. Legen Sie fest, ob Auftrags-, Versand- oder Rechnungsdatum zählt, und dokumentieren Sie die Regel im <a href=\"/blog/kpi-dictionary-business-intelligence\">KPI-Verzeichnis</a>.",
+  },
+  "**Keep the test cases.** Save the expected totals alongside the model. After a refresh or a change to a relationship, rerun the same checks before sharing the report.": {
+    el: "**Κρατήστε τα σενάρια ελέγχου.** Αποθηκεύστε τα αναμενόμενα σύνολα μαζί με το μοντέλο. Μετά από ανανέωση δεδομένων ή αλλαγή σχέσης μεταξύ πινάκων, επαναλάβετε τους ελέγχους πριν κοινοποιήσετε την αναφορά.",
+    de: "**Testfälle aufbewahren.** Speichern Sie die erwarteten Summen zusammen mit dem Modell. Wiederholen Sie die Prüfungen nach einer Aktualisierung oder Änderung der Tabellenbeziehungen, bevor Sie den Bericht freigeben.",
+  },
+  "When to ask for a model review": {
+    el: "Πότε αξίζει να ζητήσετε έλεγχο μοντέλου",
+    de: "Wann eine Modellprüfung sinnvoll ist",
+  },
+  "If several reports share the same discrepancy, bring one example with the expected total, the actual total and the filters used. A <a href=\"/services/power-bi-consulting\">Power BI consulting review</a> can trace the difference from the source through Power Query, relationships and DAX to the final visual.": {
+    el: "Αν πολλές αναφορές εμφανίζουν την ίδια απόκλιση, καταγράψτε ένα παράδειγμα με το αναμενόμενο σύνολο, το πραγματικό αποτέλεσμα και τα φίλτρα. Στο πλαίσιο της <a href=\"/services/power-bi-consulting\">συμβουλευτικής Power BI</a> εξετάζουμε τη διαδρομή από την πηγή μέχρι το γράφημα, ελέγχοντας το Power Query, τις σχέσεις και τα μέτρα DAX.",
+    de: "Zeigen mehrere Berichte dieselbe Abweichung, halten Sie für ein Beispiel Sollwert, tatsächlichen Wert und verwendete Filter fest. Im Rahmen der <a href=\"/services/power-bi-consulting\">Power BI-Beratung</a> verfolgen wir die Differenz von der Quelle über Power Query, Tabellenbeziehungen und DAX bis zur Anzeige im Bericht.",
+  },
+  "KPI Dictionary Template and a Worked Example": {
+    el: "Πρότυπο λεξικού KPI με παράδειγμα υπολογισμού",
+    de: "KPI-Verzeichnis mit Vorlage und Rechenbeispiel",
+  },
+  "How to build a KPI dictionary your team can use": {
+    el: "Πώς να φτιάξετε ένα χρήσιμο λεξικό KPI για την ομάδα σας",
+    de: "Ein KPI-Verzeichnis für den Arbeitsalltag erstellen",
+  },
+  "Copy a KPI dictionary template for Power BI or Excel. See why the same delivery records can produce an on-time rate of 87.5% or 91.3%.": {
+    el: "Χρησιμοποιήστε το πρότυπο λεξικού KPI σε Power BI ή Excel. Δείτε γιατί οι ίδιες παραδόσεις δίνουν ποσοστό συνέπειας 87,5% ή 91,3%.",
+    de: "Nutzen Sie die KPI-Vorlage für Power BI oder Excel. Erfahren Sie, warum dieselben Lieferdaten eine Termintreue von 87,5 % oder 91,3 % ergeben können.",
+  },
+  "A KPI dictionary is a shared reference for how a team defines, calculates and checks each performance indicator. A useful entry lets a second person reproduce the figure from the same records without calling the analyst who built the report.": {
+    el: "Το λεξικό KPI είναι ένα κοινό σημείο αναφοράς για τον ορισμό, τον υπολογισμό και τον έλεγχο κάθε δείκτη απόδοσης. Μια χρήσιμη εγγραφή επιτρέπει σε δεύτερο άτομο να βγάλει το ίδιο αποτέλεσμα από τα ίδια δεδομένα χωρίς να χρειάζεται τη βοήθεια του αναλυτή.",
+    de: "Ein KPI-Verzeichnis hält fest, wie ein Team seine Kennzahlen definiert, berechnet und überprüft. Ein guter Eintrag ermöglicht es einer zweiten Person, das Ergebnis aus denselben Daten selbstständig nachzurechnen.",
+  },
+  "A KPI dictionary template you can copy": {
+    el: "Πρότυπο λεξικού KPI για αντιγραφή",
+    de: "Eine Vorlage für Ihr KPI-Verzeichnis",
+  },
+  "Use the following fields as column headings in a spreadsheet. Keep one row per metric and give each definition a version number.": {
+    el: "Χρησιμοποιήστε τα παρακάτω πεδία ως επικεφαλίδες στηλών σε ένα φύλλο εργασίας. Κρατήστε μία γραμμή ανά δείκτη και δώστε αριθμό έκδοσης σε κάθε ορισμό.",
+    de: "Übernehmen Sie die folgenden Felder als Spaltenüberschriften in eine Tabelle. Legen Sie für jede Kennzahl eine Zeile an und geben Sie jeder Definition eine Versionsnummer.",
+  },
+  "KPI name | Decision | Unit | Formula | Inclusions | Exclusions | Time period | Source fields | Refresh schedule | Owner | Report measure | Version and effective date": {
+    el: "Όνομα KPI | Απόφαση | Μονάδα | Τύπος | Τι περιλαμβάνεται | Τι εξαιρείται | Περίοδος | Πεδία πηγής | Συχνότητα ενημέρωσης | Υπεύθυνος | Μέτρο στην αναφορά | Έκδοση και ημερομηνία ισχύος",
+    de: "KPI-Name | Entscheidung | Einheit | Formel | Einbezogene Fälle | Ausnahmen | Zeitraum | Quellfelder | Aktualisierung | Verantwortliche Person | Measure im Bericht | Version und Gültigkeitsbeginn",
+  },
+  "Example entry for on-time delivery": {
+    el: "Παράδειγμα εγγραφής για τις έγκαιρες παραδόσεις",
+    de: "Beispieleintrag zur Liefertreue",
+  },
+  "**Business rule.** The dispatch manager wants to know whether the team met its delivery commitments last month. Count each shipment due that month once. Exclude shipments cancelled before the promised deadline. Keep overdue shipments that are still open.": {
+    el: "**Κανόνας υπολογισμού.** Ο υπεύθυνος αποστολών θέλει να ξέρει αν η ομάδα τήρησε τις δεσμεύσεις παράδοσης του προηγούμενου μήνα. Μετράμε μία φορά κάθε αποστολή που έπρεπε να παραδοθεί μέσα στον μήνα. Εξαιρούμε όσες ακυρώθηκαν πριν από την προθεσμία και κρατάμε όσες παραμένουν εκπρόθεσμες.",
+    de: "**Fachliche Regel.** Die Versandabteilung möchte wissen, ob sie ihre Lieferzusagen im Vormonat eingehalten hat. Jede in diesem Monat fällige Sendung zählt einmal. Vor dem zugesagten Termin stornierte Sendungen entfallen. Überfällige, noch offene Sendungen zählen mit.",
+  },
+  "**Formula.** Divide the number of on-time deliveries by the number of eligible shipments due that month. Multiply by 100. If none were due, display “No shipments due” and leave the percentage blank.": {
+    el: "**Τύπος.** Διαιρούμε τις έγκαιρες παραδόσεις με το σύνολο των αποστολών που έπρεπε να παραδοθούν τον μήνα αυτό, μετά τις εξαιρέσεις. Πολλαπλασιάζουμε επί 100. Αν δεν υπήρχαν προγραμματισμένες παραδόσεις, εμφανίζουμε «Καμία προγραμματισμένη παράδοση» και αφήνουμε το ποσοστό κενό.",
+    de: "**Formel.** Teilen Sie die Zahl der fristgerecht zugestellten Sendungen durch alle nach den genannten Regeln berücksichtigten Sendungen des Monats. Multiplizieren Sie mit 100. War keine Sendung fällig, zeigen Sie „Keine Lieferungen fällig“ an und lassen das Prozentfeld leer.",
+  },
+  "**Source and owner.** Use shipment ID, promised deadline, delivery time and cancellation time from the dispatch system. Compare times in the same time zone. The dispatch manager approves the definition. The Power BI measure “On-time delivery %” refreshes with the daily data load.": {
+    el: "**Πηγή και ευθύνη.** Χρησιμοποιούμε τον κωδικό αποστολής, την προθεσμία και τις χρονικές σημάνσεις παράδοσης και ακύρωσης από το σύστημα αποστολών. Συγκρίνουμε τις ώρες στην ίδια ζώνη ώρας. Ο υπεύθυνος αποστολών εγκρίνει τον ορισμό. Το μέτρο «Έγκαιρες παραδόσεις %» στο Power BI ενημερώνεται με την καθημερινή φόρτωση δεδομένων.",
+    de: "**Quelle und Verantwortung.** Aus dem Versandsystem stammen Sendungsnummer, zugesagter Termin, Zustellzeit und Stornozeit. Vergleichen Sie alle Zeiten in derselben Zeitzone. Die Versandleitung bestätigt die Definition. Das Power BI-Measure „Liefertreue %“ wird mit der täglichen Datenladung aktualisiert.",
+  },
+  "Why the same records give two different percentages": {
+    el: "Γιατί τα ίδια δεδομένα δίνουν δύο ποσοστά",
+    de: "Warum dieselben Daten zwei Prozentwerte ergeben",
+  },
+  "In this illustrative month, 50 shipments were due and two were cancelled before their deadlines. Of the 48 remaining, 42 arrived on time, four arrived late and two were still open. The agreed KPI is **42 ÷ 48 = 87.5%**.": {
+    el: "Στο υποθετικό μας παράδειγμα, από τις 50 προγραμματισμένες αποστολές του μήνα οι δύο ακυρώθηκαν πριν από την προθεσμία. Από τις υπόλοιπες 48, οι 42 παραδόθηκαν έγκαιρα, τέσσερις καθυστέρησαν και δύο παρέμεναν σε εκκρεμότητα. Με τον συμφωνημένο ορισμό ο δείκτης είναι **42 ÷ 48 = 87,5%**.",
+    de: "In diesem fiktiven Monat waren 50 Sendungen fällig. Zwei wurden rechtzeitig storniert. Von den übrigen 48 kamen 42 pünktlich und vier verspätet an. Zwei blieben offen. Nach der vereinbarten Regel ergibt sich **42 ÷ 48 = 87,5 %**.",
+  },
+  "Filter out blank delivery dates and the two open shipments disappear. Now the calculation is **42 ÷ 46 ≈ 91.3%**. That answers a different question about completed deliveries. Save both calculations as a test so a future filter change is easy to spot.": {
+    el: "Αν αφαιρέσετε τις κενές ημερομηνίες παράδοσης, χάνονται οι δύο εκκρεμείς αποστολές. Ο υπολογισμός γίνεται **42 ÷ 46 ≈ 91,3%** και αφορά μόνο τις ολοκληρωμένες παραδόσεις. Κρατήστε και τους δύο υπολογισμούς ως δοκιμή για να εντοπίζετε μελλοντικές αλλαγές στα φίλτρα.",
+    de: "Filtern Sie leere Zustelldaten heraus, verschwinden beide offenen Sendungen. Jetzt ergibt sich **42 ÷ 46 ≈ 91,3 %**. Dieser Wert bezieht sich nur auf abgeschlossene Lieferungen. Verwenden Sie beide Rechnungen als Testfall, um spätere Filteränderungen zu erkennen.",
+  },
+  "How to maintain a KPI dictionary in Power BI": {
+    el: "Πώς να συντηρείτε το λεξικό KPI στο Power BI",
+    de: "Das KPI-Verzeichnis in Power BI pflegen",
+  },
+  "Link each entry to its measure in the <a href=\"/blog/semantic-modeling-power-bi-clean-models\">Power BI semantic model</a>. When the owner approves a change, record the effective date and whether past months will be recalculated. Compare the old and new results for one closed month before publishing.": {
+    el: "Συνδέστε κάθε εγγραφή με το αντίστοιχο μέτρο στο <a href=\"/blog/semantic-modeling-power-bi-clean-models\">σημασιολογικό μοντέλο του Power BI</a>. Όταν ο υπεύθυνος εγκρίνει μια αλλαγή, καταγράψτε από πότε ισχύει και αν θα επανυπολογιστούν οι προηγούμενοι μήνες. Πριν από τη δημοσίευση συγκρίνετε το παλιό και το νέο αποτέλεσμα για έναν μήνα που έχει κλείσει.",
+    de: "Verknüpfen Sie jeden Eintrag mit dem passenden Measure im <a href=\"/blog/semantic-modeling-power-bi-clean-models\">semantischen Modell von Power BI</a>. Vermerken Sie nach der Freigabe einer Änderung, ab wann sie gilt und ob Sie ältere Monate neu berechnen. Vergleichen Sie vor der Veröffentlichung beide Ergebnisse für einen abgeschlossenen Monat.",
+  },
+  "If two teams still disagree, choose one disputed KPI for a <a href=\"/services/power-bi-consulting\">Power BI review</a>. Bring the two definitions and a few anonymized records that one team includes and the other excludes.": {
+    el: "Αν δύο ομάδες εξακολουθούν να διαφωνούν, επιλέξτε έναν δείκτη για <a href=\"/services/power-bi-consulting\">έλεγχο στο Power BI</a>. Φέρτε τους δύο ορισμούς και λίγες ανωνυμοποιημένες εγγραφές που η μία ομάδα περιλαμβάνει και η άλλη εξαιρεί.",
+    de: "Bleibt eine Kennzahl strittig, wählen Sie diese für eine <a href=\"/services/power-bi-consulting\">Power BI-Beratung</a> aus. Bringen Sie beide Definitionen und einige anonymisierte Datensätze mit, die ein Team berücksichtigt und das andere ausschließt.",
+  },
   "Open the live dashboard": {
     el: "Άνοιγμα του live dashboard",
     de: "Live-Dashboard öffnen",
@@ -1340,10 +1553,6 @@ export const pageTranslationOverrides: PageTranslationOverrides = {
   "A practical first version should include the core pages, the conversion route, the trust elements, and the analytics setup. It should also be built in a way that allows future additions without rebuilding everything from scratch.": {
     "el": "Μια πρακτική πρώτη έκδοση χρειάζεται τις βασικές σελίδες, σαφή διαδρομή προς την επικοινωνία ή την αγορά, στοιχεία αξιοπιστίας και ρύθμιση μέτρησης επισκεψιμότητας. Η κατασκευή της πρέπει να επιτρέπει μελλοντικές προσθήκες χωρίς επανασχεδιασμό από την αρχή.",
     "de": "Eine sinnvolle erste Version braucht die wichtigsten Seiten, einen klaren Weg zur Anfrage oder zum Kauf, Vertrauenssignale und eine eingerichtete Webanalyse. Sie sollte spätere Erweiterungen ermöglichen, ohne alles neu aufbauen zu müssen."
-  },
-  "A practical semantic model review checklist": {
-    "el": "Πρακτική λίστα ελέγχου σημασιολογικού μοντέλου",
-    "de": "Eine praktische Checkliste für die Überprüfung semantischer Modelle"
   },
   "A practical shortlist for AI consulting in Greece": {
     "el": "Ενδεικτική λίστα πρακτικών εφαρμογών για συμβουλευτική AI στην Ελλάδα",

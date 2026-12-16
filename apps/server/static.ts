@@ -797,9 +797,6 @@ export function serveStatic(app: Express) {
     "business-intelligence-semantic-modeling": "/services/power-bi-consulting",
     "ai-automation-consulting": "/services/ai-automation",
   };
-  for (const slug of ["power-bi-consulting", "ai-automation"]) {
-    redirectLegacyProductPath(app, `/de/services/${slug}`, `/services/${slug}`);
-  }
 
   const retiredServiceRoutes: Record<string, string> = {
     "advanced-analytics-ai": "advanced-analytics-ai",

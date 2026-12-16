@@ -158,7 +158,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "ai-automation-consulting",
-    path: "/services#ai-automation-consulting",
+    path: "/services/ai-automation",
     icon: Workflow,
     title: "AI automation and workflow consulting",
     shortTitle: "AI automation",
@@ -476,7 +476,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "business-intelligence-semantic-modeling",
-    path: "/services#business-intelligence-semantic-modeling",
+    path: "/services/power-bi-consulting",
     icon: BarChart3,
     title: "Business intelligence and semantic modeling",
     shortTitle: "Business intelligence",

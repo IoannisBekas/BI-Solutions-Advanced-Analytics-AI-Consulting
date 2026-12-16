@@ -22,7 +22,7 @@ export const greekServiceDetailLabels = {
   "What determines scope and fees": "Τι καθορίζει το αντικείμενο και το κόστος",
   "After the handoff": "Μετά την παράδοση",
   "Client case study": "Μελέτη περίπτωσης πελάτη",
-  "Read the case study in English": "Διαβάστε τη μελέτη στα αγγλικά",
+  "Read the case study": "Διαβάστε τη μελέτη περίπτωσης",
   "Independent portfolio demonstration": "Ανεξάρτητο demo από το portfolio",
   "Explore the demonstration": "Δείτε το demo",
   "Questions before we start": "Ερωτήσεις πριν ξεκινήσουμε",
@@ -161,7 +161,7 @@ export const greekServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "p
       title: "Risenfire · Διαθεσιμότητα προσωπικού και φόρτος έργων στο Power BI",
       href: "/case-studies/risenfire-workforce-reporting",
       description:
-        "Συνδέσαμε επιχειρησιακά δεδομένα από το Dataverse με ένα σημασιολογικό μοντέλο Power BI και ρυθμίσαμε προγραμματισμένη ανανέωση. Η αναφορά συγκέντρωσε τη διαθεσιμότητα του προσωπικού, τις ανατεθειμένες ώρες και τον υπολειπόμενο φόρτο ανά έργο.",
+        "Για τη Risenfire στο Οντάριο του Καναδά συνδέσαμε δεδομένα του Dataverse με ένα σημασιολογικό μοντέλο Power BI και ρυθμίσαμε την προγραμματισμένη ανανέωσή τους. Η αναφορά δείχνει τη διαθεσιμότητα του προσωπικού, τις ώρες που έχουν ανατεθεί και τον φόρτο που απομένει ανά έργο.",
     },
     demonstration: {
       title: "Παράδειγμα αναφοράς ελέγχων και συμμόρφωσης",

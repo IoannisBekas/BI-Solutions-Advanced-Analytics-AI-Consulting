@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { ArrowDown, ArrowRight, Check, ChevronDown, Globe2, List, Rows3, Search, X, type LucideIcon } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DirectContactPanel } from "@/components/contact/DirectContact";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -11,8 +11,9 @@ import { Button } from "@/components/ui/button";
 import { specialistServiceDetails } from "@/data/specialistServiceDetails";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import { translatePageCopy } from "@/i18n/localizeDocument";
-import type { Locale } from "@/i18n/config";
+import { pathForLocale, type Locale } from "@/i18n/config";
 import { normalizeSearch } from "@/lib/search";
+import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
 import {
   aiCapabilityPages,
   servicePillarPages,
@@ -99,7 +100,10 @@ const deliveryFlow = [
   },
 ];
 
-const listedServices = [...servicePillarPages, ...aiCapabilityPages];
+const listedServices = [
+  ...servicePillarPages,
+  ...aiCapabilityPages.map(({ navLabel, path }) => ({ title: navLabel, path })),
+];
 
 const serviceNavigation = [
   ...servicePillarPages.map((service) => ({
@@ -109,23 +113,52 @@ const serviceNavigation = [
   { id: "ways-to-work-together", label: "Ways to work together" },
 ];
 
-const servicesStructuredData = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "BI Solutions Group services",
-  itemListElement: listedServices.map((service, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    item: {
-      "@type": "Service",
-      "@id": `https://www.bisolutions.group/services#${service.slug}`,
-      name: service.title,
-      url: `https://www.bisolutions.group/services#${service.slug}`,
-      provider: {
-        "@id": "https://www.bisolutions.group/#organization",
-      },
-    },
-  })),
+function servicesStructuredData(locale: Locale) {
+  const services = locale === "en" ? [...specialistServiceDetails, ...listedServices] : listedServices;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: locale === "el" ? "Υπηρεσίες BI Solutions Group"
+      : locale === "de" ? "Leistungen der BI Solutions Group" : "BI Solutions Group services",
+    itemListElement: services.map(({ title, path }, index) => {
+      const url = `${CANONICAL_SITE_ORIGIN}${pathForLocale(path, locale)}`;
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Service",
+          "@id": path.includes("#") ? url : `${url}#service`,
+          name: translatePageCopy(title, locale),
+          url,
+          provider: { "@id": `${CANONICAL_SITE_ORIGIN}/#organization` },
+        },
+      };
+    }),
+  };
+}
+
+const overviewCopy = {
+  en: {
+    title: "BI Consulting Services | Power BI, Data & AI",
+    description: "Hire BI consultant Ioannis Bekas to fix slow Power BI reports, define KPIs, connect data sources or automate document reviews. See services and project examples.",
+    eyebrow: "BI Solutions Group · Greece",
+    heading: "Business intelligence and AI consulting services",
+    summary: "Ioannis Bekas helps teams reconcile conflicting KPIs, repair slow Power BI reports and automate document reviews. Based in Greece, he works remotely with teams across Europe, the US and Canada.",
+  },
+  el: {
+    title: "Συμβουλευτική BI, Power BI και AI στην Ελλάδα",
+    description: "Ανάλυση δεδομένων, αναφορές Power BI, αυτοματοποίηση εγγράφων με AI και ανάπτυξη εφαρμογών για επιχειρήσεις στην Ελλάδα. Δείτε έργα του Ιωάννη Μπέκα.",
+    eyebrow: "BI Solutions Group · Ελλάδα",
+    heading: "Συμβουλευτική επιχειρηματικής ευφυΐας και AI",
+    summary: "Διαφορετικά σύνολα στις αναφορές πωλήσεων ή αργή ανανέωση του Power BI; Ο Ιωάννης Μπέκας εντοπίζει την αιτία, οργανώνει τα δεδομένα και αυτοματοποιεί επαναλαμβανόμενες εργασίες για επιχειρήσεις στην Ελλάδα και το εξωτερικό.",
+  },
+  de: {
+    title: "Business Intelligence Beratung | Power BI und KI",
+    description: "BI-Beratung für Teams in Europa. Ioannis Bekas optimiert Power BI-Berichte, vereinheitlicht Kennzahlen und automatisiert die Dokumentenprüfung mit KI.",
+    eyebrow: "BI Solutions Group · Griechenland",
+    heading: "Beratung für Business Intelligence und KI",
+    summary: "Ihre Berichte liefern unterschiedliche Umsatzzahlen oder laden zu langsam? Ioannis Bekas prüft Ihr Power BI-Modell, klärt Kennzahlen und automatisiert wiederkehrende Aufgaben. Die Zusammenarbeit erfolgt remote von Griechenland aus.",
+  },
 };
 
 const browserCopy = {
@@ -259,12 +292,12 @@ function ServiceChapter({ service, expanded, hidden, onToggle }: ChapterProps) {
                   </div>
                 )}
 
-                {locale !== "de" && service.slug === "business-intelligence-semantic-modeling" && (
+                {service.slug === "business-intelligence-semantic-modeling" && (
                   <Link
                     href="/services/power-bi-consulting"
                     className="mt-8 flex min-h-11 items-center gap-2 text-sm font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4"
                   >
-                    {locale === "el" ? "Συμβουλευτική Power BI" : "Explore Power BI consulting"} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    {locale === "el" ? "Συμβουλευτική Power BI" : locale === "de" ? "Zur Power BI-Beratung" : "Explore Power BI consulting"} <ArrowRight aria-hidden="true" className="h-4 w-4" />
                   </Link>
                 )}
                 <Link
@@ -299,11 +332,9 @@ function AiChapter({ service, expanded, hidden, onToggle, query }: ChapterProps 
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-gray-600">
               {service.description}
             </p>
-            {locale !== "de" && (
-              <Link href="/services/ai-automation" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
-                {locale === "el" ? "Αυτοματοποίηση ροών εργασίας με AI" : "Explore AI workflow automation"} <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </Link>
-            )}
+            <Link href="/services/ai-automation" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
+              {locale === "el" ? "Αυτοματοποίηση ροών εργασίας με AI" : locale === "de" ? "Abläufe mit KI automatisieren" : "Explore AI workflow automation"} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
           </div>
         </ScrollReveal>
 
@@ -384,8 +415,10 @@ function AiChapter({ service, expanded, hidden, onToggle, query }: ChapterProps 
 
 export default function Services() {
   const { locale } = useLocale();
+  const structuredData = useMemo(() => servicesStructuredData(locale), [locale]);
   const localizedHref = useLocalizedHref();
   const copy = browserCopy[locale];
+  const overview = overviewCopy[locale];
   const [query, setQuery] = useState("");
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -460,10 +493,10 @@ export default function Services() {
   return (
     <div className="services-page min-h-screen bg-[var(--surface-paper)] font-sans text-foreground" data-view={allExpanded ? "details" : "compact"}>
       <Seo
-        title="BI, AI, Data, Web & Search Services"
-        description="Business intelligence, AI, data and cloud foundations, web development, technical SEO and AI-search visibility, digital products, training, and mentorship."
+        title={overview.title}
+        description={overview.description}
         path="/services"
-        structuredData={servicesStructuredData}
+        structuredData={structuredData}
       />
       <Navbar />
       <main className="page-main">
@@ -473,18 +506,15 @@ export default function Services() {
               <div className="services-hero__layout grid gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(20rem,0.75fr)] lg:items-end">
                 <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/50">
-                    The complete service atlas
+                    {overview.eyebrow}
                   </p>
                   <h1 className="services-hero__title page-title mt-6 break-words">
-                    One partner for better data systems, decisions, and careers.
+                    {overview.heading}
                   </h1>
                 </div>
                 <div className="max-w-xl lg:pb-2">
                   <p className="services-hero__description text-lg leading-relaxed text-white/65 md:text-xl">
-                    Business intelligence, applied AI, data foundations, web
-                    applications, content operations, digital products, and
-                    enablement—presented in one place and shaped around
-                    practical progress.
+                    {overview.summary}
                   </p>
                   <div className="mt-7 flex flex-wrap gap-3">
                     <Button
@@ -610,6 +640,13 @@ export default function Services() {
                   Tell us what should become clearer, faster, stronger, or
                   easier to use.
                 </h2>
+                {locale === "en" && (
+                  <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm underline underline-offset-4">
+                    <Link href="/us/power-bi-consulting">Power BI consulting for US teams</Link>
+                    <Link href="/us/ai-automation">AI automation for US teams</Link>
+                    <Link href="/ca/power-bi-consulting">Power BI consulting for Canadian teams</Link>
+                  </div>
+                )}
               </div>
               <DirectContactPanel placement="services" projectHref={localizedHref("/start-a-project?source=services-final")} />
             </div>

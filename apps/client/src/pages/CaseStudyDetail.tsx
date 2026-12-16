@@ -7,20 +7,81 @@ import { Seo } from "@/components/seo/Seo";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { getCaseStudyBySlug } from "@/data/caseStudies";
+import { LOCALE_TAGS, pathForLocale } from "@/i18n/config";
+import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
+import { translatePageCopy } from "@/i18n/localizeDocument";
 import { trackEvent } from "@/lib/analytics";
-import { useLocalizedHref } from "@/i18n/LocaleProvider";
+import { CANONICAL_SITE_ORIGIN as origin, withAssetBase } from "@/lib/site";
 import NotFound from "@/pages/NotFound";
+
+const labels = {
+  en: {
+    discuss: "Discuss a similar project",
+    problem: "What did the team need to know?",
+    deliverables: "What the report includes",
+    clientOutcome: "What the team can see in Power BI",
+    clientScope: "The public account describes the features delivered. It gives no figures for time saved, financial returns or adoption.",
+    demoOutcome: "What the demonstration shows",
+    demoScope: "This independent portfolio example illustrates reporting features using demonstration data. It makes no claims about client results.",
+    feature: "Feature",
+    source: "Public source",
+    founderPost: "Ioannis Bekas on LinkedIn",
+    profile: "About Ioannis Bekas",
+    service: "See how we define KPIs, build semantic models and design Power BI reports around the decisions your team makes.",
+    serviceLink: "Explore Power BI services",
+    project: "What should your next report answer?",
+    brief: "Tell us who uses the report, where the data comes from and which decision is difficult today.",
+  },
+  el: {
+    discuss: "Συζητήστε ένα παρόμοιο έργο",
+    problem: "Τι χρειαζόταν να γνωρίζει η ομάδα;",
+    deliverables: "Τι περιλαμβάνει η αναφορά",
+    clientOutcome: "Τι βλέπει η ομάδα στο Power BI",
+    clientScope: "Η δημόσια παρουσίαση περιγράφει τις λειτουργίες που παραδόθηκαν. Δεν αναφέρει μετρήσεις για εξοικονόμηση χρόνου, οικονομική απόδοση ή χρήση από το προσωπικό.",
+    demoOutcome: "Τι δείχνει το παράδειγμα",
+    demoScope: "Η ανεξάρτητη αυτή μελέτη παρουσιάζει τις λειτουργίες της αναφοράς με ενδεικτικά δεδομένα. Δεν αφορά αποτελέσματα έργου πελάτη.",
+    feature: "Λειτουργία",
+    source: "Δημόσια πηγή",
+    founderPost: "Ο Ιωάννης Μπέκας στο LinkedIn",
+    profile: "Γνωρίστε τον Ιωάννη Μπέκα",
+    service: "Δείτε πώς ορίζουμε τους δείκτες απόδοσης, δημιουργούμε σημασιολογικά μοντέλα και σχεδιάζουμε αναφορές Power BI για τις αποφάσεις της ομάδας σας.",
+    serviceLink: "Δείτε τις υπηρεσίες Power BI",
+    project: "Σε ποιο ερώτημα θέλετε να απαντά η αναφορά σας;",
+    brief: "Πείτε μας ποιοι χρησιμοποιούν την αναφορά, από πού προέρχονται τα δεδομένα και ποια απόφαση σας δυσκολεύει σήμερα.",
+  },
+  de: {
+    discuss: "Ähnliches Projekt besprechen",
+    problem: "Welche Fragen sollte der Bericht beantworten?",
+    deliverables: "Was der Bericht enthält",
+    clientOutcome: "Was das Team in Power BI sieht",
+    clientScope: "Der öffentliche Projektbericht beschreibt die umgesetzten Funktionen. Er enthält keine Angaben zu Zeitersparnis, finanzieller Rendite oder Nutzungszahlen.",
+    demoOutcome: "Was das Beispiel zeigt",
+    demoScope: "Diese unabhängige Fallstudie zeigt die Berichtsfunktionen anhand von Beispieldaten. Sie enthält keine Aussagen über Kundenergebnisse.",
+    feature: "Funktion",
+    source: "Öffentliche Quelle",
+    founderPost: "Ioannis Bekas auf LinkedIn",
+    profile: "Über Ioannis Bekas",
+    service: "Erfahren Sie, wie wir Kennzahlen definieren, semantische Modelle erstellen und Power-BI-Berichte auf die Entscheidungen Ihres Teams abstimmen.",
+    serviceLink: "Power-BI-Leistungen ansehen",
+    project: "Welche Frage soll Ihr nächster Bericht beantworten?",
+    brief: "Beschreiben Sie, wer den Bericht nutzt, woher die Daten stammen und welche Entscheidung Ihnen heute schwerfällt.",
+  },
+};
 
 export default function CaseStudyDetail() {
   const { slug } = useParams<{ slug: string }>();
+  const { locale, t } = useLocale();
+  const copy = labels[locale];
   const localizedHref = useLocalizedHref();
-  const caseStudy = slug ? getCaseStudyBySlug(slug) : undefined;
+  const caseStudy = slug ? getCaseStudyBySlug(slug, locale) : undefined;
 
   if (!caseStudy) {
     return <NotFound />;
   }
 
   const path = `/case-studies/${caseStudy.slug}`;
+  const url = `${origin}${pathForLocale(path, locale)}`;
+  const projectHref = `/start-a-project?source=case-study&service=power-bi-consulting&context=${caseStudy.slug}`;
   const heroEvidenceHref = caseStudy.dashboardHref ?? caseStudy.evidenceHref;
 
   return (
@@ -30,37 +91,57 @@ export default function CaseStudyDetail() {
         description={caseStudy.seoDescription}
         path={path}
         translatedLocales={caseStudy.translatedLocales}
-        image={caseStudy.image}
-        keywords={[
-          "Power BI case study",
-          "business intelligence portfolio",
-          "dashboard design",
-          "Power BI consultant",
-          "BI Solutions Group",
-        ]}
-        structuredData={{
-          "@context": "https://schema.org",
-          "@type": "CreativeWork",
-          name: caseStudy.title,
-          description: caseStudy.seoDescription,
-          url: `https://www.bisolutions.group${path}`,
-          creator: {
-            "@type": "Organization",
-            name: "BI Solutions Group",
-            url: "https://www.bisolutions.group/",
+        image={caseStudy.image.endsWith(".svg") ? undefined : caseStudy.image}
+        structuredData={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            "@id": `${url}#case-study`,
+            name: translatePageCopy(caseStudy.title, locale),
+            description: translatePageCopy(caseStudy.seoDescription, locale),
+            url,
+            inLanguage: LOCALE_TAGS[locale],
+            image: new URL(caseStudy.image, origin).href,
+            creator: {
+              "@type": "Organization",
+              "@id": `${origin}/#organization`,
+              name: "BI Solutions Group",
+              url: `${origin}/`,
+            },
+            isBasedOn: caseStudy.evidenceSource === "linkedin"
+              ? {
+                  "@type": "SocialMediaPosting",
+                  url: caseStudy.evidenceHref,
+                  author: {
+                    "@type": "Person",
+                    "@id": `${origin}/about#ioannis-bekas`,
+                    name: "Ioannis Bekas",
+                    url: `${origin}${pathForLocale("/about", locale)}`,
+                  },
+                }
+              : caseStudy.evidenceHref,
+            about: [
+              { "@type": "Thing", name: "Power BI" },
+              ...(caseStudy.client ? [
+                { "@type": "Organization", name: caseStudy.client },
+                { "@type": "Service", "@id": `${origin}${pathForLocale(caseStudy.relatedService.href, locale)}#service`, name: caseStudy.relatedService.label },
+              ] : []),
+            ],
           },
-          isBasedOn: caseStudy.evidenceHref,
-          about: [
-            "business intelligence",
-            "Power BI",
-            "dashboard design",
-            "analytics",
-          ],
-        }}
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: translatePageCopy("Home", locale), item: `${origin}${pathForLocale("/", locale)}` },
+              { "@type": "ListItem", position: 2, name: t.nav.caseStudies, item: `${origin}${pathForLocale("/projects", locale)}` },
+              { "@type": "ListItem", position: 3, name: translatePageCopy(caseStudy.cardTitle, locale), item: url },
+            ],
+          },
+        ]}
       />
       <Navbar />
 
-      <main className="page-main">
+      <main id="main-content" tabIndex={-1} className="page-main [overflow-wrap:anywhere]">
         <section className="site-container">
           <ScrollReveal width="100%">
             <nav
@@ -75,7 +156,7 @@ export default function CaseStudyDetail() {
                 href={localizedHref("/projects#case-studies")}
                 className="transition-colors hover:text-gray-950"
               >
-                Case Studies
+                {t.nav.caseStudies}
               </a>
               <span aria-hidden="true">/</span>
               <span aria-current="page" className="text-gray-800">
@@ -85,40 +166,40 @@ export default function CaseStudyDetail() {
 
             <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.38fr)] lg:items-end">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-400">
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-600">
                   {caseStudy.relationship}
                 </p>
                 <h1 className="page-title mt-5 text-gray-950">
                   {caseStudy.title}
                 </h1>
                 <p className="body-lead reading-width mt-6 text-gray-600">
-                  {caseStudy.summary}
+                  {caseStudy.introduction ?? caseStudy.summary}
                 </p>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
                 <Button
                   asChild
-                  className="h-12 rounded-full bg-black px-7 text-white hover:bg-gray-800"
+                  className="min-h-12 rounded-full bg-black px-5 text-white hover:bg-gray-800"
                 >
                   <Link
-                    href="/start-a-project"
+                    href={projectHref}
                     onClick={() =>
                       trackEvent("case_study_cta_click", {
                         case_study: caseStudy.slug,
                         action: "start_project",
-                        target: "/start-a-project",
+                        target: projectHref,
                       })
                     }
                   >
-                    Discuss a similar project
+                    {copy.discuss}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
                 <Button
                   asChild
                   variant="outline"
-                  className="h-12 rounded-full border-gray-300 px-7"
+                  className="min-h-12 rounded-full border-gray-300 px-5"
                 >
                   <a
                     href={heroEvidenceHref}
@@ -142,7 +223,6 @@ export default function CaseStudyDetail() {
             </div>
 
             <div className="mt-10 rounded-2xl border border-gray-200 bg-gray-50 px-5 py-4 text-sm leading-relaxed text-gray-600">
-              <span className="font-semibold text-gray-900">Relationship note:</span>{" "}
               {caseStudy.relationshipNote}
             </div>
           </ScrollReveal>
@@ -153,7 +233,7 @@ export default function CaseStudyDetail() {
             <div className="grid gap-px overflow-hidden rounded-[var(--radius-bi-panel)] border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-4">
               {caseStudy.snapshot.map((item) => (
                 <div key={item.label} className="bg-white px-6 py-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.17em] text-gray-400">
+                  <p className="text-xs font-semibold uppercase tracking-[0.17em] text-gray-600">
                     {item.label}
                   </p>
                   <p className="mt-3 text-sm font-medium leading-relaxed text-gray-900">
@@ -169,8 +249,10 @@ export default function CaseStudyDetail() {
           <ScrollReveal width="100%">
             <div className="overflow-hidden rounded-[var(--radius-bi-panel)] border border-gray-200 bg-gray-100 shadow-2xl shadow-black/[0.08]">
               <img
-                src={caseStudy.image}
+                src={withAssetBase(caseStudy.image)}
                 alt={caseStudy.imageAlt}
+                width={caseStudy.imageWidth}
+                height={caseStudy.imageHeight}
                 className="h-auto w-full"
               />
             </div>
@@ -179,11 +261,11 @@ export default function CaseStudyDetail() {
 
         <section className="site-container section-gap grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
           <ScrollReveal width="100%">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-400">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-600">
               The problem
             </p>
             <h2 className="section-title mt-4 text-gray-950">
-              The reporting question behind the interface.
+              {copy.problem}
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-gray-600">
               {caseStudy.challenge}
@@ -192,7 +274,7 @@ export default function CaseStudyDetail() {
 
           <ScrollReveal delay={0.08} width="100%">
             <div className="h-full content-panel bg-gray-50">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-400">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-600">
                 Constraints
               </p>
               <ul className="mt-6 space-y-5">
@@ -213,7 +295,7 @@ export default function CaseStudyDetail() {
         <section className="site-container section-gap grid gap-8 lg:grid-cols-2">
           <ScrollReveal width="100%">
             <div className="h-full content-panel border-gray-950 bg-gray-950 text-white">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-300">
                 Approach
               </p>
               <h2 className="section-title mt-4">
@@ -236,11 +318,11 @@ export default function CaseStudyDetail() {
 
           <ScrollReveal delay={0.08} width="100%">
             <div className="h-full content-panel">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-400">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-600">
                 Delivered
               </p>
               <h2 className="section-title mt-4 text-gray-950">
-                Concrete report outputs
+                {copy.deliverables}
               </h2>
               <ul className="mt-8 space-y-5">
                 {caseStudy.delivered.map((item) => (
@@ -259,26 +341,22 @@ export default function CaseStudyDetail() {
 
         <section className="site-container section-gap">
           <ScrollReveal className="max-w-3xl" width="100%">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-400">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-600">
               Outcome
             </p>
             <h2 className="section-title mt-4 text-gray-950">
-              {caseStudy.evidenceSource === "linkedin"
-                ? "What the public project account documents."
-                : "What the demonstration proves."}
+              {caseStudy.client ? copy.clientOutcome : copy.demoOutcome}
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-gray-600">
-              {caseStudy.evidenceSource === "linkedin"
-                ? "This client project account documents delivered capabilities using already public information. Quantified business results have not been published."
-                : "Because this is an independent demonstration rather than a client engagement, outcomes are described as delivered capabilities—not invented performance metrics."}
+              {caseStudy.client ? copy.clientScope : copy.demoScope}
             </p>
           </ScrollReveal>
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {caseStudy.outcomes.map((outcome, index) => (
               <ScrollReveal key={outcome} delay={index * 0.08} width="100%">
                 <article className="h-full surface-card card-padding bg-gray-50">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-400">
-                    Capability {index + 1}
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">
+                    {copy.feature} {index + 1}
                   </p>
                   <p className="mt-4 leading-relaxed text-gray-700">{outcome}</p>
                 </article>
@@ -290,11 +368,11 @@ export default function CaseStudyDetail() {
         <section className="site-container section-gap grid gap-6 lg:grid-cols-2">
           <ScrollReveal width="100%">
             <div className="h-full content-panel bg-gray-50">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-400">
-                Public evidence
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-600">
+                {copy.source}
               </p>
               <h2 className="article-heading mt-4 text-gray-950">
-                Project notes and technical context
+                {caseStudy.evidenceSource === "linkedin" ? copy.founderPost : "Project notes and technical context"}
               </h2>
               <p className="mt-4 leading-relaxed text-gray-600">
                 {caseStudy.evidenceDescription}
@@ -320,23 +398,40 @@ export default function CaseStudyDetail() {
 
           <ScrollReveal delay={0.08} width="100%">
             <div className="flex h-full flex-col content-panel">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-400">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-600">
                 Related service
               </p>
               <h2 className="article-heading mt-4 text-gray-950">
                 {caseStudy.relatedService.label}
               </h2>
               <p className="mt-4 leading-relaxed text-gray-600">
-                Explore the service behind dashboard strategy, semantic models,
-                KPI definitions, access, governance, and Power BI delivery.
+                {copy.service}
               </p>
-              <a
-                href={caseStudy.relatedService.href}
-                className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-gray-950 underline decoration-gray-300 underline-offset-4"
-              >
-                Explore the related service
-                <ArrowRight className="h-4 w-4" />
-              </a>
+              <div className="mt-auto flex flex-wrap gap-x-6 pt-4 text-sm font-semibold text-gray-950">
+                <a
+                  href={localizedHref(caseStudy.relatedService.href)}
+                  className="inline-flex min-h-11 items-center gap-2 underline decoration-gray-300 underline-offset-4"
+                >
+                  {copy.serviceLink}
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </a>
+                {caseStudy.client && locale === "en" && (
+                  <Link
+                    href="/services/dataverse-power-bi-reporting"
+                    className="inline-flex min-h-11 items-center gap-2 underline decoration-gray-300 underline-offset-4"
+                  >
+                    Dataverse reporting in Power BI
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </Link>
+                )}
+                <Link
+                  href="/about"
+                  className="inline-flex min-h-11 items-center gap-2 underline decoration-gray-300 underline-offset-4"
+                >
+                  {copy.profile}
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </Link>
+              </div>
             </div>
           </ScrollReveal>
         </section>
@@ -346,32 +441,31 @@ export default function CaseStudyDetail() {
             <div className="content-panel border-black bg-black text-white">
               <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
                 <div className="max-w-3xl">
-                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
+                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-300">
                     Your project
                   </p>
                   <h2 className="section-title mt-4">
-                    Need a reporting experience built around your decisions?
+                    {copy.project}
                   </h2>
                   <p className="mt-5 text-lg leading-relaxed text-gray-400">
-                    Share the users, data, and reporting problem. The first step
-                    is to define what a useful, maintainable result should be.
+                    {copy.brief}
                   </p>
                 </div>
                 <Button
                   asChild
-                  className="h-12 rounded-full bg-white px-7 text-black hover:bg-gray-200"
+                  className="min-h-12 rounded-full bg-white px-5 text-black hover:bg-gray-200"
                 >
                   <Link
-                    href="/start-a-project"
+                    href={projectHref}
                     onClick={() =>
                       trackEvent("case_study_cta_click", {
                         case_study: caseStudy.slug,
                         action: "start_project",
-                        target: "/start-a-project",
+                        target: projectHref,
                       })
                     }
                   >
-                    Discuss a similar project
+                    {copy.discuss}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>

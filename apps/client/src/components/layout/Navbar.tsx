@@ -33,13 +33,13 @@ const serviceLinks = [
   },
   {
     name: "Business Intelligence & Power BI",
-    href: "/services#business-intelligence-semantic-modeling",
+    href: "/services/power-bi-consulting",
     description: "Trusted reporting, semantic models, and decision systems.",
     icon: BarChart3,
   },
   {
     name: "AI Consulting & Automation",
-    href: "/services#advanced-analytics-ai",
+    href: "/services/ai-automation",
     description: "Practical AI workflows, strategy, and adoption.",
     icon: Bot,
   },
@@ -154,11 +154,6 @@ export function Navbar({ untranslatedPath }: { untranslatedPath?: string } = {})
   const localizedServiceLinks = serviceLinks.map((item, index) => ({
     ...item,
     ...serviceLinkCopy[locale][index],
-    href: locale !== "de" && item.href === "/services#business-intelligence-semantic-modeling"
-      ? "/services/power-bi-consulting"
-      : locale !== "de" && item.href === "/services#advanced-analytics-ai"
-        ? "/services/ai-automation"
-        : item.href,
   }));
   const navCopy = navigationCopy[locale];
   const desktopNavRef = useRef<HTMLElement>(null);

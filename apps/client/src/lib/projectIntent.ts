@@ -68,6 +68,20 @@ export const projectTimingOptions: ProjectOption[] = [
   { value: "later", label: "Exploring for later" },
 ];
 
+// These ranges are a planning preference only. Switching currencies never
+// converts an amount or changes a price or payment.
+export const budgetSymbols = { USD: "US$", CAD: "CA$", EUR: "€" } as const;
+export type BudgetCurrency = keyof typeof budgetSymbols;
+
+export function resolveBudgetCurrency(raw: string | null): BudgetCurrency {
+  const currency = raw?.trim().toUpperCase();
+  return currency === "USD" || currency === "CAD" ? currency : "EUR";
+}
+
+export function formatBudgetRange(range: string, currency: BudgetCurrency) {
+  return range.replaceAll("€", budgetSymbols[currency]);
+}
+
 function resolve(options: ProjectOption[], raw: string | null | undefined) {
   const candidate = raw?.trim().toLowerCase();
   if (!candidate) return undefined;

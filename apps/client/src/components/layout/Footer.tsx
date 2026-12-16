@@ -34,9 +34,9 @@ export function Footer() {
     { label: t.footer.servicesOverview, href: "/services" },
     ...serviceSlugs.map((slug) => ({
       label: t.services.items[slug]?.title ?? serviceFallbackLabels[slug],
-      href: locale !== "de" && slug === "business-intelligence-semantic-modeling"
+      href: slug === "business-intelligence-semantic-modeling"
         ? "/services/power-bi-consulting"
-        : locale !== "de" && slug === "advanced-analytics-ai"
+        : slug === "advanced-analytics-ai"
           ? "/services/ai-automation"
           : `/services#${slug}`,
     })),

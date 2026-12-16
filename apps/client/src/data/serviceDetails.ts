@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import { germanServiceDetails } from "./serviceDetails.de";
 import { greekServiceDetails } from "./serviceDetails.el";
 import { specialistServiceDetails } from "./specialistServiceDetails";
 
@@ -151,6 +152,12 @@ export const serviceDetails: ServiceDetail[] = [
         description: "Experience, education, and the person behind the delivery.",
       },
     ],
+    caseStudy: {
+      title: "Workforce planning in Power BI for Risenfire",
+      href: "/case-studies/risenfire-workforce-reporting",
+      description:
+        "For Risenfire in Orangeville, Ontario, Canada, we connected Dataverse to a Power BI semantic model and set up scheduled refreshes. The dashboard shows staff availability, assigned hours and remaining work by project.",
+    },
     demonstration: {
       title: "Explore an audit-compliance reporting concept",
       href: "/case-studies/unicef-audit-compliance",
@@ -296,6 +303,7 @@ export const serviceDetails: ServiceDetail[] = [
 
 export function getServiceDetailBySlug(slug: string, locale: Locale = "en") {
   const service = serviceDetails.find((detail) => detail.slug === slug);
-  const localizedCopy = locale === "el" ? greekServiceDetails[slug] : undefined;
+  const localizedCopy = locale === "el" ? greekServiceDetails[slug]
+    : locale === "de" ? germanServiceDetails[slug] : undefined;
   return service && localizedCopy ? { ...service, ...localizedCopy } : service;
 }

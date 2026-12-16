@@ -9,6 +9,7 @@ import type { Express, Request, Response } from "express";
 import { campaignAttribution, usInquiryHref } from "../apps/client/src/lib/leadAttribution";
 import { COOKIE_CONSENT_KEY, trackLeadConversion } from "../apps/client/src/lib/analytics";
 import { introCallRequestHref } from "../apps/client/src/lib/contact";
+import { formatBudgetRange, resolveBudgetCurrency } from "../apps/client/src/lib/projectIntent";
 import { registerContactRoute } from "../apps/server/routes/contact";
 
 test("US inquiry links retain bounded campaign context and prefill the right service", () => {
@@ -29,6 +30,23 @@ test("US inquiry links retain bounded campaign context and prefill the right ser
 test("intro-call requests retain service and localization context", () => {
   const href = introCallRequestHref("/de/start-a-project?need=business-intelligence&utm_source=proof#details");
   assert.equal(href, "/de/start-a-project?need=business-intelligence&utm_source=proof&meeting=intro#details");
+});
+
+test("Canadian planning budgets preserve the selected currency and localized ranges", () => {
+  const href = introCallRequestHref("/start-a-project?currency=CAD&market=CA&need=business-intelligence");
+  const params = new URL(href, "https://example.com").searchParams;
+  assert.equal(params.get("market"), "CA");
+  const currency = resolveBudgetCurrency(params.get("currency"));
+  assert.equal(currency, "CAD");
+  assert.equal(formatBudgetRange("€5,000–€15,000", currency), "CA$5,000–CA$15,000");
+  assert.equal(formatBudgetRange("Κάτω από 5.000 €", currency), "Κάτω από 5.000 CA$");
+  assert.equal(formatBudgetRange("Unter 5.000 €", currency), "Unter 5.000 CA$");
+  assert.equal(formatBudgetRange("Not decided yet", currency), "Not decided yet");
+  assert.equal(formatBudgetRange("", currency), "");
+  assert.equal(formatBudgetRange("€40,000+", resolveBudgetCurrency("USD")), "US$40,000+");
+  for (const raw of ["EUR", "unknown", null]) {
+    assert.equal(formatBudgetRange("€40,000+", resolveBudgetCurrency(raw)), "€40,000+");
+  }
 });
 
 test("lead conversion requires advertising consent and carries a non-personal deduplication ID", () => {

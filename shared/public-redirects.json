@@ -5,6 +5,8 @@
   { "from": "/de/resources/ai-prompt-packs", "to": "/resources/ai-prompt-packs" },
   { "from": "/el/services/business-intelligence-semantic-modeling", "to": "/el/services/power-bi-consulting" },
   { "from": "/el/services/ai-automation-consulting", "to": "/el/services/ai-automation" },
+  { "from": "/de/services/business-intelligence-semantic-modeling", "to": "/de/services/power-bi-consulting" },
+  { "from": "/de/services/ai-automation-consulting", "to": "/de/services/ai-automation" },
   { "from": "/contact", "to": "/start-a-project" },
   { "from": "/portfolio", "to": "/projects" },
   { "from": "/products", "to": "/tools" },

@@ -9,7 +9,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-10-31",
+      "lastmod": "2026-12-16",
       "changefreq": "weekly",
       "priority": "1.0"
     },
@@ -21,7 +21,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-10-31",
+      "lastmod": "2026-12-16",
       "changefreq": "monthly",
       "priority": "0.9"
     },
@@ -116,7 +116,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-07-22",
+      "lastmod": "2026-12-16",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -128,7 +128,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-07-22",
+      "lastmod": "2026-12-16",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -140,7 +140,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-07-22",
+      "lastmod": "2026-12-16",
       "changefreq": "monthly",
       "priority": "0.5"
     },
@@ -164,7 +164,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-07-22",
+      "lastmod": "2026-12-16",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -176,7 +176,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-07-22",
+      "lastmod": "2026-12-16",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -308,7 +308,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-07-22",
+      "lastmod": "2026-12-16",
       "changefreq": "monthly",
       "priority": "0.4"
     },
@@ -397,12 +397,22 @@
       "priority": "0.3"
     },
     {
+      "path": "/ca/power-bi-consulting",
+      "locales": [
+        "en"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-16",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
       "path": "/us/power-bi-consulting",
       "locales": [
         "en"
       ],
       "render": "react",
-      "lastmod": "2026-09-09",
+      "lastmod": "2026-12-16",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -412,7 +422,7 @@
         "en"
       ],
       "render": "react",
-      "lastmod": "2026-09-09",
+      "lastmod": "2026-12-16",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -461,10 +471,11 @@
       "path": "/services/power-bi-consulting",
       "locales": [
         "en",
-        "el"
+        "el",
+        "de"
       ],
       "render": "react",
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-12-16",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -472,10 +483,11 @@
       "path": "/services/ai-automation",
       "locales": [
         "en",
-        "el"
+        "el",
+        "de"
       ],
       "render": "react",
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-12-16",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -492,10 +504,12 @@
     {
       "path": "/case-studies/risenfire-workforce-reporting",
       "locales": [
-        "en"
+        "en",
+        "el",
+        "de"
       ],
       "render": "react",
-      "lastmod": "2026-10-30",
+      "lastmod": "2026-12-16",
       "changefreq": "monthly",
       "priority": "0.7"
     },

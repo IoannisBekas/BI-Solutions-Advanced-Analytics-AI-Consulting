@@ -26,13 +26,7 @@ export function LanguageSwitcher({ className, untranslatedPath }: { className?: 
     const path = localePath !== "/" && localePath.endsWith("/")
       ? localePath.slice(0, -1)
       : localePath;
-    const focusedService = path === "/services/power-bi-consulting" || path === "/services/ai-automation";
-    const englishOnlyCase = path === "/case-studies/risenfire-workforce-reporting";
-    const targetPath = untranslatedPath && target !== locale
-      ? untranslatedPath
-      : target !== "en" && englishOnlyCase
-        ? "/"
-        : focusedService && target === "de" ? "/services" : path;
+    const targetPath = untranslatedPath && target !== locale ? untranslatedPath : path;
 
     return `${SITE_BASE_PATH}${pathForLocale(targetPath, target)}`;
   };

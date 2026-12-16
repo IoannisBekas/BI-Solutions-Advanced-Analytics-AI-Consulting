@@ -25,6 +25,25 @@ import { useLocale } from "@/i18n/LocaleProvider";
 import { translatePageCopy } from "@/i18n/localizeDocument";
 import { normalizeSearch } from "@/lib/search";
 
+import { LOCALE_TAGS, pathForLocale } from "@/i18n/config";
+import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
+import { organizationId } from "@/components/seo/consultancy";
+
+const guides = {
+  en: {
+    title: "Power BI & AI Guides | BI Consulting Insights",
+    description: "Learn how to define KPIs, check a Power BI semantic model and plan an AI document workflow. Practical examples and project checklists by Ioannis Bekas.",
+  },
+  el: {
+    title: "Οδηγοί Power BI, ανάλυσης δεδομένων και AI",
+    description: "Πώς να ορίσετε δείκτες KPI, να ελέγξετε ένα μοντέλο Power BI και να αυτοματοποιήσετε την επεξεργασία εγγράφων με AI. Πρακτικοί οδηγοί του Ιωάννη Μπέκα.",
+  },
+  de: {
+    title: "Power BI und KI in der Praxis | BI-Ratgeber",
+    description: "KPIs definieren, semantische Modelle in Power BI prüfen und Dokumente mit KI verarbeiten. Praxisbeispiele und Checklisten von Ioannis Bekas.",
+  },
+};
+
 const resultCopy = {
   en: { heading: "Results", one: "article", many: "articles", matching: (query: string) => ` matching “${query}”`, topic: (topic: string) => ` in ${topic}` },
   el: { heading: "Αποτελέσματα", one: "άρθρο", many: "άρθρα", matching: (query: string) => ` για «${query}»`, topic: (topic: string) => ` στην ενότητα «${topic}»` },
@@ -76,14 +95,16 @@ export default function Blog() {
   return (
     <div className="resource-page min-h-screen bg-[var(--surface-paper)] font-sans text-foreground" data-hero-overlay="true">
       <Seo
-        title="Insights"
-        description="Curated BI Solutions resources on business intelligence, semantic modeling, AI workflows, data strategy, and web app delivery."
+        title={guides[locale].title}
+        description={guides[locale].description}
         path="/blog"
         structuredData={{
           "@context": "https://schema.org",
           "@type": "Blog",
-          name: "BI Solutions Insights",
-          url: "https://www.bisolutions.group/blog",
+          name: guides[locale].title,
+          url: CANONICAL_SITE_ORIGIN + pathForLocale("/blog", locale),
+          inLanguage: LOCALE_TAGS[locale],
+          publisher: { "@id": organizationId },
         }}
       />
       <Navbar />
@@ -92,7 +113,7 @@ export default function Blog() {
         <ResourcePageHero
           eyebrow="Curated resources"
           title="Practical guides for BI, AI, data strategy, and web app delivery."
-          description="A smaller, higher-signal resource library for buyers comparing analytics, AI workflow, reporting, and web app consulting decisions."
+          description={guides[locale].description}
         />
 
         <section className="site-container pb-14 pt-10 md:pb-20 md:pt-14">

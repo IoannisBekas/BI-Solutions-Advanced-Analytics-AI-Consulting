@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 export function CaseStudyCard({ caseStudy, compact = false }: { caseStudy: CaseStudy; compact?: boolean }) {
   const { locale } = useLocale();
   const targetLocale = caseStudyLocale(caseStudy, locale);
+  const preview = targetLocale === "en" ? caseStudy : caseStudy.translations?.[targetLocale] ?? caseStudy;
   const href = withSiteBase(
     `${localePrefix(targetLocale)}/case-studies/${caseStudy.slug}`,
   );
@@ -28,10 +29,10 @@ export function CaseStudyCard({ caseStudy, compact = false }: { caseStudy: CaseS
         }
       >
         <img
-          src={withAssetBase(caseStudy.image)}
-          alt={translatePageCopy(caseStudy.imageAlt, locale)}
-          width={1440}
-          height={810}
+          src={withAssetBase(preview.image)}
+          alt={translatePageCopy(preview.imageAlt, locale)}
+          width={caseStudy.imageWidth}
+          height={caseStudy.imageHeight}
           loading="lazy"
           decoding="async"
           className="case-study-card__preview aspect-video w-full border-b border-gray-200 bg-gray-50 object-contain"

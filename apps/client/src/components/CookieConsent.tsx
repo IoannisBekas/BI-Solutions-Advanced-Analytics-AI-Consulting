@@ -8,10 +8,9 @@ import {
   initializeMeasurement,
   readMeasurementConsent,
   saveMeasurementConsent,
-  trackEvent,
+  syncSearchAttribution,
   type MeasurementConsent,
 } from "@/lib/analytics";
-import { captureAiSearchReferral, clearAiSearchReferral, getStoredAiSearchReferral } from "@/lib/referralTracking";
 
 const cookieCopy: Record<
   Locale,
@@ -104,9 +103,12 @@ export function CookieConsent() {
   useEffect(() => {
     const syncConsent = (event: StorageEvent) => {
       if (event.key === COOKIE_CONSENT_KEY || event.key === null) {
-        applyMeasurementConsent(readMeasurementConsent() || { analytics: false, ads: false });
-        setChoices(readMeasurementConsent() || { analytics: false, ads: false });
-        setVisible(!readMeasurementConsent());
+        const consent = readMeasurementConsent();
+        const next = consent ?? { analytics: false, ads: false };
+        applyMeasurementConsent(next);
+        syncSearchAttribution();
+        setChoices(next);
+        setVisible(!consent);
       }
     };
     const openSettings = () => {
@@ -128,6 +130,7 @@ export function CookieConsent() {
   useEffect(() => {
     const consent = readMeasurementConsent();
     initializeMeasurement();
+    syncSearchAttribution();
     if (!consent) {
       document.documentElement.removeAttribute("data-cookie-consent");
       setVisible(true);
@@ -135,15 +138,6 @@ export function CookieConsent() {
     }
     setChoices(consent);
     document.documentElement.setAttribute("data-cookie-consent", "saved");
-    if (consent.analytics) {
-      captureAiSearchReferral();
-      const referral = getStoredAiSearchReferral();
-      if (referral) trackEvent("ai_search_referral", {
-        ai_source: referral.source,
-        referrer_domain: referral.referrerDomain,
-        landing_path: referral.landingPath,
-      });
-    }
   }, []);
 
   const save = (consent: MeasurementConsent) => {
@@ -152,13 +146,12 @@ export function CookieConsent() {
       return;
     }
     setChoices(consent);
-    if (consent.analytics) captureAiSearchReferral();
-    else clearAiSearchReferral();
     document.documentElement.setAttribute("data-cookie-consent", "saved");
     setVisible(false);
     setExpanded(false);
     setError("");
     applyMeasurementConsent(consent);
+    syncSearchAttribution();
   };
 
   const buttonClass = "min-h-11 rounded-full border border-gray-400 px-4 py-2 text-sm font-medium text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";

@@ -5,6 +5,7 @@ import vm from "node:vm";
 import ts from "typescript";
 
 const analyticsSource = readFileSync(new URL("../apps/client/src/lib/analytics.ts", import.meta.url), "utf8");
+const referralSource = readFileSync(new URL("../apps/client/src/lib/referralTracking.ts", import.meta.url), "utf8");
 const quantusHtml = readFileSync(new URL("../apps/quantus/index.html", import.meta.url), "utf8");
 const quantusBootstrap = [...quantusHtml.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
   .map((match) => match[1]).find((source) => source.includes("G-M1276CBX6M"));
@@ -17,13 +18,20 @@ function environment(hostname, consent = { analytics: true, ads: true }, existin
   const scripts = [];
   const calls = [];
   const stored = new Map(consent ? [["bi-measurement-consent-v2", JSON.stringify({ ...consent, savedAt: Date.now() })]] : []);
+  const session = new Map();
+  const storage = (map) => ({
+    getItem: (key) => map.get(key) ?? null,
+    setItem: (key, value) => map.set(key, value),
+    removeItem: (key) => map.delete(key),
+  });
   const window = {
-    location: { hostname, reload() { calls.push(["reload"]); } },
-    localStorage: { getItem: (key) => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value) },
+    location: { hostname, href: "https://" + hostname + "/", reload() { calls.push(["reload"]); } },
+    localStorage: storage(stored),
+    sessionStorage: storage(session),
     ...(existingTag ? { gtag: (...args) => calls.push(args) } : {}),
   };
   const document = { cookie: "", title: "", createElement: () => ({}), head: { appendChild: (script) => scripts.push(script) } };
-  return { window, document, scripts, calls };
+  return { window, document, scripts, calls, session };
 }
 
 function loadModule(source, env, buildEnv = {}) {
@@ -32,8 +40,9 @@ function loadModule(source, env, buildEnv = {}) {
   }).outputText;
   const exports = {};
   vm.runInNewContext(compiled, {
-    exports, window: env.window, document: env.document,
+    exports, window: env.window, document: env.document, URL,
     require: (name) => {
+      if (name === "./referralTracking") return loadModule(referralSource, env, buildEnv);
       assert.equal(name, "react");
       return { useEffect: (effect) => effect() };
     },
@@ -45,9 +54,12 @@ test("main-site measurement cannot send from another website, preview or localho
   for (const hostname of otherHosts) {
     for (const existingTag of [false, true]) {
       const env = environment(hostname, undefined, existingTag);
+      env.document.referrer = "https://chatgpt.com/";
       const analytics = loadModule(analyticsSource, env);
       analytics.initializeMeasurement();
       analytics.applyMeasurementConsent({ analytics: true, ads: true });
+      analytics.syncSearchAttribution();
+      assert.equal(env.session.size, 0);
       analytics.trackEvent("nav_click", { destination: "/services" });
       analytics.trackLeadConversion("test-inquiry");
       assert.deepEqual(env.scripts, [], hostname);
@@ -55,6 +67,103 @@ test("main-site measurement cannot send from another website, preview or localho
       assert.equal(env.window.dataLayer, undefined, hostname);
     }
   }
+});
+
+test("first opt-in records one AI arrival and attributes only analytics contact events to its original page", () => {
+  const env = environment("www.bisolutions.group", null, true);
+  env.window.performance = { getEntriesByType: () => [{
+    name: "https://www.bisolutions.group/el/services?utm_source=chatgpt.com&ref=private",
+    type: "navigate",
+  }] };
+  env.window.location.href = "https://www.bisolutions.group/el/start-a-project";
+  const analytics = loadModule(analyticsSource, env);
+  analytics.syncSearchAttribution();
+  assert.equal(env.session.size, 0);
+  assert.deepEqual(env.calls, []);
+  analytics.saveMeasurementConsent({ analytics: true, ads: false });
+  analytics.syncSearchAttribution();
+  analytics.syncSearchAttribution();
+  analytics.trackEvent("contact_form_submit", { source: "service-detail" });
+  analytics.trackLeadConversion("inquiry-test");
+  assert.deepEqual(normalize(env.calls.map((call) => call[1])), ["ai_search_referral", "contact_form_submit"]);
+  const fields = {
+    referral_channel: "ai_search", referral_source: "ChatGPT", ai_source: "ChatGPT",
+    landing_path: "/el/services", send_to: "G-M1276CBX6M",
+  };
+  assert.deepEqual(normalize(env.calls[0][2]), fields);
+  assert.deepEqual(normalize(env.calls[1][2]), { ...fields, source: "service-detail" });
+  assert.equal(env.session.size, 1);
+  assert.doesNotMatch([...env.session.values()].join(), /private|utm_source/);
+
+  // A new document in the same tab, including one carrying the original UTM.
+  delete env.window.performance;
+  env.window.location.href += "?utm_source=chatgpt.com";
+  env.document.referrer = "https://www.bisolutions.group/el/services";
+  const next = loadModule(analyticsSource, env);
+  next.syncSearchAttribution();
+  next.trackEvent("contact_click");
+  assert.equal(env.calls.length, 3);
+  assert.deepEqual(normalize(env.calls[2][2]), fields);
+  next.saveMeasurementConsent({ analytics: false, ads: true });
+  next.syncSearchAttribution();
+  next.trackEvent("contact_form_submit");
+  assert.equal(env.session.size, 0);
+  assert.equal(env.calls.length, 3);
+});
+
+test("web search is separate from AI referrals, paid or unrelated arrivals clear stale attribution", () => {
+  const env = environment("www.bisolutions.group", undefined, true);
+  for (const [domain, query, expected] of [
+    ["gemini.google.com", "", "Gemini"],
+    ["www.google.gr", "", "Google Search"],
+    ["www.google.co.uk", "", "Google Search"],
+    ["www.bing.com", "", "Bing"],
+    ["www.google.com", "?gclid=private", null],
+    ["copilot.microsoft.com", "", "Microsoft Copilot"],
+    ["chatgpt.com.example.org", "?utm_campaign=copilot", null],
+    ["", "?utm_source=perplexity.ai", "Perplexity"],
+    ["mail.google.com", "", null],
+    ["", "?utm_source=google&utm_medium=cpc", null],
+    ["claude.ai", "", "Claude"],
+    ["", "", null],
+  ]) {
+    env.document.referrer = domain ? "https://" + domain + "/" : "";
+    env.window.location.href = "https://www.bisolutions.group/about" + query;
+    env.calls.length = 0;
+    const analytics = loadModule(analyticsSource, env);
+    analytics.syncSearchAttribution();
+    analytics.trackEvent("contact_form_submit");
+    const lead = env.calls.at(-1)[2];
+    assert.equal(lead.referral_source ?? null, expected, domain);
+    if (!expected) {
+      assert.equal(env.calls.length, 1);
+      assert.equal(env.session.size, 0);
+    } else {
+      const regular = expected === "Google Search" || expected === "Bing";
+      assert.equal(env.calls[0][1], regular ? "search_referral" : "ai_search_referral");
+      assert.equal(lead.referral_channel, regular ? "web_search" : "ai_search");
+      assert.equal(lead.ai_source, regular ? undefined : expected);
+    }
+  }
+});
+
+test("reload and blocked session storage cannot replay a referral or interrupt contact measurement", () => {
+  const env = environment("www.bisolutions.group", undefined, true);
+  env.document.referrer = "https://chatgpt.com/";
+  loadModule(analyticsSource, env).syncSearchAttribution();
+  env.window.performance = { getEntriesByType: () => [{ type: "reload" }] };
+  const reloaded = loadModule(analyticsSource, env);
+  reloaded.syncSearchAttribution();
+  reloaded.trackEvent("contact_form_submit");
+  assert.equal(env.calls.length, 2);
+  assert.equal(env.calls[1][2].referral_source, "ChatGPT");
+  delete env.window.performance;
+  Object.defineProperty(env.window, "sessionStorage", { get() { throw new Error("blocked"); } });
+  const restricted = loadModule(analyticsSource, env);
+  restricted.syncSearchAttribution();
+  restricted.trackEvent("contact_form_submit");
+  assert.equal(env.calls.at(-1)[1], "contact_form_submit");
+  assert.equal(env.calls.at(-1)[2].referral_source, undefined);
 });
 
 test("both production domains retain independent analytics and advertising consent", () => {

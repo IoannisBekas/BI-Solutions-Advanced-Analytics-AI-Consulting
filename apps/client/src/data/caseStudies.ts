@@ -1,15 +1,14 @@
 import iaeaDashboard from "@/assets/dashboards/iaea_dashboard.webp";
 import ifcDashboard from "@/assets/dashboards/ifc_dashboard.webp";
 import unicefDashboard from "@/assets/dashboards/unicef_dashboard.webp";
+import { LOCALES, type Locale } from "@/i18n/config";
 
 export interface CaseStudySnapshotItem {
   label: string;
   value: string;
 }
 
-export interface CaseStudy {
-  slug: string;
-  translatedLocales?: readonly ("en" | "el" | "de")[];
+interface CaseStudyCopy {
   title: string;
   cardTitle: string;
   seoTitle: string;
@@ -17,6 +16,7 @@ export interface CaseStudy {
   relationship: string;
   relationshipNote: string;
   summary: string;
+  introduction?: string;
   challenge: string;
   image: string;
   imageAlt: string;
@@ -26,10 +26,7 @@ export interface CaseStudy {
   delivered: string[];
   outcomes: string[];
   evidenceLabel: string;
-  evidenceSource?: "github" | "linkedin";
   evidenceCtaLabel?: string;
-  evidenceHref: string;
-  dashboardHref?: string;
   evidenceDescription: string;
   relatedService: {
     label: string;
@@ -37,21 +34,124 @@ export interface CaseStudy {
   };
 }
 
+export interface CaseStudy extends CaseStudyCopy {
+  slug: string;
+  imageWidth: number;
+  imageHeight: number;
+  evidenceSource?: "github" | "linkedin";
+  evidenceHref: string;
+  dashboardHref?: string;
+  client?: string;
+  translatedLocales?: readonly Locale[];
+  translations?: Record<Exclude<Locale, "en">, CaseStudyCopy>;
+}
+
+const risenfireTranslations: Record<Exclude<Locale, "en">, CaseStudyCopy> = {
+  el: {
+    title: "Φόρτος εργασίας και διαθεσιμότητα προσωπικού στο Power BI για τη Risenfire",
+    cardTitle: "Αναφορές προσωπικού για τη Risenfire",
+    seoTitle: "Αναφορές προσωπικού με Power BI για τη Risenfire στον Καναδά",
+    seoDescription: "Η BI Solutions Group συνέδεσε το Dataverse με το Power BI για τη Risenfire στο Οντάριο του Καναδά, με αναφορές για τη διαθεσιμότητα προσωπικού και τον φόρτο ανά έργο.",
+    relationship: "Έργο πελάτη · Risenfire, Καναδάς",
+    relationshipNote: "Η Risenfire δραστηριοποιείται στην πυροπροστασία και την πυρόσβεση στο Orangeville του Οντάριο. Η μελέτη βασίζεται αποκλειστικά στη δημόσια ανάρτηση του ιδρυτή της BI Solutions Group. Το διάγραμμα απεικονίζει τη ροή δεδομένων. Το dashboard και τα δεδομένα του πελάτη παραμένουν ιδιωτικά.",
+    summary: "Ποιοι εργαζόμενοι έχουν διαθέσιμες ώρες και σε ποια έργα έχουν ήδη αναλάβει εργασίες; Για τη Risenfire στον Καναδά, η BI Solutions Group συνέδεσε το Microsoft Dataverse με το Power BI ώστε η ομάδα να βλέπει τα δύο στοιχεία στην ίδια αναφορά.",
+    challenge: "Η Risenfire χρειαζόταν να συγκρίνει τις ώρες που είχαν ήδη κατανεμηθεί με τις διαθέσιμες ώρες κάθε εργαζομένου. Στόχος ήταν να αντικαταστήσει τη χειροκίνητη παρακολούθηση με μια αναφορά που ανανεώνεται αυτόματα σε τακτά διαστήματα.",
+    image: "/assets/case-studies/risenfire-workflow-el.svg",
+    imageAlt: "Διάγραμμα της ροής από το Dataverse στο σημασιολογικό μοντέλο του Power BI και στις αναφορές προσωπικού της Risenfire",
+    snapshot: [
+      { label: "Πελάτης", value: "Risenfire · Orangeville, Οντάριο, Καναδάς" },
+      { label: "Κλάδος", value: "Πυροπροστασία και πυρόσβεση" },
+      { label: "Πλατφόρμα", value: "Power BI Service και Dataverse" },
+      { label: "Αντικείμενο", value: "Διαθεσιμότητα προσωπικού και φόρτος ανά έργο" },
+    ],
+    constraints: [
+      "Να φαίνονται μαζί οι διαθέσιμες ώρες, οι προγραμματισμένες εργασίες και ο φόρτος ανά έργο.",
+      "Να μπορεί η ομάδα να ελέγχει την πηγή των δεδομένων και την κατάσταση της ανανέωσης.",
+      "Να μπορεί η διοίκηση να συμβουλεύεται την αναφορά και από κινητό.",
+    ],
+    approach: [
+      "Σχεδιάσαμε το σημασιολογικό μοντέλο του Power BI και το συνδέσαμε με το Microsoft Dataverse, γνωστό παλαιότερα ως Common Data Service.",
+      "Ελέγξαμε τα δεδομένα, ρυθμίσαμε την προγραμματισμένη ανανέωση και εξετάσαμε τη διαδρομή των δεδομένων στο Power BI Service.",
+      "Συνδυάσαμε τις αναθέσεις, τις διαθέσιμες ώρες και τις εκκρεμείς εργασίες με τα στοιχεία κάθε έργου.",
+    ],
+    delivered: [
+      "Dashboard στο Power BI για τον φόρτο εργασίας και τη διαθεσιμότητα του προσωπικού.",
+      "Σημασιολογικό μοντέλο με σύνδεση στο Dataverse και προγραμματισμένη ανανέωση.",
+      "Αναφορές ανά έργο σχεδιασμένες για τη διοίκηση και για χρήση από κινητό.",
+    ],
+    outcomes: [
+      "Η ομάδα μπορεί να συγκρίνει τις ώρες που έχουν ανατεθεί σε κάθε εργαζόμενο με τις ώρες που παραμένουν διαθέσιμες.",
+      "Η ανάλυση ανά έργο δείχνει ποιες εργασίες έχουν προγραμματιστεί και πόση δουλειά απομένει.",
+      "Η ένδειξη ανανέωσης επιτρέπει στους χρήστες να ελέγχουν αν τα στοιχεία είναι ενημερωμένα.",
+    ],
+    evidenceLabel: "Διαβάστε την ανάρτηση στο LinkedIn",
+    evidenceCtaLabel: "Το έργο στο LinkedIn",
+    evidenceDescription: "Ο Ιωάννης Μπέκας, ιδρυτής της BI Solutions Group, περιγράφει την υλοποίηση από την πλευρά του συμβούλου. Η ανάρτηση δεν αποτελεί ανεξάρτητη αξιολόγηση του έργου.",
+    relatedService: { label: "Συμβουλευτική Power BI", href: "/services/power-bi-consulting" },
+  },
+  de: {
+    title: "Personalplanung und Auslastung mit Power BI bei Risenfire",
+    cardTitle: "Personalplanung bei Risenfire",
+    seoTitle: "Power BI für die Personalplanung bei Risenfire in Kanada",
+    seoDescription: "BI Solutions Group verknüpfte Dataverse und Power BI für Risenfire in Ontario, Kanada. Ein Dashboard zeigt freie Stunden und die Auslastung je Projekt.",
+    relationship: "Kundenprojekt · Risenfire, Kanada",
+    relationshipNote: "Risenfire ist ein Unternehmen für Brandschutz und Brandbekämpfung in Orangeville, Ontario. Die Fallstudie stützt sich ausschließlich auf den öffentlichen LinkedIn-Beitrag des Gründers der BI Solutions Group. Die Grafik zeigt den Datenfluss. Das Kundendashboard und die zugrunde liegenden Daten bleiben vertraulich.",
+    summary: "Wer hat noch freie Kapazitäten und welche Projekte binden bereits Arbeitszeit? BI Solutions Group hat Microsoft Dataverse für das kanadische Unternehmen Risenfire mit Power BI verbunden. So lassen sich beide Fragen in einem Bericht beantworten.",
+    challenge: "Risenfire wollte die bereits verplanten Stunden mit den freien Kapazitäten der einzelnen Mitarbeitenden abgleichen. Ein regelmäßig aktualisierter Bericht sollte die manuelle Erfassung der Auslastung ablösen.",
+    image: "/assets/case-studies/risenfire-workflow-de.svg",
+    imageAlt: "Datenfluss von Dataverse über ein semantisches Power-BI-Modell bis zum Personalbericht für Risenfire",
+    snapshot: [
+      { label: "Kunde", value: "Risenfire · Orangeville, Ontario, Kanada" },
+      { label: "Branche", value: "Brandschutz und Brandbekämpfung" },
+      { label: "Plattform", value: "Power BI Service und Dataverse" },
+      { label: "Schwerpunkt", value: "Verfügbarkeit der Mitarbeitenden und Auslastung je Projekt" },
+    ],
+    constraints: [
+      "Freie Stunden, geplante Einsätze und die Auslastung je Projekt in einer Ansicht zusammenführen.",
+      "Die Datenquelle und den Aktualisierungsstatus nachvollziehbar machen.",
+      "Den Bericht für die Geschäftsleitung auch auf mobilen Geräten gut lesbar gestalten.",
+    ],
+    approach: [
+      "Wir entwickelten ein semantisches Modell in Power BI und banden Microsoft Dataverse, früher Common Data Service, als Datenquelle an.",
+      "Wir prüften die Daten, richteten die geplante Aktualisierung ein und kontrollierten die Datenherkunft im Power BI Service.",
+      "Wir verknüpften die zugewiesenen Stunden, freie Kapazitäten und den verbleibenden Aufwand mit den jeweiligen Projekten.",
+    ],
+    delivered: [
+      "Ein Power-BI-Dashboard für Auslastung und Personalverfügbarkeit.",
+      "Ein semantisches Modell mit Dataverse-Anbindung und geplanter Aktualisierung.",
+      "Berichte zu Kapazitäten und Projekten für die Geschäftsleitung, auch für die mobile Nutzung konzipiert.",
+    ],
+    outcomes: [
+      "Das Team kann für jede Person die verplanten und noch verfügbaren Stunden vergleichen.",
+      "Die Projektansicht zeigt die geplanten Einsätze und den verbleibenden Arbeitsaufwand.",
+      "Am Aktualisierungsstatus können die Nutzerinnen und Nutzer ablesen, ob die Daten aktuell sind.",
+    ],
+    evidenceLabel: "Beitrag auf LinkedIn lesen",
+    evidenceCtaLabel: "Projekt auf LinkedIn",
+    evidenceDescription: "Ioannis Bekas, Gründer der BI Solutions Group, beschreibt die Umsetzung aus Sicht der Beratung. Eine unabhängige Bewertung liegt dem Beitrag nicht zugrunde.",
+    relatedService: { label: "Power-BI-Beratung", href: "/services/power-bi-consulting" },
+  },
+};
+
 export const caseStudies: CaseStudy[] = [
   {
     slug: "risenfire-workforce-reporting",
+    client: "Risenfire",
     title: "Power BI workforce and capacity reporting for Risenfire",
     cardTitle: "Risenfire workforce & capacity reporting",
-    seoTitle: "Risenfire Power BI Workforce Reporting Case Study",
-    seoDescription: "How BI Solutions Group built Power BI workload and availability reporting for Risenfire, connecting Dataverse data with a refreshed reporting layer.",
+    seoTitle: "Power BI workforce reporting for Risenfire in Canada",
+    seoDescription: "BI Solutions Group connected Microsoft Dataverse to Power BI for Risenfire in Ontario, Canada, to show staff availability and workload by project.",
     relationship: "Client project · Public delivery account",
-    relationshipNote: "Risenfire is a fire safety and suppression company in Orangeville, Ontario. This account uses only the project information already published by BI Solutions Group on LinkedIn. The illustration explains the reported workflow; it is not a client dashboard screenshot. No quantified business outcome is claimed.",
+    relationshipNote: "Risenfire is a fire safety and suppression company in Orangeville, Ontario, Canada. This case study is based solely on the public LinkedIn post by the founder of BI Solutions Group. The illustration shows the workflow. The client dashboard and underlying data remain private.",
     summary: "A Power BI workload and availability dashboard connecting operational data from Common Data Service / Dataverse to a centralized reporting layer for team capacity, scheduled work, and project workload.",
-    challenge: "Risenfire needed a clearer view of who was booked, who had hours available, and where the workload was coming from. The project addressed an HR analytics and workload-management challenge, with the goal of replacing manual tracking with a refreshed reporting process.",
+    introduction: "Who has hours available, and which projects are taking up the rest of the team’s time? BI Solutions Group connected Microsoft Dataverse to Power BI for Risenfire in Canada so the team could answer both questions in one report.",
+    challenge: "Risenfire needed to compare each worker’s assigned hours with their remaining availability and see which projects accounted for the workload. The aim was to replace manual tracking with regularly refreshed reports.",
     image: "/assets/case-studies/risenfire-workflow.svg",
+    imageWidth: 1200,
+    imageHeight: 675,
     imageAlt: "Workflow illustration of Dataverse operational data feeding a Power BI semantic model and workforce reporting for Risenfire; not a dashboard screenshot",
     snapshot: [
-      { label: "Client", value: "Risenfire · Orangeville, Ontario" },
+      { label: "Client", value: "Risenfire · Orangeville, Ontario, Canada" },
       { label: "Sector context", value: "Fire safety and suppression" },
       { label: "Platform", value: "Power BI Service and Dataverse" },
       { label: "Reporting focus", value: "Worker availability and project capacity" },
@@ -62,25 +162,27 @@ export const caseStudies: CaseStudy[] = [
       "Make the reporting usable for executive review and mobile access.",
     ],
     approach: [
-      "Designed the Power BI semantic model and connected Common Data Service / Dataverse as the backend data source.",
-      "Worked on database management and data validation, scheduled refresh configuration, and Power BI Service lineage review.",
-      "Organized worker availability, capacity, scheduled planned work, assigned hours, remaining workload, and project details into a centralized reporting layer.",
+      "We designed a Power BI semantic model and connected it to Microsoft Dataverse, formerly known as Common Data Service.",
+      "We validated the data, configured scheduled refresh and reviewed data lineage in Power BI Service.",
+      "We linked assigned hours, availability and remaining work to the corresponding projects.",
     ],
     delivered: [
-      "A Power BI workforce workload and availability dashboard.",
+      "A Power BI dashboard showing staff workload and availability.",
       "Dataverse connectivity, a semantic model, and scheduled refresh configuration.",
-      "Capacity and project reporting with executive usability and mobile friendliness considered in delivery.",
+      "Capacity and project reports designed for executive review and mobile access.",
     ],
     outcomes: [
-      "The published project account describes a centralized view of worker availability, scheduled work, assigned hours, remaining workload, project details, and refresh status.",
-      "The intended operational benefit was to replace manual tracking with refreshed reporting. Time savings, financial returns, and adoption results have not been quantified in this public account.",
+      "The team can compare assigned and available hours for each worker.",
+      "The project view shows scheduled work and how much work remains.",
+      "The refresh status lets users check whether the figures are up to date.",
     ],
-    evidenceLabel: "Read the public project account",
+    evidenceLabel: "Read the post on LinkedIn",
     evidenceSource: "linkedin",
-    evidenceCtaLabel: "View the LinkedIn project account",
+    evidenceCtaLabel: "Project on LinkedIn",
     evidenceHref: "https://www.linkedin.com/posts/ioannisbekas_heres-what-we-managed-to-do-with-dave-parfitt-activity-7482097945606062080-MgQz",
-    evidenceDescription: "The founder's public LinkedIn post shares the BI Solutions Group delivery account. It is a first-party account of the project, rather than an independent review or a public dashboard.",
-    translatedLocales: ["en"],
+    evidenceDescription: "Ioannis Bekas, founder of BI Solutions Group, describes the implementation from the consultant’s perspective. The post is a first-party account of the work.",
+    translatedLocales: LOCALES,
+    translations: risenfireTranslations,
     relatedService: { label: "Power BI consulting", href: "/services/power-bi-consulting" },
   },
   {
@@ -98,6 +200,8 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "Country-office audit reporting spans several audiences and questions: where risk is concentrated, how audit ratings vary, and whether recommendations are being implemented. The portfolio brief was to make those questions explorable without losing the detail behind each office.",
     image: unicefDashboard,
+    imageWidth: 1024,
+    imageHeight: 569,
     imageAlt:
       "Independent Power BI demonstration of a country-office audit compliance dashboard",
     snapshot: [
@@ -154,6 +258,8 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "Scientific monitoring data becomes difficult to compare when laboratories, geographies, dates, water types, and measurement dimensions all need to remain visible. The portfolio brief was to create a compact view that supports both global scanning and specific comparisons.",
     image: iaeaDashboard,
+    imageWidth: 1024,
+    imageHeight: 544,
     imageAlt:
       "Independent Power BI demonstration of a global water laboratory analysis dashboard",
     snapshot: [
@@ -210,6 +316,8 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "Recruitment reporting must serve several levels at once: leadership needs a global funnel view, while recruiters and hiring managers need to inspect an individual application. The portfolio brief was to connect both without turning the dashboard into a dense data table.",
     image: ifcDashboard,
+    imageWidth: 1024,
+    imageHeight: 578,
     imageAlt:
       "Independent Power BI demonstration of a global talent acquisition dashboard",
     snapshot: [
@@ -253,6 +361,9 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
-  return caseStudies.find((caseStudy) => caseStudy.slug === slug);
+export function getCaseStudyBySlug(slug: string, locale: Locale = "en"): CaseStudy | undefined {
+  const study = caseStudies.find((item) => item.slug === slug);
+  if (!study || locale === "en" || !study.translations) return study;
+  const translation = study.translations[locale];
+  return { ...study, ...translation, introduction: translation.introduction };
 }

@@ -14,7 +14,8 @@ import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import { pathForLocale } from "@/i18n/config";
 import { translatePageCopy } from "@/i18n/localizeDocument";
 import { campaignAttribution } from "@/lib/leadAttribution";
-import { withSiteBase } from "@/lib/site";
+import { germanServiceDetailLabels } from "@/data/serviceDetails.de";
+import { consultancy, serviceAreas } from "@/components/seo/consultancy";
 import NotFound from "@/pages/NotFound";
 
 const pageSections = [
@@ -40,7 +41,7 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
   if (!service || (service.translatedLocales && !service.translatedLocales.includes(locale))) return <NotFound />;
 
   const label = (value: keyof typeof greekServiceDetailLabels) =>
-    locale === "el" ? greekServiceDetailLabels[value] : value;
+    locale === "el" ? greekServiceDetailLabels[value] : locale === "de" ? germanServiceDetailLabels[value] : value;
   const origin = "https://www.bisolutions.group";
   const url = `${origin}${pathForLocale(service.path, locale)}`;
   const homeLabel = translatePageCopy("Home", locale);
@@ -60,7 +61,7 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
         title={service.seoTitle}
         description={service.description}
         path={service.path}
-        translatedLocales={service.translatedLocales ?? ["en", "el"]}
+        translatedLocales={service.translatedLocales ?? ["en", "el", "de"]}
         structuredData={[
           {
             "@context": "https://schema.org",
@@ -70,12 +71,8 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
             serviceType: service.title,
             description: service.description,
             url,
-            provider: {
-              "@type": "Organization",
-              "@id": "https://www.bisolutions.group/#organization",
-              name: "BI Solutions Group",
-              url: "https://www.bisolutions.group/",
-            },
+            areaServed: serviceAreas,
+            provider: consultancy(locale),
           },
           {
             "@context": "https://schema.org",
@@ -103,7 +100,7 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
           <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-end lg:gap-16">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">{service.eyebrow}</p>
-              <h1 className={`page-title mt-5${locale === "el" ? " max-sm:text-[clamp(1.75rem,9vw,2.25rem)]" : ""}`}>{service.title}</h1>
+              <h1 className={`page-title mt-5 [overflow-wrap:anywhere]${locale !== "en" ? " max-sm:text-[clamp(1.75rem,9vw,2.25rem)]" : ""}`}>{service.title}</h1>
               <p className="body-lead reading-width mt-7 text-gray-700">{service.introduction}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Button asChild className="min-h-12 rounded-full bg-black px-6 text-white hover:bg-gray-800">
@@ -208,9 +205,9 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">{label("Client case study")}</p>
               <h2 className="section-title mt-4">{service.caseStudy.title}</h2>
               <p className="mt-4 max-w-3xl text-sm leading-relaxed text-gray-700">{service.caseStudy.description}</p>
-              <a href={withSiteBase(service.caseStudy.href)} hrefLang="en" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
-                {locale === "en" ? "Read the case study" : label("Read the case study in English")} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-              </a>
+              <Link href={service.caseStudy.href} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
+                {label("Read the case study")} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </Link>
             </section>
           )}
 
@@ -252,6 +249,13 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
                 ))}
               </div>
             </section>
+          )}
+
+          {locale === "en" && (service.slug === "power-bi-consulting" || service.slug === "ai-automation") && (
+            <div className="mb-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold underline underline-offset-4">
+              <Link href={`/us/${service.slug}`}>{service.slug === "power-bi-consulting" ? "Power BI consulting for US teams" : "AI automation for US teams"}</Link>
+              {service.slug === "power-bi-consulting" && <Link href="/ca/power-bi-consulting">Workforce reporting for Canadian teams</Link>}
+            </div>
           )}
 
           <section className="border-t border-gray-950/20 py-14 md:py-16">

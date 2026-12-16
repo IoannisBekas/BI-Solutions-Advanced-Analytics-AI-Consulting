@@ -20,7 +20,7 @@ const publicRoutes = [
   {
     path: "/el/services/power-bi-consulting",
     title: "Συμβουλευτική Power BI & Dashboards",
-    body: ["Συμβουλευτική Power BI", "Risenfire", "Dataverse", "/case-studies/risenfire-workforce-reporting"],
+    body: ["Συμβουλευτική Power BI", "Risenfire", "Dataverse", "/el/case-studies/risenfire-workforce-reporting"],
     canonical: "https://www.bisolutions.group/el/services/power-bi-consulting",
     robots: "index,follow",
   },
@@ -29,6 +29,20 @@ const publicRoutes = [
     title: "Αυτοματοποίηση ροών με AI για επιχειρήσεις",
     body: ["Αυτοματοποίηση ροών εργασίας με AI", "Διασύνδεση συστημάτων και ανθρώπινη έγκριση"],
     canonical: "https://www.bisolutions.group/el/services/ai-automation",
+    robots: "index,follow",
+  },
+  {
+    path: "/de/services/power-bi-consulting",
+    title: "Power BI-Beratung",
+    body: ["Semantische Modelle und DAX", "Risenfire", "Dataverse", "/de/case-studies/risenfire-workforce-reporting", "Fallstudie lesen"],
+    canonical: "https://www.bisolutions.group/de/services/power-bi-consulting",
+    robots: "index,follow",
+  },
+  {
+    path: "/de/services/ai-automation",
+    title: "KI-Automatisierung",
+    body: ["Abläufe mit KI automatisieren", "Integration und Freigabe", "Wie wir vorgehen", "/de/services/power-bi-consulting"],
+    canonical: "https://www.bisolutions.group/de/services/ai-automation",
     robots: "index,follow",
   },
   {
@@ -51,6 +65,13 @@ const publicRoutes = [
     ],
   },
   {
+    path: "/ca/power-bi-consulting",
+    title: "Power BI Consulting for Canadian Teams",
+    body: ["Risenfire", "Dataverse", "Toronto bookings in hours", "currency=CAD", "market=CA"],
+    canonical: "https://www.bisolutions.group/ca/power-bi-consulting",
+    robots: "index,follow",
+  },
+  {
     path: "/us/power-bi-consulting",
     title: "Power BI Consulting for US Teams",
     body: "Power BI consulting for US teams.",
@@ -66,8 +87,8 @@ const publicRoutes = [
   },
   {
     path: "/services",
-    title: "BI, AI, Data, Web & Search Services",
-    body: "One partner for better data systems, decisions, and careers.",
+    title: "BI Consulting Services",
+    body: ["Business intelligence and AI consulting services", "/us/power-bi-consulting", "/us/ai-automation", "/ca/power-bi-consulting"],
   },
   {
     path: "/case-studies/unicef-audit-compliance",
@@ -95,7 +116,7 @@ const publicRoutes = [
   },
   {
     path: "/blog",
-    title: "Insights",
+    title: "Power BI & AI Guides",
     body: "Practical guides for BI, AI, data strategy, and web app delivery.",
   },
   {
@@ -259,7 +280,7 @@ redirectRoutes.push(
   })),
   { path: "/el/services/business-intelligence-semantic-modeling?ref=test", location: "/el/services/power-bi-consulting?ref=test" },
   { path: "/el/services/ai-automation-consulting/?ref=test", location: "/el/services/ai-automation?ref=test" },
-  { path: "/de/services/ai-automation?ref=test", location: "/services/ai-automation?ref=test" },
+  { path: "/de/services/ai-automation-consulting/?ref=test", location: "/de/services/ai-automation?ref=test" },
   { path: "/bnb-companies?utm_source=smoke", location: "/bnb-companies/?utm_source=smoke" },
   { path: "/sol-companies", location: "/sol-companies/" },
   { path: "/btc-companies?utm_source=smoke", location: "/btc-companies/?utm_source=smoke" },

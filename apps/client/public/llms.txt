@@ -1,83 +1,66 @@
 # BI Solutions Group
 
-BI Solutions Group is a Greece-based Data, Analytics & AI consultancy led by Ioannis Bekas. Its six service areas are Business Intelligence & Power BI, AI Consulting & Automation, Data Strategy & Cloud, Web & Search Visibility, Content Operations & Digital Products, and Enablement & Mentorship. Work spans strategy, advanced analytics, statistics and machine learning, data engineering and integration, implementation, training, documentation and ongoing support for teams in Greece and internationally.
+> Ioannis Bekas (Ιωάννης Μπέκας) leads BI Solutions Group, a business intelligence and AI consultancy based in Greece. He works remotely with teams in Greece, elsewhere in Europe, the United States and Canada. The practice builds Power BI reports and data models, integrates data sources and automates business workflows.
 
-Primary website: https://www.bisolutions.group/
-Greek homepage: https://www.bisolutions.group/el/
-German homepage: https://www.bisolutions.group/de/
-Founder profile: https://www.bisolutions.group/about
-Project enquiries: https://www.bisolutions.group/start-a-project
-LinkedIn: https://www.linkedin.com/company/bi-solutions-group-bekas/
-GitHub: https://github.com/IoannisBekas
-Instagram: https://www.instagram.com/bisolutions.group/
+## Consultant and contact
 
-## Core Services
+- [Ioannis Bekas](https://www.bisolutions.group/about): founder, experience, education, technical background and professional profiles.
+- [Project enquiries](https://www.bisolutions.group/start-a-project): describe a reporting problem or workflow, preferred timing and time zone. Email info@bisolutions.group.
+- [Services](https://www.bisolutions.group/services): consulting, data engineering, cloud, web applications, digital products, training and mentorship.
+- [Company on LinkedIn](https://www.linkedin.com/company/bi-solutions-group-bekas/)
+- [Company on Clutch](https://clutch.co/profile/bi-solutions-group)
+- [Company on Sortlist](https://www.sortlist.com/agency/bi-solutions-group)
+- [Founder on GitHub](https://github.com/IoannisBekas)
 
-- Power BI consulting, semantic models, and dashboards: https://www.bisolutions.group/services/power-bi-consulting
-- AI consulting services and implementation: https://www.bisolutions.group/services#advanced-analytics-ai
-- Data strategy and governance: https://www.bisolutions.group/services#data-strategy-governance
-- Web development and technical search visibility: https://www.bisolutions.group/services#website-app-development
-- Data career enablement and mentorship: https://www.bisolutions.group/services#data-career-enablement-mentorship
+## Consulting by business need
 
-## AI Consulting Capabilities
+- [Power BI consulting](https://www.bisolutions.group/services/power-bi-consulting): KPI definitions, DAX, semantic models, dashboards and scheduled refresh.
+- [Power BI performance audit](https://www.bisolutions.group/services/power-bi-performance-audit): diagnose slow reports and models.
+- [Dataverse reporting](https://www.bisolutions.group/services/dataverse-power-bi-reporting): connect operational data with Power BI.
+- [Microsoft Fabric migration](https://www.bisolutions.group/services/microsoft-fabric-migration): assess dependencies and plan a pilot.
+- [AI workflow automation](https://www.bisolutions.group/services/ai-automation): internal assistants, retrieval, workflow integration and human review.
+- [AI document processing](https://www.bisolutions.group/services/ai-document-processing): classify documents, extract fields and review exceptions.
+- [Data strategy and cloud](https://www.bisolutions.group/services#data-strategy-governance)
+- [Website and web application development](https://www.bisolutions.group/services#website-app-development)
+- [Training and mentorship](https://www.bisolutions.group/services#data-career-enablement-mentorship)
 
-- AI strategy and readiness consulting: https://www.bisolutions.group/services#ai-strategy-readiness
-- AI automation and workflow consulting: https://www.bisolutions.group/services/ai-automation
-- Generative AI and LLM consulting: https://www.bisolutions.group/services#generative-ai-llm-consulting
-- Predictive analytics and machine learning consulting: https://www.bisolutions.group/services#predictive-analytics-machine-learning
-- AI governance, literacy, and adoption consulting: https://www.bisolutions.group/services#ai-governance-literacy-adoption
-- MLOps and model monitoring: https://www.bisolutions.group/services#mlops-model-monitoring
-- AI and business intelligence consulting: https://www.bisolutions.group/services#ai-business-intelligence
-- International AI consulting services: https://www.bisolutions.group/services#advanced-analytics-ai
+## Regional and language guides
 
-## Case Studies and Delivery Evidence
+- [United States, Power BI](https://www.bisolutions.group/us/power-bi-consulting)
+- [United States, AI automation](https://www.bisolutions.group/us/ai-automation)
+- [Canada, Power BI](https://www.bisolutions.group/ca/power-bi-consulting): interactive workforce planning example using illustrative data and Canadian project enquiry options.
+- [Ελλάδα · Ιωάννης Μπέκας](https://www.bisolutions.group/el/about)
+- [Συμβουλευτική Power BI](https://www.bisolutions.group/el/services/power-bi-consulting)
+- [Αυτοματοποίηση εργασιών με AI](https://www.bisolutions.group/el/services/ai-automation)
+- [Επικοινωνία για έργο](https://www.bisolutions.group/el/start-a-project)
+- [Europa · Ioannis Bekas](https://www.bisolutions.group/de/about)
+- [Power BI-Beratung](https://www.bisolutions.group/de/services/power-bi-consulting)
+- [KI-Automatisierung](https://www.bisolutions.group/de/services/ai-automation)
+- [Projektanfrage](https://www.bisolutions.group/de/start-a-project)
 
-Public client project account (first-party evidence, using already public information; no quantified outcomes claimed):
+## Public project evidence
 
-- Risenfire workforce and capacity reporting: https://www.bisolutions.group/case-studies/risenfire-workforce-reporting
-- Public source: https://www.linkedin.com/posts/ioannisbekas_heres-what-we-managed-to-do-with-dave-parfitt-activity-7482097945606062080-MgQz
+- [Risenfire, Orangeville, Ontario, Canada](https://www.bisolutions.group/case-studies/risenfire-workforce-reporting): first-party account of a client project connecting Microsoft Dataverse with Power BI for availability, assigned hours and remaining workload. No quantified business results are reported.
+- [Founder’s public project post](https://www.linkedin.com/posts/ioannisbekas_heres-what-we-managed-to-do-with-dave-parfitt-activity-7482097945606062080-MgQz)
+- [Η μελέτη της Risenfire στα ελληνικά](https://www.bisolutions.group/el/case-studies/risenfire-workforce-reporting)
+- [Fallstudie Risenfire auf Deutsch](https://www.bisolutions.group/de/case-studies/risenfire-workforce-reporting)
 
-The following are independent portfolio analyses built with synthetic or representative data. They are not commissioned by or endorsed by the organizations referenced in their titles.
+## Independent demonstrations and portfolio
 
-- Audit compliance Power BI case study: https://www.bisolutions.group/case-studies/unicef-audit-compliance
-- Scientific monitoring Power BI case study: https://www.bisolutions.group/case-studies/iaea-scientific-analysis
-- Talent analytics Power BI case study: https://www.bisolutions.group/case-studies/ifc-talent-strategy
+The following three Power BI analyses use illustrative data. The organizations referenced did not commission or endorse them.
 
-## Website and App Projects
+- [Audit compliance](https://www.bisolutions.group/case-studies/unicef-audit-compliance)
+- [Scientific monitoring](https://www.bisolutions.group/case-studies/iaea-scientific-analysis)
+- [Talent analytics](https://www.bisolutions.group/case-studies/ifc-talent-strategy)
 
-Browse all 25 website, ecommerce and interactive application projects: https://www.bisolutions.group/projects
-Greek project directory: https://www.bisolutions.group/el/projects
-German project directory: https://www.bisolutions.group/de/projects
+The [project directory](https://www.bisolutions.group/projects) also covers websites, interactive dashboards and independent concepts. Each entry describes its context.
 
-- Health, wellness and medical: https://www.bisolutions.group/projects/category/health-wellness
-- Food and local businesses: https://www.bisolutions.group/projects/category/food-local-business
-- Travel, hospitality and real estate: https://www.bisolutions.group/projects/category/hospitality-real-estate
-- Corporate, ecommerce and personal brands: https://www.bisolutions.group/projects/category/corporate-commerce
-- Web apps and interactive dashboards: https://www.bisolutions.group/projects/category/web-apps-dashboards
+## Practical guides
 
-Each project page provides a real interface screenshot, a description, experience highlights and a link to the public project. The collection includes published websites, independent concepts and research demonstrations. Nivora Estates is a fictional real-estate demo; EveryWatch and Subscription BizOps use synthetic data. Portfolio inclusion does not imply client endorsement or measured business outcomes.
-
-## Project Enquiries
-
-- Start a project: https://www.bisolutions.group/start-a-project
-
-## Selected Public Resources
-
-- Services overview: https://www.bisolutions.group/services
-- BI Consulting: https://www.bisolutions.group/blog/power-bi-consulting-dashboards-business-infrastructure
-- Semantic Modeling in Power BI: https://www.bisolutions.group/blog/semantic-modeling-power-bi-clean-models
-- Dashboard Requirements Before Power BI: https://www.bisolutions.group/blog/dashboard-requirements-before-power-bi-build
-- AI Consulting for Greek Businesses: https://www.bisolutions.group/blog/ai-consulting-greek-businesses-practical-use-cases
-- AI Document Workflows for Professional Services: https://www.bisolutions.group/blog/ai-document-workflows-professional-services
-- Prompt Workflow Design for Business Teams: https://www.bisolutions.group/blog/prompt-workflow-design-business-teams
-- AI Assistant Governance and Company Policy: https://www.bisolutions.group/blog/ai-assistant-governance-company-policy
-- Predictive Analytics and Forecasting Mistakes: https://www.bisolutions.group/blog/predictive-analytics-forecasting-mistakes
-- AI Literacy and Responsible Team Adoption: https://www.bisolutions.group/blog/ai-literacy-teams-adopt-ai-without-operational-risk
-- MLOps for Small and Mid-Sized Teams: https://www.bisolutions.group/blog/mlops-small-mid-sized-teams-productionize-ai
-- Model Monitoring for AI Workflows: https://www.bisolutions.group/blog/model-monitoring-ai-workflows
-- Data Strategy Before AI: https://www.bisolutions.group/blog/data-strategy-before-ai-better-foundations
-- Website and Web App Development in Greece: https://www.bisolutions.group/blog/website-web-app-development-greece-business-needs
-
-## Scope
-
-BI Solutions Group helps organizations build practical AI workflows, analytics systems, governed data foundations, semantic models, dashboards, and modern web applications with technical search-visibility foundations. It also provides team enablement and data career mentorship.
+- [BI consulting and reporting checks](https://www.bisolutions.group/blog/power-bi-consulting-dashboards-business-infrastructure)
+- [Power BI semantic modelling](https://www.bisolutions.group/blog/semantic-modeling-power-bi-clean-models)
+- [KPI dictionary example](https://www.bisolutions.group/blog/kpi-dictionary-business-intelligence)
+- [Dashboard requirements](https://www.bisolutions.group/blog/dashboard-requirements-before-power-bi-build)
+- [AI consulting for Greek businesses](https://www.bisolutions.group/blog/ai-consulting-greek-businesses-practical-use-cases)
+- [AI document workflows for professional services](https://www.bisolutions.group/blog/ai-document-workflows-professional-services)
+- [All guides](https://www.bisolutions.group/blog)

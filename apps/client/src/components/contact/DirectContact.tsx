@@ -47,7 +47,8 @@ export type DirectContactPlacement =
   | "about"
   | "services"
   | "service-detail"
-  | "us-consulting";
+  | "us-consulting"
+  | "ca-consulting";
 
 /** Only counted for visitors who allowed analytics; it never includes what they write. */
 export function trackDirectContact(method: "email" | "booking" | "intro_request" | "brief", placement: DirectContactPlacement) {

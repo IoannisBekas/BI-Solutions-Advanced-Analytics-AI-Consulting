@@ -56,8 +56,8 @@ const caseStudyPath = (locale, slug) => {
   const available = inventory.routes.find(
     (item) => item.path === route,
   )?.locales;
-  assert.ok(available, `missing case-study route: ${slug}`);
-  return localPath(available.includes(locale) ? locale : "en", route);
+  assert.ok(available?.includes(locale), `missing case-study route: ${locale}/${slug}`);
+  return localPath(locale, route);
 };
 const htmlFor = (locale, route) =>
   read(`dist/public${localPath(locale, route)}/index.html`);
@@ -145,10 +145,25 @@ test("the homepage omits both portfolio sections while every case study is prese
       );
       const detail = read(`dist/public${route}/index.html`);
       assert.ok(
-        detail.includes(`/projects#case-studies`),
+        detail.includes(`href="${buildBase}${localPath(locale, "/projects#case-studies")}"`),
         `missing return to Projects: ${route}`,
       );
     }
+  }
+});
+
+test("Power BI consulting and the Risenfire case study link to one another in each language", () => {
+  for (const locale of ["en", "el", "de"]) {
+    const servicePath = localPath(locale, "/services/power-bi-consulting");
+    const casePath = caseStudyPath(locale, "risenfire-workforce-reporting");
+    const serviceHtml = read(`dist/public${servicePath}/index.html`);
+    const caseHtml = read(`dist/public${casePath}/index.html`);
+    assert.ok(serviceHtml.includes(`href="${buildBase}${casePath}"`), servicePath);
+    assert.ok(caseHtml.includes(`href="${buildBase}${servicePath}"`), casePath);
+    const service = schemas(serviceHtml).find((item) => item["@type"] === "Service");
+    const study = schemas(caseHtml).find((item) => item["@type"] === "CreativeWork");
+    assert.equal(service["@id"], `${canonicalOrigin}${servicePath}#service`);
+    assert.ok(study.about.some((item) => item["@id"] === service["@id"]), casePath);
   }
 });
 

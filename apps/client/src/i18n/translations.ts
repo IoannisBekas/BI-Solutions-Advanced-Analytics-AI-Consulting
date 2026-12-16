@@ -58,7 +58,7 @@ const en: TranslationCatalogue = {
   home: {
     seoTitle: "Power BI Consulting & AI Automation",
     seoDescription:
-      "Build reliable Power BI reporting and automate repeatable work with senior-led consulting for US and international teams.",
+      "Work with Ioannis Bekas on Power BI dashboards, data models and AI automation. Based in Greece, serving teams across Europe, the US and Canada remotely.",
   },
   nav: {
     services: "Services",
@@ -70,10 +70,10 @@ const en: TranslationCatalogue = {
     language: "Language",
   },
   hero: {
-    eyebrow: "Senior-led delivery · International",
+    eyebrow: "Power BI consulting & AI automation",
     title: "Better reporting. Practical AI. Systems that last.",
     subtitle:
-      "Power BI consulting, AI automation, and data engineering for US and international teams. Work directly with a senior consultant, from a clear scope to a documented handoff.",
+      "Work directly with Ioannis Bekas on Power BI reporting, data engineering and AI automation. Based in Greece, serving teams across Europe, the US and Canada remotely.",
     needLabel: "I want to",
     timingLabel: "Timeline",
     submit: "Start a project",
@@ -132,9 +132,9 @@ const en: TranslationCatalogue = {
 
 const el: TranslationCatalogue = {
   home: {
-    seoTitle: "Συμβουλευτική Power BI και αυτοματισμοί AI",
+    seoTitle: "Σύμβουλος Power BI και AI στην Ελλάδα",
     seoDescription:
-      "Αξιόπιστες αναφορές Power BI και αυτοματισμοί επαναλαμβανόμενων εργασιών με εξειδικευμένη συμβουλευτική για διεθνείς ομάδες.",
+      "Ο Ιωάννης Μπέκας βοηθά επιχειρήσεις στην Ελλάδα και το εξωτερικό με αναφορές Power BI, ανάλυση δεδομένων και αυτοματισμούς AI. Δείτε έργα και υπηρεσίες.",
   },
   nav: {
     services: "Υπηρεσίες",
@@ -146,16 +146,16 @@ const el: TranslationCatalogue = {
     language: "Γλώσσα",
   },
   hero: {
-    eyebrow: "Υλοποίηση από έμπειρο σύμβουλο · Διεθνώς",
-    title: "Καθαρή εικόνα μέσα από την πολυπλοκότητα",
+    eyebrow: "Ιωάννης Μπέκας · Σύμβουλος δεδομένων",
+    title: "Αναφορές Power BI και αυτοματισμοί με AI",
     subtitle:
-      "Επιχειρηματική ευφυΐα, τεχνητή νοημοσύνη, υποδομές δεδομένων, διαδικτυακές εφαρμογές και διαχείριση περιεχομένου, από τη στρατηγική έως μια λύση που η ομάδα σας μπορεί να συντηρεί.",
+      "Συνεργαστείτε με τον Ιωάννη Μπέκα για αναφορές Power BI, ανάλυση δεδομένων και αυτοματισμούς AI. Με έδρα την Ελλάδα, αναλαμβάνουμε έργα στην Ευρώπη, τις ΗΠΑ και τον Καναδά.",
     needLabel: "Θέλω να",
     timingLabel: "Χρονοδιάγραμμα",
     submit: "Ξεκινήστε ένα έργο",
     scroll: "Κύλιση",
     needs: {
-      "business-intelligence": "Κατανοήσω καλύτερα τα δεδομένα μου",
+      "business-intelligence": "Αναλύσω τα δεδομένα μου",
       "ai-automation": "Αυτοματοποιήσω μια διαδικασία με AI",
       "data-strategy": "Δημιουργήσω αξιόπιστη υποδομή δεδομένων",
       "web-app": "Δημιουργήσω ιστοσελίδα ή εφαρμογή ή βελτιώσω την προβολή στην αναζήτηση",
@@ -230,7 +230,7 @@ const de: TranslationCatalogue = {
   home: {
     seoTitle: "Power-BI-Beratung & KI-Automatisierung",
     seoDescription:
-      "Verlässliches Power-BI-Reporting und automatisierte Routineaufgaben. Erfahrene Beratung für Teams in den USA und weltweit.",
+      "Power BI-Beratung mit Ioannis Bekas für Teams in Europa, den USA und Kanada. Datenmodelle, DAX, Berichte und KI-Automatisierung aus Griechenland.",
   },
   nav: {
     services: "Leistungen",
@@ -242,10 +242,10 @@ const de: TranslationCatalogue = {
     language: "Sprache",
   },
   hero: {
-    eyebrow: "Umsetzung durch Senior-Berater · International",
-    title: "Klarheit statt Komplexität",
+    eyebrow: "Ioannis Bekas · BI-Berater",
+    title: "Power BI und KI für Ihr Unternehmen",
     subtitle:
-      "Business Intelligence, KI, Datengrundlagen, Webanwendungen und Content-Prozesse: von der Strategie bis zu einer Lösung, die Ihr Team selbst warten und weiterentwickeln kann.",
+      "Arbeiten Sie bei Power BI, Data Engineering und KI-Automatisierung direkt mit Ioannis Bekas zusammen. Von Griechenland aus betreuen wir Teams in Europa, den USA und Kanada.",
     needLabel: "Ich möchte",
     timingLabel: "Zeitrahmen",
     submit: "Projekt starten",

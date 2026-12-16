@@ -173,7 +173,7 @@ export function Seo({
       setMetaTag("name", "keywords", keywords.join(", "));
     }
     setMetaTag("property", "og:site_name", SITE_NAME);
-    setMetaTag("property", "og:locale", LOCALE_TAGS[metadataLocale].replace("-", "_"));
+    setMetaTag("property", "og:locale", metadataLocale === "en" ? "en_US" : LOCALE_TAGS[metadataLocale].replace("-", "_"));
     setMetaTag("property", "og:title", pageTitle);
     setMetaTag("property", "og:description", localizedDescription);
     setMetaTag("property", "og:url", canonicalUrl);
@@ -232,7 +232,7 @@ export function Seo({
       canonicalUrl: canonicalFor(routePath, locale, translatedLocales),
       imageUrl: toAbsoluteUrl(image),
       ogType: type,
-      ogLocale: LOCALE_TAGS[metadataLocale].replace("-", "_"),
+      ogLocale: metadataLocale === "en" ? "en_US" : LOCALE_TAGS[metadataLocale].replace("-", "_"),
       htmlLang: LOCALE_TAGS[metadataLocale],
       alternates: buildAlternates(routePath, translatedLocales),
       structuredDataJson: structuredData ? JSON.stringify(structuredData) : undefined,
