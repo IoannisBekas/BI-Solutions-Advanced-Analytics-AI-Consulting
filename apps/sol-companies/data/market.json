@@ -1,7 +1,7 @@
 {
   "currency": "USD",
   "source": "Daily closes from Yahoo Finance; company dashboard feeds",
-  "updatedAt": "2026-12-15T15:54:06.188Z",
+  "updatedAt": "2026-12-16T09:41:06.142Z",
   "quotes": {
     "SKYA": {
       "close": 1.25,
@@ -54,7 +54,7 @@
       "marketCapShares": 39742137,
       "asOf": {
         "sol": "2026-12-14",
-        "balanceSheet": "2026-12-15",
+        "balanceSheet": "2026-12-16",
         "shares": "2026-10-23"
       }
     }
