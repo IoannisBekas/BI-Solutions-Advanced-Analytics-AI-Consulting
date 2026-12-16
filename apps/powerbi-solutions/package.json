@@ -76,7 +76,7 @@
   },
   "overrides": {
     "postcss-selector-parser": "7.1.6",
-    "minimatch": "11.0.3",
+    "minimatch": "11.0.13",
     "glob": "14.0.3"
   }
 }
