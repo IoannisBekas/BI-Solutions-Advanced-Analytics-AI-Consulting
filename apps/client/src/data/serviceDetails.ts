@@ -15,6 +15,7 @@ export interface ServiceDetail {
   startingPoint: string;
   fitHeading: string;
   fit: string[];
+  decision?: { question: string; answer: string; href: string; label: string };
   deliverables: { title: string; description: string }[];
   stages: { title: string; description: string }[];
   prerequisites: string[];
@@ -22,6 +23,7 @@ export interface ServiceDetail {
   scopeDrivers: string[];
   maintenance: string;
   enquiry: { heading: string; brief: string; action: string };
+  mentorshipAction?: string;
   questions: { question: string; answer: string }[];
   resources: { label: string; href: string; description: string }[];
   demonstration?: { title: string; href: string; description: string };
@@ -45,6 +47,12 @@ export const serviceDetails: ServiceDetail[] = [
     startingPoint:
       "If Excel and Power BI show different totals, start with one KPI and one reporting period. We trace the difference through source records, filters and DAX calculations.",
     fitHeading: "When can a Power BI consultant help?",
+    decision: {
+      question: "Repair one report or rebuild the model?",
+      answer: "If one visual is wrong, check its filters and measure first. If several reports disagree on the same KPI, trace the shared definitions and relationships. Our Power BI Solutions workspace can help you identify model issues to investigate before deciding on a rebuild.",
+      href: "/tools",
+      label: "Explore the Power BI model diagnostic tool",
+    },
     fit: [
       "Finance and operations teams need consistent KPIs across reports, spreadsheets, and business systems.",
       "An existing Power BI model has slow visuals, difficult DAX, failed refreshes, or unclear relationships.",
@@ -197,6 +205,12 @@ export const serviceDetails: ServiceDetail[] = [
     startingPoint:
       "For an invoice pilot, AI could extract the supplier, invoice number and total. Rules flag missing fields or duplicates. A reviewer checks the draft against the invoice before posting it.",
     fitHeading: "Which workflows are worth automating?",
+    decision: {
+      question: "How do we test an exception before going live?",
+      answer: "Take a sample invoice and submit it twice. The second copy should reach a reviewer with the matching invoice number, supplier and source document. If it creates another payable item, fix the duplicate check before processing live invoices.",
+      href: "/blog/ai-document-workflows-professional-services",
+      label: "See how to document and review AI outputs",
+    },
     fit: [
       "A team repeatedly reads, classifies, extracts, summarizes, or routes similar documents and requests.",
       "An AI prototype needs integrations, evaluation, permissions, and a clear path into everyday operation.",
@@ -303,9 +317,9 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     resources: [
       {
-        label: "AI document workflows",
-        href: "/blog/ai-document-workflows-professional-services",
-        description: "A practical introduction for professional-service teams.",
+        label: "Client feedback on automation",
+        href: "/#homepage-reviews",
+        description: "Read Vasilis Antonakakis’s account of working with Ioannis on automation and analytics at an accounting firm.",
       },
       {
         label: "From a prompt to a repeatable process",
@@ -316,6 +330,467 @@ export const serviceDetails: ServiceDetail[] = [
         label: "Monitor a workflow after launch",
         href: "/blog/model-monitoring-ai-workflows",
         description: "Quality, cost, latency, and changes over time.",
+      },
+    ],
+    relatedService: {
+      label: "Power BI consulting",
+      href: "/services/power-bi-consulting",
+    },
+  },
+  {
+    slug: "data-strategy-cloud",
+    path: "/services/data-strategy-cloud",
+    need: "data-strategy",
+    title: "Data strategy and cloud consulting",
+    seoTitle: "Data Strategy, Cloud Integration & Data Engineering",
+    description: "Connect sales, finance and operations data. BI Solutions Group maps sources, builds cloud data pipelines and checks that reports match your records.",
+    eyebrow: "Data engineering · Integration and governance",
+    introduction: "BI Solutions Group helps teams replace manual exports with reliable data feeds. Ioannis Bekas maps how records reach your reports, identifies gaps and builds the connections, quality checks and access controls you need.",
+    startingPoint: "Pick one report that breaks when somebody changes a spreadsheet. Trace each column back to its source and identify who can correct the data.",
+    fitHeading: "Where does your data process break down?",
+    fit: [
+      "Finance has to combine exports from multiple systems before closing the month.",
+      "Customer or order IDs do not match across sales and operations.",
+      "An upcoming migration needs a way to check historical totals and control access.",
+    ],
+    decision: {
+      question: "Do we need a cloud data warehouse?",
+      answer: "A direct connection can be enough for one reliable source. At Risenfire, we connected Dataverse to a Power BI model with scheduled refreshes. Consider a warehouse when several reports need the same cleaned records, historical snapshots or shared access rules.",
+      href: "/case-studies/risenfire-workforce-reporting",
+      label: "See the Dataverse connection at Risenfire",
+    },
+    deliverables: [
+      {
+        title: "Source and ownership map",
+        description: "Trace the route from the original transaction to the metric. Assign an owner to each source, calculation and correction.",
+      },
+      {
+        title: "Cloud architecture and costs",
+        description: "Compare a direct connection, a warehouse and a lakehouse against your data volume, refresh schedule, existing tools and operating budget.",
+      },
+      {
+        title: "Data pipelines and quality checks",
+        description: "Import and transform records, flag duplicate keys and missing batches, and give the team a way to rerun a failed load.",
+      },
+      {
+        title: "Access and operating instructions",
+        description: "Document who can view each dataset, how to request a change and who investigates a failed check.",
+      },
+    ],
+    stages: [
+      {
+        title: "Select a report",
+        description: "Agree which figures must reconcile and when the team needs them.",
+      },
+      {
+        title: "Check the sources",
+        description: "Compare identifiers, units, timestamps and the rules for late changes.",
+      },
+      {
+        title: "Test a complete load",
+        description: "Run the proposed feed alongside the current report. Trace any difference to individual records.",
+      },
+      {
+        title: "Switch over",
+        description: "Verify permissions and recovery steps with the owner before retiring the old export.",
+      },
+    ],
+    prerequisites: [
+      "One recurring report and the systems behind it.",
+      "An example of a missing, duplicated or late record, described without personal data.",
+      "The people responsible for access and for confirming the totals.",
+    ],
+    fees: {
+      question: "What does a cloud data project cost?",
+      answer: "A source review can end with a diagram and a costed implementation plan. Building and running the pipelines is a separate scope. We distinguish implementation fees from recurring storage, processing and licensing costs.",
+    },
+    scopeDrivers: [
+      "Number of sources and available connectors",
+      "History to migrate and frequency of updates",
+      "Data quality issues, access rules and recovery needs",
+    ],
+    maintenance: "We document what to do when a source changes or a load fails. Monitoring, incident handling and updates to connectors can be included in a support agreement.",
+    enquiry: {
+      heading: "Which data sources need to work together?",
+      brief: "Name the systems, the report they feed and where the numbers stop agreeing.",
+      action: "Discuss your data sources",
+    },
+    questions: [
+      {
+        question: "Can we keep our ERP and CRM?",
+        answer: "Often, yes. We check the exports or APIs they offer and whether they expose stable keys, updates and deletions. Missing information can limit how often the feed runs.",
+      },
+      {
+        question: "What happens if an import runs twice?",
+        answer: "For an order feed, we can use the order and line IDs to update existing records. We rerun a sample batch and compare counts and totals to verify that the same sales appear only once.",
+      },
+      {
+        question: "How do we check a migration before switching?",
+        answer: "Compare record counts and signed-off totals by period, then test refunds, late corrections and restricted users. Keep the original route available until the agreed checks pass.",
+      },
+    ],
+    resources: [
+      {
+        label: "Spreadsheets or a warehouse?",
+        href: "/blog/cloud-data-warehouse-vs-spreadsheets",
+        description: "Identify the point where shared history and recurring updates justify a warehouse.",
+      },
+      {
+        label: "Data quality checklist",
+        href: "/blog/data-quality-checklist-analytics-projects",
+        description: "Check keys, missing values and relationships before building reports.",
+      },
+      {
+        label: "Your first 90 days",
+        href: "/blog/analytics-roadmap-first-90-days",
+        description: "Choose a first reporting need and sequence the work around it.",
+      },
+    ],
+    relatedService: {
+      label: "Power BI consulting",
+      href: "/services/power-bi-consulting",
+    },
+  },
+  {
+    slug: "web-development-seo",
+    path: "/services/web-development-seo",
+    need: "web-app",
+    title: "Web development and SEO",
+    seoTitle: "Website Development, Web Apps & Technical SEO",
+    description: "Build or improve a business website with BI Solutions Group. Get technical SEO, accessible mobile pages, enquiry forms and measurement from search to contact.",
+    eyebrow: "Websites · Applications · Organic search",
+    introduction: "BI Solutions Group builds business websites and custom web applications in Greece and for international teams. Ioannis Bekas helps customers find your services, compare examples and complete an enquiry, booking or order on their phone.",
+    startingPoint: "Search for the service as a customer would. Open the landing page on a phone, find a relevant example and try the contact form. Check that the request reaches the right person.",
+    fitHeading: "What should visitors be able to do?",
+    fit: [
+      "Find a specific service and understand what it covers before requesting a quote.",
+      "Book an appointment, place an order or use a client portal without switching between tools.",
+      "Reach the correct language version from search and complete the form on mobile.",
+    ],
+    decision: {
+      question: "Should we improve the current site or rebuild it?",
+      answer: "Start with the journey that matters most. For a service business, the e-synergo portfolio shows the path from therapy programmes to an enquiry. Keep a working platform if you can fix that path in the current templates. Consider a rebuild when integration or publishing limits block the task.",
+      href: "/projects/e-synergo",
+      label: "Explore the e-synergo website",
+    },
+    deliverables: [
+      {
+        title: "Customer journeys and content",
+        description: "Map each service to a page that answers customer questions, shows relevant work and offers a clear next step.",
+      },
+      {
+        title: "Website or web application",
+        description: "Build responsive pages, accessible forms and the agreed booking, CRM or API connections. Test error and confirmation states.",
+      },
+      {
+        title: "Technical SEO and AI search",
+        description: "Review crawl access, canonical URLs, language links and redirects. Make answers easy to find and match structured data to visible evidence.",
+      },
+      {
+        title: "Enquiry measurement",
+        description: "Separate visits and contact clicks from completed requests. Define how to review lead quality with the team that responds.",
+      },
+    ],
+    stages: [
+      {
+        title: "Review the current site",
+        description: "Identify useful existing URLs, search demand and where visitors abandon a task.",
+      },
+      {
+        title: "Test one page",
+        description: "Review a mobile service page, its evidence and its contact path before extending the layout.",
+      },
+      {
+        title: "Build and connect",
+        description: "Implement templates and integrations. Test keyboard navigation, languages and form delivery.",
+      },
+      {
+        title: "Release and verify",
+        description: "Check redirects, page availability and measurement on the live site. Hand over editing instructions.",
+      },
+    ],
+    prerequisites: [
+      "Your current URL or an example of a customer task.",
+      "Priority services, audiences and languages.",
+      "Who receives enquiries and which tools they use.",
+    ],
+    fees: {
+      question: "How much does a business website cost?",
+      answer: "A small service site can reuse a few page layouts. A booking tool or portal also needs data connections, permissions and testing. We quote the agreed work and list hosting, software and ongoing support separately.",
+    },
+    scopeDrivers: [
+      "Page layouts, languages and material to migrate",
+      "Forms, booking systems, accounts and third-party integrations",
+      "Search fixes, measurement and launch checks",
+    ],
+    maintenance: "We agree who updates pages and software, checks form delivery and reviews search traffic. Ongoing work can focus on the pages that attract relevant enquiries.",
+    enquiry: {
+      heading: "What should a customer do on your site?",
+      brief: "Share your public URL, the service or product you want people to find and the step that is difficult today.",
+      action: "Discuss your website",
+    },
+    questions: [
+      {
+        question: "Can you improve SEO without a redesign?",
+        answer: "Yes. We can review priority URLs, navigation, page titles, indexability and content gaps, then check the changes against search impressions and enquiries.",
+      },
+      {
+        question: "How do SEO, AEO and GEO differ?",
+        answer: "SEO helps people discover pages through search. Answer engine optimization (AEO) focuses on clear answers to specific questions. Generative engine optimization (GEO) makes facts, examples and sources easier for AI systems to interpret. Rankings and citations remain outside our control.",
+      },
+      {
+        question: "What happens to our existing links during a redesign?",
+        answer: "Keep useful URLs where possible. Map changed addresses to their closest replacements, update internal links and test the old URLs after launch.",
+      },
+      {
+        question: "When is a custom application worthwhile?",
+        answer: "Compare your process with available tools first. Custom development can make sense if essential permissions, calculations or system connections are missing from existing products.",
+      },
+    ],
+    resources: [
+      {
+        label: "Websites and applications",
+        href: "/projects",
+        description: "Compare layouts and customer tasks across the portfolio.",
+      },
+      {
+        label: "Website or web app?",
+        href: "/blog/website-web-app-development-greece-business-needs",
+        description: "Choose a starting point for a business in Greece.",
+      },
+      {
+        label: "Build or buy a tool?",
+        href: "/blog/internal-tools-vs-saas-build-buy",
+        description: "Weigh workflow fit, maintenance and ownership before commissioning an application.",
+      },
+    ],
+    relatedService: {
+      label: "Content operations and digital products",
+      href: "/services/content-operations-digital-products",
+    },
+  },
+  {
+    slug: "content-operations-digital-products",
+    path: "/services/content-operations-digital-products",
+    need: "content-operations",
+    title: "Content operations and digital products",
+    seoTitle: "Content Repurposing & Digital Product Development",
+    description: "Turn recordings and expert material into articles, newsletters, templates or guides. BI Solutions Group builds review, publishing and product delivery workflows.",
+    eyebrow: "Editorial workflows · Digital products",
+    introduction: "BI Solutions Group helps experts and marketing teams reuse material they already own. We turn a webinar, interview or workshop into reviewed content, then build the workflow to publish it or deliver a digital product.",
+    startingPoint: "Choose a recording and one question the audience asked. Draft a short answer for a newsletter and a checklist readers can use. Ask the speaker to verify both against the recording.",
+    fitHeading: "Where does publication slow down?",
+    fit: [
+      "Recordings sit unused because the team has to start each article from scratch.",
+      "Versions and approvals get lost across documents, chat and email.",
+      "Customers need a way to choose the right template or guide and receive it after signing up.",
+    ],
+    decision: {
+      question: "Should we publish an article or build a product?",
+      answer: "An article works when a reader needs an explanation. A product earns its place when people repeat a task and need something reusable. Our AI learning packs let readers choose exercises by experience, subject and language before requesting a PDF.",
+      href: "/resources/ai-prompt-packs",
+      label: "Try the AI learning pack selector",
+    },
+    deliverables: [
+      {
+        title: "Source library",
+        description: "Organise approved recordings, transcripts, permissions and source references so editors can check each claim.",
+      },
+      {
+        title: "Editorial templates",
+        description: "Adapt one idea to an article, newsletter or short post. Give each format its own audience, purpose and review checklist.",
+      },
+      {
+        title: "Publishing workflow",
+        description: "Connect the editorial calendar, draft, approval and publishing steps. Keep final sign-off with a named reviewer.",
+      },
+      {
+        title: "Product delivery",
+        description: "Build a catalogue or selection form, connect access and fulfilment, and test that each user receives the correct version.",
+      },
+    ],
+    stages: [
+      {
+        title: "Choose a source",
+        description: "Confirm reuse permissions, the reader and the question the material answers.",
+      },
+      {
+        title: "Make one sample",
+        description: "Review a draft and a reusable asset with the subject expert.",
+      },
+      {
+        title: "Connect the steps",
+        description: "Set up version tracking, sign-off and delivery. Test corrections and failed sends.",
+      },
+      {
+        title: "Measure use",
+        description: "Check which readers request or use the asset. Document how the team updates it.",
+      },
+    ],
+    prerequisites: [
+      "A description of material you can reuse and who owns it.",
+      "The audience and one action you want readers to take.",
+      "Your current publishing tools and the person who approves changes.",
+    ],
+    fees: {
+      question: "What determines the cost of a content workflow?",
+      answer: "A pilot can cover one source and one output. A product library adds selection, access, delivery and maintenance. We separate initial setup from recurring editorial work and platform costs.",
+    },
+    scopeDrivers: [
+      "Length, quality and language of the source material",
+      "Number of formats, channels and review steps",
+      "Access, payment and delivery integrations",
+    ],
+    maintenance: "Agree who updates the source, replaces outdated versions and responds to delivery issues. Recurring production and performance reviews can be scoped separately.",
+    enquiry: {
+      heading: "What material would you like to reuse?",
+      brief: "Describe one recording, guide or template, its audience and how you want people to receive it.",
+      action: "Plan a content project",
+    },
+    questions: [
+      {
+        question: "Can we start with a single webinar?",
+        answer: "Yes. A pilot can turn one approved segment into a draft article and a downloadable checklist. Review the editing time and audience response before committing to a series.",
+      },
+      {
+        question: "What can AI draft safely for review?",
+        answer: "Use approved excerpts to suggest headings, summaries and variations. An editor checks names, figures, quotations and permissions against the source before publication.",
+      },
+      {
+        question: "How do we know which format helps?",
+        answer: "Choose one reader action per format. For a newsletter, track visits to the guide. For the guide, track completed requests, delivery problems and follow-up enquiries.",
+      },
+    ],
+    resources: [
+      {
+        label: "Build a repeatable drafting process",
+        href: "/blog/prompt-workflow-design-business-teams",
+        description: "Define the source material, output format and editorial checks.",
+      },
+      {
+        label: "Set rules for AI use",
+        href: "/blog/ai-assistant-governance-company-policy",
+        description: "Agree which material can enter an assistant and who reviews the result.",
+      },
+      {
+        label: "Explore product interfaces",
+        href: "/tools",
+        description: "Compare how a diagnostic tool and a loyalty demo guide users through different tasks.",
+      },
+    ],
+    relatedService: {
+      label: "Web development and SEO",
+      href: "/services/web-development-seo",
+    },
+  },
+  {
+    slug: "training-mentorship",
+    path: "/services/training-mentorship",
+    need: "team-enablement",
+    title: "Team training and mentoring",
+    seoTitle: "Power BI & AI Training for Teams | Data Mentoring",
+    description: "Practise Power BI, data analysis and AI workflows with Ioannis Bekas. Choose a team workshop or one-to-one mentoring with feedback on your own project.",
+    eyebrow: "Practical workshops · Individual mentoring",
+    introduction: "Ioannis Bekas teaches teams how to check a Power BI report, use AI on approved tasks and explain their results. Individual mentoring focuses on your next role, your portfolio and the skills you can demonstrate through a project.",
+    startingPoint: "Give two people the same sales question and ask them to explain their answers. A difference in filters, calculation or interpretation makes a useful workshop exercise.",
+    fitHeading: "What do you want to do independently?",
+    fit: [
+      "Analysts want to trace a Power BI measure and explain why a total changed.",
+      "Colleagues need to practise checking an AI draft against an approved source.",
+      "You want feedback on an analysis, portfolio project or technical interview explanation.",
+    ],
+    decision: {
+      question: "Should I choose a workshop or one-to-one mentoring?",
+      answer: "Choose a workshop when colleagues share a task and need to agree on a method. Choose mentoring when you want feedback on your own work, such as a dashboard you plan to present in an interview.",
+      href: "/services#mentorship-reviews",
+      label: "Read feedback from people Ioannis has mentored",
+    },
+    deliverables: [
+      {
+        title: "Skills assessment",
+        description: "Identify a specific task and the step where participants need help. Set a practical goal for the next attempt.",
+      },
+      {
+        title: "Power BI workshop",
+        description: "Work through filters, relationships and DAX on a sample report. Reconcile one measure against its source.",
+      },
+      {
+        title: "AI practice session",
+        description: "Draft an answer from approved material, check its claims and decide which exceptions require human review.",
+      },
+      {
+        title: "Individual project review",
+        description: "Review your analysis and presentation together. Prioritise revisions and plan how to explain a technical choice to a non-technical audience.",
+      },
+    ],
+    stages: [
+      {
+        title: "Define the goal",
+        description: "Choose a task that matches the role or team and agree what a good result looks like.",
+      },
+      {
+        title: "Prepare an exercise",
+        description: "Select a public, synthetic or approved example at the right level.",
+      },
+      {
+        title: "Practise and review",
+        description: "Participants complete the task, explain their choices and get specific feedback.",
+      },
+      {
+        title: "Check progress",
+        description: "Try a variation independently and identify where further practice will help.",
+      },
+    ],
+    prerequisites: [
+      "Your role or the roles attending a workshop.",
+      "One task or topic and the tools available.",
+      "Current experience and an example of what you would like to improve.",
+    ],
+    fees: {
+      question: "How are workshops and mentoring priced?",
+      answer: "A workshop depends on preparation, group size and the exercises involved. Individual mentoring depends on the review work and session plan. We agree the format and fee before booking.",
+    },
+    scopeDrivers: [
+      "Participant roles, experience and group size",
+      "Custom exercises and project reviews",
+      "Sessions, follow-up feedback and office hours",
+    ],
+    maintenance: "Participants can use the exercise and review notes to practise independently. Follow-up sessions can cover a revised project or questions from day-to-day use.",
+    enquiry: {
+      heading: "What would you like to learn?",
+      brief: "Tell us whether you are enquiring for yourself or a team. Include one task, your current experience and the result you want to demonstrate.",
+      action: "Plan team training",
+    },
+    mentorshipAction: "Ask about mentoring",
+    questions: [
+      {
+        question: "Can a beginner join a Power BI workshop?",
+        answer: "Yes. A first exercise can cover importing a table, filtering it and checking a total. A more experienced group can work on model relationships or DAX.",
+      },
+      {
+        question: "Can we use real company data?",
+        answer: "We can work with an approved example once access and handling rules are agreed. Synthetic data can reproduce a calculation or workflow without exposing customer records.",
+      },
+      {
+        question: "Can you review my portfolio before an interview?",
+        answer: "Yes. We can walk through the business question, data choices and limitations, then practise explaining one finding. You complete the revisions and present the work yourself.",
+      },
+    ],
+    resources: [
+      {
+        label: "Practise on a sample dashboard",
+        href: "/projects/subscription-bizops-dashboard",
+        description: "Use synthetic subscription data to explain customer retention.",
+      },
+      {
+        label: "Define a KPI",
+        href: "/blog/kpi-dictionary-business-intelligence",
+        description: "Write a metric definition a colleague can reproduce.",
+      },
+      {
+        label: "Plan AI training",
+        href: "/blog/ai-literacy-teams-adopt-ai-without-operational-risk",
+        description: "Choose practical exercises and review responsibilities for each role.",
       },
     ],
     relatedService: {

@@ -11,6 +11,7 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Button } from "@/components/ui/button";
 import { specialistServiceDetails } from "@/data/specialistServiceDetails";
 import { serviceGuides } from "@/data/serviceGuides";
+import { servicesForLocale } from "@/data/serviceNavigation";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import { translatePageCopy } from "@/i18n/localizeDocument";
 import { pathForLocale, type Locale } from "@/i18n/config";
@@ -23,45 +24,60 @@ import {
   type ServicePage,
 } from "@/lib/servicePages";
 
-const pillarCopy: Record<
-  string,
-  { number: string; eyebrow: string; promise: string }
-> = {
+const pillarCopy: Record<string, { number: string; eyebrow: string; example: Record<Locale, string> }> = {
   "business-intelligence-semantic-modeling": {
     number: "01",
     eyebrow: "Business intelligence",
-    promise:
-      "One governed view of the business—from source data to the decisions people make every day.",
+    example: {
+      en: "Find out why the monthly sales total in Excel differs from the Power BI report.",
+      el: "Εντοπίστε γιατί οι πωλήσεις του μήνα στο Excel διαφέρουν από την αναφορά Power BI.",
+      de: "Klären Sie, warum Excel und Power BI für denselben Monat unterschiedliche Umsätze zeigen.",
+    },
   },
   "advanced-analytics-ai": {
     number: "02",
     eyebrow: "Applied AI",
-    promise:
-      "AI designed around real work, approved knowledge, measurable quality, and clear human control.",
+    example: {
+      en: "Extract invoice details and send mismatches to a reviewer before anyone approves payment.",
+      el: "Αντλήστε στοιχεία από τιμολόγια και στείλτε τις αποκλίσεις για έλεγχο πριν εγκριθεί η πληρωμή.",
+      de: "Lesen Sie Rechnungen aus und lassen Sie Abweichungen vor der Zahlungsfreigabe prüfen.",
+    },
   },
   "data-strategy-governance": {
     number: "03",
     eyebrow: "Data foundations",
-    promise:
-      "A reliable path from operational systems to trusted analytics, AI, and accountable ownership.",
+    example: {
+      en: "Replace recurring file exports with a data feed that flags missing or duplicate orders.",
+      el: "Συνδέστε τα συστήματά σας για να εντοπίζετε παραγγελίες που λείπουν ή έχουν καταχωριστεί δύο φορές.",
+      de: "Verbinden Sie Ihre Systeme und prüfen Sie automatisch, ob Bestellungen fehlen oder doppelt vorliegen.",
+    },
   },
   "website-app-development": {
     number: "04",
     eyebrow: "Web apps & search visibility",
-    promise:
-      "Fast, focused websites and applications engineered for performance, conversion, and discoverability across search engines, answer features, and AI-powered experiences.",
+    example: {
+      en: "Help customers find the right service in search and complete an enquiry on their phone.",
+      el: "Βοηθήστε τους πελάτες να βρουν την υπηρεσία σας στην αναζήτηση και να στείλουν αίτημα από το κινητό.",
+      de: "Helfen Sie Kunden, Ihre Leistung über die Suche zu finden und direkt am Handy anzufragen.",
+    },
   },
   "content-operations-automation": {
     number: "05",
     eyebrow: "Content systems",
-    promise:
-      "A repeatable operating system for turning expertise into coordinated content, useful assets, and measurable digital products.",
+    example: {
+      en: "Turn a recorded workshop into a reviewed article, a newsletter and a downloadable guide.",
+      el: "Αξιοποιήστε τη βιντεοσκόπηση ενός σεμιναρίου για να ετοιμάσετε άρθρο, ενημερωτικό δελτίο και οδηγό PDF.",
+      de: "Entwickeln Sie aus einer Workshop-Aufzeichnung einen Fachartikel, einen Newsletter und einen Leitfaden.",
+    },
   },
   "data-career-enablement-mentorship": {
     number: "06",
     eyebrow: "Capability development",
-    promise:
-      "Practical enablement that helps individuals and teams build stronger skills, judgment, adoption, and evidence of progress.",
+    example: {
+      en: "Practise a reporting task as a team or get individual feedback on a data portfolio.",
+      el: "Εξασκηθείτε ως ομάδα σε μια αναφορά ή ζητήστε ατομική καθοδήγηση για το portfolio σας.",
+      de: "Üben Sie im Team an einem Bericht oder holen Sie sich persönliches Feedback zu Ihrem Datenportfolio.",
+    },
   },
 };
 
@@ -117,7 +133,7 @@ const serviceNavigation = [
 ];
 
 function servicesStructuredData(locale: Locale) {
-  const services = locale === "en" ? [...specialistServiceDetails, ...listedServices] : listedServices;
+  const services = locale === "en" ? [...listedServices, ...specialistServiceDetails] : listedServices;
   const pageUrl = CANONICAL_SITE_ORIGIN + pathForLocale("/services", locale);
   return {
     "@context": "https://schema.org",
@@ -144,28 +160,27 @@ function servicesStructuredData(locale: Locale) {
   };
 }
 
-const heroLink = "font-medium text-white underline decoration-white/50 underline-offset-4 hover:decoration-white";
 const overviewCopy = {
   en: {
-    title: "BI Consulting Services | Power BI, Data & AI",
-    description: "Hire BI consultant Ioannis Bekas to fix slow Power BI reports, define KPIs, connect data sources or automate document reviews. See services and project examples.",
+    title: "BI Consulting, AI, Web Development & Training",
+    description: "Compare BI Solutions Group services for Power BI, AI automation, cloud data, websites, digital products and training. See project examples and what affects fees.",
     eyebrow: "BI Solutions Group · Greece",
-    heading: "Business intelligence and AI consulting services",
-    summary: <>Ioannis Bekas helps teams <Link href="/services/power-bi-consulting" className={heroLink}>fix slow Power BI reports</Link>, reconcile conflicting KPIs and <Link href="/services/ai-automation" className={heroLink}>automate document reviews with AI</Link>. Based in Greece, he works remotely with teams across Europe, the US and Canada.</>,
+    heading: "Data, AI and digital services",
+    summary: "Work directly with Ioannis Bekas to fix a report, automate a task, build a website or train your team. See project examples and what affects each fee. Based in Greece, Ioannis works remotely with teams across Europe, the US and Canada.",
   },
   el: {
-    title: "Συμβουλευτική BI, Power BI και AI στην Ελλάδα",
-    description: "Ανάλυση δεδομένων, αναφορές Power BI, αυτοματοποίηση εγγράφων με AI και ανάπτυξη εφαρμογών για επιχειρήσεις στην Ελλάδα. Δείτε έργα του Ιωάννη Μπέκα.",
+    title: "Υπηρεσίες Power BI, AI, ιστοσελίδων και εκπαίδευσης",
+    description: "Δείτε παραδείγματα έργων και τι επηρεάζει το κόστος για Power BI, αυτοματοποίηση με AI, δεδομένα στο cloud, ιστοσελίδες, ψηφιακά προϊόντα και εκπαίδευση.",
     eyebrow: "BI Solutions Group · Ελλάδα",
-    heading: "Συμβουλευτική επιχειρηματικής ευφυΐας και AI",
-    summary: <>Ο Ιωάννης Μπέκας βοηθά επιχειρήσεις στην Ελλάδα και το εξωτερικό να <Link href="/services/power-bi-consulting" className={heroLink}>βελτιώσουν τις αναφορές Power BI</Link>, να εντοπίσουν διαφορές στους δείκτες τους και να <Link href="/services/ai-automation" className={heroLink}>αυτοματοποιήσουν την επεξεργασία εγγράφων με AI</Link>.</>,
+    heading: "Υπηρεσίες δεδομένων, AI και ψηφιακής ανάπτυξης",
+    summary: "Συνεργαστείτε με τον Ιωάννη Μπέκα για να διορθώσετε μια αναφορά, να αυτοματοποιήσετε μια εργασία, να φτιάξετε ιστοσελίδα ή να εκπαιδεύσετε την ομάδα σας. Δείτε παραδείγματα έργων και τι διαμορφώνει το κόστος κάθε υπηρεσίας.",
   },
   de: {
-    title: "Business Intelligence Beratung | Power BI und KI",
-    description: "BI-Beratung für Teams in Europa. Ioannis Bekas optimiert Power BI-Berichte, vereinheitlicht Kennzahlen und automatisiert die Dokumentenprüfung mit KI.",
+    title: "BI-Beratung, KI, Webentwicklung und Schulungen",
+    description: "Vergleichen Sie Leistungen, Beispiele und Kostenfaktoren für Power BI, KI-Automatisierung, Cloud-Daten, Websites, digitale Produkte und Schulungen.",
     eyebrow: "BI Solutions Group · Griechenland",
-    heading: "Beratung für Business Intelligence und KI",
-    summary: <>Ihre Berichte liefern unterschiedliche Umsatzzahlen oder laden zu langsam? Ioannis Bekas <Link href="/services/power-bi-consulting" className={heroLink}>optimiert Ihre Power BI-Berichte</Link>, klärt Kennzahlen und <Link href="/services/ai-automation" className={heroLink}>automatisiert die Dokumentenprüfung mit KI</Link>. Die Zusammenarbeit erfolgt remote von Griechenland aus.</>,
+    heading: "Daten, KI und digitale Produkte",
+    summary: "Ioannis Bekas unterstützt Sie bei Berichten, automatisierten Abläufen, Websites und Schulungen. Vergleichen Sie Projektbeispiele, Leistungen und Kostenfaktoren. Die Zusammenarbeit erfolgt remote von Griechenland aus.",
   },
 };
 
@@ -195,7 +210,7 @@ function matchesService(service: ServicePage, query: string, locale: Locale) {
   return matchesText([
     service.title, service.shortTitle, service.navLabel, service.description,
     serviceGuides[service.slug]?.label[locale] ?? "",
-    pillarCopy[service.slug]?.promise ?? "", ...service.items, ...service.outcomes,
+    pillarCopy[service.slug]?.example[locale] ?? "", ...service.items, ...service.outcomes,
     ...service.keywords, ...(service.techStack ?? []),
   ], query, locale);
 }
@@ -218,6 +233,10 @@ function ServiceSection({ id, number, eyebrow, title, icon: Icon, expanded, hidd
   onToggle: (open: boolean) => void;
   children: ReactNode;
 }) {
+  const { locale } = useLocale();
+  const pillar = servicePillarPages.find((service) => service.slug === id);
+  const detailPath = id === "advanced-analytics-ai" ? "/services/ai-automation" : pillar?.path;
+  const detail = servicesForLocale(locale).find((link) => link.href === detailPath);
   return (
     <section id={id} hidden={hidden} className="service-section surface-card">
       <div className="service-section__eyebrow flex items-center gap-3 text-gray-500">
@@ -234,6 +253,14 @@ function ServiceSection({ id, number, eyebrow, title, icon: Icon, expanded, hidd
         </summary>
         <div className="service-section__content">{children}</div>
       </details>
+      {detail && (
+        <div className="mx-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-gray-950/15 py-3">
+          <p className="max-w-2xl text-sm leading-relaxed text-gray-700">{pillarCopy[id].example[locale]}</p>
+          <Link href={detail.href} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4">
+            {detail.name} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }
@@ -250,7 +277,6 @@ function ServiceChapter({ service, expanded, hidden, onToggle }: ChapterProps) {
     <ServiceSection id={service.slug} number={copy.number} eyebrow={copy.eyebrow} title={service.title} icon={service.icon} expanded={expanded} hidden={hidden} onToggle={onToggle}>
       <ScrollReveal width="100%">
         <div>
-          <p className="service-section__promise body-lead text-gray-800">{copy.promise}</p>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-gray-600">
             {service.description}
           </p>
@@ -319,14 +345,6 @@ function ServiceChapter({ service, expanded, hidden, onToggle }: ChapterProps) {
                   </div>
                 )}
 
-                {service.slug === "business-intelligence-semantic-modeling" && (
-                  <Link
-                    href="/services/power-bi-consulting"
-                    className="mt-8 flex min-h-11 items-center gap-2 text-sm font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4"
-                  >
-                    {locale === "el" ? "Συμβουλευτική Power BI" : locale === "de" ? "Zur Power BI-Beratung" : "Explore Power BI consulting"} <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                  </Link>
-                )}
                 <div className="mt-9 grid justify-items-start gap-1">
                   {enquiries.map(({ need, label }) => (
                     <Link
@@ -340,7 +358,7 @@ function ServiceChapter({ service, expanded, hidden, onToggle }: ChapterProps) {
                   ))}
                 </div>
                 {training && (
-                  <div className="mt-8"><MentorshipReviews /></div>
+                  <div id="mentorship-reviews" className="mt-8 scroll-mt-28"><MentorshipReviews /></div>
                 )}
               </div>
           </div>
@@ -358,13 +376,9 @@ function AiChapter({ service, expanded, hidden, onToggle, query }: ChapterProps 
       <div>
         <ScrollReveal width="100%">
           <div>
-            <p className="service-section__promise body-lead text-gray-800">{pillarCopy[service.slug].promise}</p>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-gray-600">
               {service.description}
             </p>
-            <Link href="/services/ai-automation" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
-              {locale === "el" ? "Αυτοματοποίηση ροών εργασίας με AI" : locale === "de" ? "Abläufe mit KI automatisieren" : "Explore AI workflow automation"} <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
           </div>
         </ScrollReveal>
 
@@ -487,7 +501,8 @@ export default function Services() {
 
   useEffect(() => {
     const revealAnchor = (target = window.location.hash.slice(1)) => {
-      const section = serviceNavigation.some((item) => item.id === target) ? target
+      const section = target === "mentorship-reviews" ? "data-career-enablement-mentorship"
+        : serviceNavigation.some((item) => item.id === target) ? target
         : aiCapabilityPages.some((item) => item.slug === target) ? "advanced-analytics-ai" : null;
       if (!section) return;
       pendingAnchor.current = { target, section };
@@ -619,6 +634,10 @@ export default function Services() {
             </div>
           </div>
           <div ref={resultsRef} id="service-results" className="services-list">
+            {servicePillarPages.map((service) => {
+              const props = { service, expanded: expandedSections.includes(service.slug), hidden: !visibleSections.includes(service.slug), onToggle: (open: boolean) => setSectionOpen(service.slug, open) };
+              return service.slug === "advanced-analytics-ai" ? <AiChapter key={service.slug} {...props} query={search} /> : <ServiceChapter key={service.slug} {...props} />;
+            })}
             {specialists.length > 0 && (
               <section aria-labelledby="specialist-engagements">
                 <h2 id="specialist-engagements" className="section-title">Specialist engagements</h2>
@@ -632,10 +651,6 @@ export default function Services() {
                 </div>
               </section>
             )}
-            {servicePillarPages.map((service) => {
-              const props = { service, expanded: expandedSections.includes(service.slug), hidden: !visibleSections.includes(service.slug), onToggle: (open: boolean) => setSectionOpen(service.slug, open) };
-              return service.slug === "advanced-analytics-ai" ? <AiChapter key={service.slug} {...props} query={search} /> : <ServiceChapter key={service.slug} {...props} />;
-            })}
             <ServiceSection id="ways-to-work-together" eyebrow="Ways to work together" title="Choose the level of support the work actually needs." expanded={expandedSections.includes("ways-to-work-together")} hidden={!visibleSections.includes("ways-to-work-together")} onToggle={(open) => setSectionOpen("ways-to-work-together", open)}>
               <div className="service-delivery-grid grid border-y border-gray-950/15 md:grid-cols-2 2xl:grid-cols-3 min-[2200px]:grid-cols-5">
                 {deliveryFlow.map((item) => (

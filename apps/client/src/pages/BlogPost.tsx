@@ -131,12 +131,20 @@ function renderBoldText(value: string, keyOffset: number): ReactNode[] {
 }
 
 const serviceDetailPaths = new Map([
-  ["business-intelligence-semantic-modeling", "/services/power-bi-consulting"],
-  ["power-bi-consulting", "/services/power-bi-consulting"],
-  ["ai-automation-consulting", "/services/ai-automation"],
-  ["ai-consulting-greece", "/services/ai-automation"],
-  ["ai-automation", "/services/ai-automation"],
+  ...Object.entries(articleServices).map(([key, { href }]) => [key, href] as const),
+  ["business-intelligence-semantic-modeling", articleServices["power-bi-consulting"].href],
+  ["ai-automation-consulting", articleServices["ai-automation"].href],
+  ["ai-consulting-greece", articleServices["ai-automation"].href],
+  ["digital-transformation-cloud-migration", articleServices["data-strategy-governance"].href],
+  ["website-web-app-development", articleServices["website-app-development"].href],
+  ["content-operations-automation", "/services/content-operations-digital-products"],
+  ["ai-literacy-change-management", articleServices["ai-governance-literacy-adoption"].href],
+  ["mlops-productionization", articleServices["mlops-model-monitoring"].href],
 ]);
+// Imported articles can use an older catalogue key or the current service slug.
+for (const path of Array.from(serviceDetailPaths.values())) {
+  if (path.startsWith("/services/")) serviceDetailPaths.set(path.slice("/services/".length), path);
+}
 
 function sanitizeHref(value: string, locale: Locale) {
   try {
@@ -144,23 +152,14 @@ function sanitizeHref(value: string, locale: Locale) {
     const parsed = new URL(value, siteOrigin);
     if (parsed.protocol === "http:" || parsed.protocol === "https:" || parsed.protocol === "mailto:") {
       if ((parsed.origin === siteOrigin || parsed.origin === CANONICAL_SITE_ORIGIN) &&
-          /^\/(?:blog|case-studies)\//.test(parsed.pathname)) {
+          /^\/(?:blog|case-studies|projects)\//.test(parsed.pathname)) {
         return withSiteBase(localePrefix(locale) + parsed.pathname + parsed.search + parsed.hash);
       }
       const serviceMatch = parsed.pathname.match(/^\/services\/([^/]+)\/?$/);
       if (serviceMatch && (parsed.origin === siteOrigin || parsed.origin === CANONICAL_SITE_ORIGIN)) {
-        const detail = serviceDetailPaths.get(serviceMatch[1]);
-        if (detail) return withSiteBase(localePrefix(locale) + detail + parsed.search + parsed.hash);
-
-        const serviceAnchors: Record<string, string> = {
-          "ai-consulting-greece": "advanced-analytics-ai",
-          "digital-transformation-cloud-migration": "data-strategy-governance",
-          "ai-literacy-change-management": "ai-governance-literacy-adoption",
-          "mlops-productionization": "mlops-model-monitoring",
-          "website-web-app-development": "website-app-development",
-        };
-        const anchor = serviceAnchors[serviceMatch[1]] ?? serviceMatch[1];
-        return withSiteBase(`${localePrefix(locale)}/services#${anchor}`);
+        const detail = serviceDetailPaths.get(serviceMatch[1]) ?? `/services#${serviceMatch[1]}`;
+        const [path, anchor] = detail.split("#");
+        return withSiteBase(localePrefix(locale) + path + parsed.search + (anchor ? `#${anchor}` : parsed.hash));
       }
 
       return parsed.toString();
@@ -292,9 +291,11 @@ export default function BlogPost() {
   const guide = isBlogPostIndexable(slug) ? articleGuides[slug] : undefined;
   const relatedPosts = guide ? getPostsForSlugs(guide.related) : getRelatedPosts(slug, 2);
   const relatedService = guide && articleServices[guide.service];
-  const resource = guide?.example
-    ? { href: guide.example.href, label: guide.example[locale] }
-    : locale === "en" ? guide?.specialist : undefined;
+  const resources = [
+    ...(guide?.example ? [{ href: guide.example.href, label: guide.example[locale], event: "article_to_example" }] : []),
+    ...(guide?.application ? [{ href: guide.application.href, label: guide.application[locale], event: "article_to_service" }] : []),
+    ...(locale === "en" && guide?.specialist ? [{ ...guide.specialist, event: "article_to_service" }] : []),
+  ];
   const projectParams = new URLSearchParams({ source: "insight", article: slug });
   if (guide) projectParams.set("service", guide.service);
   const author = founder(locale);
@@ -303,7 +304,13 @@ export default function BlogPost() {
   const localizedExcerpt = guide?.[locale] ?? translatePageCopy(post.excerpt, locale);
   const localizedCategory = translatePageCopy(post.category, locale);
   const localizedTags = post.tags.map((tag) => translatePageCopy(tag, locale));
-  const localizedContent = localizeArticleContent(post.content, locale);
+  const sections = localizeArticleContent(post.content, locale).split("\n\n");
+  if (guide?.practice) {
+    const faq = sections.indexOf("## FAQ");
+    sections.splice(faq < 0 ? sections.length : faq, 0,
+      `## ${guide.practice.question[locale]}`, guide.practice.answer[locale]);
+  }
+  const localizedContent = sections.join("\n\n");
   const shareText = encodeURIComponent(localizedTitle);
   const articleWordCount = localizedContent
     .replace(/<[^>]+>/g, " ")
@@ -417,16 +424,17 @@ export default function BlogPost() {
             <article id="article" className="content-panel reading-panel scroll-mt-28 [overflow-wrap:anywhere]">
               <div className="prose prose-gray mx-auto max-w-[74ch]">
                 {renderContent(localizedContent, locale)}
-                {resource && (
+                {resources.map((resource) => (
                   <Link
+                    key={resource.href}
                     href={resource.href}
-                    onClick={() => trackEvent(guide?.example ? "article_to_example" : "article_to_service", { article: slug, target: resource.href })}
-                    className="mt-7 inline-flex min-h-11 items-center gap-3 font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4 hover:text-gray-600"
+                    onClick={() => trackEvent(resource.event, { article: slug, target: resource.href })}
+                    className="mt-4 flex min-h-11 items-center gap-3 font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4 hover:text-gray-600"
                   >
                     {resource.label}
                     <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
                   </Link>
-                )}
+                ))}
               </div>
 
               <aside

@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/config";
-import type { PortfolioProject } from "./portfolio";
+import { portfolioProjects, type PortfolioCopy, type PortfolioProject } from "./portfolio";
 
 // Describe the interface in search results, including the scope of demos and concepts.
 const topics: Record<string, [string, string, string]> = {
@@ -34,13 +34,85 @@ export function projectTopic(project: PortfolioProject, locale: Locale) {
   return topics[project.slug]?.[{ en: 0, el: 1, de: 2 }[locale]];
 }
 
+const dashboardGuide = {
+  href: "/blog/dashboard-requirements-before-power-bi-build",
+  en: "Define your dashboard requirements",
+  el: "Ορίστε τις απαιτήσεις του dashboard",
+  de: "Anforderungen an Ihr Dashboard festlegen",
+};
+
+type Guide = PortfolioCopy & { href: string };
+export const caseStudyGuides: Record<string, Guide> = {
+  "risenfire-workforce-reporting": dashboardGuide,
+  "unicef-audit-compliance": {
+    href: "/blog/data-governance-gdpr-scale-analytics-control",
+    en: "Plan access and ownership for reporting data",
+    el: "Ορίστε δικαιώματα πρόσβασης και υπευθύνους για τα δεδομένα των αναφορών",
+    de: "Zugriff und Zuständigkeit für Berichtsdaten regeln",
+  },
+  "iaea-scientific-analysis": {
+    href: "/blog/data-quality-checklist-analytics-projects",
+    en: "Check data quality before combining measurements",
+    el: "Ελέγξτε την ποιότητα των δεδομένων πριν συνδυάσετε μετρήσεις",
+    de: "Datenqualität vor dem Zusammenführen von Messwerten prüfen",
+  },
+  "ifc-talent-strategy": {
+    href: "/blog/analytics-roadmap-first-90-days",
+    en: "Plan the first 90 days of an analytics project",
+    el: "Οργανώστε τις πρώτες 90 ημέρες ενός έργου ανάλυσης δεδομένων",
+    de: "Die ersten 90 Tage eines Analyseprojekts planen",
+  },
+};
+
+const projectPaths = {
+  "web-app": {
+    service: "/services/web-development-seo",
+    guide: {
+      href: "/blog/website-web-app-development-greece-business-needs",
+      en: "Choose a website or a web app",
+      el: "Ιστοσελίδα ή εφαρμογή για την επιχείρησή σας;",
+      de: "Website oder Webanwendung wählen",
+    },
+  },
+  "business-intelligence": {
+    service: "/services/power-bi-consulting",
+    guide: dashboardGuide,
+  },
+  "data-strategy": {
+    service: "/services/data-strategy-cloud",
+    guide: {
+      href: "/blog/cloud-data-warehouse-vs-spreadsheets",
+      en: "When to move reporting from spreadsheets to a data warehouse",
+      el: "Πότε να μεταφέρετε τις αναφορές από φύλλα υπολογισμού σε αποθήκη δεδομένων",
+      de: "Wann sich der Wechsel von Tabellen zum Data Warehouse lohnt",
+    },
+  },
+  "content-operations": {
+    service: "/services/content-operations-digital-products",
+    guide: {
+      href: "/blog/prompt-workflow-design-business-teams",
+      en: "Set review rules for AI-assisted drafts",
+      el: "Ορίστε κανόνες ελέγχου για προσχέδια που δημιουργούνται με AI",
+      de: "Prüfregeln für KI-gestützte Entwürfe festlegen",
+    },
+  },
+} as const;
+
 export function projectEnquiry(project: PortfolioProject) {
-  const dashboard = project.category === "web-apps-dashboards" && project.slug !== "return-lab";
-  const need = dashboard ? "business-intelligence" : "web-app";
+  const need = project.slug === "return-lab" ? "content-operations"
+    : project.slug === "opendoor-telemetry" ? "data-strategy"
+    : project.category === "web-apps-dashboards" ? "business-intelligence"
+    : "web-app";
   return {
     need,
-    service: dashboard ? "/services/power-bi-consulting" : "/services#website-app-development",
-    guide: dashboard ? "/blog/dashboard-requirements-before-power-bi-build" : "/blog/website-web-app-development-greece-business-needs",
+    ...projectPaths[need],
     href: `/start-a-project?need=${need}&source=projects&context=${project.slug}`,
   };
+}
+
+// Rotate within each category so later projects also receive detail-page links.
+export function relatedProjects(project: PortfolioProject) {
+  const group = portfolioProjects.filter((item) => item.category === project.category);
+  const index = group.findIndex((item) => item.slug === project.slug);
+  return [...group.slice(index + 1), ...group.slice(0, index)].slice(0, 3);
 }

@@ -43,6 +43,12 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     startingPoint:
       "Ihre Monatszahlen in Excel stimmen mit dem Dashboard nicht überein? Zeigen Sie uns, bei welcher Kennzahl die Werte abweichen. Wir verfolgen die Berechnung bis zur Datenquelle zurück.",
     fitHeading: "Wann lohnt sich eine Power BI-Beratung?",
+    decision: {
+      question: "Einen Bericht reparieren oder das Modell neu aufbauen?",
+      answer: "Ist eine einzelne Grafik falsch, prüfen Sie zuerst deren Filter und Berechnung. Weichen mehrere Berichte bei derselben Kennzahl voneinander ab, untersuchen Sie die gemeinsamen Definitionen und Beziehungen. Unser Werkzeug Power BI Solutions zeigt mögliche Ansatzpunkte im Datenmodell.",
+      href: "/tools",
+      label: "Das Diagnosewerkzeug für Power BI ansehen",
+    },
     fit: [
       "Controlling und Vertrieb erhalten für denselben Zeitraum unterschiedliche Umsatzzahlen.",
       "Ein Bericht lädt langsam, eine DAX-Berechnung liefert unerwartete Werte oder die geplante Aktualisierung schlägt fehl.",
@@ -191,6 +197,12 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     startingPoint:
       "Nehmen wir eine eingehende Rechnung. Welche Felder muss das System erfassen? Welche Werte lassen sich mit der Bestellung abgleichen? Wer prüft den Vorgang, wenn der Betrag abweicht?",
     fitHeading: "Welche Abläufe eignen sich für die Automatisierung?",
+    decision: {
+      question: "Wie testen wir einen Sonderfall vor dem Start?",
+      answer: "Reichen Sie dieselbe Testrechnung zweimal ein. Die zweite Fassung sollte zusammen mit Rechnungsnummer, Lieferant und Original zur Prüfung vorliegen. Entsteht eine zweite Verbindlichkeit, muss die Dublettenprüfung vor dem Einsatz mit echten Rechnungen korrigiert werden.",
+      href: "/blog/ai-document-workflows-professional-services",
+      label: "Die Prüfung von KI-Ergebnissen dokumentieren",
+    },
     fit: [
       "Ihr Team sortiert regelmäßig ähnliche E-Mails, erfasst Dokumentendaten oder leitet Anfragen an verschiedene Abteilungen weiter.",
       "Ein erster KI-Prototyp funktioniert in der Demo. Für den Einsatz im Alltag fehlen noch Schnittstellen, Berechtigungen und Qualitätsprüfungen.",
@@ -296,9 +308,9 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     ],
     resources: [
       {
-        label: "Dokumente mit KI verarbeiten",
-        href: "/blog/ai-document-workflows-professional-services",
-        description: "Wie Dienstleister Dokumente vom Eingang bis zur Freigabe bearbeiten können.",
+        label: "Kundenstimmen zur Automatisierung",
+        href: "/#homepage-reviews",
+        description: "Vasilis Antonakakis berichtet über die Zusammenarbeit mit Ioannis bei der Automatisierung und Datenanalyse in einer Buchhaltungskanzlei.",
       },
       {
         label: "Vom Prompt zum festen Ablauf",
@@ -309,6 +321,455 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
         label: "KI-Workflows im Betrieb prüfen",
         href: "/blog/model-monitoring-ai-workflows",
         description: "Wie sich Änderungen bei Qualität, Kosten und Antwortzeiten erkennen lassen.",
+      },
+    ],
+    relatedService: {
+      label: "Power BI-Beratung",
+      href: "/services/power-bi-consulting",
+    },
+  },
+  "data-strategy-cloud": {
+    title: "Datenstrategie und Cloud-Beratung",
+    seoTitle: "Datenstrategie, Cloud-Integration und Data Engineering",
+    description: "Verbinden Sie Daten aus Vertrieb, Finanzen und Betrieb. BI Solutions Group richtet Datenflüsse ein und prüft, ob die Berichte mit den Quelldaten übereinstimmen.",
+    eyebrow: "Datenintegration · Datenqualität",
+    introduction: "BI Solutions Group hilft Teams, manuelle Exporte durch verlässliche Datenflüsse zu ersetzen. Ioannis Bekas verfolgt den Weg vom einzelnen Datensatz bis zum Bericht, ermittelt Lücken und richtet Schnittstellen, Qualitätsprüfungen und Zugriffsrechte ein.",
+    startingPoint: "Wählen Sie einen Bericht, der nach einer Änderung an einer Excel-Datei ausfällt. Verfolgen Sie jede Spalte bis zur Quelle und klären Sie, wer dort Fehler korrigieren kann.",
+    fitHeading: "Wo stockt die Datenverarbeitung?",
+    fit: [
+      "Vor dem Monatsabschluss führt die Buchhaltung Exporte aus mehreren Systemen zusammen.",
+      "Vertrieb und Logistik verwenden unterschiedliche Kunden- oder Auftragsnummern.",
+      "Bei einem Systemwechsel müssen historische Zahlen und bestehende Zugriffsrechte überprüfbar bleiben.",
+    ],
+    decision: {
+      question: "Brauchen wir ein Cloud Data Warehouse?",
+      answer: "Bei einer verlässlichen Quelle reicht oft eine direkte Verbindung. Für Risenfire haben wir Dataverse mit einem Power BI-Modell verbunden und die Aktualisierung geplant. Ein Data Warehouse lohnt sich eher, wenn mehrere Berichte dieselben bereinigten Daten, frühere Datenstände oder gemeinsame Zugriffsregeln benötigen.",
+      href: "/case-studies/risenfire-workforce-reporting",
+      label: "Die Dataverse-Anbindung bei Risenfire ansehen",
+    },
+    deliverables: [
+      {
+        title: "Datenquellen und Zuständigkeiten",
+        description: "Wir dokumentieren den Weg vom Geschäftsvorfall bis zur Kennzahl und klären, wer für die Quelle, die Berechnung und Korrekturen zuständig ist.",
+      },
+      {
+        title: "Architektur und Kosten",
+        description: "Wir vergleichen Direktanbindung, Data Warehouse und Lakehouse anhand der Datenmenge, der Aktualisierungsintervalle und des laufenden Budgets.",
+      },
+      {
+        title: "Datenflüsse und Prüfungen",
+        description: "Wir richten Importe und Umwandlungen ein, erkennen doppelte Schlüssel und fehlende Lieferungen und ermöglichen die Wiederholung fehlgeschlagener Ladevorgänge.",
+      },
+      {
+        title: "Zugriff und Betrieb",
+        description: "Ihr Team erhält eine Übersicht über Berechtigungen, den Ablauf bei Änderungen und die Zuständigkeit bei fehlgeschlagenen Prüfungen.",
+      },
+    ],
+    stages: [
+      {
+        title: "Bericht auswählen",
+        description: "Wir vereinbaren, welche Zahlen wann vorliegen und übereinstimmen müssen.",
+      },
+      {
+        title: "Quellen prüfen",
+        description: "Wir vergleichen Kennungen, Einheiten, Zeitstempel und Regeln für nachträgliche Änderungen.",
+      },
+      {
+        title: "Daten testweise laden",
+        description: "Wir führen beide Verfahren parallel aus und verfolgen Abweichungen bis zum einzelnen Datensatz.",
+      },
+      {
+        title: "Umstellen",
+        description: "Die Verantwortlichen prüfen Berechtigungen und Wiederherstellung, bevor der alte Export entfällt.",
+      },
+    ],
+    prerequisites: [
+      "Einen wiederkehrenden Bericht und die beteiligten Systeme.",
+      "Die Beschreibung eines fehlenden, doppelten oder verspäteten Eintrags ohne personenbezogene Daten.",
+      "Ansprechpersonen für den Zugriff und die Bestätigung der Summen.",
+    ],
+    fees: {
+      question: "Was kostet die Datenintegration in der Cloud?",
+      answer: "Eine Bestandsaufnahme kann mit einem Schaubild und einer Aufwandsschätzung abschließen. Aufbau und Betrieb der Datenflüsse vereinbaren wir separat. Das Angebot trennt das Projekthonorar von laufenden Speicher-, Rechen- und Lizenzkosten.",
+    },
+    scopeDrivers: [
+      "Anzahl der Quellen und verfügbare Schnittstellen",
+      "Umfang der historischen Daten und Aktualisierungsintervalle",
+      "Datenqualität, Zugriffsregeln und Wiederherstellung",
+    ],
+    maintenance: "Wir dokumentieren, wie Ihr Team auf geänderte Quellen und abgebrochene Importe reagiert. Für Überwachung, Störungsbehebung und Pflege der Schnittstellen können Sie laufende Betreuung vereinbaren.",
+    enquiry: {
+      heading: "Welche Systeme sollen Daten austauschen?",
+      brief: "Nennen Sie die Systeme, den zugehörigen Bericht und die Stelle, an der die Zahlen voneinander abweichen.",
+      action: "Datenintegration besprechen",
+    },
+    questions: [
+      {
+        question: "Können wir ERP und CRM behalten?",
+        answer: "Oft ja. Wir prüfen, ob Exporte oder Schnittstellen eindeutige Schlüssel, Änderungen und Löschungen bereitstellen. Davon hängt auch ab, wie häufig sich Daten aktualisieren lassen.",
+      },
+      {
+        question: "Was passiert bei einem doppelten Import?",
+        answer: "Bei Aufträgen können wir vorhandene Einträge anhand der Auftrags- und Positionsnummer aktualisieren. Wir laden denselben Testbestand erneut und prüfen, ob Anzahl und Umsatz unverändert bleiben.",
+      },
+      {
+        question: "Wie sichern wir eine Migration vor der Umstellung ab?",
+        answer: "Wir vergleichen die Anzahl der Datensätze und bestätigte Summen je Zeitraum. Danach prüfen wir Retouren, späte Korrekturen und eingeschränkte Zugriffe. Der bisherige Weg bleibt verfügbar, bis die vereinbarten Prüfungen bestanden sind.",
+      },
+    ],
+    resources: [
+      {
+        label: "Excel oder Data Warehouse?",
+        href: "/blog/cloud-data-warehouse-vs-spreadsheets",
+        description: "Wann sich der Wechsel für frühere Datenstände und regelmäßige Aktualisierungen lohnt.",
+      },
+      {
+        label: "Checkliste zur Datenqualität",
+        href: "/blog/data-quality-checklist-analytics-projects",
+        description: "Prüfen Sie Schlüssel, fehlende Werte und Beziehungen vor der Auswertung.",
+      },
+      {
+        label: "Die ersten 90 Tage",
+        href: "/blog/analytics-roadmap-first-90-days",
+        description: "Wählen Sie den ersten Bericht aus und planen Sie die dafür nötigen Schritte.",
+      },
+    ],
+    relatedService: {
+      label: "Power BI-Beratung",
+      href: "/services/power-bi-consulting",
+    },
+  },
+  "web-development-seo": {
+    title: "Webentwicklung und SEO",
+    seoTitle: "Webentwicklung, Webanwendungen und technische SEO",
+    description: "BI Solutions Group entwickelt Websites und Webanwendungen mit technischer SEO, mobilen Formularen und messbaren Kontaktwegen von der Suche bis zur Anfrage.",
+    eyebrow: "Websites · Anwendungen · Organische Suche",
+    introduction: "BI Solutions Group entwickelt Unternehmenswebsites und individuelle Webanwendungen für Kunden in Griechenland und im Ausland. Ioannis Bekas gestaltet den Weg von der Suche nach einer Leistung bis zur Anfrage, Buchung oder Bestellung am Smartphone.",
+    startingPoint: "Suchen Sie wie ein Kunde nach Ihrer Leistung. Öffnen Sie die Seite am Smartphone, suchen Sie ein passendes Beispiel und testen Sie das Formular. Erreicht die Anfrage die richtige Person?",
+    fitHeading: "Was sollen Besucher erledigen können?",
+    fit: [
+      "Eine bestimmte Leistung finden und ihren Umfang verstehen, bevor sie ein Angebot anfragen.",
+      "Einen Termin buchen, eine Bestellung aufgeben oder ein Kundenportal nutzen, ohne zwischen Anwendungen zu wechseln.",
+      "Über die Suche auf der richtigen Sprachversion landen und das Formular am Smartphone ausfüllen.",
+    ],
+    decision: {
+      question: "Bestehende Website verbessern oder neu aufbauen?",
+      answer: "Prüfen Sie zuerst den wichtigsten Weg. Bei e-synergo gelangen Eltern von den Therapieangeboten direkt zur Anfrage. Wenn sich ein solcher Ablauf mit Ihren Vorlagen verbessern lässt, behalten Sie die Plattform. Ein Neuaufbau kommt infrage, wenn Schnittstellen oder redaktionelle Grenzen die Umsetzung verhindern.",
+      href: "/projects/e-synergo",
+      label: "Die Website von e-synergo ansehen",
+    },
+    deliverables: [
+      {
+        title: "Seitenstruktur und Inhalte",
+        description: "Für jede Leistung planen wir eine Seite mit Antworten auf Kundenfragen, passenden Beispielen und einem klaren Kontaktweg.",
+      },
+      {
+        title: "Website oder Webanwendung",
+        description: "Wir entwickeln responsive Seiten, zugängliche Formulare und vereinbarte Anbindungen an Buchungssysteme, CRM oder APIs. Wir testen Fehlermeldungen und Bestätigungen.",
+      },
+      {
+        title: "Technische SEO und KI-Suche",
+        description: "Wir prüfen den Zugriff für Suchmaschinen, kanonische URLs, Sprachverweise und Weiterleitungen. Strukturierte Daten stimmen wir auf die sichtbaren Inhalte ab.",
+      },
+      {
+        title: "Anfragen auswerten",
+        description: "Wir unterscheiden Besuche, Kontaktklicks und abgeschickte Anfragen und legen mit Ihrem Team fest, wie es deren Qualität beurteilt.",
+      },
+    ],
+    stages: [
+      {
+        title: "Bestand prüfen",
+        description: "Wir ermitteln wichtige URLs, relevante Suchanfragen und Abbruchstellen.",
+      },
+      {
+        title: "Eine Seite testen",
+        description: "Sie prüfen die mobile Leistungsseite mit Beispielen und Kontaktweg, bevor wir das Layout ausweiten.",
+      },
+      {
+        title: "Entwickeln und verbinden",
+        description: "Wir bauen die Vorlagen und Anbindungen und testen Tastaturbedienung, Sprachen und Formularzustellung.",
+      },
+      {
+        title: "Veröffentlichen",
+        description: "Wir prüfen Erreichbarkeit, Weiterleitungen und Messung im Betrieb. Sie erhalten eine Anleitung zur Pflege.",
+      },
+    ],
+    prerequisites: [
+      "Ihre aktuelle Webadresse oder ein Beispiel für eine Kundenaufgabe.",
+      "Die wichtigsten Leistungen, Zielgruppen und Sprachen.",
+      "Die Zuständigkeit für Anfragen und die eingesetzten Systeme.",
+    ],
+    fees: {
+      question: "Was kostet eine Unternehmenswebsite?",
+      answer: "Für eine kleine Website reichen oft wenige Seitenvorlagen. Ein Buchungssystem oder Kundenportal erfordert zusätzlich Datenanbindungen, Berechtigungen und Tests. Wir weisen Hosting, Software und laufende Betreuung separat aus.",
+    },
+    scopeDrivers: [
+      "Vorlagen, Sprachen und zu übernehmende Inhalte",
+      "Formulare, Buchungen, Konten und externe Systeme",
+      "SEO-Korrekturen, Erfolgsmessung und Tests zur Veröffentlichung",
+    ],
+    maintenance: "Wir vereinbaren, wer Inhalte und Software aktualisiert, Formulare testet und Suchzugriffe auswertet. Anschließend können Sie gezielt die Seiten verbessern, über die passende Anfragen eingehen.",
+    enquiry: {
+      heading: "Was sollen Kunden auf Ihrer Website tun?",
+      brief: "Senden Sie uns die öffentliche URL, das gesuchte Angebot und den Schritt, der heute Schwierigkeiten bereitet.",
+      action: "Website besprechen",
+    },
+    questions: [
+      {
+        question: "Ist SEO ohne Neugestaltung möglich?",
+        answer: "Ja. Wir prüfen wichtige URLs, Navigation, Seitentitel, Indexierbarkeit und fehlende Inhalte. Nach den Änderungen beobachten wir die Einblendungen in der Suche und die Anfragen.",
+      },
+      {
+        question: "Was unterscheidet SEO, AEO und GEO?",
+        answer: "SEO erleichtert es, Seiten über die Suche zu finden. AEO stellt klare Antworten auf konkrete Fragen in den Mittelpunkt. GEO ordnet Fakten, Beispiele und Quellen so, dass KI-Systeme sie leichter einordnen können. Platzierungen und Quellenverweise lassen sich nicht garantieren.",
+      },
+      {
+        question: "Was geschieht mit bestehenden Links?",
+        answer: "Bewährte URLs bleiben möglichst erhalten. Bei Änderungen richten wir Weiterleitungen zur jeweils passendsten Seite ein, aktualisieren interne Links und testen die alten Adressen nach dem Start.",
+      },
+      {
+        question: "Wann lohnt sich eine eigene Webanwendung?",
+        answer: "Vergleichen Sie Ihren Ablauf zunächst mit vorhandenen Produkten. Eine Eigenentwicklung kann sinnvoll sein, wenn wichtige Berechtigungen, Berechnungen oder Systemanbindungen fehlen.",
+      },
+    ],
+    resources: [
+      {
+        label: "Websites und Anwendungen",
+        href: "/projects",
+        description: "Vergleichen Sie Beispiele aus verschiedenen Branchen und die jeweiligen Kundenaufgaben.",
+      },
+      {
+        label: "Website oder Webanwendung?",
+        href: "/blog/website-web-app-development-greece-business-needs",
+        description: "Welche Lösung zu einem Unternehmen in Griechenland passt.",
+      },
+      {
+        label: "Kaufen oder selbst entwickeln?",
+        href: "/blog/internal-tools-vs-saas-build-buy",
+        description: "Vergleichen Sie Funktionen, Pflege und Zuständigkeiten.",
+      },
+    ],
+    relatedService: {
+      label: "Redaktionsprozesse und digitale Produkte",
+      href: "/services/content-operations-digital-products",
+    },
+  },
+  "content-operations-digital-products": {
+    title: "Redaktionsprozesse und digitale Produkte",
+    seoTitle: "Inhalte mehrfach nutzen und digitale Produkte entwickeln",
+    description: "Verwandeln Sie Aufnahmen in Artikel, Newsletter und Vorlagen. BI Solutions Group organisiert Redaktion, Freigabe und Auslieferung digitaler Produkte.",
+    eyebrow: "Redaktion · Digitale Produkte",
+    introduction: "BI Solutions Group hilft Fachleuten und Marketingteams, vorhandenes Material mehrfach zu nutzen. Aus einem Webinar, Interview oder Workshop entstehen geprüfte Inhalte. Wir richten die Abläufe für Veröffentlichung und Produktauslieferung ein.",
+    startingPoint: "Wählen Sie eine Aufnahme und eine Frage aus dem Publikum. Entwerfen Sie eine kurze Antwort für den Newsletter und eine Checkliste. Lassen Sie beides anhand der Aufnahme fachlich prüfen.",
+    fitHeading: "Wo verzögert sich die Veröffentlichung?",
+    fit: [
+      "Aufnahmen bleiben ungenutzt, weil die Redaktion jeden Artikel von Grund auf neu schreiben muss.",
+      "Versionen und Freigaben gehen zwischen Dokumenten, Chats und E-Mails verloren.",
+      "Kunden sollen eine passende Vorlage oder Anleitung auswählen und nach der Anmeldung erhalten.",
+    ],
+    decision: {
+      question: "Wann wird aus einem Artikel ein digitales Produkt?",
+      answer: "Ein Artikel erklärt ein Thema. Ein Produkt hilft bei einer wiederkehrenden Aufgabe, etwa wenn ein Team jeden Monat die Kundenbindung auswertet. Unser Beispiel mit synthetischen Abodaten zeigt, wie Leser Kennzahlen selbst untersuchen können.",
+      href: "/projects/subscription-bizops-dashboard",
+      label: "Das Beispiel zur Kundenbindung ansehen",
+    },
+    deliverables: [
+      {
+        title: "Quellenarchiv",
+        description: "Wir ordnen freigegebene Aufnahmen, Transkripte, Nutzungsrechte und Quellenangaben so, dass sich Aussagen überprüfen lassen.",
+      },
+      {
+        title: "Redaktionelle Vorlagen",
+        description: "Wir bereiten eine Idee für Artikel, Newsletter und Kurzbeiträge auf. Jedes Format erhält eine Zielgruppe, ein Ziel und eine Prüfliste.",
+      },
+      {
+        title: "Veröffentlichung",
+        description: "Wir verbinden Redaktionskalender, Entwurf, Freigabe und Veröffentlichung. Eine benannte Person gibt die endgültige Fassung frei.",
+      },
+      {
+        title: "Produktauslieferung",
+        description: "Wir erstellen einen Katalog oder eine Auswahlhilfe, regeln den Zugang und prüfen, ob Nutzer die richtige Fassung erhalten.",
+      },
+    ],
+    stages: [
+      {
+        title: "Quelle wählen",
+        description: "Wir klären Nutzungsrechte, Zielgruppe und die Frage, die das Material beantwortet.",
+      },
+      {
+        title: "Muster erstellen",
+        description: "Eine Fachperson prüft den Entwurf und das wiederverwendbare Arbeitsmittel.",
+      },
+      {
+        title: "Ablauf einrichten",
+        description: "Wir richten Versionsverwaltung, Freigabe und Versand ein und testen Korrekturen und fehlgeschlagene Zustellungen.",
+      },
+      {
+        title: "Nutzung auswerten",
+        description: "Wir prüfen, wer das Material anfordert oder nutzt, und dokumentieren die Pflege.",
+      },
+    ],
+    prerequisites: [
+      "Eine Beschreibung des verfügbaren Materials und der Nutzungsrechte.",
+      "Die Zielgruppe und eine gewünschte Handlung der Leser.",
+      "Die eingesetzten Redaktionswerkzeuge und die Zuständigkeit für Freigaben.",
+    ],
+    fees: {
+      question: "Was kostet die Einrichtung eines Redaktionsprozesses?",
+      answer: "Ein Pilot kann eine Quelle und ein Format umfassen. Bei einer Produktbibliothek kommen Auswahl, Zugang, Auslieferung und Pflege hinzu. Wir trennen die Einrichtung von laufender Redaktion und Plattformkosten.",
+    },
+    scopeDrivers: [
+      "Länge, Qualität und Sprache des Ausgangsmaterials",
+      "Anzahl der Formate, Kanäle und Freigaben",
+      "Anbindungen für Zugang, Zahlung und Versand",
+    ],
+    maintenance: "Wir klären, wer die Quelle aktualisiert, alte Fassungen ersetzt und bei Problemen mit der Zustellung hilft. Regelmäßige Produktion und Auswertung können Sie separat vereinbaren.",
+    enquiry: {
+      heading: "Welches Material möchten Sie weiterverwenden?",
+      brief: "Beschreiben Sie eine Aufnahme, Anleitung oder Vorlage, die Zielgruppe und den gewünschten Zugang.",
+      action: "Redaktionsprojekt planen",
+    },
+    questions: [
+      {
+        question: "Können wir mit einem Webinar beginnen?",
+        answer: "Ja. Aus einer freigegebenen Passage können ein Artikelentwurf und eine Checkliste zum Herunterladen entstehen. Prüfen Sie Aufwand und Resonanz, bevor Sie eine Reihe beauftragen.",
+      },
+      {
+        question: "Welche Entwürfe kann KI vorbereiten?",
+        answer: "Aus freigegebenen Auszügen kann sie Überschriften, Zusammenfassungen und Varianten vorschlagen. Die Redaktion prüft Namen, Zahlen, Zitate und Nutzungsrechte vor der Veröffentlichung.",
+      },
+      {
+        question: "Wie erkennen wir, welches Format hilft?",
+        answer: "Wählen Sie pro Format eine Handlung. Beim Newsletter zählen etwa Besuche auf der Seite des Leitfadens. Beim Leitfaden selbst prüfen Sie vollständige Anfragen, Zustellprobleme und Rückmeldungen.",
+      },
+    ],
+    resources: [
+      {
+        label: "Wiederholbare Entwürfe",
+        href: "/blog/prompt-workflow-design-business-teams",
+        description: "Legen Sie Quellen, Ausgabeformat und redaktionelle Prüfungen fest.",
+      },
+      {
+        label: "Regeln für den KI-Einsatz",
+        href: "/blog/ai-assistant-governance-company-policy",
+        description: "Klären Sie, welches Material zulässig ist und wer das Ergebnis prüft.",
+      },
+      {
+        label: "Digitale Produkte ansehen",
+        href: "/tools",
+        description: "Vergleichen Sie die Nutzerführung eines Diagnosewerkzeugs und einer Bonusprogramm-Demo.",
+      },
+    ],
+    relatedService: {
+      label: "Webentwicklung und SEO",
+      href: "/services/web-development-seo",
+    },
+  },
+  "training-mentorship": {
+    title: "Teamschulungen und Mentoring",
+    seoTitle: "Power BI- und KI-Schulungen für Teams | Datenanalyse-Mentoring",
+    description: "Üben Sie Power BI, Datenanalyse und KI-Anwendungen mit Ioannis Bekas. Wählen Sie einen Teamworkshop oder Einzelmentoring mit Rückmeldung zum eigenen Projekt.",
+    eyebrow: "Praxisworkshops · Persönliches Mentoring",
+    introduction: "Ioannis Bekas zeigt Teams, wie sie Power BI-Berichte prüfen, KI für freigegebene Aufgaben nutzen und Ergebnisse erklären. Im Einzelmentoring arbeiten Sie an Ihrem Portfolio und an Fähigkeiten, die Sie für Ihre nächste Rolle nachweisen möchten.",
+    startingPoint: "Geben Sie zwei Personen dieselbe Frage zum Umsatz. Lassen Sie beide erklären, wie sie auf ihre Antwort gekommen sind. Unterschiede bei Filtern, Formeln oder der Auslegung ergeben eine praktische Übung.",
+    fitHeading: "Was möchten Sie selbstständig beherrschen?",
+    fit: [
+      "Analysten wollen eine Power BI-Kennzahl nachvollziehen und erklären, warum sich die Summe verändert hat.",
+      "Ihr Team soll üben, einen KI-Entwurf anhand freigegebener Quellen zu prüfen.",
+      "Sie möchten Rückmeldung zu einer Analyse, einem Portfolioprojekt oder Ihrer Präsentation im Bewerbungsgespräch.",
+    ],
+    decision: {
+      question: "Teamworkshop oder persönliches Mentoring?",
+      answer: "Ein Workshop eignet sich, wenn mehrere Personen dieselbe Aufgabe lösen und sich auf eine Methode einigen müssen. Mentoring passt, wenn Sie Rückmeldung zu Ihrer eigenen Arbeit wünschen, etwa zu einem Dashboard für ein Bewerbungsgespräch.",
+      href: "/services#mentorship-reviews",
+      label: "Erfahrungsberichte zum Mentoring lesen",
+    },
+    deliverables: [
+      {
+        title: "Standortbestimmung",
+        description: "Wir ermitteln, an welchem Schritt einer Aufgabe Unterstützung nötig ist, und setzen ein praktisches Ziel für den nächsten Versuch.",
+      },
+      {
+        title: "Power BI-Workshop",
+        description: "An einem Beispielbericht prüfen wir Filter, Beziehungen und DAX. Eine Kennzahl gleichen wir mit ihrer Quelle ab.",
+      },
+      {
+        title: "KI-Übungen",
+        description: "Wir entwerfen eine Antwort aus freigegebenem Material, prüfen die Aussagen und entscheiden, welche Fälle eine Person beurteilen muss.",
+      },
+      {
+        title: "Persönliche Projektbesprechung",
+        description: "Wir prüfen Analyse und Präsentation, priorisieren Änderungen und üben, eine technische Entscheidung für Fachfremde zu erklären.",
+      },
+    ],
+    stages: [
+      {
+        title: "Ziel vereinbaren",
+        description: "Wir wählen eine Aufgabe aus Ihrem Arbeitsalltag und legen fest, woran Sie ein gutes Ergebnis erkennen.",
+      },
+      {
+        title: "Übung vorbereiten",
+        description: "Wir wählen ein öffentliches, synthetisches oder freigegebenes Beispiel auf passendem Niveau.",
+      },
+      {
+        title: "Ausprobieren",
+        description: "Die Teilnehmenden lösen die Aufgabe, erklären ihre Entscheidungen und erhalten konkrete Rückmeldung.",
+      },
+      {
+        title: "Fortschritt prüfen",
+        description: "Sie lösen eine Variante selbstständig und erkennen, wo zusätzliche Übung hilft.",
+      },
+    ],
+    prerequisites: [
+      "Ihre Rolle oder die Aufgaben der Workshop-Teilnehmenden.",
+      "Ein Thema und die verfügbaren Werkzeuge.",
+      "Ihren Kenntnisstand und ein Beispiel für die gewünschte Verbesserung.",
+    ],
+    fees: {
+      question: "Was kosten Workshops und Mentoring?",
+      answer: "Der Preis eines Workshops richtet sich nach Vorbereitung, Gruppengröße und Übungen. Beim Mentoring bestimmen Projektprüfung und geplante Termine den Aufwand. Format und Honorar vereinbaren wir vor der Buchung.",
+    },
+    scopeDrivers: [
+      "Rollen, Vorkenntnisse und Gruppengröße",
+      "Individuelle Übungen und Projektbesprechungen",
+      "Termine, Rückmeldungen und anschließende Sprechstunden",
+    ],
+    maintenance: "Mit Übung und Notizen können Sie selbstständig weiterarbeiten. In Folgeterminen besprechen wir auf Wunsch ein überarbeitetes Projekt oder Fragen aus dem Arbeitsalltag.",
+    enquiry: {
+      heading: "Was möchten Sie lernen?",
+      brief: "Geben Sie an, ob Sie für sich oder ein Team anfragen. Beschreiben Sie eine Aufgabe, Ihre Vorkenntnisse und das angestrebte Ergebnis.",
+      action: "Teamschulung planen",
+    },
+    mentorshipAction: "Mentoring anfragen",
+    questions: [
+      {
+        question: "Eignet sich ein Power BI-Workshop für Einsteiger?",
+        answer: "Ja. Die erste Übung kann darin bestehen, eine Tabelle zu importieren, zu filtern und eine Summe zu prüfen. Fortgeschrittene arbeiten an Modellbeziehungen oder DAX.",
+      },
+      {
+        question: "Können wir mit Firmendaten üben?",
+        answer: "Nach Klärung der Zugriffs- und Verarbeitungsregeln können wir ein freigegebenes Beispiel nutzen. Mit synthetischen Daten lässt sich eine Berechnung auch ohne Kundendaten nachvollziehen.",
+      },
+      {
+        question: "Können Sie vor einem Bewerbungsgespräch mein Portfolio prüfen?",
+        answer: "Ja. Wir besprechen die geschäftliche Frage, die Datenauswahl und die Grenzen der Analyse und üben die Erklärung eines Ergebnisses. Sie überarbeiten und präsentieren Ihr Projekt selbst.",
+      },
+    ],
+    resources: [
+      {
+        label: "Am Beispiel üben",
+        href: "/projects/subscription-bizops-dashboard",
+        description: "Erklären Sie die Kundenbindung anhand synthetischer Abodaten.",
+      },
+      {
+        label: "Eine Kennzahl definieren",
+        href: "/blog/kpi-dictionary-business-intelligence",
+        description: "Formulieren Sie eine Definition, die Kollegen nachvollziehen können.",
+      },
+      {
+        label: "KI-Schulung vorbereiten",
+        href: "/blog/ai-literacy-teams-adopt-ai-without-operational-risk",
+        description: "Wählen Sie passende Übungen und Prüfaufgaben für die jeweiligen Rollen.",
       },
     ],
     relatedService: {

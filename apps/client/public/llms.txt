@@ -15,14 +15,18 @@
 ## Consulting by business need
 
 - [Power BI consulting](https://www.bisolutions.group/services/power-bi-consulting): KPI definitions, DAX, semantic models, dashboards and scheduled refresh.
+- [AI consulting and automation](https://www.bisolutions.group/services/ai-automation): internal assistants, retrieval, workflow integration and human review.
+- [Data strategy and cloud](https://www.bisolutions.group/services/data-strategy-cloud): data quality, ownership, permissions and cloud migration planning.
+- [Website development and SEO](https://www.bisolutions.group/services/web-development-seo): websites, web applications and technical search visibility.
+- [Content operations and digital products](https://www.bisolutions.group/services/content-operations-digital-products): turn existing material into courses, guides and campaigns.
+- [Training and mentorship](https://www.bisolutions.group/services/training-mentorship): team workshops and individual coaching.
+
+## Specialist services
+
 - [Power BI performance audit](https://www.bisolutions.group/services/power-bi-performance-audit): diagnose slow reports and models.
 - [Dataverse reporting](https://www.bisolutions.group/services/dataverse-power-bi-reporting): connect operational data with Power BI.
 - [Microsoft Fabric migration](https://www.bisolutions.group/services/microsoft-fabric-migration): assess dependencies and plan a pilot.
-- [AI workflow automation](https://www.bisolutions.group/services/ai-automation): internal assistants, retrieval, workflow integration and human review.
 - [AI document processing](https://www.bisolutions.group/services/ai-document-processing): classify documents, extract fields and review exceptions.
-- [Data strategy and cloud](https://www.bisolutions.group/services#data-strategy-governance)
-- [Website and web application development](https://www.bisolutions.group/services#website-app-development)
-- [Training and mentorship](https://www.bisolutions.group/services#data-career-enablement-mentorship)
 
 ## Regional and language guides
 
@@ -32,10 +36,18 @@
 - [Ελλάδα · Ιωάννης Μπέκας](https://www.bisolutions.group/el/about)
 - [Συμβουλευτική Power BI](https://www.bisolutions.group/el/services/power-bi-consulting)
 - [Αυτοματοποίηση εργασιών με AI](https://www.bisolutions.group/el/services/ai-automation)
+- [Στρατηγική δεδομένων και cloud](https://www.bisolutions.group/el/services/data-strategy-cloud)
+- [Κατασκευή ιστοσελίδων και SEO](https://www.bisolutions.group/el/services/web-development-seo)
+- [Περιεχόμενο και ψηφιακά προϊόντα](https://www.bisolutions.group/el/services/content-operations-digital-products)
+- [Εκπαίδευση και mentoring](https://www.bisolutions.group/el/services/training-mentorship)
 - [Επικοινωνία για έργο](https://www.bisolutions.group/el/start-a-project)
 - [Europa · Ioannis Bekas](https://www.bisolutions.group/de/about)
 - [Power BI-Beratung](https://www.bisolutions.group/de/services/power-bi-consulting)
 - [KI-Automatisierung](https://www.bisolutions.group/de/services/ai-automation)
+- [Datenstrategie und Cloud](https://www.bisolutions.group/de/services/data-strategy-cloud)
+- [Webentwicklung und SEO](https://www.bisolutions.group/de/services/web-development-seo)
+- [Content Operations und digitale Produkte](https://www.bisolutions.group/de/services/content-operations-digital-products)
+- [Schulungen und Mentoring](https://www.bisolutions.group/de/services/training-mentorship)
 - [Projektanfrage](https://www.bisolutions.group/de/start-a-project)
 
 ## Public project evidence

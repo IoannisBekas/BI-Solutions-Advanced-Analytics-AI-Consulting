@@ -538,7 +538,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "website-app-development",
-    path: "/services#website-app-development",
+    path: "/services/web-development-seo",
     icon: MonitorSmartphone,
     title: "Web development and search visibility",
     shortTitle: "Web & search visibility",
@@ -610,7 +610,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "data-strategy-governance",
-    path: "/services#data-strategy-governance",
+    path: "/services/data-strategy-cloud",
     icon: ShieldCheck,
     title: "Data strategy and cloud foundations",
     shortTitle: "Data foundations",
@@ -678,7 +678,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "content-operations-automation",
-    path: "/services#content-operations-automation",
+    path: "/services/content-operations-digital-products",
     icon: RefreshCw,
     title: "Digital products and content operations",
     shortTitle: "Content operations",
@@ -744,7 +744,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "data-career-enablement-mentorship",
-    path: "/services#data-career-enablement-mentorship",
+    path: "/services/training-mentorship",
     icon: GraduationCap,
     title: "Data and AI enablement and mentorship",
     shortTitle: "Enablement & mentorship",

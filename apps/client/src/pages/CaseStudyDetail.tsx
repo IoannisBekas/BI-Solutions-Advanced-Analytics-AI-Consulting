@@ -7,6 +7,7 @@ import { Seo } from "@/components/seo/Seo";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { getCaseStudyBySlug } from "@/data/caseStudies";
+import { caseStudyGuides } from "@/data/projectTopics";
 import { LOCALE_TAGS, pathForLocale } from "@/i18n/config";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import { translatePageCopy } from "@/i18n/localizeDocument";
@@ -29,6 +30,7 @@ const labels = {
     profile: "About Ioannis Bekas",
     service: "See how we define KPIs, build semantic models and design Power BI reports around the decisions your team makes.",
     serviceLink: "Explore Power BI services",
+    workforce: "See how Risenfire uses Power BI to check staff availability",
     project: "What should your next report answer?",
     brief: "Tell us who uses the report, where the data comes from and which decision is difficult today.",
   },
@@ -46,6 +48,7 @@ const labels = {
     profile: "Γνωρίστε τον Ιωάννη Μπέκα",
     service: "Δείτε πώς ορίζουμε τους δείκτες απόδοσης, δημιουργούμε σημασιολογικά μοντέλα και σχεδιάζουμε αναφορές Power BI για τις αποφάσεις της ομάδας σας.",
     serviceLink: "Δείτε τις υπηρεσίες Power BI",
+    workforce: "Πώς η Risenfire ελέγχει τη διαθεσιμότητα του προσωπικού στο Power BI",
     project: "Σε ποιο ερώτημα θέλετε να απαντά η αναφορά σας;",
     brief: "Πείτε μας ποιοι χρησιμοποιούν την αναφορά, από πού προέρχονται τα δεδομένα και ποια απόφαση σας δυσκολεύει σήμερα.",
   },
@@ -63,6 +66,7 @@ const labels = {
     profile: "Über Ioannis Bekas",
     service: "Erfahren Sie, wie wir Kennzahlen definieren, semantische Modelle erstellen und Power-BI-Berichte auf die Entscheidungen Ihres Teams abstimmen.",
     serviceLink: "Power-BI-Leistungen ansehen",
+    workforce: "Wie Risenfire die Verfügbarkeit des Personals in Power BI prüft",
     project: "Welche Frage soll Ihr nächster Bericht beantworten?",
     brief: "Beschreiben Sie, wer den Bericht nutzt, woher die Daten stammen und welche Entscheidung Ihnen heute schwerfällt.",
   },
@@ -83,6 +87,7 @@ export default function CaseStudyDetail() {
   const url = `${origin}${pathForLocale(path, locale)}`;
   const projectHref = `/start-a-project?need=business-intelligence&source=case-study&service=power-bi-consulting&context=${caseStudy.slug}`;
   const heroEvidenceHref = caseStudy.dashboardHref ?? caseStudy.evidenceHref;
+  const guide = caseStudyGuides[caseStudy.slug];
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
@@ -98,6 +103,7 @@ export default function CaseStudyDetail() {
             "@type": "CreativeWork",
             "@id": `${url}#case-study`,
             mainEntityOfPage: { "@id": url + "#webpage" },
+            isPartOf: { "@id": `${origin}${pathForLocale("/projects", locale)}#webpage` },
             name: translatePageCopy(caseStudy.title, locale),
             description: translatePageCopy(caseStudy.seoDescription, locale),
             url,
@@ -209,7 +215,7 @@ export default function CaseStudyDetail() {
                     onClick={() =>
                       trackEvent("proof_source_click", {
                         case_study: caseStudy.slug,
-                        source: caseStudy.dashboardHref ? "live_dashboard" : (caseStudy.evidenceSource ?? "github"),
+                        proof_source: caseStudy.dashboardHref ? "live_dashboard" : (caseStudy.evidenceSource ?? "github"),
                         target: heroEvidenceHref,
                       })
                     }
@@ -314,6 +320,15 @@ export default function CaseStudyDetail() {
                   </div>
                 ))}
               </div>
+              {guide && (
+                <Link
+                  href={guide.href}
+                  className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline decoration-gray-400 underline-offset-4"
+                >
+                  {guide[locale]}
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </Link>
+              )}
             </div>
           </ScrollReveal>
 
@@ -386,7 +401,7 @@ export default function CaseStudyDetail() {
                 onClick={() =>
                   trackEvent("proof_source_click", {
                     case_study: caseStudy.slug,
-                    source: caseStudy.evidenceSource ?? "github",
+                    proof_source: caseStudy.evidenceSource ?? "github",
                     target: caseStudy.evidenceHref,
                   })
                 }
@@ -422,6 +437,15 @@ export default function CaseStudyDetail() {
                     className="inline-flex min-h-11 items-center gap-2 underline decoration-gray-300 underline-offset-4"
                   >
                     Dataverse reporting in Power BI
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </Link>
+                )}
+                {!caseStudy.client && (
+                  <Link
+                    href="/case-studies/risenfire-workforce-reporting"
+                    className="inline-flex min-h-11 items-center gap-2 underline decoration-gray-300 underline-offset-4"
+                  >
+                    {copy.workforce}
                     <ArrowRight className="h-4 w-4 shrink-0" />
                   </Link>
                 )}

@@ -1,5 +1,4 @@
 import { ArrowDown, ArrowRight, Check, Plus } from "lucide-react";
-import { useEffect, useState } from "react";
 import { Link, useParams } from "wouter";
 
 import { DirectContactPanel, IntroCallLink } from "@/components/contact/DirectContact";
@@ -14,7 +13,6 @@ import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import { pathForLocale } from "@/i18n/config";
 import { translatePageCopy } from "@/i18n/localizeDocument";
 import { trackEvent } from "@/lib/analytics";
-import { campaignAttribution } from "@/lib/leadAttribution";
 import { CANONICAL_SITE_ORIGIN as origin } from "@/lib/site";
 import { germanServiceDetailLabels } from "@/data/serviceDetails.de";
 import { consultancy, serviceAreas } from "@/components/seo/consultancy";
@@ -35,10 +33,6 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
   const localizedHref = useLocalizedHref();
   const slug = providedSlug ?? params.slug;
   const service = slug ? getServiceDetailBySlug(slug, locale) : undefined;
-  const [campaignSearch, setCampaignSearch] = useState("");
-  useEffect(() => {
-    setCampaignSearch(window.location.search);
-  }, [slug]);
 
   if (!service || (service.translatedLocales && !service.translatedLocales.includes(locale))) return <NotFound />;
 
@@ -46,17 +40,21 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
     locale === "el" ? greekServiceDetailLabels[value] : locale === "de" ? germanServiceDetailLabels[value] : value;
   const url = `${origin}${pathForLocale(service.path, locale)}`;
   const homeLabel = translatePageCopy("Home", locale);
-  const projectParams = new URLSearchParams(campaignAttribution(campaignSearch));
-  projectParams.set("source", "service-detail");
-  projectParams.set("service", service.slug);
-  projectParams.set("need", service.need);
-  const projectHref = `/start-a-project?${projectParams}`;
+  const projectLink = (need: string) =>
+    `/start-a-project?${new URLSearchParams({ source: "service-detail", service: service.slug, need })}`;
+  const projectHref = projectLink(service.need);
   const contactHref = localizedHref(projectHref);
   const specialistServices = locale === "en"
     ? specialistServiceDetails.filter((item) => item.relatedService.href === service.path)
     : [];
-  const trackEnquiry = (placement: "service_intro" | "service_fees") =>
-    trackEvent("contact_cta_click", { placement, locale, service: service.slug, selected_need: service.need });
+  const trackEnquiry = (placement: "service_intro" | "service_fees", need = service.need) =>
+    trackEvent("contact_cta_click", { placement, locale, service: service.slug, selected_need: need });
+  const mentorshipLink = (placement: "service_intro" | "service_fees") =>
+    service.mentorshipAction && (
+      <Link href={projectLink("career-mentorship")} onClick={() => trackEnquiry(placement, "career-mentorship")} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
+        {service.mentorshipAction} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </Link>
+    );
 
   return (
     <div className="min-h-screen bg-[var(--surface-paper)] font-sans text-gray-950">
@@ -109,9 +107,10 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
               <h1 className={`page-title mt-5 [overflow-wrap:anywhere]${locale !== "en" ? " max-sm:text-[clamp(1.75rem,9vw,2.25rem)]" : ""}`}>{service.title}</h1>
               <p className="body-lead reading-width mt-7 text-gray-700">{service.introduction}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <Button asChild className="min-h-12 rounded-full bg-black px-6 text-white hover:bg-gray-800">
+                <Button asChild className="h-auto min-h-12 whitespace-normal rounded-full bg-black px-6 text-center text-white hover:bg-gray-800">
                   <Link href={projectHref} onClick={() => trackEnquiry("service_intro")}>{service.enquiry.action} <ArrowRight aria-hidden="true" /></Link>
                 </Button>
+                {mentorshipLink("service_intro")}
                 <IntroCallLink
                   placement="service-detail"
                   projectHref={contactHref}
@@ -149,6 +148,17 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
                 </li>
               ))}
             </ul>
+            {service.decision && (
+              <div className="grid gap-4 border-l-2 border-gray-950 pl-5 md:pl-7 lg:col-span-2 lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)] lg:gap-16">
+                <h3 className="card-title">{service.decision.question}</h3>
+                <div>
+                  <p className="text-base leading-relaxed text-gray-700">{service.decision.answer}</p>
+                  <Link href={service.decision.href} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
+                    {service.decision.label} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  </Link>
+                </div>
+              </div>
+            )}
           </section>
 
           <section id="deliverables" className="scroll-mt-28 border-t border-gray-950/20 py-14 md:py-16">
@@ -199,9 +209,12 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
                 <ul className="mt-5 divide-y divide-gray-950/15 border-y border-gray-950/15">
                   {service.scopeDrivers.map((item) => <li key={item} className="py-3 text-sm leading-relaxed text-gray-700">{item}</li>)}
                 </ul>
-                <Link href={projectHref} onClick={() => trackEnquiry("service_fees")} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
-                  {service.enquiry.action} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-                </Link>
+                <div className="mt-4 flex flex-wrap gap-x-6">
+                  <Link href={projectHref} onClick={() => trackEnquiry("service_fees")} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
+                    {service.enquiry.action} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  </Link>
+                  {mentorshipLink("service_fees")}
+                </div>
               </div>
             </div>
             <div className="mt-10 grid gap-4 border-l-2 border-gray-950 pl-5 md:grid-cols-[minmax(0,0.45fr)_minmax(0,1fr)] md:gap-8 md:pl-7">

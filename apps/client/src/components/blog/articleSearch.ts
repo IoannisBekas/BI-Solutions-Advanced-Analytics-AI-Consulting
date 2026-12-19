@@ -1,18 +1,7 @@
 import type { BlogPost } from "@/data/blogData";
 import type { Locale } from "@/i18n/config";
 import { translatePageCopy } from "@/i18n/localizeDocument";
-import { normalizeSearch } from "@/lib/search";
-
-const separator = new RegExp("[^\\p{L}\\p{N}]+", "u");
-
-export function articleSearchTerms(value: string) {
-  return normalizeSearch(value)
-    .replace(/ς/g, "σ")
-    .replace(/ß/g, "ss")
-    .replace(/power\s*bi\b/g, "power bi")
-    .split(separator)
-    .filter(Boolean);
-}
+import { searchTerms } from "@/lib/search";
 
 /** Search headings and buyer questions too, keeping the original technical terms searchable. */
 export function searchableArticle(post: Pick<BlogPost, "title" | "excerpt" | "category" | "tags" | "content">, locale: Locale) {
@@ -25,12 +14,5 @@ export function searchableArticle(post: Pick<BlogPost, "title" | "excerpt" | "ca
     const localized = translatePageCopy(field, locale);
     return localized === field ? [field] : [field, localized];
   });
-  return articleSearchTerms(text.join(" "));
-}
-
-export function matchesArticle(words: string[], terms: string[]) {
-  // Avoid matching BI in “mobile” or AI in “explain”.
-  return terms.every((term) => words.some((word) =>
-    term.length <= 2 ? word === term : word.includes(term),
-  ));
+  return searchTerms(text.join(" "));
 }

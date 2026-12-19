@@ -340,9 +340,21 @@ for (const canonicalUrl of sitemapUrls) {
     }
     for (const target of targets) {
       const url = new URL(target);
+      const localized = splitLocalizedPath(url.pathname);
+      if (url.origin !== siteOrigin || url.hash || url.search || localized.locale !== locale ||
+          !localized.path.startsWith("/services/") || !canonicalPaths.has(url.pathname) ||
+          !offers.some(offer => offer.itemOffered?.["@id"] === target + "#service")) {
+        fail(routePath + " needs a distinct, indexed service route in the same language for " + target);
+      }
       if (!section.includes('href="' + buildBase + url.pathname + url.hash + '"')) {
         fail(routePath + " is missing the service link for " + target);
       }
+    }
+  }
+  if (basePath.startsWith("/services/")) {
+    const service = nodes.find(node => node["@type"] === "Service");
+    if (service?.["@id"] !== canonicalUrl + "#service" || service.url !== canonicalUrl) {
+      fail(routePath + " needs a Service entity matching the canonical page.");
     }
   }
   if (schemaTypes.has("FAQPage")) {
@@ -357,6 +369,14 @@ for (const canonicalUrl of sitemapUrls) {
 
 for (const [source, pathname, fragment] of fragments) {
   if (!identifiers.get(pathname)?.has(fragment)) fail(source + " links to missing " + pathname + "#" + fragment);
+}
+for (const pathname of canonicalPaths) {
+  const { locale, path: basePath } = splitLocalizedPath(pathname);
+  if (!basePath.startsWith("/services/")) continue;
+  const catalogue = new URL(localizedUrl("/services", locale)).pathname;
+  if (!outgoing.get(catalogue)?.has(pathname)) {
+    fail(pathname + " needs an HTML link from its service catalogue.");
+  }
 }
 // Two orphaned pages linking only to each other would pass a simple inbound count.
 const depth = new Map([["/", 0]]);

@@ -83,14 +83,14 @@ const publicRoutes = [
   {
     path: "/us/ai-automation",
     title: "AI Automation Consulting for US Teams",
-    body: "AI automation for work that repeats.",
+    body: ["AI automation consulting for US teams.", "/services/ai-document-processing", "Which invoices need a human check?"],
     canonical: "https://www.bisolutions.group/us/ai-automation",
     robots: "index,follow",
   },
   {
     path: "/services",
-    title: "BI Consulting Services",
-    body: ["Business intelligence and AI consulting services", "/us/power-bi-consulting", "/us/ai-automation", "/ca/power-bi-consulting"],
+    title: "BI Consulting, AI, Web Development",
+    body: ["Data, AI and digital services", "/us/power-bi-consulting", "/us/ai-automation", "/ca/power-bi-consulting"],
   },
   {
     path: "/case-studies/unicef-audit-compliance",
@@ -247,30 +247,20 @@ const jsonRoutes = [
 const serviceRedirectAnchors = {
   "advanced-analytics-ai": "advanced-analytics-ai",
   "ai-strategy-readiness": "ai-strategy-readiness",
-  "ai-automation-consulting": "ai-automation-consulting",
   "generative-ai-llm-consulting": "generative-ai-llm-consulting",
   "predictive-analytics-machine-learning": "predictive-analytics-machine-learning",
   "ai-governance-literacy-adoption": "ai-governance-literacy-adoption",
   "mlops-model-monitoring": "mlops-model-monitoring",
   "ai-business-intelligence": "ai-business-intelligence",
   "ai-consulting-greece": "advanced-analytics-ai",
-  "business-intelligence-semantic-modeling": "business-intelligence-semantic-modeling",
-  "website-app-development": "website-app-development",
-  "data-strategy-governance": "data-strategy-governance",
-  "digital-transformation-cloud-migration": "data-strategy-governance",
   "ai-literacy-change-management": "ai-governance-literacy-adoption",
   "mlops-productionization": "mlops-model-monitoring",
-  "website-web-app-development": "website-app-development",
 };
 
 const redirectRoutes = Object.entries(serviceRedirectAnchors).map(
   ([slug, anchor]) => ({
     path: `/services/${slug}`,
-    location: slug === "business-intelligence-semantic-modeling"
-      ? "/services/power-bi-consulting"
-      : slug === "ai-automation-consulting"
-        ? "/services/ai-automation"
-        : `/services#${anchor}`,
+    location: `/services#${anchor}`,
   }),
 );
 

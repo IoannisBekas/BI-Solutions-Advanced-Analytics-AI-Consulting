@@ -85,7 +85,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-07-22",
+      "lastmod": "2026-12-19",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -97,7 +97,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-07-22",
+      "lastmod": "2026-12-19",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -109,7 +109,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-07-22",
+      "lastmod": "2026-12-19",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -417,7 +417,7 @@
         "en"
       ],
       "render": "react",
-      "lastmod": "2026-12-16",
+      "lastmod": "2026-12-19",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -427,7 +427,7 @@
         "en"
       ],
       "render": "react",
-      "lastmod": "2026-12-16",
+      "lastmod": "2026-12-19",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -497,6 +497,54 @@
       "priority": "0.8"
     },
     {
+      "path": "/services/data-strategy-cloud",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-19",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "path": "/services/web-development-seo",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-19",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "path": "/services/content-operations-digital-products",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-19",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "path": "/services/training-mentorship",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-19",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
       "path": "/online-paraggelies",
       "locales": [
         "el"
@@ -514,7 +562,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-16",
+      "lastmod": "2026-12-19",
       "changefreq": "monthly",
       "priority": "0.7"
     },

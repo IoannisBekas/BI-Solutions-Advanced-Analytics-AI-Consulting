@@ -262,7 +262,7 @@ export const specialistServiceDetails: ServiceDetail[] = [
         description: "Review model grain, relationships, and shared metric definitions before changing a reporting platform.",
       },
     ],
-    relatedService: { label: "Power BI consulting", href: "/services/power-bi-consulting" },
+    relatedService: { label: "Data strategy and cloud consulting", href: "/services/data-strategy-cloud" },
     translatedLocales: ["en"],
   },
   {

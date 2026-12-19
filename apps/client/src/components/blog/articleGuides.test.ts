@@ -4,7 +4,8 @@ import { test } from "node:test";
 import { LOCALES } from "@/i18n/config";
 import { aiCapabilityPages, servicePillarPages } from "@/lib/servicePages";
 import { articleGuides, articleServices } from "./articleGuides";
-import { articleSearchTerms, matchesArticle, searchableArticle } from "./articleSearch";
+import { searchableArticle } from "./articleSearch";
+import { matchesSearch, searchTerms } from "@/lib/search";
 
 test("each published article has localized answers, two relevant onward links and a valid service", () => {
   const { routes }: { routes: { path: string; locales: string[] }[] } = JSON.parse(
@@ -24,6 +25,11 @@ test("each published article has localized answers, two relevant onward links an
       assert(guide[locale].length >= 50, slug);
       assert(pages.get(page)?.includes(locale), page);
       if (guide.example) assert(pages.get(guide.example.href)?.includes(locale), guide.example.href);
+      if (guide.application) assert(pages.get(guide.application.href)?.includes(locale), guide.application.href);
+      if (guide.practice) {
+        assert(guide.practice.question[locale].length > 15, slug);
+        assert(guide.practice.answer[locale].length > 100, slug);
+      }
       for (const target of guide.related) {
         assert(pages.get("/blog/" + target)?.includes(locale), target);
         linked.add(target);
@@ -38,9 +44,9 @@ test("article search combines fields, headings and FAQ answers and handles local
     title: "Power BI", category: "Reporting", tags: ["KPI"], excerpt: "Explain totals",
     content: "## Filters\n\n**How do I test?** Compare source records.",
   }, "en");
-  assert(matchesArticle(words, articleSearchTerms("PowerBI filters KPI")));
-  assert(matchesArticle(words, articleSearchTerms("test records")));
-  assert(!matchesArticle(words, articleSearchTerms("AI")));
-  assert(matchesArticle(articleSearchTerms("Δείκτες Πωλήσεων"), articleSearchTerms("δεικτεσ")));
-  assert(matchesArticle(articleSearchTerms("Maßnahmen"), articleSearchTerms("Massnahmen")));
+  assert(matchesSearch(words, searchTerms("PowerBI filters KPI")));
+  assert(matchesSearch(words, searchTerms("test records")));
+  assert(!matchesSearch(words, searchTerms("AI")));
+  assert(matchesSearch(searchTerms("Δείκτες Πωλήσεων"), searchTerms("δεικτεσ")));
+  assert(matchesSearch(searchTerms("Maßnahmen"), searchTerms("Massnahmen")));
 });

@@ -54,7 +54,7 @@ export default function Home() {
               const url = CANONICAL_SITE_ORIGIN + pathForLocale(path, locale);
               return {
                 "@type": "Offer",
-                itemOffered: { "@type": "Service", "@id": path.includes("#") ? url : url + "#service", name, url },
+                  itemOffered: { "@type": "Service", "@id": url + "#service", name, url },
               };
             }),
           },

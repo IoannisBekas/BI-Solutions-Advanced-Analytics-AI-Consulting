@@ -13,7 +13,8 @@ import {
   portfolioCanonicalUrl,
   projectCategory,
 } from "@/data/portfolio";
-import { projectEnquiry, projectTopic } from "@/data/projectTopics";
+import { projectEnquiry, projectTopic, relatedProjects } from "@/data/projectTopics";
+import { servicesForLocale } from "@/data/serviceNavigation";
 import { withAssetBase } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import NotFound from "@/pages/NotFound";
@@ -26,17 +27,10 @@ export default function ProjectDetail() {
   const category = projectCategory(project);
   const path = `/projects/${project.slug}`;
   const url = portfolioCanonicalUrl(path, locale);
-  const related = portfolioProjects
-    .filter(
-      (item) =>
-        item.category === project.category && item.slug !== project.slug,
-    )
-    .slice(0, 3);
+  const related = relatedProjects(project);
   const topic = projectTopic(project, locale) ?? category.name[locale];
   const enquiry = projectEnquiry(project);
-  const guideLabel = enquiry.need === "business-intelligence"
-    ? { en: "Define your dashboard requirements", el: "Ορίστε τις απαιτήσεις του dashboard", de: "Anforderungen an Ihr Dashboard festlegen" }
-    : { en: "Choose a website or a web app", el: "Ιστοσελίδα ή εφαρμογή για την επιχείρησή σας;", de: "Website oder Webanwendung wählen" };
+  const service = servicesForLocale(locale).find((item) => item.href === enquiry.service);
   return (
     <div className="min-h-screen bg-[var(--surface-paper)] font-sans text-foreground [overflow-wrap:anywhere]">
       <Seo
@@ -65,6 +59,7 @@ export default function ProjectDetail() {
             },
             isPartOf: {
               "@type": "CollectionPage",
+              "@id": portfolioCanonicalUrl("/projects", locale) + "#webpage",
               url: portfolioCanonicalUrl("/projects", locale),
             },
           },
@@ -204,14 +199,22 @@ export default function ProjectDetail() {
                 href={enquiry.service}
                 className="mt-8 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
               >
-                {copy.service[locale]}
+                {service?.name ?? copy.service[locale]}
               </Link>
               <Link
-                href={enquiry.guide}
+                href={enquiry.guide.href}
                 className="flex min-h-11 items-center font-semibold underline underline-offset-4"
               >
-                {guideLabel[locale]}
+                {enquiry.guide[locale]}
               </Link>
+              {locale === "el" && project.slug === "paroli-direct-ordering" && (
+                <Link
+                  href="/online-paraggelies"
+                  className="flex min-h-11 items-center font-semibold underline underline-offset-4"
+                >
+                  Απευθείας online παραγγελίες για εστιατόρια
+                </Link>
+              )}
             </section>
           </div>
           <section className="mt-16">

@@ -26,7 +26,8 @@ import { translatePageCopy } from "@/i18n/localizeDocument";
 import { LOCALE_TAGS, pathForLocale } from "@/i18n/config";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
 import { organizationId } from "@/components/seo/consultancy";
-import { articleSearchTerms, matchesArticle, searchableArticle } from "@/components/blog/articleSearch";
+import { searchableArticle } from "@/components/blog/articleSearch";
+import { matchesSearch, searchTerms } from "@/lib/search";
 
 const guides = {
   en: {
@@ -80,7 +81,7 @@ export default function Blog() {
   const searchInput = useRef<HTMLInputElement>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTopic, setActiveTopic] = useState<TopicFilter>("All");
-  const query = articleSearchTerms(searchQuery);
+  const query = searchTerms(searchQuery);
   const labels = resultCopy[locale];
   const blogUrl = CANONICAL_SITE_ORIGIN + pathForLocale("/blog", locale);
   const index = useMemo(() => visibleBlogPosts.map((post) => ({
@@ -89,7 +90,7 @@ export default function Blog() {
 
   const filteredPosts = index
     .filter(({ words, topic }) =>
-      (activeTopic === "All" || topic === activeTopic) && matchesArticle(words, query),
+      (activeTopic === "All" || topic === activeTopic) && matchesSearch(words, query),
     )
     .map(({ post }) => post);
 

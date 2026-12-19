@@ -15,11 +15,11 @@ export const articleServices = {
     en: "AI workflow automation", el: "Αυτοματισμοί με AI", de: "KI-Automatisierung",
   },
   "website-app-development": {
-    href: "/services#website-app-development",
+    href: "/services/web-development-seo",
     en: "Web development", el: "Ανάπτυξη ιστοσελίδων και εφαρμογών", de: "Webentwicklung",
   },
   "data-strategy-governance": {
-    href: "/services#data-strategy-governance",
+    href: "/services/data-strategy-cloud",
     en: "Data strategy", el: "Στρατηγική δεδομένων", de: "Datenstrategie",
   },
   "ai-governance-literacy-adoption": {
@@ -27,7 +27,7 @@ export const articleServices = {
     en: "AI governance", el: "Διακυβέρνηση AI", de: "KI-Governance",
   },
   "data-career-enablement-mentorship": {
-    href: "/services#data-career-enablement-mentorship",
+    href: "/services/training-mentorship",
     en: "Team training", el: "Εκπαίδευση ομάδων", de: "Teamschulungen",
   },
   "mlops-model-monitoring": {
@@ -44,6 +44,8 @@ interface ArticleGuide extends Copy {
   service: keyof typeof articleServices;
   related: [VisibleBlogSlug, VisibleBlogSlug];
   example?: Copy & { href: string };
+  practice?: { question: Copy; answer: Copy };
+  application?: Copy & { href: string };
   // Specialist service pages are currently published in English only.
   specialist?: { href: string; label: string };
 }
@@ -63,6 +65,12 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     de: "Summieren Sie die Nettobeträge der einzelnen Positionen und zählen Sie eindeutige Bestellnummern. Wer die Auftragssumme je Position addiert, kommt im Beispiel auf 250 € statt 150 €.",
     service: "power-bi-consulting",
     related: ["power-bi-consulting-dashboards-business-infrastructure", "kpi-dictionary-business-intelligence"],
+    example: {
+      href: "/case-studies/risenfire-workforce-reporting",
+      en: "How a Power BI model connects Dataverse records to Risenfire’s workload reports",
+      el: "Πώς ένα μοντέλο Power BI συνδέει τα δεδομένα του Dataverse με τις αναφορές φόρτου εργασίας της Risenfire",
+      de: "Wie ein Power-BI-Modell Dataverse-Daten für die Auslastungsberichte von Risenfire aufbereitet",
+    },
     specialist: { href: "/services/power-bi-performance-audit", label: "What a Power BI performance audit covers when a report is slow" },
   },
   "dashboard-requirements-before-power-bi-build": {
@@ -90,7 +98,7 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     el: "Για μια πρώτη δοκιμή AI, ταξινομήστε αιτήματα υποστήριξης στα ελληνικά. Χρησιμοποιήστε παλιά αιτήματα, συγκρίνετε τη δρομολόγηση με τις αποφάσεις της ομάδας και ελέγξτε τις αμφίβολες περιπτώσεις.",
     de: "Ein möglicher KI-Pilot für griechische Unternehmen ist die Zuordnung griechischsprachiger Supportanfragen. Vergleichen Sie Testfälle mit früheren Entscheidungen des Teams und prüfen Sie Zweifelsfälle.",
     service: "ai-automation",
-    related: ["ai-document-workflows-professional-services", "data-strategy-before-ai-better-foundations"],
+    related: ["ai-document-workflows-professional-services", "ai-literacy-teams-adopt-ai-without-operational-risk"],
   },
   "website-web-app-development-greece-business-needs": {
     en: "A service website can explain the offer and collect enquiries. A web app makes sense when customers need to check availability, manage orders or complete a booking.",
@@ -137,6 +145,12 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     de: "Erfassen Sie im ersten Monat genutzte Berichte. Wählen Sie im zweiten Monat ein wiederkehrendes Problem und einen Test. Liefern Sie im dritten Monat die Lösung und benennen Sie eine Ansprechperson für die Pflege.",
     service: "data-strategy-governance",
     related: ["dashboard-requirements-before-power-bi-build", "data-strategy-before-ai-better-foundations"],
+    example: {
+      href: "/case-studies/ifc-talent-strategy",
+      en: "See a recruitment reporting example that follows applications from the funnel to individual records",
+      el: "Δείτε ένα παράδειγμα αναφοράς προσλήψεων από τα στάδια επιλογής έως τις μεμονωμένες αιτήσεις",
+      de: "Beispiel für einen Recruiting-Bericht vom Auswahlprozess bis zur einzelnen Bewerbung",
+    },
   },
   "data-governance-gdpr-scale-analytics-control": {
     en: "For each analytics dataset, record its purpose, owner, sensitive fields and access rules. Set a review date for permissions and document how long the team keeps the data.",
@@ -144,6 +158,12 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     de: "Dokumentieren Sie für jeden Datensatz Zweck, Zuständigkeit, sensible Felder und Zugriffsregeln. Legen Sie fest, wann Sie Berechtigungen prüfen und wie lange Sie die Daten aufbewahren.",
     service: "data-strategy-governance",
     related: ["ai-assistant-governance-company-policy", "kpi-dictionary-business-intelligence"],
+    example: {
+      href: "/case-studies/unicef-audit-compliance",
+      en: "Explore a Power BI audit dashboard built with synthetic data",
+      el: "Δείτε ένα dashboard ελέγχων στο Power BI με συνθετικά δεδομένα",
+      de: "Ein Power-BI-Dashboard für Audits mit synthetischen Daten ansehen",
+    },
   },
   "cloud-data-warehouse-vs-spreadsheets": {
     en: "A warehouse becomes useful when teams repeatedly merge the same files or disagree over formulas. Move one recurring calculation first and compare the result with a closed reporting period.",
@@ -151,6 +171,18 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     de: "Ein Data Warehouse lohnt sich, wenn Teams immer wieder dieselben Dateien zusammenführen oder über Formeln streiten. Übertragen Sie eine Berechnung und prüfen Sie sie für eine abgeschlossene Periode.",
     service: "data-strategy-governance",
     related: ["data-quality-checklist-analytics-projects", "internal-tools-vs-saas-build-buy"],
+    practice: {
+      question: {
+        en: "Can you reproduce last month’s sales total?",
+        el: "Μπορείτε να υπολογίσετε ξανά τις πωλήσεις του περασμένου μήνα;",
+        de: "Können Sie den Umsatz des Vormonats nachvollziehen?",
+      },
+      answer: {
+        en: "Suppose the spreadsheet shows €9,700 and the warehouse shows €10,000. Export the invoice IDs and credit notes for the same dates from both systems. If a €300 credit note is missing from the warehouse, check which date the import uses. Rerun the import and compare each invoice before retiring the spreadsheet.",
+        el: "Ας υποθέσουμε ότι το φύλλο υπολογισμού δείχνει 9.700 € και η αποθήκη δεδομένων 10.000 €. Εξαγάγετε τους αριθμούς τιμολογίων και τα πιστωτικά της ίδιας περιόδου και από τα δύο συστήματα. Αν λείπει από την αποθήκη ένα πιστωτικό 300 €, ελέγξτε ποια ημερομηνία χρησιμοποιείται κατά την εισαγωγή. Επαναλάβετε την εισαγωγή και συγκρίνετε κάθε τιμολόγιο πριν αποσύρετε το φύλλο.",
+        de: "Angenommen, die Tabelle zeigt 9.700 € und das Data Warehouse 10.000 €. Exportieren Sie aus beiden Systemen die Rechnungsnummern und Gutschriften für denselben Zeitraum. Fehlt im Warehouse eine Gutschrift über 300 €, prüfen Sie, welches Datum der Import verwendet. Wiederholen Sie den Import und gleichen Sie jede Rechnung ab, bevor Sie die Tabelle ablösen.",
+      },
+    },
     specialist: { href: "/services/microsoft-fabric-migration", label: "How to plan a reporting migration to Microsoft Fabric" },
   },
   "internal-tools-vs-saas-build-buy": {
@@ -180,6 +212,24 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     de: "Ein wiederverwendbarer Prompt benennt Quelle, nötige Eingaben, Ausgabeformat und Prüfkriterien. Testen Sie, was bei einem fehlenden Feld passiert und wer die Lücke klärt.",
     service: "ai-automation",
     related: ["ai-document-workflows-professional-services", "ai-assistant-governance-company-policy"],
+    practice: {
+      question: {
+        en: "How do you stop a draft from inventing a deadline?",
+        el: "Πώς αποφεύγετε μια ανύπαρκτη προθεσμία στο προσχέδιο;",
+        de: "Wie verhindern Sie erfundene Fristen im Entwurf?",
+      },
+      answer: {
+        en: "Try this prompt on meeting notes. “For each action, list the owner, due date and exact supporting sentence. Write ‘unconfirmed’ for missing details. Leave the draft for review.” Remove one deadline from a test copy. The reviewer should see ‘unconfirmed’ beside that action and check with the owner before publishing.",
+        el: "Δοκιμάστε την εξής οδηγία σε πρακτικά συνάντησης. «Για κάθε ενέργεια γράψε τον υπεύθυνο, την προθεσμία και την ακριβή πρόταση που τα τεκμηριώνει. Όπου λείπει στοιχείο, γράψε “προς επιβεβαίωση”. Άφησε το προσχέδιο για έλεγχο.» Αφαιρέστε μία ημερομηνία από ένα δοκιμαστικό αντίγραφο. Ο ελεγκτής πρέπει να δει την ένδειξη «προς επιβεβαίωση» και να ρωτήσει τον υπεύθυνο πριν από τη δημοσίευση.",
+        de: "Testen Sie diesen Prompt mit einem Besprechungsprotokoll. „Nenne für jede Aufgabe die zuständige Person, die Frist und den genauen Satz als Beleg. Schreibe bei fehlenden Angaben ‚unbestätigt‘. Lege den Entwurf zur Prüfung vor.“ Entfernen Sie eine Frist aus einer Testkopie. Bei der Prüfung sollte dort „unbestätigt“ stehen. Klären Sie den Termin vor der Veröffentlichung mit der zuständigen Person.",
+      },
+    },
+    application: {
+      href: "/services/content-operations-digital-products",
+      en: "Set up drafting and approval steps for recurring content",
+      el: "Οργανώστε τη σύνταξη και την έγκριση περιεχομένου που δημοσιεύετε τακτικά",
+      de: "Entwürfe und Freigaben für wiederkehrende Inhalte organisieren",
+    },
   },
   "ai-assistant-governance-company-policy": {
     en: "An AI assistant policy should name permitted tools and data, define which outputs need approval and tell staff where to report mistakes. Include an example for each role.",
@@ -201,6 +251,18 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     de: "Lassen Sie jedes Team eine KI-Antwort mit der Quelle vergleichen. Geben Sie einen fehlerhaften Entwurf vor und üben Sie, unbelegte Aussagen zu erkennen und offene Fragen weiterzugeben.",
     service: "data-career-enablement-mentorship",
     related: ["ai-assistant-governance-company-policy", "prompt-workflow-design-business-teams"],
+    practice: {
+      question: {
+        en: "Can your team spot an unsupported promise?",
+        el: "Μπορεί η ομάδα σας να εντοπίσει μια υπόσχεση χωρίς τεκμηρίωση;",
+        de: "Erkennt Ihr Team ein unbelegtes Versprechen?",
+      },
+      answer: {
+        en: "Give the team a fictional support note that says “We’ll check stock on Friday” and a draft reply that says “Your order ships on Friday.” Ask each reviewer to underline the unsupported claim, rewrite the reply and name the person who could confirm a shipping date. Compare answers before using the workflow with customers.",
+        el: "Δώστε στην ομάδα ένα υποθετικό σημείωμα που γράφει «Την Παρασκευή θα ελέγξουμε το απόθεμα» και μια πρόχειρη απάντηση που γράφει «Η παραγγελία σας αποστέλλεται την Παρασκευή». Ζητήστε από κάθε άτομο να υπογραμμίσει την ατεκμηρίωτη υπόσχεση, να ξαναγράψει την απάντηση και να υποδείξει ποιος μπορεί να επιβεβαιώσει την ημερομηνία αποστολής. Συγκρίνετε τις απαντήσεις πριν εφαρμόσετε τη διαδικασία με πελάτες.",
+        de: "Geben Sie dem Team eine erfundene Servicenotiz mit dem Satz „Am Freitag prüfen wir den Bestand“ und einen Antwortentwurf mit „Ihre Bestellung wird am Freitag versandt“. Lassen Sie alle die unbelegte Zusage markieren, die Antwort umformulieren und benennen, wer den Versandtermin bestätigen kann. Vergleichen Sie die Antworten vor dem Einsatz im Kundenkontakt.",
+      },
+    },
   },
   "mlops-small-mid-sized-teams-productionize-ai": {
     en: "For one recurring model run, record the code version, input snapshot and expected output. Schedule the run, log failures and name the person who can rerun it.",
@@ -215,5 +277,18 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     de: "Beobachten Sie Änderungen der Eingaben, Fehler, Latenz und Kosten. Prüfen Sie wöchentlich eine Stichprobe und vereinbaren Sie vorab, bei welchen Fehlern Sie den Ablauf anhalten.",
     service: "mlops-model-monitoring",
     related: ["mlops-small-mid-sized-teams-productionize-ai", "prompt-workflow-design-business-teams"],
+    practice: {
+      question: {
+        en: "When should an invoice workflow pause?",
+        el: "Πότε πρέπει να σταματά η αυτόματη επεξεργασία τιμολογίων;",
+        de: "Wann sollte die automatische Rechnungsverarbeitung pausieren?",
+      },
+      answer: {
+        en: "In a test batch of 50 invoices, suppose two totals differ from the source. That is a 4% error rate in this sample. Hold both invoices for review. If the errors share a supplier layout, route that layout to a person until the team fixes the extraction and reruns the failed cases. Set the pause rule with the finance team before launch.",
+        el: "Σε μια δοκιμή με 50 τιμολόγια, υποθέστε ότι δύο σύνολα διαφέρουν από το πρωτότυπο. Το ποσοστό σφάλματος στο δείγμα είναι 4%. Κρατήστε και τα δύο τιμολόγια για έλεγχο. Αν έχουν την ίδια διάταξη προμηθευτή, παραπέμψτε όλα τα τιμολόγια αυτής της μορφής σε υπάλληλο μέχρι να διορθωθεί η εξαγωγή και να επανελεγχθούν οι δύο περιπτώσεις. Συμφωνήστε τον κανόνα διακοπής με το λογιστήριο πριν από την έναρξη.",
+        de: "Angenommen, bei einem Test mit 50 Rechnungen weichen zwei Beträge vom Original ab. Die Fehlerquote in dieser Stichprobe beträgt 4 %. Halten Sie beide Rechnungen zur Prüfung zurück. Nutzen beide dieselbe Lieferantenvorlage, lassen Sie alle Rechnungen dieser Vorlage manuell prüfen, bis das Team die Extraktion korrigiert und die Fehlerfälle erneut getestet hat. Vereinbaren Sie die Stoppregel vorab mit der Buchhaltung.",
+      },
+    },
+    specialist: { href: "/us/ai-automation", label: "Plan an AI automation pilot with human review for a US team" },
   },
 };

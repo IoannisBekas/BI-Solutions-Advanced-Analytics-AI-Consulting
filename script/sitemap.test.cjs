@@ -61,6 +61,8 @@ test("the release adds the approved service, restaurant, client case and portfol
     "/services/power-bi-consulting",
     "/el/services/power-bi-consulting",
     "/de/services/power-bi-consulting",
+    ...["data-strategy-cloud", "web-development-seo", "content-operations-digital-products", "training-mentorship"]
+      .flatMap(slug => ["", "/el", "/de"].map(prefix => `${prefix}/services/${slug}`)),
     "/services/power-bi-performance-audit",
     "/services/dataverse-power-bi-reporting",
     "/services/microsoft-fabric-migration",

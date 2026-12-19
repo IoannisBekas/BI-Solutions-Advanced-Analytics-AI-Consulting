@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import { DirectContactPanel, IntroCallLink } from "@/components/contact/DirectContact";
@@ -20,8 +19,8 @@ const offers = {
     description: "Fix slow dashboards, reconcile KPIs and repair refresh issues with Power BI consultant Ioannis Bekas. Remote delivery for US teams with a documented handoff.",
     eyebrow: "Power BI · US teams · Remote delivery",
     headline: "Power BI consulting for US teams.",
-    promise: "Make reporting reliable. Give your team time back.",
-    introduction: "Slow reports, conflicting KPIs, and spreadsheets that need rebuilding every month? Work directly with BI Solutions Group to build or improve the Power BI system your team depends on.",
+    promise: "Find out why a dashboard is slow or why sales totals disagree before rebuilding it.",
+    introduction: "Bring one report and the number your team expects. We trace the source rows, filters and DAX measure, agree on the calculation with your report owner and document how to check the next refresh.",
     cta: "Discuss my Power BI project",
     scope: "A reporting fix, a new dashboard, or ongoing support.",
     deliverables: [
@@ -42,9 +41,9 @@ const offers = {
     title: "AI Automation Consulting for US Teams",
     description: "Automate document intake and internal search with Ioannis Bekas. Scope an AI pilot for your US team with test cases, human review and a documented handoff.",
     eyebrow: "AI automation · US teams · Remote delivery",
-    headline: "AI automation for work that repeats.",
-    promise: "Start with one useful workflow. Build from evidence.",
-    introduction: "If your team spends hours finding information, processing documents, or moving data between tools, we can help you scope and build an AI workflow around the systems you already use.",
+    headline: "AI automation consulting for US teams.",
+    promise: "Automate document intake while keeping approval decisions with your team.",
+    introduction: "Choose a queue that slows people down, such as vendor invoices or client requests. We test a workflow on approved examples, connect it to your tools and show reviewers what needs attention before a record is updated.",
     cta: "Discuss my AI workflow",
     scope: "A focused workflow, an internal assistant, or an AI integration.",
     deliverables: [
@@ -66,10 +65,7 @@ export default function USConsulting({ service }: { service: keyof typeof offers
   const { locale } = useLocale();
   const localizedHref = useLocalizedHref();
   const offer = offers[service];
-  const [inquiryHref, setInquiryHref] = useState(usInquiryHref(service));
-  useEffect(() => {
-    setInquiryHref(usInquiryHref(service, window.location.search));
-  }, [service]);
+  const inquiryHref = usInquiryHref(service);
   if (locale !== "en") return <NotFound />;
 
   const contactHref = localizedHref(inquiryHref);
@@ -147,6 +143,36 @@ export default function USConsulting({ service }: { service: keyof typeof offers
           </ul>
         </section>
 
+        {service === "ai-automation" && (
+          <section className="site-container pb-14 md:pb-20" aria-labelledby="invoice-pilot">
+            <div className="surface-card grid gap-8 p-6 sm:p-9 lg:grid-cols-2">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">Example pilot · Accounts payable</p>
+                <h2 id="invoice-pilot" className="section-title mt-4">Which invoices need a human check?</h2>
+                <p className="mt-5 leading-relaxed text-gray-600">
+                  Compare the vendor, order number and total with the purchase order. Send duplicates, missing fields
+                  and mismatches to a reviewer with the original invoice and the reason it was flagged.
+                  Keep payment approval in your existing system.
+                </p>
+                <Link href="/services/ai-document-processing" className="mt-5 inline-flex items-center font-semibold underline underline-offset-4">
+                  Explore document processing <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
+                </Link>
+              </div>
+              <div className="border-t border-gray-300 pt-6">
+                <h3 className="card-title">How to decide whether to expand the pilot</h3>
+                <p className="mt-3 leading-relaxed text-gray-600">
+                  Have a reviewer label a batch of past invoices, including exceptions. Compare the workflow’s
+                  decisions with those labels. Count missed exceptions and unnecessary reviews, then compare
+                  handling time with the manual process. Agree on limits with the US finance team before launch.
+                </p>
+                <Link href="/blog/ai-document-workflows-professional-services" className="mt-5 inline-flex items-center font-semibold underline underline-offset-4">
+                  Read the workflow guide <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
+
         {service === "power-bi" && <section className="site-container pb-14 md:pb-20" aria-labelledby="portfolio-title">
           <div className="surface-card overflow-hidden">
             <div className="grid gap-8 p-6 sm:p-9 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
@@ -191,7 +217,7 @@ export default function USConsulting({ service }: { service: keyof typeof offers
                 <Link href="/services/dataverse-power-bi-reporting" className="font-semibold underline underline-offset-4">Dataverse to Power BI reporting</Link>
               </>
             ) : (
-              <Link href="/services/ai-document-processing" className="font-semibold underline underline-offset-4">AI document processing</Link>
+              <Link href="/services/ai-automation" className="font-semibold underline underline-offset-4">Explore other AI workflows</Link>
             )}
           </div>
         </section>

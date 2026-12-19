@@ -796,35 +796,25 @@ export function serveStatic(app: Express) {
     redirectLegacyProductPath(app, `/el/meiosi-kostous-delivery${suffix}`, "/el/online-paraggelies");
   }
 
-  // Keep old service links useful, routing focused topics to their detail pages.
-  const focusedServiceAliases: Record<string, string> = {
-    "business-intelligence-semantic-modeling": "/services/power-bi-consulting",
-    "ai-automation-consulting": "/services/ai-automation",
-  };
-
+  // Dedicated service aliases are in public-redirects.json for both hosts.
+  // These remaining topics still live within the service catalogue.
   const retiredServiceRoutes: Record<string, string> = {
     "advanced-analytics-ai": "advanced-analytics-ai",
     "ai-strategy-readiness": "ai-strategy-readiness",
-    "ai-automation-consulting": "ai-automation-consulting",
     "generative-ai-llm-consulting": "generative-ai-llm-consulting",
     "predictive-analytics-machine-learning": "predictive-analytics-machine-learning",
     "ai-governance-literacy-adoption": "ai-governance-literacy-adoption",
     "mlops-model-monitoring": "mlops-model-monitoring",
     "ai-business-intelligence": "ai-business-intelligence",
     "ai-consulting-greece": "advanced-analytics-ai",
-    "business-intelligence-semantic-modeling": "business-intelligence-semantic-modeling",
-    "website-app-development": "website-app-development",
-    "data-strategy-governance": "data-strategy-governance",
-    "digital-transformation-cloud-migration": "data-strategy-governance",
     "ai-literacy-change-management": "ai-governance-literacy-adoption",
     "mlops-productionization": "mlops-model-monitoring",
-    "website-web-app-development": "website-app-development",
   };
   Object.entries(retiredServiceRoutes).forEach(([routeSlug, anchor]) => {
     redirectLegacyProductPath(
       app,
       `/services/${routeSlug}`,
-      focusedServiceAliases[routeSlug] ?? `/services#${anchor}`,
+      `/services#${anchor}`,
     );
   });
 

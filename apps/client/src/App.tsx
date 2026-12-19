@@ -129,6 +129,10 @@ function Router({ ssrPath, locale, isPaymentPage }: { ssrPath?: string; locale: 
             <Route path="/services" component={Services} />
             <Route path="/services/power-bi-consulting"><ServiceDetail slug="power-bi-consulting" /></Route>
             <Route path="/services/ai-automation"><ServiceDetail slug="ai-automation" /></Route>
+            <Route path="/services/data-strategy-cloud"><ServiceDetail slug="data-strategy-cloud" /></Route>
+            <Route path="/services/web-development-seo"><ServiceDetail slug="web-development-seo" /></Route>
+            <Route path="/services/content-operations-digital-products"><ServiceDetail slug="content-operations-digital-products" /></Route>
+            <Route path="/services/training-mentorship"><ServiceDetail slug="training-mentorship" /></Route>
             <Route path="/services/power-bi-performance-audit"><ServiceDetail slug="power-bi-performance-audit" /></Route>
             <Route path="/services/dataverse-power-bi-reporting"><ServiceDetail slug="dataverse-power-bi-reporting" /></Route>
             <Route path="/services/microsoft-fabric-migration"><ServiceDetail slug="microsoft-fabric-migration" /></Route>
