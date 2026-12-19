@@ -48,7 +48,7 @@ For Railway CLI operations on this Windows host, use `C:\Users\bekas\AppData\Roa
 
 ## Campaign attribution and measurement
 
-Use bounded `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, and `utm_term` values to distinguish campaigns. The enquiry includes its landing page and campaign context. Do not put names, email addresses, phone numbers, or other personal information in campaign parameters.
+Use bounded `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, and `utm_term` values to distinguish campaigns. The enquiry includes its page and, with analytics permission, campaign labels. Do not put names, email addresses, phone numbers, or other personal information in campaign parameters.
 
 Example campaign destination after publication:
 

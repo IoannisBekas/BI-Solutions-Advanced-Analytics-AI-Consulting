@@ -3,26 +3,39 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
-const base = (process.env.SMOKE_BASE_URL || "http://127.0.0.1:5178").replace(/\/$/, "");
+const preview = new URL(process.env.SMOKE_BASE_URL || "http://127.0.0.1:5178");
+assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(preview.hostname), "Use a local preview for the restaurant smoke test");
+const base = "https://www.bisolutions.group";
 const output = "output/playwright/restaurant-acquisition";
 const consentStorageName = "bi-measurement-consent-v2";
 const routes = ["/el/online-paraggelies"];
 const legacyPath = "/el/meiosi-kostous-delivery";
 await mkdir(output, { recursive: true });
-const browser = await chromium.launch({ headless: true, channel: "chrome" });
+const browser = await chromium.launch({
+  headless: true,
+  channel: "chrome",
+  args: ["--host-resolver-rules=MAP www.bisolutions.group ~NOTFOUND"],
+});
 const results = [];
 
 async function open(path, width = 1280, measurement = false) {
-  const context = await browser.newContext({ viewport: { width, height: width < 500 ? 844 : 900 }, reducedMotion: "reduce" });
+  const context = await browser.newContext({ viewport: { width, height: width < 500 ? 844 : 900 }, reducedMotion: "reduce", serviceWorkers: "block" });
   await context.addInitScript(({ consentStorageName, measurement }) => {
     localStorage.setItem(consentStorageName, JSON.stringify({ analytics: measurement, ads: measurement, savedAt: Date.now() }));
   }, { consentStorageName, measurement });
   const external = [];
   await context.route("**/*", async (route) => {
-    const url = route.request().url();
-    if (url.startsWith(base)) return route.continue();
-    if (/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//.test(url)) return route.continue();
-    external.push(url);
+    const url = new URL(route.request().url());
+    if (route.request().method() !== "GET") return route.abort();
+    if (url.origin === base) {
+      // Exercise the production host gate without requests to that host.
+      const local = new URL(preview.origin);
+      local.pathname = url.pathname;
+      local.search = url.search;
+      const response = await route.fetch({ url: local.href, maxRedirects: 0 });
+      return route.fulfill({ response });
+    }
+    external.push(url.href);
     return route.fulfill({ status: 200, contentType: "application/javascript", body: "" });
   });
   const page = await context.newPage();
@@ -113,12 +126,21 @@ try {
 
   {
     const query = "?utm_source=meta&utm_campaign=legacy_switch&gclid=keep-for-tag&tag=one&tag=two";
-    const { page, context, errors } = await open(`${legacyPath}${query}#plano-metavasis`, 390);
+    // Playwright only intercepts the first request of an HTTP redirect chain.
+    // Exercise the real redirect entirely on loopback, without the hostname shim.
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+    await context.route("**/*", route => new URL(route.request().url()).origin === preview.origin &&
+      route.request().method() === "GET" ? route.continue() : route.abort());
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(`${preview.origin}${legacyPath}${query}#plano-metavasis`);
+    await page.locator(".restaurant-page h1").waitFor();
     assert.equal(new URL(page.url()).pathname, routes[0]);
     assert.equal(new URL(page.url()).search, query);
     assert.equal(new URL(page.url()).hash, "#plano-metavasis");
     for (const suffix of ["", "/", "/index.html"]) {
-      const response = await context.request.get(base + legacyPath + suffix + query, { maxRedirects: 0 });
+      const response = await context.request.get(preview.origin + legacyPath + suffix + query, { maxRedirects: 0 });
       assert.equal(response.status(), 308);
       assert.equal(response.headers().location, routes[0] + query);
     }
@@ -136,7 +158,7 @@ try {
       if (mode === "failure") return route.fulfill({ status: 502, contentType: "application/json", body: '{"success":false}' });
       if (mode === "html") return route.fulfill({ status: 200, contentType: "text/html", body: "<html>Fallback page</html>" });
       await new Promise((resolve) => setTimeout(resolve, 150));
-      return route.fulfill({ status: 200, contentType: "application/json", body: '{"success":true}' });
+      return route.fulfill({ status: 200, json: { success: true, inquiryId: route.request().postDataJSON().inquiryId } });
     });
 
     await page.getByRole("button", { name: "Συνέχεια στα στοιχεία επικοινωνίας" }).click();
@@ -175,13 +197,17 @@ try {
     assert.equal(submissions.length, 3, "rapid duplicate submits must create one request");
     assert.match(submissions[2].inquiryId, /^[a-f0-9-]{36}$/);
     assert.equal(submissions[0].inquiryId, submissions[2].inquiryId, "unchanged retries reuse the provider idempotency reference");
-    assert.match(submissions[2].message, /utm_campaign: restaurant-qa/);
+    assert.equal(submissions[2].message.includes("utm_campaign: restaurant-qa"), measurement);
     assert.match(submissions[2].message, /Πλατφόρμες: Wolt/);
     assert.doesNotMatch(submissions[2].message, /gclid|do-not-copy/);
     const queue = await events(page);
     assert.equal(queue.filter((entry) => entry[1] === "conversion").length, measurement ? 1 : 0);
+    const leads = queue.filter((entry) => entry[1] === "generate_lead");
+    assert.equal(leads.length, measurement ? 1 : 0);
+    if (measurement) assert.equal(leads[0][2].service_family, "web-app");
     if (measurement) assert.equal(queue.find((entry) => entry[1] === "conversion")[2].transaction_id, submissions[2].inquiryId);
-    assert.doesNotMatch(JSON.stringify(queue), /qa@example.invalid|2100000000|QA Δοκιμή|restaurant-qa/);
+    assert.doesNotMatch(JSON.stringify(queue), /qa@example.invalid|2100000000|QA Δοκιμή/);
+    assert.doesNotMatch(JSON.stringify(queue.filter(([type, name]) => type === "event" && name !== "page_view")), /restaurant-qa|do-not-copy/);
     await page.locator(".restaurant-lead-success").screenshot({ path: `${output}/form-success-${measurement}.png` });
     await page.reload({ waitUntil: "networkidle" });
     assert.equal((await events(page)).filter((entry) => entry[1] === "conversion").length, 0);
@@ -195,7 +221,7 @@ try {
     results.push(`measurement ${measurement}: validation, retained input, HTML rejection, single submission/conversion, attribution and same-page navigation`);
   }
 
-  const report = { ok: true, base, delivery: "mocked; no message sent", results };
+  const report = { ok: true, base: preview.origin, delivery: "mocked; no message sent", results };
   await writeFile(`${output}/report.json`, JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
 } finally {

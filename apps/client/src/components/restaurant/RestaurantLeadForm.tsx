@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
-import { trackConfirmedEnquiry, trackEvent } from "@/lib/analytics";
+import { inquiryAttribution, trackConfirmedEnquiry, trackEvent } from "@/lib/analytics";
 import { CONTACT_ENDPOINT, DEFAULT_CONTACT_ENDPOINT, isContactSubmissionAcknowledged } from "@/lib/contact";
 import { withSiteBase } from "@/lib/site";
 import {
   buildRestaurantLeadPayload,
-  readRestaurantAttribution,
   restaurantFulfilmentOptions,
   restaurantGoalOptions,
   restaurantPlatformOptions,
   restaurantRoleOptions,
   restaurantTimingOptions,
   validateRestaurantLead,
-  type RestaurantAttribution,
   type RestaurantLandingPage,
   type RestaurantLeadValues,
 } from "@/lib/restaurantLead";
@@ -37,11 +35,6 @@ export function RestaurantLeadForm({ landingPage }: { landingPage: RestaurantLan
   const submitLock = useRef(false);
   const submission = useRef({ payload: "", id: "" });
   const previousStep = useRef(step);
-  const attribution = useRef<RestaurantAttribution>({ landingPath: "", campaign: {} });
-
-  useEffect(() => {
-    attribution.current = readRestaurantAttribution(window.location.search, window.location.pathname);
-  }, []);
 
   useEffect(() => {
     if (previousStep.current !== step) stepHeading.current?.focus();
@@ -58,8 +51,7 @@ export function RestaurantLeadForm({ landingPage }: { landingPage: RestaurantLan
 
   function trackStart() {
     if (hasStarted.current) return;
-    hasStarted.current = true;
-    trackEvent("restaurant_form_start", { landing_page: landingPage });
+    hasStarted.current = trackEvent("restaurant_form_start", { landing_page: landingPage });
   }
 
   function togglePlatform(platform: string) {
@@ -111,7 +103,10 @@ export function RestaurantLeadForm({ landingPage }: { landingPage: RestaurantLan
     const timeout = window.setTimeout(() => controller.abort(), 20000);
 
     try {
-      const contactPayload = buildRestaurantLeadPayload(values, landingPage, attribution.current);
+      const contactPayload = buildRestaurantLeadPayload(values, landingPage, {
+        landingPath: window.location.pathname,
+        campaign: inquiryAttribution(),
+      });
       const serializedPayload = JSON.stringify(contactPayload);
       if (submission.current.payload !== serializedPayload) {
         submission.current = { payload: serializedPayload, id: crypto.randomUUID() };

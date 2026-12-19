@@ -1,4 +1,8 @@
-import { captureSearchReferral, clearSearchReferral, referralFields, storedSearchReferral } from "./referralTracking";
+import {
+  captureSearchReferral, clearSearchReferral, measurementLanding, referralFields,
+  rememberInternalDestination, storedSearchReferral,
+} from "./referralTracking";
+import { serviceFamilyFor } from "./leadAttribution";
 
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
@@ -70,8 +74,24 @@ export function initializeMeasurement() {
   gtag("set", "url_passthrough", false);
   if (savedConsent) gtag("consent", "update", consentSignals(savedConsent));
   gtag("js", new Date());
-  if (consent.analytics || ADVANCED_MEASUREMENT) gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
-  if (consent.ads || ADVANCED_MEASUREMENT) gtag("config", ADS_ID, { allow_enhanced_conversions: false, allow_ad_personalization_signals: false });
+  const landing = measurementLanding(consent);
+  if (consent.analytics || ADVANCED_MEASUREMENT) {
+    // Override only the initial view. A config-level page_location would
+    // freeze the landing URL on later client-side navigation events.
+    gtag("config", GA_ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      send_page_view: false,
+    });
+    gtag("event", "page_view", { page_location: landing, send_to: GA_ID });
+  }
+  if (consent.ads || ADVANCED_MEASUREMENT) {
+    gtag("config", ADS_ID, {
+      allow_enhanced_conversions: false,
+      allow_ad_personalization_signals: false,
+      page_location: landing,
+    });
+  }
   const script = document.createElement("script");
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${consent.analytics || ADVANCED_MEASUREMENT ? GA_ID : ADS_ID}`;
@@ -99,6 +119,25 @@ function hasAnalyticsConsent() {
   return readMeasurementConsent()?.analytics === true;
 }
 
+export function rememberContactNavigation(href: string) {
+  if (isProductionMeasurementHost() && hasAnalyticsConsent()) rememberInternalDestination(href);
+}
+
+/** Recheck consent at submission time. No raw click identifier leaves the Google tag. */
+export function inquiryAttribution(): Record<string, string> {
+  if (!isProductionMeasurementHost()) return {};
+  const consent = readMeasurementConsent();
+  if (!consent?.analytics) return {};
+  const visit = storedSearchReferral();
+  if (!visit) return {};
+  return {
+    landing_path: visit.landingPath,
+    ...(visit.provider && { referral_source: visit.provider }),
+    ...(consent.ads && visit.clickType && { click_type: visit.clickType }),
+    ...visit.campaign,
+  };
+}
+
 // Run on document load and consent changes, never on client-side route changes.
 export function syncSearchAttribution() {
   if (!isProductionMeasurementHost()) return;
@@ -106,7 +145,7 @@ export function syncSearchAttribution() {
     clearSearchReferral();
     return;
   }
-  const referral = captureSearchReferral();
+  const referral = captureSearchReferral(readMeasurementConsent()?.ads === true);
   if (referral) {
     const fields = referralFields(referral);
     trackEvent(fields.referral_channel === "ai_search" ? "ai_search_referral" : "search_referral", fields);
@@ -142,6 +181,7 @@ const attributedEvents = new Set([
   "contact_form_start", "contact_form_attempt", "contact_form_error", "contact_form_submit",
   "restaurant_cta_click", "restaurant_form_start", "restaurant_form_step",
   "restaurant_form_error", "restaurant_form_submit", "generate_lead",
+  "homepage_service_click", "service_card_click", "article_to_service",
 ]);
 
 type ConfirmedEnquiry =
@@ -150,35 +190,59 @@ type ConfirmedEnquiry =
 
 // Keep existing reports working alongside GA4's recommended lead event. The
 // reference belongs only in the separately consented Ads deduplication field.
+const countedInquiries = new Set<string>();
 export function trackConfirmedEnquiry(inquiryId: string, details: ConfirmedEnquiry) {
+  if (!isProductionMeasurementHost() || !inquiryId || countedInquiries.has(inquiryId)) return;
+  countedInquiries.add(inquiryId);
   trackLeadConversion(inquiryId);
   trackEvent(details.form_name === "project" ? "contact_form_submit" : "restaurant_form_submit", details);
   trackEvent("generate_lead", details);
+}
+
+// Acquisition parameters are reserved for the real incoming campaign. Do not
+// let proof sources, CTA placement or labels overwrite session attribution.
+const acquisitionParameter = /^(?:source|medium|campaign(?:_.*)?|utm_.*|gclid|gbraid|wbraid|dclid|msclkid|fbclid|page_location|page_referrer)$/i;
+
+function eventFields(eventName: string, params: AnalyticsParams): AnalyticsParams {
+  const fields: AnalyticsParams = {};
+  for (const [key, value] of Object.entries(params)) {
+    if (acquisitionParameter.test(key)) continue;
+    fields[key] = (key === "target" || key === "destination") && typeof value === "string"
+      ? value.split("?")[0] : value;
+  }
+  const family = serviceFamilyFor(
+    params.selected_need, params.need, params.service, params.target, params.destination,
+    eventName === "case_study_cta_click" && "business-intelligence",
+    (eventName.startsWith("restaurant_") || params.form_name === "restaurant") && "web-app",
+    eventName === "contact_click" && window.location.pathname,
+  );
+  if (family || eventName === "generate_lead" || eventName.startsWith("contact_form_")) {
+    fields.service_family = family ?? "unspecified";
+  }
+  return fields;
 }
 
 export function trackEvent(
   name: string,
   params: AnalyticsParams = {},
 ) {
-  if (!isProductionMeasurementHost()) {
-    return;
-  }
-
-  if (!hasAnalyticsConsent()) {
-    return;
-  }
+  if (!isProductionMeasurementHost() || !hasAnalyticsConsent()) return false;
 
   const eventName = name.replace(/[^A-Za-z0-9_]/g, "_");
   try {
     initializeMeasurement();
     const referral = attributedEvents.has(eventName) ? storedSearchReferral() : null;
-    (window as AnalyticsWindow).gtag?.("event", eventName, {
-      ...params,
+    const tag = (window as AnalyticsWindow).gtag;
+    if (!tag) return false;
+    tag("event", eventName, {
+      ...eventFields(eventName, params),
       ...(referral && referralFields(referral)),
       send_to: GA_ID,
     });
+    return true;
   } catch {
     // Optional measurement must not interrupt navigation or form submission.
+    return false;
   }
 }
 

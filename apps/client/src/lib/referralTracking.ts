@@ -1,3 +1,5 @@
+import { campaignAttribution } from "./leadAttribution";
+
 const providers = [
   { name: "ChatGPT", channel: "ai_search", domains: ["chatgpt.com", "chat.openai.com"], tags: ["chatgpt", "oai-search", "openai"] },
   { name: "Claude", channel: "ai_search", domains: ["claude.ai"], tags: ["claude", "anthropic"] },
@@ -10,11 +12,21 @@ const providers = [
   { name: "DuckDuckGo", channel: "web_search", domains: ["duckduckgo.com"], tags: ["duckduckgo"] },
   { name: "Ecosia", channel: "web_search", domains: ["ecosia.org"], tags: ["ecosia"] },
   { name: "Brave Search", channel: "web_search", domains: ["search.brave.com"], tags: ["brave"] },
+  { name: "GitHub", channel: "referral", domains: ["github.com"], tags: ["github"] },
 ];
 
-type SearchReferral = { provider: typeof providers[number]; landingPath: string };
+const clickKeys = ["gclid", "gbraid", "wbraid", "dclid", "msclkid", "fbclid"] as const;
+type Visit = {
+  landingPath: string;
+  provider?: string;
+  campaign: Record<string, string>;
+  clickType?: string;
+  expiresAt: number;
+};
 
-const sessionKey = "bi-search-referral-v2";
+const sessionKey = "bi-lead-visit-v3";
+const navigationKey = "bi-lead-navigation";
+const sessionDuration = 30 * 60 * 1000;
 let captured = false;
 
 function providerForDomain(domain: string) {
@@ -26,7 +38,7 @@ function providerForDomain(domain: string) {
 function detectProvider(domain: string, params: URLSearchParams) {
   // Exclude paid campaigns, including search ads. Campaign names and product
   // keywords such as "copilot" are not evidence of where someone came from.
-  if (["gclid", "gbraid", "wbraid", "msclkid"].some((key) => params.has(key)) ||
+  if (clickKeys.some((key) => params.has(key)) ||
       /^(?:cpc|ppc|cpm|display|paid.*|social|email)$/i.test(params.get("utm_medium") || "")) return;
   const tag = params.get("utm_source")?.trim().toLowerCase().replace(/^www\./, "");
   if (tag) return providerForDomain(tag) ?? providers.find((entry) => entry.tags.includes(tag));
@@ -37,22 +49,68 @@ function publicPath(path: unknown): path is string {
   return typeof path === "string" && /^\/[a-z0-9/-]{0,99}$/.test(path) && !/\/pay(?:[-/]|$)/.test(path);
 }
 
-export function storedSearchReferral(): SearchReferral | null {
+function landingUrl() {
+  const current = new URL(window.location.href);
+  const navigation = window.performance?.getEntriesByType("navigation")[0];
+  if (!navigation?.name) return current;
+  const landing = new URL(navigation.name);
+  return landing.origin === current.origin ? landing : current;
+}
+
+/** Reconstruct the landing URL when consent follows SPA navigation. Only the
+ * initial Google tag receives permitted click IDs. They never enter our storage,
+ * custom events, contact links or submission payloads. */
+export function measurementLanding(consent: { analytics: boolean; ads: boolean }) {
+  const landing = landingUrl();
+  const clean = new URL(landing.origin);
+  clean.pathname = publicPath(landing.pathname) ? landing.pathname : "/";
+  if (consent.analytics || consent.ads) {
+    const campaign = campaignAttribution(landing.search);
+    for (const [key, value] of Object.entries(campaign)) {
+      if (key.startsWith("utm_")) clean.searchParams.set(key, value);
+    }
+    // Some assistants append only utm_source. Use the provider's actual
+    // referral context when recognizable, never manufacture a paid campaign.
+    if (campaign.utm_source && !campaign.utm_medium) {
+      const provider = detectProvider("", landing.searchParams);
+      if (provider) clean.searchParams.set("utm_medium", provider.channel === "web_search" ? "organic" : "referral");
+    }
+  }
+  if (consent.ads) {
+    for (const key of ["gclid", "gbraid", "wbraid", "dclid"]) {
+      const id = landing.searchParams.get(key);
+      if (id && /^[a-zA-Z0-9_.~-]{1,512}$/.test(id)) clean.searchParams.set(key, id);
+    }
+  }
+  return clean.href;
+}
+
+export function storedSearchReferral(): Visit | null {
   try {
     const stored = JSON.parse(window.sessionStorage.getItem(sessionKey) ?? "null");
-    const provider = providers.find((entry) => entry.name === stored?.source);
-    return provider && publicPath(stored.landingPath) ? { provider, landingPath: stored.landingPath } : null;
+    if (!stored || !publicPath(stored.landingPath) || !Number.isFinite(stored.expiresAt) ||
+        stored.expiresAt <= Date.now() || stored.expiresAt > Date.now() + sessionDuration) {
+      window.sessionStorage.removeItem(sessionKey);
+      return null;
+    }
+    return {
+      landingPath: stored.landingPath,
+      provider: providers.find((entry) => entry.name === stored.provider)?.name,
+      campaign: campaignAttribution(new URLSearchParams(stored.campaign).toString()),
+      clickType: clickKeys.find((key) => key === stored.clickType),
+      expiresAt: stored.expiresAt,
+    };
   } catch {
     return null;
   }
 }
 
-export function referralFields({ provider, landingPath }: SearchReferral) {
+export function referralFields({ provider: name, landingPath }: Visit) {
+  const provider = providers.find((entry) => entry.name === name);
   return {
-    referral_channel: provider.channel,
-    referral_source: provider.name,
+    ...(provider && { referral_channel: provider.channel, referral_source: provider.name }),
     landing_path: landingPath,
-    ...(provider.channel === "ai_search" && { ai_source: provider.name }),
+    ...(provider?.channel === "ai_search" && { ai_source: provider.name }),
   };
 }
 
@@ -60,34 +118,76 @@ function clearLegacyStorage() {
   // Older builds also wrote a persistent copy of the last referrer.
   try { window.localStorage.removeItem("bi-last-ai-search-referral"); } catch {}
   try { window.sessionStorage.removeItem("bi-ai-search-referral"); } catch {}
+  try { window.sessionStorage.removeItem("bi-search-referral-v2"); } catch {}
 }
 
 export function clearSearchReferral() {
   clearLegacyStorage();
   try { window.sessionStorage.removeItem(sessionKey); } catch {}
+  try { window.sessionStorage.removeItem(navigationKey); } catch {}
+}
+
+// Marketing responses use no-referrer. A short-lived path marker distinguishes
+// a real internal link from a new direct arrival without relaxing that policy.
+export function rememberInternalDestination(href: string) {
+  try {
+    const target = new URL(href, window.location.href);
+    if (target.origin !== window.location.origin || !publicPath(target.pathname) ||
+        target.pathname === window.location.pathname || !storedSearchReferral()) return;
+    window.sessionStorage.setItem(navigationKey, JSON.stringify({
+      path: target.pathname, expiresAt: Date.now() + 30_000,
+    }));
+  } catch {
+    // Storage is optional.
+  }
 }
 
 // Called only after analytics consent. Storage is tab-scoped. The original
 // navigation URL survives SPA navigation while a visitor considers consent.
-export function captureSearchReferral(): SearchReferral | null {
+export function captureSearchReferral(allowAds: boolean): Visit | null {
+  // An ads-only withdrawal leaves the analytics visit intact. Erase the
+  // permitted click type as well so opting back in cannot restore it.
+  if (!allowAds) {
+    const visit = storedSearchReferral();
+    if (visit?.clickType) {
+      delete visit.clickType;
+      try { window.sessionStorage.setItem(sessionKey, JSON.stringify(visit)); } catch {
+        clearSearchReferral();
+      }
+    }
+  }
   if (captured) return null;
   captured = true;
   clearLegacyStorage();
   try {
     const navigation = window.performance?.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const url = landingUrl();
+    const marker = JSON.parse(window.sessionStorage.getItem(navigationKey) ?? "null");
+    window.sessionStorage.removeItem(navigationKey);
+    const previous = storedSearchReferral();
     if (navigation?.type === "reload" || navigation?.type === "back_forward") return null;
-    const url = new URL(navigation?.name || window.location.href);
     const domain = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
-    if (domain === "bisolutions.group") return null;
-
-    // A new external or direct arrival replaces the previous referral, even
-    // when it is a paid campaign or the source cannot be identified.
+    const campaign = campaignAttribution(url.search);
+    const clickType = clickKeys.find((key) => url.searchParams.has(key));
+    const sameTab = !domain && marker?.path === url.pathname && marker.expiresAt > Date.now();
+    const internal = domain === "bisolutions.group" || sameTab;
+    const newCampaign = Boolean(clickType || Object.entries(campaign).some(([key, value]) => previous?.campaign[key] !== value));
+    if (previous && internal && !newCampaign) {
+      window.sessionStorage.setItem(sessionKey, JSON.stringify({ ...previous, expiresAt: Date.now() + sessionDuration }));
+      return null;
+    }
     window.sessionStorage.removeItem(sessionKey);
+    if (!publicPath(url.pathname)) return null;
     const provider = detectProvider(domain, url.searchParams);
-    if (!provider || !publicPath(url.pathname)) return null;
-    const landingPath = url.pathname;
-    window.sessionStorage.setItem(sessionKey, JSON.stringify({ source: provider.name, landingPath }));
-    return { provider, landingPath };
+    const visit = {
+      landingPath: url.pathname,
+      provider: provider?.name,
+      campaign,
+      clickType: allowAds ? clickType : undefined,
+      expiresAt: Date.now() + sessionDuration,
+    };
+    window.sessionStorage.setItem(sessionKey, JSON.stringify(visit));
+    return provider && provider.channel !== "referral" ? visit : null;
   } catch {
     // Referrer parsing and storage failures must never interrupt the form.
     return null;

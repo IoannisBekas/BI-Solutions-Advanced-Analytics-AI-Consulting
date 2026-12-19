@@ -6,7 +6,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import Database from "better-sqlite3";
 import type { Express, Request, Response } from "express";
-import { campaignAttribution, projectEntryPoint, usInquiryHref } from "../apps/client/src/lib/leadAttribution";
+import { campaignAttribution, projectEntryPoint, serviceFamilyFor, usInquiryHref } from "../apps/client/src/lib/leadAttribution";
 import { COOKIE_CONSENT_KEY, trackLeadConversion } from "../apps/client/src/lib/analytics";
 import { DEFAULT_CONTACT_ENDPOINT, introCallRequestHref, isContactSubmissionAcknowledged } from "../apps/client/src/lib/contact";
 import { formatBudgetRange, resolveBudgetCurrency } from "../apps/client/src/lib/projectIntent";
@@ -32,14 +32,36 @@ test("inquiries are confirmed only after the endpoint acknowledges this referenc
   assert.equal(await isContactSubmissionAcknowledged(new Response("<html>redirect</html>"), DEFAULT_CONTACT_ENDPOINT, "reference"), false);
 });
 
-test("US inquiry links retain bounded campaign context and prefill the right service", () => {
+test("six service families resolve from localized service links and explicit requests", () => {
+  for (const [slug, family] of [
+    ["power-bi-consulting", "business-intelligence"], ["ai-automation", "ai-automation"],
+    ["data-strategy-cloud", "data-strategy"], ["web-development-seo", "web-app"],
+    ["content-operations-digital-products", "content-operations"], ["training-mentorship", "team-enablement"],
+  ]) {
+    for (const prefix of ["", "/el", "/de"]) {
+      assert.equal(serviceFamilyFor(`${prefix}/services/${slug}?query=private`), family);
+    }
+    assert.equal(serviceFamilyFor(slug), family);
+    assert.equal(serviceFamilyFor(family), family);
+  }
+  assert.equal(serviceFamilyFor("career-mentorship"), "team-enablement");
+  assert.equal(serviceFamilyFor("unknown", "/ca/power-bi-consulting"), "business-intelligence");
+  assert.equal(serviceFamilyFor("/el/services#website-app-development"), "web-app");
+  assert.equal(serviceFamilyFor("constructor", "private@example.com", "not-sure"), undefined);
+});
+
+test("US inquiry links prefill service without turning internal clicks into new campaigns", () => {
   const search = "?utm_campaign=24219706214&utm_term=power+bi&adgroup_id=123&matchtype=e&email=private@example.com&gclid=ignored";
-  const href = new URL(usInquiryHref("power-bi", search), "https://example.com");
+  const href = new URL(usInquiryHref("power-bi"), "https://example.com");
   assert.equal(href.pathname, "/start-a-project");
   assert.equal(href.searchParams.get("need"), "business-intelligence");
   assert.equal(href.searchParams.get("currency"), "USD");
-  assert.equal(href.searchParams.get("utm_campaign"), "24219706214");
-  assert.equal(href.searchParams.get("adgroup_id"), "123");
+  assert.equal(href.searchParams.get("utm_campaign"), null);
+  assert.equal(href.searchParams.get("adgroup_id"), null);
+  assert.deepEqual(campaignAttribution(search), {
+    utm_campaign: "24219706214", utm_term: "power bi", adgroup_id: "123", matchtype: "e",
+  });
+  assert.deepEqual(campaignAttribution("?utm_term=private@example.com&utm_campaign=https%3A%2F%2Fexample.com"), {});
   assert.equal(href.searchParams.get("email"), null);
   assert.equal(href.searchParams.get("gclid"), null);
   assert.equal(new URL(usInquiryHref("ai-automation"), "https://example.com").searchParams.get("need"), "ai-automation");

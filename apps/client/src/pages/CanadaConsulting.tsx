@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { DirectContactPanel, trackDirectContact } from "@/components/contact/DirectContact";
@@ -8,7 +8,6 @@ import { Seo } from "@/components/seo/Seo";
 import { consultancy } from "@/components/seo/consultancy";
 import { Button } from "@/components/ui/button";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
-import { campaignAttribution } from "@/lib/leadAttribution";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
 import NotFound from "@/pages/NotFound";
 
@@ -65,12 +64,9 @@ function CapacityExample() {
 export default function CanadaConsulting() {
   const { locale } = useLocale();
   const localizedHref = useLocalizedHref();
-  const [search, setSearch] = useState("");
-  useEffect(() => setSearch(window.location.search), []);
   if (locale !== "en") return <NotFound />;
 
   const params = new URLSearchParams({
-    ...campaignAttribution(search),
     need: "business-intelligence", source: "ca-landing-page", context: "power-bi", market: "CA", currency: "CAD",
   });
   const inquiry = "/start-a-project?" + params;

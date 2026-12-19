@@ -9,9 +9,9 @@ import { consultancy, founder, organizationId } from "@/components/seo/consultan
 import { Button } from "@/components/ui/button";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import { LOCALE_TAGS, localePrefix, type Locale } from "@/i18n/config";
-import { trackConfirmedEnquiry, trackEvent } from "@/lib/analytics";
+import { inquiryAttribution, trackConfirmedEnquiry, trackEvent } from "@/lib/analytics";
 import { CONTACT_EMAIL, CONTACT_ENDPOINT, DEFAULT_CONTACT_ENDPOINT, isContactSubmissionAcknowledged } from "@/lib/contact";
-import { campaignAttribution, projectEntryPoint } from "@/lib/leadAttribution";
+import { projectEntryPoint, serviceFamilyFor } from "@/lib/leadAttribution";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
 import {
   type BudgetCurrency,
@@ -24,29 +24,6 @@ import {
   resolveProjectNeed,
   resolveProjectTiming,
 } from "@/lib/projectIntent";
-
-const serviceNeedMap: Record<string, FormValues["need"]> = {
-  "power-bi-consulting": "business-intelligence",
-  "power-bi-performance-audit": "business-intelligence",
-  "dataverse-power-bi-reporting": "business-intelligence",
-  "microsoft-fabric-migration": "data-strategy",
-  "ai-document-processing": "ai-automation",
-  "ai-automation": "ai-automation",
-  "business-intelligence-semantic-modeling": "business-intelligence",
-  "ai-business-intelligence": "business-intelligence",
-  "advanced-analytics-ai": "ai-automation",
-  "ai-strategy-readiness": "ai-automation",
-  "ai-automation-consulting": "ai-automation",
-  "generative-ai-llm-consulting": "ai-automation",
-  "predictive-analytics-machine-learning": "ai-automation",
-  "ai-governance-literacy-adoption": "ai-automation",
-  "mlops-model-monitoring": "ai-automation",
-  "ai-consulting-greece": "ai-automation",
-  "data-strategy-governance": "data-strategy",
-  "website-app-development": "web-app",
-  "content-operations-automation": "content-operations",
-  "data-career-enablement-mentorship": "team-enablement",
-};
 
 const budgetOptions = [
   "Not decided yet",
@@ -438,10 +415,9 @@ export default function StartProject() {
   const successHeading = useRef<HTMLHeadingElement>(null);
   const submissionError = useRef<HTMLDivElement>(null);
   const formHeading = useRef<HTMLHeadingElement>(null);
-  const campaign = useRef<Record<string, string>>({});
   const hasTrackedStart = useRef(false);
   const hasTrackedValidationError = useRef(false);
-  const attribution = useRef({ source: "direct", context: "start-project-page" });
+  const attribution = useRef({ entryPoint: "other", context: "start-project-page" });
   const isMentorship = form.need === "career-mentorship";
   const timing = resolveProjectTiming(form.timing);
   const optionalSummary = [
@@ -483,12 +459,11 @@ export default function StartProject() {
     const article = params.get("article")?.trim() || "";
     const matchingNeed = resolveProjectNeed(
       params.get("need") ||
-        (Object.hasOwn(serviceNeedMap, service) ? serviceNeedMap[service] : "") ||
+        serviceFamilyFor(service) ||
         (product ? "product-walkthrough" : ""),
     );
     const matchingTiming = resolveProjectTiming(params.get("timing"));
 
-    campaign.current = campaignAttribution(window.location.search);
     if (matchingNeed || matchingTiming || currency !== initialFormValues.currency) {
       setForm((current) => ({
         ...current,
@@ -498,15 +473,6 @@ export default function StartProject() {
       }));
     }
 
-    let referrer = "direct";
-    if (document.referrer) {
-      try {
-        referrer = new URL(document.referrer).hostname;
-      } catch {
-        referrer = "referral";
-      }
-    }
-
     const contextParts = [
       service && `service:${service}`,
       product && `product:${product}`,
@@ -514,13 +480,10 @@ export default function StartProject() {
       article && `article:${article}`,
     ].filter(Boolean);
 
+    const context = params.get("context")?.trim() || contextParts.join(" | ") || "start-project-page";
     attribution.current = {
-      source: (params.get("source")?.trim() || referrer).slice(0, 200),
-      context: (
-        params.get("context")?.trim() ||
-        contextParts.join(" | ") ||
-        "start-project-page"
-      ).slice(0, 300),
+      entryPoint: projectEntryPoint(params.get("source")?.trim() || "", context),
+      context: /^[\w: |.-]{1,160}$/.test(context) ? context : "start-project-page",
     };
   }, []);
 
@@ -536,13 +499,12 @@ export default function StartProject() {
     locale,
     selected_need: resolveProjectNeed(form.need)?.value ?? "unspecified",
     next_step: isIntroRequest ? "intro_call" : isMentorship ? "mentorship" : "project_brief",
-    entry_point: projectEntryPoint(attribution.current.source, attribution.current.context),
+    entry_point: attribution.current.entryPoint,
   });
 
   const trackFormStart = () => {
     if (hasTrackedStart.current) return;
-    hasTrackedStart.current = true;
-    trackEvent("contact_form_start", measurement());
+    hasTrackedStart.current = trackEvent("contact_form_start", measurement());
   };
 
   const handleInvalid = () => {
@@ -583,11 +545,12 @@ export default function StartProject() {
       "",
       "Submission context:",
       ...(market ? [`Landing market: ${market}`] : []),
-      `Source: ${attribution.current.source}`,
+      `Entry point: ${attribution.current.entryPoint}`,
+      `Service family: ${serviceFamilyFor(form.need) ?? "unspecified"}`,
       `Context: ${attribution.current.context}`,
       `Page: ${window.location.pathname}`,
-      ...Object.entries(campaign.current).map(([key, value]) => `${key}: ${value}`),
-    ].join("\n");
+      ...Object.entries(inquiryAttribution()).map(([key, value]) => `${key}: ${value}`),
+    ].join("\n").slice(0, 5000); // Keep the entire brief ahead of optional attribution.
 
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 20_000);

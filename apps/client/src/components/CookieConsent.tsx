@@ -7,6 +7,7 @@ import {
   applyMeasurementConsent,
   initializeMeasurement,
   readMeasurementConsent,
+  rememberContactNavigation,
   saveMeasurementConsent,
   syncSearchAttribution,
   type MeasurementConsent,
@@ -130,6 +131,12 @@ export function CookieConsent() {
   }, [visible]);
 
   useEffect(() => {
+    const rememberDestination = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (!(link instanceof HTMLAnchorElement) || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+      rememberContactNavigation(link.href);
+    };
     const syncConsent = (event: StorageEvent) => {
       if (event.key === COOKIE_CONSENT_KEY || event.key === null) {
         const consent = readMeasurementConsent();
@@ -148,10 +155,14 @@ export function CookieConsent() {
       setVisible(true);
     };
 
+    // A click on a prerendered link may navigate natively while React is
+    // hydrating its lazy route. Record it before React intercepts bubbling.
+    document.addEventListener("click", rememberDestination, true);
     window.addEventListener("storage", syncConsent);
     window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, openSettings);
 
     return () => {
+      document.removeEventListener("click", rememberDestination, true);
       window.removeEventListener("storage", syncConsent);
       window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, openSettings);
     };
