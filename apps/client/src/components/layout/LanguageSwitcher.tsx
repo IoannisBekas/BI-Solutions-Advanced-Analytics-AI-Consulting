@@ -26,6 +26,10 @@ export function LanguageSwitcher({ className, untranslatedPath }: { className?: 
     const path = localePath !== "/" && localePath.endsWith("/")
       ? localePath.slice(0, -1)
       : localePath;
+    // German has translated AI guides, but the learning packs exist only in EN and EL.
+    if (path === "/resources/ai-prompt-packs" && target === "de") {
+      return SITE_BASE_PATH + "/de/blog";
+    }
     const targetPath = untranslatedPath && target !== locale ? untranslatedPath : path;
 
     return `${SITE_BASE_PATH}${pathForLocale(targetPath, target)}`;

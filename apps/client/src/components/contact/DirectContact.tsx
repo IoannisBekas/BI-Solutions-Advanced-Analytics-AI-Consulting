@@ -42,6 +42,7 @@ const directContactCopy: Record<
 
 export type DirectContactPlacement =
   | "start_project"
+  | "submission_error"
   | "footer"
   | "homepage"
   | "about"
@@ -90,10 +91,12 @@ export function DirectContactPanel({
   placement,
   projectHref,
   showIntro = true,
+  onSwitchRequest,
 }: {
   placement: DirectContactPlacement;
   projectHref?: string;
   showIntro?: boolean;
+  onSwitchRequest?: () => void;
 }) {
   const { locale } = useLocale();
   const copy = directContactCopy[locale];
@@ -106,7 +109,7 @@ export function DirectContactPanel({
   return (
     <div className="mb-8 rounded-2xl border border-gray-200 bg-gray-50 p-4 sm:p-5" data-direct-contact>
       <p className="text-sm font-semibold text-gray-900">{copy.title}</p>
-      <p className="mt-0.5 text-sm leading-relaxed text-gray-600">{showIntro ? (BOOKING_URL ? copy.body : copy.requestBody) : copy.emailBody}</p>
+      <p className={`mt-0.5 text-sm leading-relaxed text-gray-600 ${placement === "start_project" ? "hidden sm:block" : ""}`}>{showIntro ? (BOOKING_URL ? copy.body : copy.requestBody) : copy.emailBody}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {CONTACT_EMAIL && (
           <a
@@ -119,7 +122,20 @@ export function DirectContactPanel({
             <span className="break-all" translate="no">{CONTACT_EMAIL}</span>
           </a>
         )}
-        {showIntro && <IntroCallLink placement={placement} projectHref={projectHref} className={linkClass} />}
+        {onSwitchRequest && !BOOKING_URL ? (
+          <button
+            type="button"
+            className={linkClass}
+            aria-controls="project-form-title"
+            onClick={() => {
+              trackDirectContact(showIntro ? "intro_request" : "brief", placement);
+              onSwitchRequest();
+            }}
+          >
+            {showIntro ? <CalendarClock aria-hidden="true" className="h-4 w-4 shrink-0" /> : <ClipboardPenLine aria-hidden="true" className="h-4 w-4 shrink-0" />}
+            {showIntro ? copy.request : copy.brief}
+          </button>
+        ) : showIntro && <IntroCallLink placement={placement} projectHref={projectHref} className={linkClass} />}
         {projectHref && (
           <a
             href={projectHref}

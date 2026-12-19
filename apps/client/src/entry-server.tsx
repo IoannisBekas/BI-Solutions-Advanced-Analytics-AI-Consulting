@@ -1,14 +1,14 @@
 import { prerenderToNodeStream } from "react-dom/static";
 import App from "./App";
 import { setPageTranslations } from "@/i18n/localizeDocument";
-import { pageTranslations } from "@/i18n/pageTranslations.generated";
+import { pageCatalogue } from "@/i18n/pageCatalogue";
 import {
   SsrHeadContext,
   type SsrHeadCollector,
   type SsrHeadData,
 } from "@/components/seo/ssrHead";
 
-setPageTranslations(pageTranslations);
+setPageTranslations(pageCatalogue);
 
 export interface PrerenderedPage {
   appHtml: string;

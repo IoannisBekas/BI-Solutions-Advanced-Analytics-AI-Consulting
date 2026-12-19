@@ -137,9 +137,24 @@ export type AnalyticsParams = Record<
 >;
 
 const attributedEvents = new Set([
-  "contact_click", "contact_form_start", "contact_form_submit",
-  "restaurant_form_start", "restaurant_form_submit",
+  "contact_click", "contact_cta_click", "hero_intent_submit", "article_to_contact",
+  "insights_cta_click", "case_study_cta_click", "us_service_inquiry_click",
+  "contact_form_start", "contact_form_attempt", "contact_form_error", "contact_form_submit",
+  "restaurant_cta_click", "restaurant_form_start", "restaurant_form_step",
+  "restaurant_form_error", "restaurant_form_submit", "generate_lead",
 ]);
+
+type ConfirmedEnquiry =
+  | { form_name: "project"; locale: string; selected_need: string; next_step: string; entry_point: string }
+  | { form_name: "restaurant"; locale: "el"; landing_page: string };
+
+// Keep existing reports working alongside GA4's recommended lead event. The
+// reference belongs only in the separately consented Ads deduplication field.
+export function trackConfirmedEnquiry(inquiryId: string, details: ConfirmedEnquiry) {
+  trackLeadConversion(inquiryId);
+  trackEvent(details.form_name === "project" ? "contact_form_submit" : "restaurant_form_submit", details);
+  trackEvent("generate_lead", details);
+}
 
 export function trackEvent(
   name: string,

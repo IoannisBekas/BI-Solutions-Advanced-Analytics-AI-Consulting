@@ -6,11 +6,31 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import Database from "better-sqlite3";
 import type { Express, Request, Response } from "express";
-import { campaignAttribution, usInquiryHref } from "../apps/client/src/lib/leadAttribution";
+import { campaignAttribution, projectEntryPoint, usInquiryHref } from "../apps/client/src/lib/leadAttribution";
 import { COOKIE_CONSENT_KEY, trackLeadConversion } from "../apps/client/src/lib/analytics";
-import { introCallRequestHref } from "../apps/client/src/lib/contact";
+import { DEFAULT_CONTACT_ENDPOINT, introCallRequestHref, isContactSubmissionAcknowledged } from "../apps/client/src/lib/contact";
 import { formatBudgetRange, resolveBudgetCurrency } from "../apps/client/src/lib/projectIntent";
 import { registerContactRoute } from "../apps/server/routes/contact";
+
+test("lead events only identify known entry points, never arbitrary referral or context values", () => {
+  assert.equal(projectEntryPoint("homepage", "hero"), "hero");
+  assert.equal(projectEntryPoint("homepage", "private@example.com"), "homepage");
+  assert.equal(projectEntryPoint("service-detail", "private@example.com"), "service-detail");
+  assert.equal(projectEntryPoint("example.com", "hero"), "other");
+  assert.equal(projectEntryPoint("private@example.com", "topic"), "other");
+});
+
+test("inquiries are confirmed only after the endpoint acknowledges this reference", async () => {
+  const confirmed = (payload: unknown, status: number) =>
+    isContactSubmissionAcknowledged(Response.json(payload, { status }), DEFAULT_CONTACT_ENDPOINT, "reference");
+  assert.equal(await confirmed({ success: true, inquiryId: "reference" }, 202), true);
+  assert.equal(await confirmed({ success: true, inquiryId: "reference" }, 200), true);
+  assert.equal(await confirmed({ success: true, inquiryId: "reference" }, 500), false);
+  assert.equal(await confirmed({ success: false, inquiryId: "reference" }, 200), false);
+  assert.equal(await confirmed({ success: true, inquiryId: "different" }, 200), false);
+  assert.equal(await confirmed({ success: true }, 200), false);
+  assert.equal(await isContactSubmissionAcknowledged(new Response("<html>redirect</html>"), DEFAULT_CONTACT_ENDPOINT, "reference"), false);
+});
 
 test("US inquiry links retain bounded campaign context and prefill the right service", () => {
   const search = "?utm_campaign=24219706214&utm_term=power+bi&adgroup_id=123&matchtype=e&email=private@example.com&gclid=ignored";

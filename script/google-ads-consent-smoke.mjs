@@ -4,6 +4,7 @@ import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const preview = new URL(process.env.SMOKE_BASE_URL || "http://127.0.0.1:5178");
+assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(preview.hostname), "Use a local preview for the consent smoke test");
 const base = "https://www.bisolutions.group";
 const key = "bi-measurement-consent-v2";
 const destination = "AW-18432612818/QZdDCIrolO8cENKzrdVE";
@@ -30,6 +31,7 @@ async function open(viewport = { width: 1280, height: 900 }, stored = {}) {
   const requests = [];
   await context.route("**/*", async (route) => {
     const url = new URL(route.request().url());
+    if (route.request().method() !== "GET") return route.abort();
     if (url.origin !== base) {
       requests.push(url.href);
       // No Google collection or real advertising conversion is sent by these tests.
@@ -61,18 +63,39 @@ async function submit(page, status) {
   }, { times: 1 });
   await page.locator('input[name="name"]').fill("Local QA example");
   await page.locator('input[name="email"]').fill("qa@example.invalid");
+  if (!(await page.locator('input[name="company"]').isVisible())) {
+    await page.locator("main details summary").click();
+  }
   await page.locator('input[name="company"]').fill("Test only");
   await page.locator('select[name="need"]').selectOption("business-intelligence");
   await page.locator('textarea[name="description"]').fill("Mocked local test. No message should be delivered.");
   await page.locator('select[name="timing"]').selectOption({ label: "Within 1–3 months" });
   await page.locator('input[name="consent"]').check();
   await page.getByRole("button", { name: "Send project brief", exact: true }).click();
-  if (status === 200) await page.getByRole("heading", { name: "Your brief was sent." }).waitFor();
+  if (status === 200) await page.getByRole("heading", { name: "We received your brief." }).waitFor();
   else await page.getByRole("alert").waitFor();
   return inquiryId;
 }
 
 try {
+  const project = await open();
+  await project.page.getByRole("button", { name: "Reject optional" }).click();
+  await project.page.goto(base + "/start-a-project?source=homepage&context=hero&need=business-intelligence&timing=asap");
+  const details = project.page.locator("main details summary");
+  await details.getByText(/Business intelligence and reporting · As soon as practical/).waitFor();
+  const topic = project.page.locator('textarea[name="description"]');
+  await topic.fill("Keep the typed brief on this page.");
+  await project.page.locator("[data-direct-contact]").getByRole("button", { name: "Request an intro call" }).click();
+  await project.page.getByRole("heading", { name: "Your contact details" }).waitFor();
+  assert.equal(new URL(project.page.url()).searchParams.get("meeting"), "intro");
+  assert.equal(new URL(project.page.url()).searchParams.get("need"), "business-intelligence");
+  assert.equal(await topic.inputValue(), "Keep the typed brief on this page.");
+  await project.page.locator("[data-direct-contact]").getByRole("button", { name: "Send a project brief" }).click();
+  assert.equal(new URL(project.page.url()).searchParams.has("meeting"), false);
+  assert.equal(await topic.inputValue(), "Keep the typed brief on this page.");
+  await project.close();
+  results.push("hero context, visible preferences and typed brief survive switching to a call and back");
+
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 640 }]) {
     const { page, requests, close } = await open(viewport, { "cookie-consent": "accepted" });
     const dialog = page.getByRole("dialog", { name: "Cookies & measurement" });
@@ -82,6 +105,15 @@ try {
     assert.equal(requests.some((url) => /googletagmanager|googleadservices|doubleclick/.test(url)), false);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     await page.screenshot({ path: `${output}/notice-${viewport.width}.png` });
+    for (const selector of ["[data-direct-contact] button", 'input[name="name"]', 'textarea[name="description"]', 'input[name="consent"]', 'main button[type="submit"]']) {
+      await page.locator(selector).focus();
+      await page.waitForFunction(() => {
+        const target = document.activeElement.getBoundingClientRect();
+        const banner = document.querySelector("[data-cookie-consent-banner]").getBoundingClientRect();
+        return target.bottom <= banner.top && target.top >= document.querySelector("[data-site-header]").getBoundingClientRect().bottom;
+      }, undefined, { timeout: 2500 });
+    }
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await dialog.getByRole("button", { name: "Customize", exact: true }).click();
     assert.equal(await dialog.getByRole("checkbox").first().isChecked(), false);
     assert.equal(await dialog.getByRole("checkbox").last().isChecked(), false);
@@ -107,9 +139,14 @@ try {
     const configs = queue.filter((event) => event[0] === "config").map((event) => event[1]);
     assert.equal(configs.includes("G-M1276CBX6M"), mode !== "ads");
     assert.equal(configs.includes("AW-18432612818"), mode !== "analytics");
-    await submit(page, 500);
+    const failedId = await submit(page, 500);
     assert.equal((await events(page)).filter((event) => event[1] === "conversion").length, 0);
+    assert.equal((await events(page)).filter((event) => event[1] === "generate_lead").length, 0);
     const inquiryId = await submit(page, 200);
+    assert.equal(inquiryId, failedId);
+    const gaLeads = (await events(page)).filter((event) => event[1] === "generate_lead");
+    assert.equal(gaLeads.length, mode === "ads" ? 0 : 1);
+    assert.doesNotMatch(JSON.stringify(gaLeads), /Local QA|qa@example|Mocked local|budget_range|transaction_id/);
     const leads = (await events(page)).filter((event) => event[1] === "conversion");
     assert.equal(leads.length, mode === "analytics" ? 0 : 1);
     if (leads.length) {

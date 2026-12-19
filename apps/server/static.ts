@@ -657,7 +657,11 @@ function serializeStructuredData(data: unknown) {
 }
 
 function stripRouteSeoTags(html: string) {
+  // A fallback (including a 404 or payment page) must not advertise translations
+  // of the homepage or request its hero artwork.
   return html
+    .replace(/\s*<link\b(?=[^>]*\bdata-seo-alternate\b)[^>]*>/gi, "")
+    .replace(/\s*<link\b(?=[^>]*\brel="preload")(?=[^>]*scroll-world-v4\/posters\/)[^>]*>/gi, "")
     .replace(/\s*<meta(?=[^>]*\bname=["']robots["'])[^>]*>\s*/gi, "\n")
     .replace(/\s*<link(?=[^>]*\brel=["']canonical["'])[^>]*>\s*/gi, "\n")
     .replace(

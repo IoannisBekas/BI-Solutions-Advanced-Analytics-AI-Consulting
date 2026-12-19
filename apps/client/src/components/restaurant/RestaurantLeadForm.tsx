@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
-import { trackEvent, trackLeadConversion } from "@/lib/analytics";
-import { CONTACT_ENDPOINT, isContactSubmissionAcknowledged } from "@/lib/contact";
+import { trackConfirmedEnquiry, trackEvent } from "@/lib/analytics";
+import { CONTACT_ENDPOINT, DEFAULT_CONTACT_ENDPOINT, isContactSubmissionAcknowledged } from "@/lib/contact";
 import { withSiteBase } from "@/lib/site";
 import {
   buildRestaurantLeadPayload,
@@ -122,10 +122,10 @@ export function RestaurantLeadForm({ landingPage }: { landingPage: RestaurantLan
         body: JSON.stringify({ ...contactPayload, inquiryId: submission.current.id }),
         signal: controller.signal,
       });
-      if (!(await isContactSubmissionAcknowledged(response, CONTACT_ENDPOINT))) throw new Error("Unconfirmed contact submission");
+      const expectedId = CONTACT_ENDPOINT === DEFAULT_CONTACT_ENDPOINT ? submission.current.id : undefined;
+      if (!(await isContactSubmissionAcknowledged(response, CONTACT_ENDPOINT, expectedId))) throw new Error("Unconfirmed contact submission");
       setStatus("success");
-      trackLeadConversion(submission.current.id);
-      trackEvent("restaurant_form_submit", { landing_page: landingPage });
+      trackConfirmedEnquiry(submission.current.id, { form_name: "restaurant", locale: "el", landing_page: landingPage });
     } catch {
       setError("Δεν επιβεβαιώθηκε η αποστολή του αιτήματος. Τα στοιχεία σου παραμένουν εδώ για να δοκιμάσεις ξανά. Μπορείς επίσης να επικοινωνήσεις μαζί μας στο Instagram.");
       setStatus("error");

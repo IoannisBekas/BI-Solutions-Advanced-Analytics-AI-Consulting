@@ -3,6 +3,10 @@ type PageTranslationOverrides = Record<string, { el: string; de: string }>;
 // Curated corrections for phrases where literal machine translation changes the
 // business meaning. These are applied after the generated translation catalogue.
 export const pageTranslationOverrides: PageTranslationOverrides = {
+  "December 19, 2026": {
+    el: "19 Δεκεμβρίου 2026",
+    de: "19. Dezember 2026",
+  },
   // Worked examples in the Power BI and KPI guides.
   "December 16, 2026": {
     el: "16 Δεκεμβρίου 2026",

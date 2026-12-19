@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { pageCatalogue } from "./apps/client/src/i18n/pageCatalogue";
 
 import path from "path";
 import { fileURLToPath } from "url";
@@ -12,7 +13,20 @@ export default defineConfig({
   base: getDeployBasePath(),
   plugins: [
     react(),
-
+    {
+      name: "localized-page-copy",
+      resolveId(id) {
+        if (id === "virtual:catalogue-el" || id === "virtual:catalogue-de") return "\0" + id;
+      },
+      load(id) {
+        if (!id.startsWith("\0virtual:catalogue-")) return;
+        const locale = id.endsWith("-el") ? "el" : "de";
+        const translations = Object.entries(pageCatalogue)
+          .filter(([source, copy]) => copy[locale] && copy[locale] !== source)
+          .map(([source, copy]) => [source, { [locale]: copy[locale] }]);
+        return "export default " + JSON.stringify(Object.fromEntries(translations));
+      },
+    },
   ],
   resolve: {
     alias: {

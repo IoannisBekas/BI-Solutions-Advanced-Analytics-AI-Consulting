@@ -1,23 +1,13 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
 import "./index.css";
+import { SITE_BASE_PATH } from "./lib/site";
 import { DEFAULT_LOCALE, splitLocaleFromPath } from "./i18n/config";
 import { setPageTranslations } from "./i18n/localizeDocument";
 
-activateAsyncFonts();
 const routeWasRestored = restoreGitHubPagesRoute();
-
-function activateAsyncFonts() {
-  const stylesheet = document.getElementById("site-fonts");
-  if (!(stylesheet instanceof HTMLLinkElement)) return;
-
-  const activate = () => {
-    stylesheet.media = "all";
-  };
-
-  stylesheet.addEventListener("load", activate, { once: true });
-  if (stylesheet.sheet) activate();
-}
 
 function restoreGitHubPagesRoute() {
   const redirectKey = "__bisolutions_redirect__";
@@ -48,18 +38,25 @@ function restoreGitHubPagesRoute() {
 const container = document.getElementById("root")!;
 
 async function renderApp() {
-  const { locale } = splitLocaleFromPath(window.location.pathname);
+  const pathname = window.location.pathname;
+  const { locale } = splitLocaleFromPath(
+    SITE_BASE_PATH && pathname.startsWith(SITE_BASE_PATH + "/")
+      ? pathname.slice(SITE_BASE_PATH.length)
+      : pathname,
+  );
   if (locale !== DEFAULT_LOCALE) {
-    const { pageTranslations } = await import(
-      "./i18n/pageTranslations.generated"
-    );
-    setPageTranslations(pageTranslations);
+    const { default: translations } = locale === "el"
+      ? await import("virtual:catalogue-el")
+      : await import("virtual:catalogue-de");
+    setPageTranslations(translations);
   }
 
   // Hydrate prerendered HTML only when it belongs to the requested route.
   // A Pages 404 redirect loads homepage HTML before restoring a different URL,
   // so that route needs a fresh render rather than homepage hydration.
   if (container.hasChildNodes() && !routeWasRestored) {
+    // Keep localized HTML visible while the browser downloads its dictionary.
+    document.dispatchEvent(new Event("bi:hydrate"));
     hydrateRoot(container, <App />);
   } else {
     createRoot(container).render(<App />);

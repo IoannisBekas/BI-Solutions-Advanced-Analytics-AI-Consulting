@@ -13,12 +13,15 @@ export interface ServiceDetail {
   introduction: string;
   need: string;
   startingPoint: string;
+  fitHeading: string;
   fit: string[];
   deliverables: { title: string; description: string }[];
   stages: { title: string; description: string }[];
   prerequisites: string[];
+  fees: { question: string; answer: string };
   scopeDrivers: string[];
   maintenance: string;
+  enquiry: { heading: string; brief: string; action: string };
   questions: { question: string; answer: string }[];
   resources: { label: string; href: string; description: string }[];
   demonstration?: { title: string; href: string; description: string };
@@ -34,13 +37,14 @@ export const serviceDetails: ServiceDetail[] = [
     title: "Power BI consulting",
     seoTitle: "Power BI Consulting & Dashboard Development",
     description:
-      "Power BI consulting from BI Solutions Group: semantic models, DAX, dashboards, refresh troubleshooting, documentation, and scoped ongoing support.",
+      "Build or repair Power BI dashboards with BI Solutions Group. Get help with DAX, semantic models, scheduled refreshes and reporting across Excel and Dataverse.",
     eyebrow: "Business intelligence · Senior-led delivery",
     introduction:
-      "Based in Greece, BI Solutions Group helps teams build, repair, and maintain Power BI reporting through remote international delivery. Work directly with founder Ioannis Bekas to connect the data, define the measures, and give people a reporting system they can understand and use.",
+      "BI Solutions Group builds and repairs Power BI reports for finance and operations teams. Based in Greece, founder Ioannis Bekas works remotely with teams worldwide to connect data sources, reconcile KPIs and fix slow dashboards or failed refreshes.",
     need: "business-intelligence",
     startingPoint:
-      "Bring a slow report, a recurring spreadsheet process, a refresh problem, or a new reporting requirement. We define the useful next step from the problem you have.",
+      "If Excel and Power BI show different totals, start with one KPI and one reporting period. We trace the difference through source records, filters and DAX calculations.",
+    fitHeading: "When can a Power BI consultant help?",
     fit: [
       "Finance and operations teams need consistent KPIs across reports, spreadsheets, and business systems.",
       "An existing Power BI model has slow visuals, difficult DAX, failed refreshes, or unclear relationships.",
@@ -95,6 +99,11 @@ export const serviceDetails: ServiceDetail[] = [
       "A list of relevant data sources and any existing Power BI files or metric definitions.",
       "Agreement on data handling, permissions, licensing, and access before implementation.",
     ],
+    fees: {
+      question: "How much does Power BI consulting cost?",
+      answer:
+        "The fee depends on the reporting work involved. For a failed refresh, the review may cover a single dataset and its connections. A reporting rollout can also involve data modelling, reconciliation, access rules and training. We agree the fee before implementation and identify any Microsoft licensing costs separately.",
+    },
     scopeDrivers: [
       "Number, condition, and accessibility of data sources",
       "Complexity of business logic, DAX, and the semantic model",
@@ -102,7 +111,12 @@ export const serviceDetails: ServiceDetail[] = [
       "Migration, reconciliation, documentation, and training needs",
     ],
     maintenance:
-      "Ongoing support can cover refresh failures, source changes, measure updates, report performance, and new reporting needs. The agreement should name the owner, review cadence, access arrangements, and response expectations; these are defined in the scope.",
+      "Ongoing support can cover refresh failures, source changes, measure updates and report performance. We agree who handles each issue, how to grant access and when to expect a response.",
+    enquiry: {
+      heading: "Which report needs attention?",
+      brief: "Tell us who uses it, where the data comes from and what goes wrong. A short description is enough. Please leave out confidential data and files.",
+      action: "Discuss a Power BI project",
+    },
     questions: [
       {
         question: "Can you fix an existing Power BI report?",
@@ -110,7 +124,7 @@ export const serviceDetails: ServiceDetail[] = [
           "Yes. An engagement can begin with a review of the existing file, model, measures, refresh process, or report performance. The assessment determines whether a targeted repair or a broader model change is appropriate.",
       },
       {
-        question: "What is the difference between a dashboard and a semantic model?",
+        question: "What is the difference between a Power BI report and a semantic model?",
         answer:
           "The report is the visual interface people use. The semantic model holds the tables, relationships, calculations, and business definitions behind it. Consulting can address either layer or both, depending on where the problem sits.",
       },
@@ -130,9 +144,9 @@ export const serviceDetails: ServiceDetail[] = [
           "Licensing and workspace requirements are reviewed during scoping. Consulting fees and any Microsoft licenses or other platform costs are identified separately so the required setup is clear before delivery.",
       },
       {
-        question: "How much does Power BI consulting cost?",
+        question: "Can you replace a monthly Excel reporting process?",
         answer:
-          "Fees depend on the sources, model complexity, report scope, validation, access controls, and handoff required. Share the current problem and constraints first; deliverables and fees are agreed before implementation.",
+          "Yes. We can start with one completed month, map the spreadsheet formulas to Power Query or DAX and check the new totals against the signed-off report. We then test the next refresh and document any steps your team still needs to run.",
       },
     ],
     resources: [
@@ -147,9 +161,9 @@ export const serviceDetails: ServiceDetail[] = [
         description: "Why the model matters as much as the visual layer.",
       },
       {
-        label: "Meet Ioannis Bekas",
-        href: "/about",
-        description: "Experience, education, and the person behind the delivery.",
+        label: "Create a KPI dictionary",
+        href: "/blog/kpi-dictionary-business-intelligence",
+        description: "Agree how to calculate a metric, which records to include and who approves changes.",
       },
     ],
     caseStudy: {
@@ -175,13 +189,14 @@ export const serviceDetails: ServiceDetail[] = [
     title: "AI workflow automation",
     seoTitle: "AI Workflow Automation Consulting",
     description:
-      "AI workflow automation consulting from BI Solutions Group: process discovery, document workflows, system integration, evaluation, human review, and handoff.",
+      "Automate document processing, request routing and internal knowledge searches. BI Solutions Group helps you test accuracy, plan human review and estimate costs.",
     eyebrow: "Applied AI · Controlled business workflows",
     introduction:
-      "Based in Greece, BI Solutions Group designs and implements AI-assisted workflows for international teams working remotely. Work directly with founder Ioannis Bekas to define useful document, knowledge, and operational automation, connect existing systems, and keep review and ownership clear.",
+      "BI Solutions Group helps teams use AI to extract data from documents, route requests and search approved internal knowledge. Based in Greece, founder Ioannis Bekas works remotely with teams worldwide to connect existing tools and decide which steps need human approval.",
     need: "ai-automation",
     startingPoint:
-      "Bring one repeated task and a few representative examples. We map the inputs, decisions, handoffs, and exceptions before choosing the tools or model.",
+      "For an invoice pilot, AI could extract the supplier, invoice number and total. Rules flag missing fields or duplicates. A reviewer checks the draft against the invoice before posting it.",
+    fitHeading: "Which workflows are worth automating?",
     fit: [
       "A team repeatedly reads, classifies, extracts, summarizes, or routes similar documents and requests.",
       "An AI prototype needs integrations, evaluation, permissions, and a clear path into everyday operation.",
@@ -236,6 +251,11 @@ export const serviceDetails: ServiceDetail[] = [
       "Representative, approved examples plus the rules for using confidential or personal data.",
       "A list of existing tools, available APIs, access constraints, and the people who can approve changes.",
     ],
+    fees: {
+      question: "How much does AI workflow automation cost?",
+      answer:
+        "The initial fee covers the agreed design, integrations and testing. Running costs can include model usage, hosting, subscriptions and support. We estimate those separately using the expected number of requests and the work each request requires.",
+    },
     scopeDrivers: [
       "Variation, volume, language, and quality of incoming material",
       "Number of integrations and the capabilities of their APIs",
@@ -244,6 +264,11 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     maintenance:
       "AI workflows need review when models, prompts, documents, or connected systems change. Support can include failed-run investigation, evaluation updates, quality and usage-cost monitoring, and integration maintenance. Responsibilities and support expectations are agreed separately.",
+    enquiry: {
+      heading: "Which task would you automate first?",
+      brief: "Tell us how often it happens, which tools you use and who checks the result. Describe one common exception without sharing personal data or confidential documents.",
+      action: "Discuss an AI workflow",
+    },
     questions: [
       {
         question: "What is a suitable first AI automation project?",
@@ -268,12 +293,12 @@ export const serviceDetails: ServiceDetail[] = [
       {
         question: "How is sensitive business data handled?",
         answer:
-          "Data handling, access, model providers, retention requirements, and review controls are agreed before implementation. Use the initial enquiry to describe the workflow and its constraints; do not include confidential documents or personal data.",
+          "We agree on access, model providers, retention and review controls before implementation. Use the initial enquiry to describe the workflow and its constraints without including confidential documents or personal data.",
       },
       {
-        question: "How much does AI workflow automation cost?",
+        question: "How do we know if the pilot saves time?",
         answer:
-          "Implementation fees depend on process complexity, integrations, data preparation, evaluation, and controls. Model usage, hosting, platform subscriptions, and ongoing support can add recurring costs. These dependencies are reviewed when agreeing scope and fees.",
+          "Compare the manual process and the pilot on the same set of requests. Count the time people spend reviewing, correcting and handling exceptions. Check the error rate alongside minutes per completed request before deciding whether to expand the pilot.",
       },
     ],
     resources: [

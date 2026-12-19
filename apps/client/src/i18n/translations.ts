@@ -73,7 +73,7 @@ const en: TranslationCatalogue = {
     eyebrow: "Power BI consulting & AI automation",
     title: "Better reporting. Practical AI. Systems that last.",
     subtitle:
-      "Work directly with Ioannis Bekas on Power BI reporting, data engineering and AI automation. Based in Greece, serving teams across Europe, the US and Canada remotely.",
+      "Based in Greece, Ioannis Bekas builds Power BI reports and AI workflows for teams in Europe, the US and Canada.",
     needLabel: "I want to",
     timingLabel: "Timeline",
     submit: "Start a project",
@@ -146,10 +146,10 @@ const el: TranslationCatalogue = {
     language: "Γλώσσα",
   },
   hero: {
-    eyebrow: "Ιωάννης Μπέκας · Σύμβουλος δεδομένων",
+    eyebrow: "Ιωάννης Μπέκας · Σύμβουλος BI",
     title: "Αναφορές Power BI και αυτοματισμοί με AI",
     subtitle:
-      "Συνεργαστείτε με τον Ιωάννη Μπέκα για αναφορές Power BI, ανάλυση δεδομένων και αυτοματισμούς AI. Με έδρα την Ελλάδα, αναλαμβάνουμε έργα στην Ευρώπη, τις ΗΠΑ και τον Καναδά.",
+      "Από την Ελλάδα, σχεδιάζουμε αναφορές και αυτοματοποιούμε εργασίες για ομάδες στην Ευρώπη, τις ΗΠΑ και τον Καναδά.",
     needLabel: "Θέλω να",
     timingLabel: "Χρονοδιάγραμμα",
     submit: "Ξεκινήστε ένα έργο",
@@ -245,7 +245,7 @@ const de: TranslationCatalogue = {
     eyebrow: "Ioannis Bekas · BI-Berater",
     title: "Power BI und KI für Ihr Unternehmen",
     subtitle:
-      "Arbeiten Sie bei Power BI, Data Engineering und KI-Automatisierung direkt mit Ioannis Bekas zusammen. Von Griechenland aus betreuen wir Teams in Europa, den USA und Kanada.",
+      "Von Griechenland aus entwickelt Ioannis Bekas Power-BI-Berichte und automatisiert Abläufe für Teams in Europa, den USA und Kanada.",
     needLabel: "Ich möchte",
     timingLabel: "Zeitrahmen",
     submit: "Projekt starten",

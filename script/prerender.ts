@@ -13,9 +13,9 @@ import {
   setPageTranslations,
   translatePageCopy,
 } from "../apps/client/src/i18n/localizeDocument";
-import { pageTranslations } from "../apps/client/src/i18n/pageTranslations.generated";
+import { pageCatalogue } from "../apps/client/src/i18n/pageCatalogue";
 
-setPageTranslations(pageTranslations);
+setPageTranslations(pageCatalogue);
 const { publicRedirects, redirectDocument, assertSitemapCoverage } = createRequire(import.meta.url)("./sitemap.cjs");
 
 // Kept in sync with apps/client/src/components/seo/ssrHead.ts. Declared here
@@ -211,7 +211,7 @@ export async function prerenderClient() {
   });
 
   const template = await readFile(path.join(PUBLIC_OUT_DIR, "index.html"), "utf-8");
-  const manifest: Record<string, { css?: string[]; imports?: string[] }> = JSON.parse(
+  const manifest: Record<string, { file: string; css?: string[]; imports?: string[] }> = JSON.parse(
     await readFile(path.join(PUBLIC_OUT_DIR, ".vite", "manifest.json"), "utf-8"),
   );
   if (!template.includes(ROOT_DIV)) {
@@ -240,10 +240,36 @@ export async function prerenderClient() {
         localized.attributeReversions,
       )}`,
     };
+    const { locale, path: pagePath } = splitLocaleFromPath(route);
+    const isHome = pagePath === "/";
     // The cinematic hero only appears on localized homepages.
-    let routeTemplate = splitLocaleFromPath(route).path === "/" ? template : template.replace(
+    let routeTemplate = isHome ? template : template.replace(
       /<link\b(?=[^>]*\brel="preload")(?=[^>]*\bhref="[^"]*scroll-world-v4\/posters\/clip-01\.webp")[^>]*>\s*/i, "",
     );
+
+    // Prioritize the heading before the poster. Preloading the body font at
+    // the same time competes with the largest visible text on mobile.
+    const heading = locale === "el" ? "inter-greek" : "plus-jakarta-sans-latin";
+    const font = Object.values(manifest).find(chunk => chunk.file.startsWith("assets/" + heading + "-wght-normal-"))?.file;
+    if (!font) throw new Error("Missing heading font for " + heading);
+    const preload = '<link rel="preload" href="' + base + font + '" as="font" type="font/woff2" crossorigin />';
+    const stylesheet = routeTemplate.match(/<link\b(?=[^>]*\brel="stylesheet")[^>]*>/i)?.[0];
+    if (!stylesheet) throw new Error("Missing client stylesheet");
+    routeTemplate = routeTemplate.replace(stylesheet, "").replace(
+      /<meta\b[^>]*name="viewport"[^>]*>/i, viewport => [viewport, stylesheet, preload].join("\n  "),
+    );
+    if (isHome) {
+      routeTemplate = routeTemplate.replace('<script type="module"', '<script type="module" fetchpriority="low"');
+    }
+
+    // Fetch the active language alongside the entry module, before it hydrates.
+    if (locale !== DEFAULT_LOCALE) {
+      const catalogue = Object.entries(manifest).find(([key]) => key.endsWith("catalogue-" + locale))?.[1];
+      if (!catalogue) throw new Error("Missing browser translations for " + locale);
+      routeTemplate = routeTemplate.replace(
+        "</head>", '<link rel="modulepreload" href="' + base + catalogue.file + '" />\n</head>',
+      );
+    }
     if (route === "/el/online-paraggelies") {
       // Campaign content is prerendered: its styles must arrive before the first paint,
       // rather than waiting for the lazy page's JavaScript to load.
@@ -263,7 +289,6 @@ export async function prerenderClient() {
         .filter((css) => !template.includes(`href="${base}${css}"`))
         .map((css) => `<link rel="stylesheet" href="${base}${css}" />`).join("\n");
       routeTemplate = routeTemplate
-        .replaceAll("display=swap", "display=optional")
         .replace("</head>", `${links}\n</head>`);
     }
     await writeFile(outFile, renderTemplate(routeTemplate, localizedPage), "utf-8");

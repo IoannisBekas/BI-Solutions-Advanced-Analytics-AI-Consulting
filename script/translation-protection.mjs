@@ -59,7 +59,7 @@ export function protectUntranslatedHtml(html) {
 export function buildPreHydrationScript(textReversions, attributeReversions) {
   if (!Object.keys(textReversions).length && !Object.keys(attributeReversions).length) return "";
   const serialized = JSON.stringify({ text: textReversions, attributes: attributeReversions }).replace(/</g, "\\u003c");
-  return `<script id="i18n-prehydrate">(()=>{
+  return `<script id="i18n-prehydrate">document.addEventListener("bi:hydrate",()=>{
     const m=${serialized};
     const r=document.getElementById("root");
     if(!r)return;
@@ -82,8 +82,7 @@ export function buildPreHydrationScript(textReversions, attributeReversions) {
         if(v!==undefined)e.setAttribute(a,s.replace(k,v));
       }
     }
-    document.currentScript?.remove();
-  })();</script>`;
+  },{once:true});document.currentScript?.remove();</script>`;
 }
 
 export function protectTranslationTokens(source) {

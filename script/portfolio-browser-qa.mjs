@@ -160,7 +160,7 @@ try {
       "web-app",
     );
     await enquiry.click();
-    await page.waitForURL(url(locale, "/start-a-project?need=web-app"));
+    await page.waitForURL(url(locale, "/start-a-project?need=web-app&source=projects&context=e-synergo"));
     report.checks.push({ locale, type: "enquiry-navigation", need: "web-app" });
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto(url(locale, "/"), { waitUntil: "networkidle" });

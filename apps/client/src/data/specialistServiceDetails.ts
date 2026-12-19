@@ -10,10 +10,11 @@ export const specialistServiceDetails: ServiceDetail[] = [
       "Find what slows an existing Power BI report. Get a timed baseline, a review of the semantic model and DAX, and a prioritized remediation plan.",
     eyebrow: "Power BI · Fixed-scope diagnostic",
     introduction:
-      "When Power BI pages take too long to open or filters stall, establish where the time goes before changing the model. We examine an agreed report and its semantic model, identify the main bottlenecks, and explain which changes are worth making first.",
+      "A Power BI performance audit measures where a report slows down and which fixes to try first. We time the actions that stall, review the DAX and semantic model, and give your team a prioritized plan for repairs and retesting.",
     need: "business-intelligence",
     startingPoint:
       "Choose one report and the actions users complain about most. We agree the diagnostic scope, access, and fee before work begins.",
+    fitHeading: "When is a Power BI performance audit useful?",
     fit: [
       "A finance or operations report is slow to open, filter, or drill into during daily use.",
       "DAX measures, relationships, or a large model have grown harder to debug as the report expanded.",
@@ -43,6 +44,15 @@ export const specialistServiceDetails: ServiceDetail[] = [
       "Approved access to the report and semantic model, or a sanitized export with relevant timings.",
       "A report owner who can verify that changes preserve the intended numbers and filters.",
     ],
+    fees: {
+      question: "What does the Power BI audit fee cover?",
+      answer: "The audit fee covers timing the agreed interactions, reviewing the model and documenting which fixes to prioritize. We can quote separately for implementing those fixes and retesting the same actions.",
+    },
+    enquiry: {
+      heading: "Where does your Power BI report slow down?",
+      brief: "Name the report page, the action that stalls and how long it usually takes. A short description is enough to start. Keep report files and access details private.",
+      action: "Discuss a Power BI audit",
+    },
     scopeDrivers: [
       "Number of report pages, measures, models, and slow interactions in scope",
       "Access to diagnostics and the ability to run controlled comparisons",
@@ -56,8 +66,8 @@ export const specialistServiceDetails: ServiceDetail[] = [
         answer: "An approved report or model export can support a model review. Measuring tenant, gateway, and source behavior may require a supervised session or diagnostics shared by your team.",
       },
       {
-        question: "Does the audit include fixing slow measures?",
-        answer: "The diagnostic covers the baseline, findings, and remediation plan. We can agree a separate implementation scope, including retesting the same actions and checking figures against the source.",
+        question: "How do we know a change made the report faster?",
+        answer: "Retest the same page, filters and user actions under comparable conditions. Compare the timings with the original baseline and check that important totals and filter results still match.",
       },
     ],
     resources: [
@@ -67,9 +77,9 @@ export const specialistServiceDetails: ServiceDetail[] = [
         description: "Practical guidance on model grain, relationships, and shared business definitions.",
       },
       {
-        label: "Semantic model analysis workspace",
-        href: "/blog/power-bi-solutions-semantic-model-analysis-workspace",
-        description: "What a model export can reveal before a performance investigation.",
+        label: "How to review a Power BI report",
+        href: "/blog/power-bi-consulting-dashboards-business-infrastructure",
+        description: "A practical example of checking a report, its data sources and the measures behind it.",
       },
     ],
     relatedService: { label: "Power BI consulting", href: "/services/power-bi-consulting" },
@@ -84,10 +94,11 @@ export const specialistServiceDetails: ServiceDetail[] = [
       "Build Power BI reporting from Microsoft Dataverse with reconciled measures, agreed access and refresh settings, and a documented semantic model.",
     eyebrow: "Microsoft Dataverse · Power BI",
     introduction:
-      "When your team works in Power Apps or Dynamics 365 and still exports spreadsheets to report on progress, build reporting from the Dataverse records that drive the operation. We map the relevant tables and permissions, agree the metrics, and deliver a Power BI model the business can maintain.",
+      "We build Power BI reports from the Dataverse records behind Power Apps and Dynamics 365. Your team can track project capacity, work orders or case backlogs with agreed measures, audience permissions and a documented refresh schedule.",
     need: "business-intelligence",
     startingPoint:
       "Pick the first reporting workflow, such as capacity, service backlog, or project delivery, and identify who uses the numbers today.",
+    fitHeading: "When should you connect Dataverse to Power BI?",
     fit: [
       "Operations staff track assignments, work orders, or cases in Dataverse and rebuild management reports in Excel.",
       "Teams need historical or cross-team reporting with common measures and a predictable refresh schedule.",
@@ -118,6 +129,15 @@ export const specialistServiceDetails: ServiceDetail[] = [
       "The relevant tables, audience, and approved connection or sample process.",
       "Examples of current reports, filters, or reconciliation rules.",
     ],
+    fees: {
+      question: "What affects the cost of a Dataverse report?",
+      answer: "We estimate the work by tracing each requested metric to the tables, permissions and refresh steps it needs. One report for a single team usually needs fewer access checks than a rollout across departments or environments.",
+    },
+    enquiry: {
+      heading: "What do you need to see in Power BI?",
+      brief: "Tell us which app holds the records, what your team exports today and how often the numbers need to change. Leave out credentials and customer records.",
+      action: "Discuss Dataverse reporting",
+    },
     scopeDrivers: [
       "Number of entities, relationships, source environments, and data volumes",
       "Refresh frequency, connector approach, and security requirements",
@@ -141,6 +161,16 @@ export const specialistServiceDetails: ServiceDetail[] = [
         href: "/blog/dashboard-requirements-before-power-bi-build",
         description: "Define the decisions, measures, and audience the report needs to serve.",
       },
+      {
+        label: "Check the quality of source records",
+        href: "/blog/data-quality-checklist-analytics-projects",
+        description: "Look for duplicate records, missing values and joins that change totals.",
+      },
+      {
+        label: "Agree on KPI definitions",
+        href: "/blog/kpi-dictionary-business-intelligence",
+        description: "Document the calculation, reporting period and owner for each metric.",
+      },
     ],
     caseStudy: {
       title: "Risenfire workforce and capacity reporting",
@@ -159,10 +189,11 @@ export const specialistServiceDetails: ServiceDetail[] = [
       "Assess a move from SQL Server or Azure Synapse to Microsoft Fabric. Map reporting dependencies and define a pilot, validation checks, and cutover plan.",
     eyebrow: "Data engineering · Migration assessment",
     introduction:
-      "Before moving data and reporting to Microsoft Fabric, identify what needs to move, what can stay, and where compatibility or access could interrupt reporting. Start with one reporting workload and use the findings to decide whether to migrate, redesign, or defer it.",
+      "A Microsoft Fabric migration assessment helps you decide which workloads to move, redesign or leave in place. We map the dependencies behind one critical report and define a pilot with checks for compatibility, access, refreshes and totals.",
     need: "data-strategy",
     startingPoint:
       "Bring one critical report and the pipelines, tables, and Power BI semantic model behind it. We agree the assessment scope and fee before work starts.",
+    fitHeading: "When should you assess a move to Microsoft Fabric?",
     fit: [
       "Your team is evaluating Fabric for workloads in SQL Server, Azure Synapse, or an existing Power BI estate.",
       "A migration timeline depends on keeping recurring finance or operations reports available throughout the transition.",
@@ -193,6 +224,15 @@ export const specialistServiceDetails: ServiceDetail[] = [
       "A list of source systems and sample refresh schedules, data volumes, and usage patterns.",
       "Approved visibility into the relevant source and Fabric environments for any pilot work.",
     ],
+    fees: {
+      question: "What does a Fabric assessment include in the fee?",
+      answer: "We agree a fee for mapping the selected workload, reviewing risks and planning the pilot. Running the pilot, moving production data and providing ongoing support are separate decisions.",
+    },
+    enquiry: {
+      heading: "Which workload should you assess first?",
+      brief: "Describe one business-critical report, its current platform and any deadlines for moving it. Mention which totals and access rules must stay consistent.",
+      action: "Discuss a Fabric assessment",
+    },
     scopeDrivers: [
       "Number of data sources, pipelines, models, and downstream reporting dependencies",
       "SQL or pipeline compatibility, data volumes, and workload schedules",
@@ -202,8 +242,8 @@ export const specialistServiceDetails: ServiceDetail[] = [
       "The migration plan names owners for refresh, access, reconciliation, and capacity checks after cutover. Ongoing implementation or support can be scoped separately.",
     questions: [
       {
-        question: "Does the assessment include a full migration?",
-        answer: "The assessment maps the workload, identifies risks, and defines what to pilot and validate. Implementation is scoped separately after reviewing the findings.",
+        question: "How do we choose a workload for a Fabric pilot?",
+        answer: "Choose a report with known totals, a clear owner and a refresh schedule you can test. Include at least one dependency that matters to the wider migration, such as a shared data source or a restricted audience.",
       },
       {
         question: "Can we keep existing reports running during a migration?",
@@ -212,9 +252,9 @@ export const specialistServiceDetails: ServiceDetail[] = [
     ],
     resources: [
       {
-        label: "Cloud migration for analytics teams",
-        href: "/blog/cloud-migration-analytics-teams-manual-reports",
-        description: "Prepare the data and reporting workflows before moving to a new platform.",
+        label: "When a cloud data warehouse makes sense",
+        href: "/blog/cloud-data-warehouse-vs-spreadsheets",
+        description: "Check whether repeated data preparation and reporting justify a shared platform.",
       },
       {
         label: "Building clean Power BI semantic models",
@@ -234,10 +274,11 @@ export const specialistServiceDetails: ServiceDetail[] = [
       "Pilot AI document intake, field extraction, and exception routing with representative examples, accuracy checks, and clear human review.",
     eyebrow: "Applied AI · Document workflows",
     introduction:
-      "If finance, operations, or professional services staff spend time opening attachments, copying fields, and routing exceptions, start with one document workflow. We define the outputs users need, test them on approved examples, and work out how they can be reviewed before they reach a business system.",
+      "AI document processing turns PDFs, scans and forms into fields your team can check and use. We pilot one document type, test extraction against verified examples and route uncertain or conflicting values to a reviewer.",
     need: "ai-automation",
     startingPoint:
       "Pick one document family with a known owner and a repeatable next action. Agree the fields, examples, and conditions that require manual review.",
+    fitHeading: "Which documents are suitable for an extraction pilot?",
     fit: [
       "Staff copy predictable fields from incoming PDFs, scans, invoices, or intake forms.",
       "The team needs to classify documents and send them to the right queue or reviewer.",
@@ -268,6 +309,15 @@ export const specialistServiceDetails: ServiceDetail[] = [
       "An owner who understands the workflow and can set review rules.",
       "Agreed restrictions for sensitive documents, model access, storage, and retention.",
     ],
+    fees: {
+      question: "How do you estimate document processing costs?",
+      answer: "We separate the work to build and test the pilot from the cost of running it. For each document type, factor in processing fees, review time and corrections. Compare the cost per completed document with the current manual process.",
+    },
+    enquiry: {
+      heading: "Which documents take the most time?",
+      brief: "Describe one document type, the approximate monthly volume, the fields you need and who checks them. Please keep actual files and personal data out of the first enquiry.",
+      action: "Discuss a document pilot",
+    },
     scopeDrivers: [
       "Document variation, language, quality, and volume",
       "Depth of validation and review needed for decisions",
@@ -279,6 +329,10 @@ export const specialistServiceDetails: ServiceDetail[] = [
       {
         question: "Can AI read any incoming document automatically?",
         answer: "Extraction quality depends on format, scan quality, layout, and fields. A representative pilot identifies what can be handled automatically and which cases require review.",
+      },
+      {
+        question: "How do you measure extraction accuracy?",
+        answer: "For each field, divide the number of correct results by the number of examples where you expected a value. Track missing and invented values separately. Check critical fields such as invoice totals individually so that easy fields cannot mask errors.",
       },
       {
         question: "Do we need to send real documents with our inquiry?",

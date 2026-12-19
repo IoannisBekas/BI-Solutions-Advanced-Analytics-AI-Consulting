@@ -191,6 +191,46 @@ test("both production domains retain independent analytics and advertising conse
   }
 });
 
+test("confirmed enquiries keep search attribution and send the reference only to consented Ads", () => {
+  for (const analyticsConsent of [false, true]) {
+    for (const ads of [false, true]) {
+      for (const details of [
+        { form_name: "project", locale: "de", selected_need: "business-intelligence", next_step: "intro_call", entry_point: "hero" },
+        { form_name: "restaurant", locale: "el", landing_page: "online-paraggelies" },
+      ]) {
+        const env = environment("www.bisolutions.group", { analytics: analyticsConsent, ads }, true);
+        env.document.referrer = "https://perplexity.ai/";
+        const analytics = loadModule(analyticsSource, env);
+        analytics.syncSearchAttribution();
+        analytics.trackEvent("contact_form_attempt");
+        analytics.trackEvent("contact_form_error", { reason: "submission" });
+        assert.ok(!env.calls.some(([, name]) => name === "generate_lead" || name === "conversion"));
+
+        analytics.trackConfirmedEnquiry("internal-reference", details);
+        const leads = env.calls.filter(([, name]) => name === "generate_lead");
+        const conversions = env.calls.filter(([, name]) => name === "conversion");
+        assert.equal(leads.length, Number(analyticsConsent));
+        assert.equal(conversions.length, Number(ads));
+        if (ads) {
+          assert.equal(conversions[0][2].transaction_id, "internal-reference");
+          assert.doesNotMatch(JSON.stringify(conversions), /Perplexity|form_name|intro_call/);
+        }
+        const ga = env.calls.filter(([, name]) => name !== "conversion");
+        assert.doesNotMatch(JSON.stringify(ga), /internal-reference/);
+        if (analyticsConsent) {
+          assert.equal(ga.length, 5);
+          assert.equal(ga[3][1], details.form_name === "project" ? "contact_form_submit" : "restaurant_form_submit");
+          assert.equal(ga.every(([, , fields]) => fields.referral_source === "Perplexity"), true);
+          assert.equal(leads[0][2].form_name, details.form_name);
+          assert.equal(leads[0][2].send_to, "G-M1276CBX6M");
+        } else {
+          assert.equal(ga.length, 0);
+        }
+      }
+    }
+  }
+});
+
 test("advanced mode starts with denied storage and sends no inquiry reference before ad consent", () => {
   const buildEnv = { VITE_GOOGLE_CONSENT_MODE_ADVANCED: "true" };
   for (const hostname of [...productionHosts, ...otherHosts]) {

@@ -81,7 +81,7 @@ export default function CaseStudyDetail() {
 
   const path = `/case-studies/${caseStudy.slug}`;
   const url = `${origin}${pathForLocale(path, locale)}`;
-  const projectHref = `/start-a-project?source=case-study&service=power-bi-consulting&context=${caseStudy.slug}`;
+  const projectHref = `/start-a-project?need=business-intelligence&source=case-study&service=power-bi-consulting&context=${caseStudy.slug}`;
   const heroEvidenceHref = caseStudy.dashboardHref ?? caseStudy.evidenceHref;
 
   return (
@@ -97,6 +97,7 @@ export default function CaseStudyDetail() {
             "@context": "https://schema.org",
             "@type": "CreativeWork",
             "@id": `${url}#case-study`,
+            mainEntityOfPage: { "@id": url + "#webpage" },
             name: translatePageCopy(caseStudy.title, locale),
             description: translatePageCopy(caseStudy.seoDescription, locale),
             url,

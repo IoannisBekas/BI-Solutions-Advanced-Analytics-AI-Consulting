@@ -1,4 +1,5 @@
 import { useContext, useEffect } from "react";
+import { pageSchema, type StructuredData } from "./pageSchema";
 import { SsrHeadContext } from "./ssrHead";
 import { useLocale } from "@/i18n/LocaleProvider";
 import {
@@ -15,7 +16,7 @@ import { translatePageCopy } from "@/i18n/localizeDocument";
 const SITE_NAME = "BI Solutions Group";
 
 /**
- * Google truncates the title around 60 characters. Appending the full site
+ * Keep common titles compact in search previews. Appending the full site
  * name costs 20, which pushed most article titles past the cut so the
  * distinguishing half was the part that disappeared. Append the shorter brand
  * when it still fits, and drop it entirely when the page title already carries
@@ -35,8 +36,6 @@ function composeTitle(title: string) {
 }
 const SITE_URL = "https://www.bisolutions.group";
 const DEFAULT_IMAGE = "/assets/social/bi-solutions-social-card.png?v=blue-20260830";
-
-type StructuredData = Record<string, unknown> | Array<Record<string, unknown>>;
 
 interface SeoProps {
   title: string;
@@ -158,22 +157,29 @@ export function Seo({
   const localizedTitle = translatePageCopy(title, metadataLocale);
   const localizedDescription = translatePageCopy(description, metadataLocale);
 
-  useEffect(() => {
-    const pageTitle = composeTitle(localizedTitle);
-    const routePath = path ?? splitLocaleFromPath(window.location.pathname).path;
-    const canonicalUrl = canonicalFor(routePath, locale, translatedLocales);
-    const imageUrl = toAbsoluteUrl(image);
-    const structuredDataId = "seo-structured-data";
+  const pageTitle = composeTitle(localizedTitle);
+  const routePath = path ?? splitLocaleFromPath(ssrHead?.pagePath ?? (typeof window === "undefined" ? "/" : window.location.pathname)).path;
+  const canonicalUrl = canonicalFor(routePath, locale, translatedLocales);
+  const imageUrl = toAbsoluteUrl(image);
+  const htmlLang = LOCALE_TAGS[metadataLocale];
+  const ogLocale = metadataLocale === "en" ? "en_US" : htmlLang.replace("-", "_");
+  const structuredDataJson = robots.includes("noindex")
+    ? undefined
+    : JSON.stringify(pageSchema(structuredData, canonicalUrl, localizedTitle, localizedDescription, htmlLang));
 
+  useEffect(() => {
+    const structuredDataId = "seo-structured-data";
     document.title = pageTitle;
 
     setMetaTag("name", "description", localizedDescription);
     setMetaTag("name", "robots", robots);
     if (keywords && keywords.length > 0) {
       setMetaTag("name", "keywords", keywords.join(", "));
+    } else {
+      document.head.querySelector('meta[name="keywords"]')?.remove();
     }
     setMetaTag("property", "og:site_name", SITE_NAME);
-    setMetaTag("property", "og:locale", metadataLocale === "en" ? "en_US" : LOCALE_TAGS[metadataLocale].replace("-", "_"));
+    setMetaTag("property", "og:locale", ogLocale);
     setMetaTag("property", "og:title", pageTitle);
     setMetaTag("property", "og:description", localizedDescription);
     setMetaTag("property", "og:url", canonicalUrl);
@@ -191,11 +197,11 @@ export function Seo({
       existingScript.remove();
     }
 
-    if (structuredData) {
+    if (structuredDataJson) {
       const script = document.createElement("script");
       script.type = "application/ld+json";
       script.id = structuredDataId;
-      script.text = JSON.stringify(structuredData);
+      script.text = structuredDataJson;
       document.head.appendChild(script);
     }
 
@@ -207,14 +213,14 @@ export function Seo({
     };
   }, [
     localizedDescription,
-    localizedTitle,
-    image,
+    pageTitle,
+    imageUrl,
     keywords,
-    locale,
-    metadataLocale,
-    path,
+    canonicalUrl,
+    ogLocale,
+    routePath,
     robots,
-    structuredData,
+    structuredDataJson,
     translatedLocales,
     type,
   ]);
@@ -222,20 +228,18 @@ export function Seo({
   // Effects never run during build-time prerendering, so hand the head
   // values to the collector for the prerender script to inject statically.
   if (ssrHead) {
-    const routePath = path ?? splitLocaleFromPath(ssrHead.pagePath).path;
-
     ssrHead.head = {
-      title: composeTitle(localizedTitle),
+      title: pageTitle,
       description: localizedDescription,
       robots,
       keywords: keywords && keywords.length > 0 ? keywords.join(", ") : undefined,
-      canonicalUrl: canonicalFor(routePath, locale, translatedLocales),
-      imageUrl: toAbsoluteUrl(image),
+      canonicalUrl,
+      imageUrl,
       ogType: type,
-      ogLocale: metadataLocale === "en" ? "en_US" : LOCALE_TAGS[metadataLocale].replace("-", "_"),
-      htmlLang: LOCALE_TAGS[metadataLocale],
+      ogLocale,
+      htmlLang,
       alternates: buildAlternates(routePath, translatedLocales),
-      structuredDataJson: structuredData ? JSON.stringify(structuredData) : undefined,
+      structuredDataJson,
     };
   }
 

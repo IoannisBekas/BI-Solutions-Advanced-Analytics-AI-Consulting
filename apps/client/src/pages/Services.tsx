@@ -5,14 +5,17 @@ import { DirectContactPanel } from "@/components/contact/DirectContact";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Seo } from "@/components/seo/Seo";
+import { organizationId } from "@/components/seo/consultancy";
 import { MentorshipReviews } from "@/components/sections/ReviewsSection";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Button } from "@/components/ui/button";
 import { specialistServiceDetails } from "@/data/specialistServiceDetails";
+import { serviceGuides } from "@/data/serviceGuides";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import { translatePageCopy } from "@/i18n/localizeDocument";
 import { pathForLocale, type Locale } from "@/i18n/config";
 import { normalizeSearch } from "@/lib/search";
+import { trackEvent } from "@/lib/analytics";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
 import {
   aiCapabilityPages,
@@ -115,9 +118,13 @@ const serviceNavigation = [
 
 function servicesStructuredData(locale: Locale) {
   const services = locale === "en" ? [...specialistServiceDetails, ...listedServices] : listedServices;
+  const pageUrl = CANONICAL_SITE_ORIGIN + pathForLocale("/services", locale);
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    "@id": `${pageUrl}#services`,
+    mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+    numberOfItems: services.length,
     name: locale === "el" ? "Υπηρεσίες BI Solutions Group"
       : locale === "de" ? "Leistungen der BI Solutions Group" : "BI Solutions Group services",
     itemListElement: services.map(({ title, path }, index) => {
@@ -130,34 +137,35 @@ function servicesStructuredData(locale: Locale) {
           "@id": path.includes("#") ? url : `${url}#service`,
           name: translatePageCopy(title, locale),
           url,
-          provider: { "@id": `${CANONICAL_SITE_ORIGIN}/#organization` },
+          provider: { "@id": organizationId },
         },
       };
     }),
   };
 }
 
+const heroLink = "font-medium text-white underline decoration-white/50 underline-offset-4 hover:decoration-white";
 const overviewCopy = {
   en: {
     title: "BI Consulting Services | Power BI, Data & AI",
     description: "Hire BI consultant Ioannis Bekas to fix slow Power BI reports, define KPIs, connect data sources or automate document reviews. See services and project examples.",
     eyebrow: "BI Solutions Group · Greece",
     heading: "Business intelligence and AI consulting services",
-    summary: "Ioannis Bekas helps teams reconcile conflicting KPIs, repair slow Power BI reports and automate document reviews. Based in Greece, he works remotely with teams across Europe, the US and Canada.",
+    summary: <>Ioannis Bekas helps teams <Link href="/services/power-bi-consulting" className={heroLink}>fix slow Power BI reports</Link>, reconcile conflicting KPIs and <Link href="/services/ai-automation" className={heroLink}>automate document reviews with AI</Link>. Based in Greece, he works remotely with teams across Europe, the US and Canada.</>,
   },
   el: {
     title: "Συμβουλευτική BI, Power BI και AI στην Ελλάδα",
     description: "Ανάλυση δεδομένων, αναφορές Power BI, αυτοματοποίηση εγγράφων με AI και ανάπτυξη εφαρμογών για επιχειρήσεις στην Ελλάδα. Δείτε έργα του Ιωάννη Μπέκα.",
     eyebrow: "BI Solutions Group · Ελλάδα",
     heading: "Συμβουλευτική επιχειρηματικής ευφυΐας και AI",
-    summary: "Διαφορετικά σύνολα στις αναφορές πωλήσεων ή αργή ανανέωση του Power BI; Ο Ιωάννης Μπέκας εντοπίζει την αιτία, οργανώνει τα δεδομένα και αυτοματοποιεί επαναλαμβανόμενες εργασίες για επιχειρήσεις στην Ελλάδα και το εξωτερικό.",
+    summary: <>Ο Ιωάννης Μπέκας βοηθά επιχειρήσεις στην Ελλάδα και το εξωτερικό να <Link href="/services/power-bi-consulting" className={heroLink}>βελτιώσουν τις αναφορές Power BI</Link>, να εντοπίσουν διαφορές στους δείκτες τους και να <Link href="/services/ai-automation" className={heroLink}>αυτοματοποιήσουν την επεξεργασία εγγράφων με AI</Link>.</>,
   },
   de: {
     title: "Business Intelligence Beratung | Power BI und KI",
     description: "BI-Beratung für Teams in Europa. Ioannis Bekas optimiert Power BI-Berichte, vereinheitlicht Kennzahlen und automatisiert die Dokumentenprüfung mit KI.",
     eyebrow: "BI Solutions Group · Griechenland",
     heading: "Beratung für Business Intelligence und KI",
-    summary: "Ihre Berichte liefern unterschiedliche Umsatzzahlen oder laden zu langsam? Ioannis Bekas prüft Ihr Power BI-Modell, klärt Kennzahlen und automatisiert wiederkehrende Aufgaben. Die Zusammenarbeit erfolgt remote von Griechenland aus.",
+    summary: <>Ihre Berichte liefern unterschiedliche Umsatzzahlen oder laden zu langsam? Ioannis Bekas <Link href="/services/power-bi-consulting" className={heroLink}>optimiert Ihre Power BI-Berichte</Link>, klärt Kennzahlen und <Link href="/services/ai-automation" className={heroLink}>automatisiert die Dokumentenprüfung mit KI</Link>. Die Zusammenarbeit erfolgt remote von Griechenland aus.</>,
   },
 };
 
@@ -171,9 +179,22 @@ function matchesText(values: string[], query: string, locale: Locale) {
   return normalizeSearch(values.flatMap((value) => [value, translatePageCopy(value, locale)]).join(" ")).includes(query);
 }
 
+function ServiceGuideLink({ slug }: { slug: string }) {
+  const { locale } = useLocale();
+  const guide = serviceGuides[slug];
+  if (!guide) return null;
+  return (
+    <Link href={guide.href} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4">
+      {guide.label[locale]} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+    </Link>
+  );
+}
+
 function matchesService(service: ServicePage, query: string, locale: Locale) {
+  if (!query) return true;
   return matchesText([
     service.title, service.shortTitle, service.navLabel, service.description,
+    serviceGuides[service.slug]?.label[locale] ?? "",
     pillarCopy[service.slug]?.promise ?? "", ...service.items, ...service.outcomes,
     ...service.keywords, ...(service.techStack ?? []),
   ], query, locale);
@@ -220,6 +241,11 @@ function ServiceSection({ id, number, eyebrow, title, icon: Icon, expanded, hidd
 function ServiceChapter({ service, expanded, hidden, onToggle }: ChapterProps) {
   const { locale } = useLocale();
   const copy = pillarCopy[service.slug];
+  const training = service.slug === "data-career-enablement-mentorship";
+  const enquiries = training ? [
+    { need: "team-enablement", label: locale === "el" ? "Συζητήστε την εκπαίδευση της ομάδας σας" : locale === "de" ? "Teamschulung besprechen" : "Discuss team training" },
+    { need: "career-mentorship", label: locale === "el" ? "Συζητήστε το ατομικό mentoring" : locale === "de" ? "Persönliches Mentoring besprechen" : "Discuss individual mentorship" },
+  ] : [{ need: undefined, label: "Discuss this service" }];
   return (
     <ServiceSection id={service.slug} number={copy.number} eyebrow={copy.eyebrow} title={service.title} icon={service.icon} expanded={expanded} hidden={hidden} onToggle={onToggle}>
       <ScrollReveal width="100%">
@@ -228,8 +254,9 @@ function ServiceChapter({ service, expanded, hidden, onToggle }: ChapterProps) {
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-gray-600">
             {service.description}
           </p>
+          <ServiceGuideLink slug={service.slug} />
           {service.slug === "website-app-development" && (
-            <Link href="/projects" className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-gray-950 underline underline-offset-4">
+            <Link href="/projects" className="mt-2 flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-gray-950 underline underline-offset-4">
               {locale === "el" ? "Δείτε όλα τα έργα ιστοσελίδων & εφαρμογών" : locale === "de" ? "Alle Website- & App-Projekte entdecken" : "Explore all website & app projects"}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
@@ -300,16 +327,19 @@ function ServiceChapter({ service, expanded, hidden, onToggle }: ChapterProps) {
                     {locale === "el" ? "Συμβουλευτική Power BI" : locale === "de" ? "Zur Power BI-Beratung" : "Explore Power BI consulting"} <ArrowRight aria-hidden="true" className="h-4 w-4" />
                   </Link>
                 )}
-                <Link
-                  href={`/start-a-project?source=services&service=${service.slug}`}
-                  className="mt-9 inline-flex items-center gap-2 text-sm font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4"
-                >
-                  {service.slug === "data-career-enablement-mentorship"
-                    ? "Discuss mentorship"
-                    : "Discuss this service"}
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </Link>
-                {service.slug === "data-career-enablement-mentorship" && (
+                <div className="mt-9 grid justify-items-start gap-1">
+                  {enquiries.map(({ need, label }) => (
+                    <Link
+                      key={need ?? service.slug}
+                      href={`/start-a-project?source=services&service=${service.slug}${need ? `&need=${need}` : ""}`}
+                      onClick={() => trackEvent("contact_cta_click", { placement: "services_chapter", locale, service: service.slug, selected_need: need })}
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4"
+                    >
+                      {label}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+                {training && (
                   <div className="mt-8"><MentorshipReviews /></div>
                 )}
               </div>
@@ -373,6 +403,7 @@ function AiChapter({ service, expanded, hidden, onToggle, query }: ChapterProps 
                         </li>
                       ))}
                     </ul>
+                    <ServiceGuideLink slug={capability.slug} />
                   </div>
                 </article>
             );
@@ -401,7 +432,7 @@ function AiChapter({ service, expanded, hidden, onToggle, query }: ChapterProps 
               asChild
               className="rounded-full bg-gray-950 px-6 text-white hover:bg-gray-800"
             >
-              <Link href="/start-a-project?source=services&service=advanced-analytics-ai">
+              <Link href="/start-a-project?source=services&service=advanced-analytics-ai" onClick={() => trackEvent("contact_cta_click", { placement: "services_chapter", locale, service: service.slug })}>
                 Discuss an AI project
                 <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
               </Link>
@@ -433,6 +464,11 @@ export default function Services() {
   ];
   const search = normalizeSearch(query.trim());
   const visibleSections = matchingSections(search);
+  const specialists = locale === "en"
+    ? specialistServiceDetails.filter((item) => !search || matchesText([item.title, item.description, ...item.fit], search, locale))
+    : [];
+  const visibleCount = visibleSections.length + Number(specialists.length > 0);
+  const sectionCount = serviceNavigation.length + Number(locale === "en");
   const allExpanded = serviceNavigation.every((section) => expandedSections.includes(section.id));
   const setSectionOpen = (id: string, open: boolean) => setExpandedSections((current) => {
     if (current.includes(id) === open) return current;
@@ -521,7 +557,7 @@ export default function Services() {
                       asChild
                       className="rounded-full bg-white px-7 text-black hover:bg-white/90"
                     >
-                      <Link href="/start-a-project?source=services">
+                      <Link href="/start-a-project?source=services" onClick={() => trackEvent("contact_cta_click", { placement: "services_intro", locale })}>
                         Start a project
                         <ArrowRight
                           aria-hidden="true"
@@ -566,19 +602,6 @@ export default function Services() {
             </nav>
           </div>
         </section>
-        {locale === "en" && (
-          <section className="site-container pt-14 md:pt-16" aria-labelledby="specialist-engagements">
-            <h2 id="specialist-engagements" className="section-title">Specialist engagements</h2>
-            <div className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-              {specialistServiceDetails.map((service) => (
-                <Link key={service.slug} href={service.path} className="group border-t border-gray-950/20 py-6">
-                  <h3 className="flex items-start justify-between gap-4 font-heading text-lg font-bold tracking-tight underline-offset-4 group-hover:underline">{service.title}<ArrowRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" /></h3>
-                  <p className="mt-3 text-sm leading-relaxed text-gray-700">{service.description}</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
         <div className="site-container section-gap">
           <div id="service-index" className="catalog-toolbar services-toolbar">
             <div className="relative min-w-0">
@@ -592,10 +615,23 @@ export default function Services() {
                 <Button type="button" variant={allExpanded ? "outline" : "default"} aria-pressed={!allExpanded} aria-controls="service-results" className="px-3" onClick={() => setExpandedSections([])}><List aria-hidden="true" />{copy.compact}</Button>
                 <Button type="button" variant={allExpanded ? "default" : "outline"} aria-pressed={allExpanded} aria-controls="service-results" className="px-3" onClick={() => setExpandedSections(serviceNavigation.map((section) => section.id))}><Rows3 aria-hidden="true" />{copy.details}</Button>
               </div>
-              <p role="status" aria-live="polite" aria-atomic="true" className="whitespace-nowrap text-xs text-gray-600">{visibleSections.length} / {serviceNavigation.length} · {copy.sections}</p>
+              <p role="status" aria-live="polite" aria-atomic="true" className="whitespace-nowrap text-xs text-gray-600">{visibleCount} / {sectionCount} · {copy.sections}</p>
             </div>
           </div>
           <div ref={resultsRef} id="service-results" className="services-list">
+            {specialists.length > 0 && (
+              <section aria-labelledby="specialist-engagements">
+                <h2 id="specialist-engagements" className="section-title">Specialist engagements</h2>
+                <div className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+                  {specialists.map((service) => (
+                    <Link key={service.slug} href={service.path} className="group border-t border-gray-950/20 py-6">
+                      <h3 className="flex items-start justify-between gap-4 font-heading text-lg font-bold tracking-tight underline-offset-4 group-hover:underline">{service.title}<ArrowRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" /></h3>
+                      <p className="mt-3 text-sm leading-relaxed text-gray-700">{service.description}</p>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
             {servicePillarPages.map((service) => {
               const props = { service, expanded: expandedSections.includes(service.slug), hidden: !visibleSections.includes(service.slug), onToggle: (open: boolean) => setSectionOpen(service.slug, open) };
               return service.slug === "advanced-analytics-ai" ? <AiChapter key={service.slug} {...props} query={search} /> : <ServiceChapter key={service.slug} {...props} />;
@@ -616,7 +652,8 @@ export default function Services() {
                       </p>
                       <Link
                         href={`/start-a-project?source=services-engagement&need=${item.need}`}
-                        className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4 min-[2200px]:mt-auto"
+                        onClick={() => trackEvent("contact_cta_click", { placement: "services_engagement", locale, selected_need: item.need })}
+                        className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4 min-[2200px]:mt-auto"
                       >
                         Discuss this option
                         <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -626,7 +663,7 @@ export default function Services() {
                 ))}
               </div>
             </ServiceSection>
-            {visibleSections.length === 0 && <div className="content-panel text-center"><p>{copy.empty}</p><Button type="button" variant="outline" className="mt-4" onClick={clearSearch}>{copy.clear}</Button></div>}
+            {visibleCount === 0 && <div className="content-panel text-center"><p>{copy.empty}</p><Button type="button" variant="outline" className="mt-4" onClick={clearSearch}>{copy.clear}</Button></div>}
           </div>
         </div>
         <section className="bg-[#0a0b0d] py-20 text-white md:py-24">

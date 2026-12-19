@@ -1,12 +1,11 @@
 import type { Locale } from "./config";
-import { pageTranslationOverrides } from "./pageTranslationOverrides";
 
-type PageTranslations = Record<string, { el: string; de: string }>;
+type PageTranslations = Record<string, Partial<Record<Exclude<Locale, "en">, string>>>;
 
 let pageTranslations: PageTranslations = {};
 
 export function setPageTranslations(translations: PageTranslations) {
-  pageTranslations = { ...translations, ...pageTranslationOverrides };
+  pageTranslations = translations;
 }
 
 const translatedAttributes = ["alt", "aria-label", "placeholder", "title"];
@@ -79,7 +78,7 @@ export function translatePageCopy(value: string, locale: Locale) {
   const translation =
     pageTranslations[normalized]?.[locale] ?? legacyTranslations[normalized]?.[locale];
   if (!translation) return value;
-  return value.replace(normalized, translation);
+  return value.replace(/\S[\s\S]*\S|\S/, () => translation);
 }
 
 function localizeElement(element: Element, locale: Exclude<Locale, "en">) {

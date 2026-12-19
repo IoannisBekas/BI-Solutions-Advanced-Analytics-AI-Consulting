@@ -25,6 +25,8 @@ export function ResourcePageHero({
           src={withAssetBase("scroll-world-v4/posters/clip-01.webp")}
           srcSet={`${withAssetBase("scroll-world-v4/posters/clip-01-mobile.webp")} 600w, ${withAssetBase("scroll-world-v4/posters/clip-01-900.webp")} 900w, ${withAssetBase("scroll-world-v4/posters/clip-01.webp")} 1280w`}
           sizes="100vw"
+          width={1280}
+          height={720}
           alt=""
           fetchPriority="high"
           decoding="sync"

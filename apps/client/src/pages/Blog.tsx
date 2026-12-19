@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import {
   ArrowRight,
@@ -23,24 +23,32 @@ import {
 import { trackEvent } from "@/lib/analytics";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { translatePageCopy } from "@/i18n/localizeDocument";
-import { normalizeSearch } from "@/lib/search";
-
 import { LOCALE_TAGS, pathForLocale } from "@/i18n/config";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
 import { organizationId } from "@/components/seo/consultancy";
+import { articleSearchTerms, matchesArticle, searchableArticle } from "@/components/blog/articleSearch";
 
 const guides = {
   en: {
     title: "Power BI & AI Guides | BI Consulting Insights",
     description: "Learn how to define KPIs, check a Power BI semantic model and plan an AI document workflow. Practical examples and project checklists by Ioannis Bekas.",
+    featured: "Why do Excel and Power BI show different totals?",
+    contact: "Which decision is your team trying to make?",
+    brief: "Tell us what you do today and where the numbers, tools or handoffs cause problems. We can help you choose the first change to test.",
   },
   el: {
     title: "Οδηγοί Power BI, ανάλυσης δεδομένων και AI",
     description: "Πώς να ορίσετε δείκτες KPI, να ελέγξετε ένα μοντέλο Power BI και να αυτοματοποιήσετε την επεξεργασία εγγράφων με AI. Πρακτικοί οδηγοί του Ιωάννη Μπέκα.",
+    featured: "Γιατί διαφέρουν τα σύνολα του Excel και του Power BI;",
+    contact: "Ποια απόφαση θέλει να πάρει η ομάδα σας;",
+    brief: "Πείτε μας πώς εργάζεστε σήμερα και πού συναντάτε προβλήματα με αριθμούς, εργαλεία ή τη συνεργασία των ομάδων. Θα σας βοηθήσουμε να επιλέξετε ποια αλλαγή αξίζει να δοκιμάσετε πρώτη.",
   },
   de: {
     title: "Power BI und KI in der Praxis | BI-Ratgeber",
     description: "KPIs definieren, semantische Modelle in Power BI prüfen und Dokumente mit KI verarbeiten. Praxisbeispiele und Checklisten von Ioannis Bekas.",
+    featured: "Warum zeigen Excel und Power BI unterschiedliche Summen?",
+    contact: "Welche Entscheidung steht für Ihr Team an?",
+    brief: "Beschreiben Sie, wie Sie heute arbeiten und wo Zahlen, Werkzeuge oder Übergaben Probleme verursachen. Wir helfen Ihnen bei der Auswahl der ersten Änderung, die Sie testen können.",
   },
 };
 
@@ -69,22 +77,21 @@ function getPostTopic(category: string): Exclude<TopicFilter, "All"> {
 
 export default function Blog() {
   const { locale } = useLocale();
+  const searchInput = useRef<HTMLInputElement>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTopic, setActiveTopic] = useState<TopicFilter>("All");
-  const query = normalizeSearch(searchQuery.trim());
+  const query = articleSearchTerms(searchQuery);
   const labels = resultCopy[locale];
+  const blogUrl = CANONICAL_SITE_ORIGIN + pathForLocale("/blog", locale);
+  const index = useMemo(() => visibleBlogPosts.map((post) => ({
+    post, words: searchableArticle(post, locale), topic: getPostTopic(post.category),
+  })), [locale]);
 
-  const filteredPosts = visibleBlogPosts.filter((post) => {
-    const matchesTopic = activeTopic === "All" || getPostTopic(post.category) === activeTopic;
-
-    const matchesQuery =
-      query.length === 0 ||
-      [post.title, post.excerpt, ...post.tags].some(value =>
-        normalizeSearch(`${value} ${translatePageCopy(value, locale)}`).includes(query),
-      );
-
-    return matchesTopic && matchesQuery;
-  });
+  const filteredPosts = index
+    .filter(({ words, topic }) =>
+      (activeTopic === "All" || topic === activeTopic) && matchesArticle(words, query),
+    )
+    .map(({ post }) => post);
 
   const isFiltering = searchQuery.trim().length > 0 || activeTopic !== "All";
   const featuredPost = featuredBlogPost ?? prominentBlogPosts[0];
@@ -101,15 +108,19 @@ export default function Blog() {
         structuredData={{
           "@context": "https://schema.org",
           "@type": "Blog",
+          "@id": blogUrl + "#blog",
           name: guides[locale].title,
-          url: CANONICAL_SITE_ORIGIN + pathForLocale("/blog", locale),
+          description: guides[locale].description,
+          url: blogUrl,
           inLanguage: LOCALE_TAGS[locale],
           publisher: { "@id": organizationId },
+          mainEntityOfPage: { "@id": blogUrl + "#webpage" },
+          blogPost: visibleBlogPosts.map(({ slug }) => ({ "@id": `${blogUrl}/${slug}#article` })),
         }}
       />
       <Navbar />
 
-      <main className="pb-20">
+      <main id="main-content" tabIndex={-1} className="pb-20">
         <ResourcePageHero
           eyebrow="Curated resources"
           title="Practical guides for BI, AI, data strategy, and web app delivery."
@@ -124,8 +135,9 @@ export default function Blog() {
             <div className="relative mt-3">
               <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500" />
               <input
+                ref={searchInput}
                 id="insights-search"
-                type="text"
+                type="search"
                 placeholder="Search articles, topics, and workflows..."
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
@@ -164,7 +176,7 @@ export default function Blog() {
                     Featured article
                   </p>
                   <h2 className="section-title mt-4 text-gray-950">
-                    Start with a practical buyer question.
+                    {guides[locale].featured}
                   </h2>
                 </ScrollReveal>
 
@@ -306,7 +318,7 @@ export default function Blog() {
                 <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--brand-accent)]">
                   {labels.heading}
                 </p>
-                <h2 className="section-title mt-4 text-gray-950">
+                <h2 aria-live="polite" aria-atomic="true" className="section-title mt-4 text-gray-950 [overflow-wrap:anywhere]">
                   {filteredPosts.length} {filteredPosts.length === 1 ? labels.one : labels.many}
                   {searchQuery.trim() ? labels.matching(searchQuery.trim()) : ""}
                   {activeTopic !== "All" ? labels.topic(translatePageCopy(activeTopic, locale)) : ""}
@@ -364,6 +376,7 @@ export default function Blog() {
                     onClick={() => {
                       setSearchQuery("");
                       setActiveTopic("All");
+                      searchInput.current?.focus();
                     }}
                     className="mt-6 inline-flex rounded-full bg-black px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-800"
                   >
@@ -384,12 +397,10 @@ export default function Blog() {
               <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div className="max-w-3xl">
                   <h2 className="section-title">
-                    Turn the ideas into a scoped BI, analytics, or AI workflow.
+                    {guides[locale].contact}
                   </h2>
                   <p className="mt-4 text-lg leading-relaxed text-gray-300">
-                    If a post maps to a real delivery problem in your team, we
-                    can move that conversation into concrete architecture,
-                    product, or implementation work.
+                    {guides[locale].brief}
                   </p>
                 </div>
                 <Button asChild className="rounded-full bg-white px-8 text-black hover:bg-gray-100">

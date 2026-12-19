@@ -13,6 +13,7 @@ import {
   portfolioCanonicalUrl,
   projectCategory,
 } from "@/data/portfolio";
+import { projectEnquiry, projectTopic } from "@/data/projectTopics";
 import { withAssetBase } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import NotFound from "@/pages/NotFound";
@@ -31,14 +32,15 @@ export default function ProjectDetail() {
         item.category === project.category && item.slug !== project.slug,
     )
     .slice(0, 3);
-  const service =
-    project.category === "web-apps-dashboards"
-      ? "/services#business-intelligence-semantic-modeling"
-      : "/services#website-app-development";
+  const topic = projectTopic(project, locale) ?? category.name[locale];
+  const enquiry = projectEnquiry(project);
+  const guideLabel = enquiry.need === "business-intelligence"
+    ? { en: "Define your dashboard requirements", el: "Ορίστε τις απαιτήσεις του dashboard", de: "Anforderungen an Ihr Dashboard festlegen" }
+    : { en: "Choose a website or a web app", el: "Ιστοσελίδα ή εφαρμογή για την επιχείρησή σας;", de: "Website oder Webanwendung wählen" };
   return (
     <div className="min-h-screen bg-[var(--surface-paper)] font-sans text-foreground [overflow-wrap:anywhere]">
       <Seo
-        title={`${project.title} — ${copy.overview[locale]}`}
+        title={`${project.title} — ${topic}`}
         description={project.summary[locale]}
         path={path}
         image={projectImage(project, "social")}
@@ -55,7 +57,7 @@ export default function ProjectDetail() {
             inLanguage: locale,
             genre: category.name[locale],
             creator: { "@id": "https://www.bisolutions.group/#organization" },
-            mainEntityOfPage: url,
+            mainEntityOfPage: { "@id": url + "#webpage" },
             workExample: {
               "@type": "WebSite",
               url: project.url,
@@ -160,7 +162,7 @@ export default function ProjectDetail() {
               sizes="(min-width: 1440px) 1320px, 100vw"
               width={1440}
               height={810}
-              alt={`${project.title} — ${copy.alt[locale]}`}
+              alt={`${project.title} — ${topic}`}
               fetchPriority="high"
               className="aspect-video w-full rounded-[var(--radius-bi-panel)] border border-gray-200 bg-white object-cover"
             />
@@ -199,10 +201,16 @@ export default function ProjectDetail() {
                 ))}
               </ul>
               <Link
-                href={service}
+                href={enquiry.service}
                 className="mt-8 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
               >
                 {copy.service[locale]}
+              </Link>
+              <Link
+                href={enquiry.guide}
+                className="flex min-h-11 items-center font-semibold underline underline-offset-4"
+              >
+                {guideLabel[locale]}
               </Link>
             </section>
           </div>
@@ -217,7 +225,10 @@ export default function ProjectDetail() {
             </div>
           </section>
           <Link
-            href="/start-a-project?need=web-app"
+            href={enquiry.href}
+            onClick={() => trackEvent("contact_cta_click", {
+              placement: "project_detail", project: project.slug, need: enquiry.need,
+            })}
             className="mt-12 inline-flex min-h-12 items-center rounded-full bg-black px-6 py-3 font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-4"
           >
             {copy.start[locale]}

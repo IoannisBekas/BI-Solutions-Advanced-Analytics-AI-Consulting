@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ResourceLink } from "./ResourceLink";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import type { Locale } from "@/i18n/config";
@@ -299,7 +300,7 @@ export function Navbar({ untranslatedPath }: { untranslatedPath?: string } = {})
                     onClick={() => handleNavClick("BI Solutions Group", "/", "mobile_menu")}
                   >
                     <img
-                      src={withAssetBase("bi-solutions-logo.png")}
+                      src={withAssetBase("bi-solutions-logo.png")} width={40} height={40}
                       alt=""
                       className="h-10 w-10 shrink-0 object-contain"
                     />
@@ -394,11 +395,11 @@ export function Navbar({ untranslatedPath }: { untranslatedPath?: string } = {})
                     </div>
 
                     {[
-                      { name: locale === "el" ? "Μάθε AI" : locale === "de" ? "KI lernen" : "Learn AI", href: "/resources/ai-prompt-packs" },
+                      { name: locale === "el" ? "Μάθε AI" : locale === "de" ? "KI lernen (EN)" : "Learn AI", href: "/resources/ai-prompt-packs" },
                       { name: t.nav.insights, href: "/blog" },
                       { name: t.nav.about, href: "/about" },
                     ].map((item) => (
-                      <Link
+                      <ResourceLink
                         key={item.href}
                         href={item.href}
                         className="block min-h-14 py-4 text-2xl font-bold font-heading"
@@ -407,7 +408,7 @@ export function Navbar({ untranslatedPath }: { untranslatedPath?: string } = {})
                         }
                       >
                         {item.name}
-                      </Link>
+                      </ResourceLink>
                     ))}
                   </div>
                 </nav>
@@ -453,7 +454,7 @@ export function Navbar({ untranslatedPath }: { untranslatedPath?: string } = {})
             onClick={() => trackNavClick("BI Solutions Group", "/", "header")}
           >
             <img
-              src={withAssetBase("bi-solutions-logo.png")}
+              src={withAssetBase("bi-solutions-logo.png")} width={40} height={40}
               alt=""
               className="h-9 w-9 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-10 sm:w-10"
             />
@@ -578,7 +579,7 @@ export function Navbar({ untranslatedPath }: { untranslatedPath?: string } = {})
             </div>
 
             {[
-              { name: locale === "el" ? "Μάθε AI" : locale === "de" ? "KI lernen" : "Learn AI", href: "/resources/ai-prompt-packs" },
+              { name: locale === "el" ? "Μάθε AI" : locale === "de" ? "KI lernen (EN)" : "Learn AI", href: "/resources/ai-prompt-packs" },
               { name: t.nav.insights, href: "/blog" },
               { name: t.nav.about, href: "/about" },
             ].map((item) => {
@@ -586,7 +587,7 @@ export function Navbar({ untranslatedPath }: { untranslatedPath?: string } = {})
                 location === item.href ||
                 (item.href === "/blog" && location.startsWith("/blog/"));
               return (
-                <Link
+                <ResourceLink
                   key={item.href}
                   href={item.href}
                   className={cn(
@@ -605,7 +606,7 @@ export function Navbar({ untranslatedPath }: { untranslatedPath?: string } = {})
                       isActive && "w-full",
                     )}
                   />
-                </Link>
+                </ResourceLink>
               );
             })}
 

@@ -36,8 +36,8 @@
   --radius-bi-panel: 2rem;
   --radius-bi-card: 1.5rem;
   
-  --font-sans: "Inter", sans-serif;
-  --font-heading: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
+  --font-heading: "Plus Jakarta Sans Variable", "Inter Variable", sans-serif;
 }
 
 :root {
@@ -2209,21 +2209,36 @@ html[data-cookie-consent="saved"] [data-cookie-consent-banner] {
   }
 }
 
-@media (max-width: 380px) {
+/* Leave the project action within reach above the first-visit notice. */
+@media (max-width: 480px) {
   .cinematic-hero {
-    padding-top: calc(5.75rem + env(safe-area-inset-top, 0px));
-  }
-
-  .cinematic-hero__content {
-    padding-inline: 1rem;
+    padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
   }
 
   .cinematic-hero__title {
-    font-size: clamp(2.15rem, 12vw, 2.85rem);
+    margin-top: 0.75rem;
+    font-size: clamp(2rem, 9.4vw, 2.6rem);
+  }
+
+  .cinematic-hero__subtitle {
+    margin-top: 1rem;
+    line-height: 1.45;
   }
 
   .cinematic-hero__intent {
+    gap: 0.6rem;
+    margin-top: 1.25rem;
     padding: 1rem;
+  }
+
+  .cinematic-hero__field + .cinematic-hero__field {
+    padding-top: 0.6rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .cinematic-hero__content {
+    padding-inline: 1rem;
   }
 }
 

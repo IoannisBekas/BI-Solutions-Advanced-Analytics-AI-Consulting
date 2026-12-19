@@ -1,5 +1,16 @@
 const campaignKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "adgroup_id", "matchtype"] as const;
 
+const contactSources = new Set([
+  "homepage", "about", "services", "service-detail", "services-engagement", "services-final",
+  "insight", "insights", "case-study", "projects", "us-landing-page", "ca-landing-page",
+]);
+
+/** Custom analytics dimensions must not contain arbitrary URL parameters or referrers. */
+export function projectEntryPoint(source: string, context: string) {
+  if (source === "homepage" && context === "hero") return "hero";
+  return contactSources.has(source) ? source : "other";
+}
+
 /** Keep campaign context in the current navigation, without setting tracking storage. */
 export function campaignAttribution(search: string) {
   const params = new URLSearchParams(search);

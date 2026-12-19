@@ -75,6 +75,11 @@ test("the hydration bridge skips native copy without consuming another node's re
   vm.runInNewContext(script.slice(script.indexOf(">") + 1, script.lastIndexOf("</script>")), {
     NodeFilter: { SHOW_TEXT: 4 },
     document: {
+      addEventListener(name, callback, options) {
+        assert.equal(name, "bi:hydrate");
+        assert.equal(options.once, true);
+        callback();
+      },
       getElementById: () => ({ querySelectorAll: () => [nativeAttribute, translatedAttribute] }),
       createTreeWalker: () => walker,
       currentScript: { remove: () => { removed = true; } },
@@ -97,6 +102,11 @@ test("the hydration bridge preserves native strings that equal a later automatic
   vm.runInNewContext(script.slice(script.indexOf(">") + 1, script.lastIndexOf("</script>")), {
     NodeFilter: { SHOW_TEXT: 4 },
     document: {
+      addEventListener(name, callback, options) {
+        assert.equal(name, "bi:hydrate");
+        assert.equal(options.once, true);
+        callback();
+      },
       getElementById: () => ({ querySelectorAll: () => [] }),
       createTreeWalker: () => walker,
       currentScript: { remove() {} },

@@ -5,19 +5,16 @@ export const germanServiceDetailLabels: Record<keyof typeof greekServiceDetailLa
   "When to bring us in": "Wann wir helfen können",
   Deliverables: "Leistungen",
   "How we work": "Wie wir vorgehen",
-  "Scope & support": "Umfang und Betreuung",
+  "Fees & support": "Kosten und Betreuung",
   Questions: "Fragen",
   Breadcrumb: "Brotkrumennavigation",
   "On this page": "Auf dieser Seite",
-  "Discuss your project": "Projekt besprechen",
-  "Meet Ioannis": "Ioannis kennenlernen",
+  "Meet Ioannis Bekas": "Ioannis Bekas kennenlernen",
   "A useful starting point": "So steigen wir ein",
   "Clear scope, agreed fees, review points, and a documented handoff.": "Wir vereinbaren vorab den Umfang, das Honorar und die Prüftermine. Bei der Übergabe erhalten Sie die Dokumentation.",
-  "Start with a problem your team recognizes.": "Wo hakt es im Alltag?",
   "What the engagement can include.": "Was wir für Sie umsetzen können",
   "Select the work that addresses your requirement. The agreed scope defines which deliverables are included.": "Gemeinsam wählen wir die passenden Leistungen aus und halten fest, welche Ergebnisse Sie erhalten.",
   "From the first question to a usable handoff.": "Vom ersten Gespräch bis zur Übergabe",
-  "Make the dependencies clear before the build.": "Was wir vor Projektbeginn klären",
   "What to prepare": "Was Sie vorbereiten können",
   "A short description is enough for the initial enquiry. Share sensitive files only after access and data-handling arrangements are agreed.": "Für die erste Anfrage reicht eine kurze Beschreibung. Teilen Sie vertrauliche Dateien erst, wenn wir den Zugriff und den Umgang mit Ihren Daten vereinbart haben.",
   "What determines scope and fees": "Wovon Aufwand und Honorar abhängen",
@@ -32,8 +29,6 @@ export const germanServiceDetailLabels: Record<keyof typeof greekServiceDetailLa
   "Useful context for the next conversation.": "Zur Vorbereitung auf unser Gespräch",
   "Related service:": "Passende Leistung ·",
   "Start with your requirement": "Ihr Projekt",
-  "Tell us what needs to work better.": "Was möchten Sie verbessern?",
-  "Describe the process, current tools, and the result your team needs. We review the context and agree the next step with you.": "Beschreiben Sie kurz, wie Ihr Team heute arbeitet, welche Systeme es nutzt und was es erreichen möchte. Wir prüfen Ihre Angaben und stimmen den nächsten Schritt mit Ihnen ab.",
 };
 
 export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "path" | "need">> = {
@@ -47,6 +42,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
       "Bei BI Solutions Group arbeiten Sie direkt mit Power BI-Berater Ioannis Bekas. Von Griechenland aus unterstützt er Ihr Team dabei, Daten aus verschiedenen Systemen zusammenzuführen, Kennzahlen einheitlich zu berechnen und bestehende Berichte zu beschleunigen.",
     startingPoint:
       "Ihre Monatszahlen in Excel stimmen mit dem Dashboard nicht überein? Zeigen Sie uns, bei welcher Kennzahl die Werte abweichen. Wir verfolgen die Berechnung bis zur Datenquelle zurück.",
+    fitHeading: "Wann lohnt sich eine Power BI-Beratung?",
     fit: [
       "Controlling und Vertrieb erhalten für denselben Zeitraum unterschiedliche Umsatzzahlen.",
       "Ein Bericht lädt langsam, eine DAX-Berechnung liefert unerwartete Werte oder die geplante Aktualisierung schlägt fehl.",
@@ -101,6 +97,15 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
       "Eine Übersicht über die Datenquellen sowie vorhandene Power BI-Dateien und Kennzahlendefinitionen.",
       "Absprachen zu Datenverarbeitung, Zugriffsrechten und Lizenzen vor der Umsetzung.",
     ],
+    fees: {
+      question: "Was kostet eine Power BI-Beratung?",
+      answer: "Bei einer fehlgeschlagenen Aktualisierung reicht es mitunter, eine einzelne Verbindung zu prüfen. Für neue Berichte kalkulieren wir auch das Datenmodell, den Abgleich der Zahlen, Zugriffsrechte und Schulungen ein. Wir vereinbaren das Honorar vor der Umsetzung und weisen Microsoft-Lizenzen separat aus.",
+    },
+    enquiry: {
+      heading: "Welchen Bericht möchten Sie verbessern?",
+      brief: "Wer nutzt den Bericht, aus welchen Quellen stammen die Daten und wo tritt das Problem auf? Eine kurze Beschreibung ohne vertrauliche Daten oder Dateien genügt.",
+      action: "Power BI-Projekt besprechen",
+    },
     scopeDrivers: [
       "Anzahl, Qualität und Zugänglichkeit der Datenquellen",
       "Aufbau des Datenmodells und Komplexität der DAX-Berechnungen",
@@ -136,9 +141,9 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
           "Wir prüfen vorab, welche Lizenzen und Arbeitsbereiche Sie benötigen. Kosten für Microsoft-Lizenzen und andere Plattformen weisen wir getrennt vom Beratungshonorar aus.",
       },
       {
-        question: "Was kostet eine Power BI-Beratung?",
+        question: "Können Sie unseren monatlichen Excel-Bericht in Power BI umsetzen?",
         answer:
-          "Der Aufwand hängt von den Datenquellen, dem Modell, der Zahl der Berichte und den nötigen Prüfungen ab. Beschreiben Sie kurz das Problem und Ihre Rahmenbedingungen. Die Leistungen und das Honorar vereinbaren wir vor der Umsetzung.",
+          "Ja. Wir übertragen die Formeln in Power Query oder DAX und gleichen die Summen mit dem freigegebenen Bericht eines abgeschlossenen Monats ab. Dann testen wir die nächste Aktualisierung und dokumentieren, welche Schritte Ihr Team weiterhin selbst übernimmt.",
       },
     ],
     resources: [
@@ -153,9 +158,9 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
         description: "Wie ein gemeinsames Modell die Vergleichbarkeit mehrerer Berichte verbessert.",
       },
       {
-        label: "Ioannis Bekas kennenlernen",
-        href: "/about",
-        description: "Berufserfahrung, Ausbildung und Qualifikationen Ihres Ansprechpartners.",
+        label: "Kennzahlen einheitlich definieren",
+        href: "/blog/kpi-dictionary-business-intelligence",
+        description: "Wie Ihr Team die Berechnung, Datenquellen und Zuständigkeiten für jede Kennzahl festlegt.",
       },
     ],
     caseStudy: {
@@ -185,6 +190,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
       "Ihr Team liest täglich ähnliche Anfragen, überträgt Daten aus Dokumenten oder sucht in internen Unterlagen? Ioannis Bekas, Gründer der BI Solutions Group in Griechenland, entwickelt mit Ihnen einen KI-Workflow, der Ihre bestehenden Systeme nutzt und klare Freigaben vorsieht.",
     startingPoint:
       "Nehmen wir eine eingehende Rechnung. Welche Felder muss das System erfassen? Welche Werte lassen sich mit der Bestellung abgleichen? Wer prüft den Vorgang, wenn der Betrag abweicht?",
+    fitHeading: "Welche Abläufe eignen sich für die Automatisierung?",
     fit: [
       "Ihr Team sortiert regelmäßig ähnliche E-Mails, erfasst Dokumentendaten oder leitet Anfragen an verschiedene Abteilungen weiter.",
       "Ein erster KI-Prototyp funktioniert in der Demo. Für den Einsatz im Alltag fehlen noch Schnittstellen, Berechtigungen und Qualitätsprüfungen.",
@@ -239,6 +245,15 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
       "Freigegebene Beispiele und Ihre Vorgaben zum Umgang mit vertraulichen und personenbezogenen Daten.",
       "Eine Übersicht über vorhandene Systeme, Schnittstellen, Zugriffsrechte und Freigabeprozesse.",
     ],
+    fees: {
+      question: "Was kostet die Automatisierung eines Prozesses mit KI?",
+      answer: "Der Projektaufwand hängt vor allem von der Anzahl der Schnittstellen, der Datenaufbereitung und den erforderlichen Prüfungen ab. Hinzu kommen je nach Lösung laufende Kosten für Modelle, Hosting, Software und Betreuung. Wir besprechen beide Kostenarten vor der Umsetzung.",
+    },
+    enquiry: {
+      heading: "Welche Aufgabe würden Sie zuerst automatisieren?",
+      brief: "Wie oft fällt die Aufgabe an, welche Software nutzen Sie und wer prüft das Ergebnis? Beschreiben Sie einen typischen Ausnahmefall ohne personenbezogene Daten oder vertrauliche Dokumente.",
+      action: "KI-Workflow besprechen",
+    },
     scopeDrivers: [
       "Menge, Sprachen, Qualität und Vielfalt der eingehenden Dokumente und Anfragen",
       "Anzahl der angebundenen Systeme und Funktionsumfang der Schnittstellen",
@@ -274,9 +289,9 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
           "Vor der Umsetzung klären wir, welche Daten verarbeitet werden dürfen, wer Zugriff erhält, welche Anbieter beteiligt sind und wie lange Daten gespeichert werden. Bitte senden Sie mit der ersten Anfrage keine vertraulichen Dokumente oder personenbezogenen Beispieldaten.",
       },
       {
-        question: "Was kostet die Automatisierung eines Prozesses mit KI?",
+        question: "Wie prüfen wir, ob das Pilotprojekt Zeit spart?",
         answer:
-          "Der Projektaufwand hängt vor allem von der Anzahl der Schnittstellen, der Datenaufbereitung und den erforderlichen Prüfungen ab. Hinzu kommen je nach Lösung laufende Kosten für Modelle, Hosting, Software und Betreuung. Wir besprechen beide Kostenarten vor der Umsetzung.",
+          "Vergleichen Sie beide Abläufe anhand derselben Anfragen. Rechnen Sie die Zeit für Prüfungen, Korrekturen und Sonderfälle ein. Bewerten Sie vor einer Ausweitung sowohl die Fehlerquote als auch die Arbeitszeit pro abgeschlossener Anfrage.",
       },
     ],
     resources: [

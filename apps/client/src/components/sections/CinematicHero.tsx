@@ -44,6 +44,8 @@ export function CinematicHero() {
           src={POSTER}
           srcSet={`${POSTER_MOBILE} 600w, ${POSTER_TABLET} 900w, ${POSTER} 1280w`}
           sizes="100vw"
+          width={1280}
+          height={720}
           alt=""
           fetchPriority="high"
           decoding="sync"

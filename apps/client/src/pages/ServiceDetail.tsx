@@ -13,7 +13,9 @@ import { specialistServiceDetails } from "@/data/specialistServiceDetails";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import { pathForLocale } from "@/i18n/config";
 import { translatePageCopy } from "@/i18n/localizeDocument";
+import { trackEvent } from "@/lib/analytics";
 import { campaignAttribution } from "@/lib/leadAttribution";
+import { CANONICAL_SITE_ORIGIN as origin } from "@/lib/site";
 import { germanServiceDetailLabels } from "@/data/serviceDetails.de";
 import { consultancy, serviceAreas } from "@/components/seo/consultancy";
 import NotFound from "@/pages/NotFound";
@@ -22,7 +24,7 @@ const pageSections = [
   { id: "fit", label: "When to bring us in" },
   { id: "deliverables", label: "Deliverables" },
   { id: "process", label: "How we work" },
-  { id: "scope", label: "Scope & support" },
+  { id: "scope", label: "Fees & support" },
   { id: "client-case-study", label: "Client case study" },
   { id: "questions", label: "Questions" },
 ] as const;
@@ -42,7 +44,6 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
 
   const label = (value: keyof typeof greekServiceDetailLabels) =>
     locale === "el" ? greekServiceDetailLabels[value] : locale === "de" ? germanServiceDetailLabels[value] : value;
-  const origin = "https://www.bisolutions.group";
   const url = `${origin}${pathForLocale(service.path, locale)}`;
   const homeLabel = translatePageCopy("Home", locale);
   const projectParams = new URLSearchParams(campaignAttribution(campaignSearch));
@@ -54,6 +55,8 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
   const specialistServices = locale === "en"
     ? specialistServiceDetails.filter((item) => item.relatedService.href === service.path)
     : [];
+  const trackEnquiry = (placement: "service_intro" | "service_fees") =>
+    trackEvent("contact_cta_click", { placement, locale, service: service.slug, selected_need: service.need });
 
   return (
     <div className="min-h-screen bg-[var(--surface-paper)] font-sans text-gray-950">
@@ -73,6 +76,9 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
             url,
             areaServed: serviceAreas,
             provider: consultancy(locale),
+            mainEntityOfPage: { "@id": `${url}#webpage` },
+            isRelatedTo: [service.relatedService.href, ...specialistServices.map((item) => item.path)]
+              .map((path) => ({ "@id": `${origin}${pathForLocale(path, locale)}#service` })),
           },
           {
             "@context": "https://schema.org",
@@ -104,7 +110,7 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
               <p className="body-lead reading-width mt-7 text-gray-700">{service.introduction}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Button asChild className="min-h-12 rounded-full bg-black px-6 text-white hover:bg-gray-800">
-                  <Link href={projectHref}>{label("Discuss your project")} <ArrowRight aria-hidden="true" /></Link>
+                  <Link href={projectHref} onClick={() => trackEnquiry("service_intro")}>{service.enquiry.action} <ArrowRight aria-hidden="true" /></Link>
                 </Button>
                 <IntroCallLink
                   placement="service-detail"
@@ -134,7 +140,7 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
           <section id="fit" className="grid scroll-mt-28 gap-8 pb-14 pt-3 lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)] lg:gap-20">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">{label("When to bring us in")}</p>
-              <h2 className="section-title mt-4">{label("Start with a problem your team recognizes.")}</h2>
+              <h2 className="section-title mt-4">{service.fitHeading}</h2>
             </div>
             <ul className="divide-y divide-gray-950/15 border-y border-gray-950/15">
               {service.fit.map((item) => (
@@ -175,8 +181,9 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
           </section>
 
           <section id="scope" className="scroll-mt-28 border-t border-gray-950/20 py-14 md:py-16">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">{label("Scope & support")}</p>
-            <h2 className="section-title mt-4">{label("Make the dependencies clear before the build.")}</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">{label("Fees & support")}</p>
+            <h2 className="section-title mt-4">{service.fees.question}</h2>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-700">{service.fees.answer}</p>
             <div className="mt-9 grid gap-10 lg:grid-cols-2 lg:gap-16">
               <div>
                 <h3 className="card-title">{label("What to prepare")}</h3>
@@ -192,6 +199,9 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
                 <ul className="mt-5 divide-y divide-gray-950/15 border-y border-gray-950/15">
                   {service.scopeDrivers.map((item) => <li key={item} className="py-3 text-sm leading-relaxed text-gray-700">{item}</li>)}
                 </ul>
+                <Link href={projectHref} onClick={() => trackEnquiry("service_fees")} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
+                  {service.enquiry.action} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                </Link>
               </div>
             </div>
             <div className="mt-10 grid gap-4 border-l-2 border-gray-950 pl-5 md:grid-cols-[minmax(0,0.45fr)_minmax(0,1fr)] md:gap-8 md:pl-7">
@@ -269,7 +279,10 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
                 </Link>
               ))}
             </div>
-            <Link href={service.relatedService.href} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">{label("Related service:")} {service.relatedService.label}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+            <div className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
+              <Link href={service.relatedService.href} className="inline-flex min-h-11 items-center gap-2">{label("Related service:")} {service.relatedService.label}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></Link>
+              <Link href="/about" className="inline-flex min-h-11 items-center gap-2">{label("Meet Ioannis Bekas")}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></Link>
+            </div>
           </section>
         </div>
 
@@ -277,8 +290,8 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
           <div className="site-container grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.67fr)] lg:items-center">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">{label("Start with your requirement")}</p>
-              <h2 className="section-title mt-4 max-w-3xl">{label("Tell us what needs to work better.")}</h2>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/70">{label("Describe the process, current tools, and the result your team needs. We review the context and agree the next step with you.")}</p>
+              <h2 className="section-title mt-4 max-w-3xl">{service.enquiry.heading}</h2>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/70">{service.enquiry.brief}</p>
             </div>
             <DirectContactPanel placement="service-detail" projectHref={contactHref} />
           </div>

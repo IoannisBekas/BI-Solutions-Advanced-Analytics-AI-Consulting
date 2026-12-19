@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { gzipSync } = require("node:zlib");
 const { inventory, assertSitemapCoverage } = require("./sitemap.cjs");
 
 const workspaceRoot = path.resolve(__dirname, "..");
@@ -42,6 +43,7 @@ function visibleTextLength(html) {
 
 function readStructuredData(html) {
   const types = new Set();
+  const nodes = [];
   const organizationTypes = [];
   const scripts = html.matchAll(
     /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
@@ -63,13 +65,15 @@ function readStructuredData(html) {
 
   for (const match of scripts) {
     try {
-      collect(JSON.parse(match[1]));
+      const data = JSON.parse(match[1]);
+      nodes.push(...(Array.isArray(data) ? data : data["@graph"] ?? [data]));
+      collect(data);
     } catch (error) {
       fail(`Invalid JSON-LD: ${error.message}`);
     }
   }
 
-  return { types, organizationTypes };
+  return { types, organizationTypes, nodes };
 }
 
 function expectedSchemaType(routePath) {
@@ -180,6 +184,27 @@ const buildBase = moduleScript.includes("/assets/")
   : "";
 
 const internallyLinked = new Set();
+const titles = new Map();
+const descriptions = new Map();
+const canonicalPaths = new Set(sitemapUrls.map(url => new URL(url).pathname));
+const otherDestinations = new Set([
+  "/pay", "/el/pay", "/de/pay",
+  "/quantus/workspace/", "/power-bi-solutions/workspace/", "/bonusaki/demo/",
+]);
+const fragments = [];
+const identifiers = new Map();
+const outgoing = new Map();
+let internalAnchors = 0;
+let breadcrumbs = 0;
+function uniqueMetadata(map, label, value, route) {
+  if (!value) fail(route + " is missing its " + label);
+  if (map.has(value)) fail(route + " duplicates the " + label + " on " + map.get(value));
+  map.set(value, route);
+}
+
+const manifest = JSON.parse(read(path.join(builtPublic, ".vite", "manifest.json")));
+const catalogues = Object.keys(manifest).filter(key => key.includes("virtual:catalogue-"));
+
 for (const canonicalUrl of sitemapUrls) {
   const url = new URL(canonicalUrl);
   if (url.origin !== siteOrigin) fail(`Unexpected sitemap origin: ${canonicalUrl}`);
@@ -187,11 +212,20 @@ for (const canonicalUrl of sitemapUrls) {
   const routePath = url.pathname === "/" ? "/" : url.pathname.replace(/\/$/, "");
   const relativePath = routePath === "/" ? "index.html" : path.join(routePath.slice(1), "index.html");
   const html = read(path.join(builtPublic, relativePath));
-  for (const [anchor] of html.matchAll(/<a\b[^>]*\shref="[^"]+"[^>]*>/gi)) {
+  const content = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, "");
+  identifiers.set(url.pathname, new Set([...content.matchAll(/\sid="([^"]+)"/g)].map(match => match[1])));
+  const destinations = new Set();
+  outgoing.set(url.pathname, destinations);
+  for (const [anchor] of content.matchAll(/<a\b[^>]*\shref="[^"]+"[^>]*>/gi)) {
     const target = new URL(attribute(anchor, "href"), canonicalUrl);
     if (target.origin !== siteOrigin) continue;
     const pathname = buildBase && target.pathname.startsWith(buildBase + "/")
       ? target.pathname.slice(buildBase.length) : target.pathname;
+    if (otherDestinations.has(pathname)) continue;
+    if (!canonicalPaths.has(pathname)) fail(routePath + " links to a noncanonical page: " + pathname);
+    internalAnchors++;
+    if (target.hash) fragments.push([routePath, pathname, decodeURIComponent(target.hash.slice(1))]);
+    if (pathname !== url.pathname) destinations.add(pathname);
     const linkedPath = pathname.replace(/\/$/, "") || "/";
     if (linkedPath !== routePath) internallyLinked.add(linkedPath);
   }
@@ -201,7 +235,6 @@ for (const canonicalUrl of sitemapUrls) {
   for (const [attributeName, imageName] of [["property", "og:image"], ["name", "twitter:image"]]) {
     const imageTag = extractAttributeTag(html, "meta", attributeName, imageName);
     const image = attribute(imageTag, "content");
-    if (!image && standaloneDashboards.has(splitLocalizedPath(routePath).path)) continue;
     if (!image) fail(`${routePath} is missing ${imageName}.`);
     const imageUrl = new URL(image, siteOrigin);
     if (imageUrl.origin === siteOrigin) {
@@ -221,10 +254,24 @@ for (const canonicalUrl of sitemapUrls) {
   if (attribute(canonicalTag, "href") !== canonicalUrl) {
     fail(`${routePath} has an incorrect canonical URL.`);
   }
-  const { path: basePath } = splitLocalizedPath(routePath);
+  const { locale, path: basePath } = splitLocalizedPath(routePath);
+  if (!standaloneDashboards.has(basePath)) {
+    // Check early hints in the head. React can repeat a matching image hint in the root.
+    const head = html.split(/<\/head>/i, 1)[0];
+    const links = head.match(/<link\b[^>]*>/gi) ?? [];
+    const preloads = links.filter(tag => attribute(tag, "rel") === "modulepreload");
+    for (const key of catalogues) {
+      const loaded = preloads.some(tag => attribute(tag, "href")?.endsWith("/" + manifest[key].file));
+      if (loaded !== key.endsWith("-" + locale)) {
+        fail(routePath + " has an incorrect translation preload for " + key);
+      }
+    }
+    const posters = links.filter(tag => attribute(tag, "rel") === "preload" && tag.includes("scroll-world-v4/posters/"));
+    if (posters.length !== (basePath === "/" ? 1 : 0)) fail(routePath + " has incorrect homepage artwork preloads.");
+  }
   if (expectedLinks.has(canonicalUrl)) {
     const expected = new Map(expectedLinks.get(canonicalUrl));
-    const lang = { en: "en", de: "de-DE", el: "el-GR" }[splitLocalizedPath(routePath).locale];
+    const lang = { en: "en", de: "de-DE", el: "el-GR" }[locale];
     if (attribute(html.match(/<html\b[^>]+>/i)?.[0], "lang") !== lang) {
       fail(routePath + " declares an unexpected document language.");
     }
@@ -252,7 +299,35 @@ for (const canonicalUrl of sitemapUrls) {
   if (visibleTextLength(html) < 250) fail(`${routePath} has too little prerendered text.`);
   if (html.includes('<div id="root"></div>')) fail(`${routePath} contains an empty app shell.`);
 
-  const { types: schemaTypes, organizationTypes } = readStructuredData(html);
+  uniqueMetadata(titles, "title", html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim(), routePath);
+  uniqueMetadata(descriptions, "description", attribute(descriptionTag, "content").trim(), routePath);
+
+  const { types: schemaTypes, organizationTypes, nodes } = readStructuredData(html);
+  const pages = nodes.filter(node => /^(?:Web|Profile|Collection|Contact)Page$/.test(node["@type"]));
+  const page = pages[0];
+  const htmlLang = attribute(html.match(/<html\b[^>]+>/i)?.[0], "lang");
+  if (pages.length !== 1 || page.url !== canonicalUrl || page["@id"] !== canonicalUrl + "#webpage" ||
+      page.inLanguage !== htmlLang || page.publisher?.["@id"] !== siteOrigin + "/#organization" ||
+      page.isPartOf?.["@id"] !== siteOrigin + "/#website") {
+    fail(routePath + " needs one localized page entity linked to the canonical site and publisher.");
+  }
+  if (page.mainEntity && !nodes.some(node => node["@id"] === page.mainEntity["@id"])) {
+    fail(routePath + " has an unresolved main entity.");
+  }
+  if (schemaTypes.has("BreadcrumbList")) {
+    breadcrumbs++;
+    const trail = nodes.find(node => node["@type"] === "BreadcrumbList");
+    if (!trail?.["@id"] || page.breadcrumb?.["@id"] !== trail["@id"] ||
+        trail.itemListElement.at(-1)?.item !== canonicalUrl ||
+        trail.itemListElement.some((item, index) => item.position !== index + 1 || !sitemapUrls.includes(item.item))) {
+      fail(routePath + " has a disconnected breadcrumb or noncanonical trail.");
+    }
+  }
+  const post = nodes.find(node => node["@type"] === "BlogPosting");
+  if (post && (post.mainEntityOfPage?.["@id"] !== page["@id"] || post.url !== canonicalUrl ||
+      post.datePublished > post.dateModified || post.author?.["@id"] !== siteOrigin + "/about#ioannis-bekas")) {
+    fail(routePath + " has an inconsistent article URL, date or byline.");
+  }
   if (basePath === "/" && (organizationTypes.length !== 1 || organizationTypes[0] !== "ProfessionalService")) {
     fail(`${routePath} must define its organization exactly once as ProfessionalService.`);
   }
@@ -266,7 +341,18 @@ for (const canonicalUrl of sitemapUrls) {
   }
 }
 
+for (const [source, pathname, fragment] of fragments) {
+  if (!identifiers.get(pathname)?.has(fragment)) fail(source + " links to missing " + pathname + "#" + fragment);
+}
+// Two orphaned pages linking only to each other would pass a simple inbound count.
+const depth = new Map([["/", 0]]);
+for (const [page, level] of depth) {
+  for (const target of outgoing.get(page)) {
+    if (!depth.has(target)) depth.set(target, level + 1);
+  }
+}
 for (const url of expectedLinks.keys()) {
+  if (!depth.has(new URL(url).pathname)) fail(url + " is unreachable from the homepage.");
   const page = new URL(url).pathname.replace(/\/$/, "") || "/";
   if (page !== "/" && !internallyLinked.has(page)) {
     fail(page + " has no incoming HTML links from other sitemap pages.");
@@ -302,10 +388,41 @@ const sitemapPaths = new Set(
   sitemapUrls.map((value) => new URL(value).pathname.replace(/\/$/, "") || "/"),
 );
 for (const match of llms.matchAll(/https:\/\/www\.bisolutions\.group\/[^\s)\]]*/g)) {
-  const linkedPath = new URL(match[0]).pathname.replace(/\/$/, "") || "/";
+  const target = new URL(match[0]);
+  if (target.hash && !identifiers.get(target.pathname)?.has(target.hash.slice(1))) {
+    fail("llms.txt contains an unresolved fragment: " + match[0]);
+  }
+  const linkedPath = target.pathname.replace(/\/$/, "") || "/";
   if (!sitemapPaths.has(linkedPath)) {
     fail(`llms.txt links to a page outside the sitemap: ${match[0]}`);
   }
 }
 
+// Compare static imports at a fixed compression level across releases. Each
+// downloaded chunk is compressed separately. Dynamic page chunks are excluded.
+for (const locale of ["en", "el", "de"]) {
+  const files = new Set();
+  function includeImports(key) {
+    const chunk = manifest[key];
+    if (!chunk) fail("Missing client manifest entry for " + key);
+    if (files.has(chunk.file)) return;
+    files.add(chunk.file);
+    for (const imported of chunk.imports ?? []) includeImports(imported);
+  }
+  includeImports("index.html");
+  includeImports("src/pages/Home.tsx");
+  if (locale !== "en") {
+    const key = catalogues.find(key => key.endsWith("-" + locale));
+    if (!key) fail("Missing translation catalogue for " + locale);
+    includeImports(key);
+  }
+  let bytes = 0;
+  for (const file of files) {
+    bytes += gzipSync(fs.readFileSync(path.join(builtPublic, file)), { level: 6 }).length;
+  }
+  console.log(locale + " homepage JavaScript (gzip): " + bytes + " bytes");
+}
+
+console.log(internalAnchors + " canonical anchors, " + fragments.length + " fragments, " + breadcrumbs +
+  " breadcrumb trails. Maximum homepage depth: " + Math.max(...depth.values()) + " links.");
 console.log(`SEO checks passed for ${sitemapUrls.length} sitemap routes.`);

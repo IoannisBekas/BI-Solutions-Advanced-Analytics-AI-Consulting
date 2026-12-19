@@ -1,7 +1,6 @@
 import { Link, useRoute } from "wouter";
 import type { ReactNode } from "react";
 import {
-  ArrowLeft,
   ArrowRight,
   Calendar,
   Clock,
@@ -14,55 +13,47 @@ import {
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Seo } from "@/components/seo/Seo";
+import { founder, organizationId } from "@/components/seo/consultancy";
 import { ArticleVisual } from "@/components/blog/ArticleVisual";
+import { articleGuides, articleServices } from "@/components/blog/articleGuides";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { ResourcePageHero } from "@/components/sections/ResourcePageHero";
 import { Button } from "@/components/ui/button";
 import {
   getBlogPostBySlug,
+  getPostsForSlugs,
   getRelatedPosts,
   isBlogPostIndexable,
 } from "@/data/blogData";
-import { CANONICAL_SITE_ORIGIN, getPublicSiteOrigin, withPublicSiteOrigin, withSiteBase } from "@/lib/site";
+import { CANONICAL_SITE_ORIGIN, getPublicSiteOrigin, withSiteBase } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { translatePageCopy } from "@/i18n/localizeDocument";
 import { LOCALE_TAGS, localePrefix, type Locale } from "@/i18n/config";
 
-const ARTICLE_AUTHOR = {
-  name: "Ioannis Bekas",
-  profileUrl: "/about",
-  schemaId: "https://www.bisolutions.group/about#ioannis-bekas",
-  bio: "Founder of BI Solutions Group and a data scientist and AI developer with 9+ years of experience across business intelligence, applied AI, data strategy, and analytics engineering.",
+const articleLabels = {
+  en: {
+    faq: "Frequently asked questions",
+    read: "Read the guide",
+    related: "What to read next",
+    contact: "What would you like to change?",
+    brief: "Tell us how the process works today, where it breaks down and how you would check that a fix works. A short description is enough. Leave out confidential data.",
+  },
+  el: {
+    faq: "Συχνές ερωτήσεις",
+    read: "Διαβάστε τον οδηγό",
+    related: "Συνεχίστε με αυτά τα άρθρα",
+    contact: "Τι θα θέλατε να αλλάξετε;",
+    brief: "Περιγράψτε πώς λειτουργεί σήμερα η διαδικασία, πού δυσκολεύεστε και πώς θα ελέγξετε αν η λύση λειτουργεί. Αρκεί μια σύντομη περιγραφή χωρίς εμπιστευτικά δεδομένα.",
+  },
+  de: {
+    faq: "Häufig gestellte Fragen",
+    read: "Ratgeber lesen",
+    related: "Weitere Empfehlungen",
+    contact: "Was möchten Sie ändern?",
+    brief: "Wie läuft der Prozess heute ab, wo hakt es und woran würden Sie eine Verbesserung erkennen? Eine kurze Beschreibung ohne vertrauliche Daten genügt.",
+  },
 };
-
-function getRelatedService(category: string, locale: Locale) {
-  if (category.includes("BI")) {
-    return {
-      href: "/services/power-bi-consulting",
-      label: locale === "el" ? "Συμβουλευτική Power BI" : locale === "de" ? "Power BI-Beratung entdecken" : "Explore BI & Power BI services",
-    };
-  }
-
-  if (category.includes("AI") || category.includes("MLOps")) {
-    return {
-      href: "/services/ai-automation",
-      label: locale === "el" ? "Αυτοματοποίηση ροών εργασίας με AI" : locale === "de" ? "KI-Beratung entdecken" : "Explore AI consulting",
-    };
-  }
-
-  if (category.includes("Web")) {
-    return {
-      href: "/services#website-app-development",
-      label: "Explore web development & search visibility",
-    };
-  }
-
-  return {
-    href: "/services#data-strategy-governance",
-    label: "Explore data strategy services",
-  };
-}
 
 const monthNumbers: Record<string, string> = {
   January: "01",
@@ -191,16 +182,28 @@ function stripRichText(value: string) {
 
 function renderContent(content: string, locale: Locale) {
   const sections = content.split("\n\n");
+  const faqIndex = sections.indexOf("## FAQ");
 
   return sections.map((section, index) => {
     if (section.startsWith("## ")) {
       return (
         <h2
           key={index}
-          className="article-heading mt-10 text-gray-950"
+          id={index === faqIndex ? "faq" : undefined}
+          className="article-heading mt-10 scroll-mt-28 text-gray-950"
         >
-          {section.replace("## ", "")}
+          {index === faqIndex ? articleLabels[locale].faq : section.slice(3)}
         </h2>
+      );
+    }
+
+    const answer = faqIndex >= 0 && index > faqIndex && section.match(/^\*\*(.+?)\*\*\s*(.+)$/);
+    if (answer) {
+      return (
+        <div key={index} className="mt-6">
+          <h3 className="font-semibold text-gray-950">{answer[1]}</h3>
+          <p className="mt-2 text-base leading-relaxed text-gray-700">{renderRichText(answer[2], locale)}</p>
+        </div>
       );
     }
 
@@ -248,17 +251,21 @@ function localizeArticleContent(content: string, locale: Locale) {
 }
 
 export default function BlogPost() {
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
   const [, params] = useRoute("/blog/:slug");
   const slug = params?.slug || "";
   const post = getBlogPostBySlug(slug);
-  const relatedPosts = getRelatedPosts(slug, 2);
 
   if (!post) {
     return (
       <div className="resource-page min-h-screen bg-[var(--surface-paper)] font-sans text-foreground" data-hero-overlay="true">
+        <Seo
+          title="Article not found."
+          description="The article you are looking for is not available at this route."
+          robots="noindex,follow"
+        />
         <Navbar />
-        <main className="pb-20">
+        <main id="main-content" tabIndex={-1} className="pb-20">
           <ResourcePageHero
             eyebrow="Insights"
             title="Article not found."
@@ -278,65 +285,49 @@ export default function BlogPost() {
 
   // Canonical URL rather than window.location.href: identical on server and
   // client, so prerendered pages hydrate without mismatches.
-  const shareUrl = withPublicSiteOrigin(`${localePrefix(locale)}/blog/${post.slug}`);
-  const relatedService = getRelatedService(post.category, locale);
-  const robots = isBlogPostIndexable(post.slug) ? "index,follow" : "noindex,follow";
+  const blogUrl = `${CANONICAL_SITE_ORIGIN}${localePrefix(locale)}/blog`;
+  const articleUrl = `${blogUrl}/${post.slug}`;
+  const shareUrl = encodeURIComponent(articleUrl);
+  const labels = articleLabels[locale];
+  const guide = isBlogPostIndexable(slug) ? articleGuides[slug] : undefined;
+  const relatedPosts = guide ? getPostsForSlugs(guide.related) : getRelatedPosts(slug, 2);
+  const relatedService = guide && articleServices[guide.service];
+  const resource = guide?.example
+    ? { href: guide.example.href, label: guide.example[locale] }
+    : locale === "en" ? guide?.specialist : undefined;
+  const projectParams = new URLSearchParams({ source: "insight", article: slug });
+  if (guide) projectParams.set("service", guide.service);
+  const author = founder(locale);
   const localizedTitle = translatePageCopy(post.title, locale);
   const localizedSeoTitle = translatePageCopy(post.seoTitle ?? post.title, locale);
-  const localizedExcerpt = translatePageCopy(post.excerpt, locale);
+  const localizedExcerpt = guide?.[locale] ?? translatePageCopy(post.excerpt, locale);
   const localizedCategory = translatePageCopy(post.category, locale);
   const localizedTags = post.tags.map((tag) => translatePageCopy(tag, locale));
   const localizedContent = localizeArticleContent(post.content, locale);
-  const localizedPathPrefix = localePrefix(locale);
   const shareText = encodeURIComponent(localizedTitle);
   const articleWordCount = localizedContent
     .replace(/<[^>]+>/g, " ")
     .split(/\s+/)
     .filter(Boolean).length;
-  const structuredImageUrl = post.featuredImage.startsWith("data:")
-    ? "https://www.bisolutions.group/bi-solutions-logo.png"
-    : post.featuredImage.startsWith("http")
-      ? post.featuredImage
-      : `https://www.bisolutions.group${
-          post.featuredImage.startsWith("/") ? post.featuredImage : `/${post.featuredImage}`
-        }`;
-  const publisherSchema = {
-    "@type": "Organization",
-    "@id": "https://www.bisolutions.group/#organization",
-    name: "BI Solutions Group",
-    url: "https://www.bisolutions.group",
-    logo: {
-      "@type": "ImageObject",
-      url: "https://www.bisolutions.group/bi-solutions-logo.png",
-    },
-  };
+  const image = post.featuredImage.startsWith("data:") ? "/bi-solutions-logo.png" : post.featuredImage;
   const articleStructuredData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": articleUrl + "#article",
+    url: articleUrl,
+    isPartOf: { "@id": blogUrl + "#blog" },
+    mainEntityOfPage: { "@id": articleUrl + "#webpage" },
     headline: localizedTitle,
     description: localizedExcerpt,
-    image: structuredImageUrl,
-    author: {
-      "@type": "Person",
-      "@id": ARTICLE_AUTHOR.schemaId,
-      name: ARTICLE_AUTHOR.name,
-      url: `https://www.bisolutions.group${localizedPathPrefix}${ARTICLE_AUTHOR.profileUrl}`,
-      jobTitle: "Data Scientist & AI Developer",
-      worksFor: {
-        "@id": "https://www.bisolutions.group/#organization",
-      },
-    },
-    publisher: publisherSchema,
+    image: new URL(image, CANONICAL_SITE_ORIGIN).href,
+    author,
+    publisher: { "@id": organizationId },
     datePublished: toSchemaDate(post.date),
     dateModified: toSchemaDate(post.updatedDate || post.date),
     articleSection: localizedCategory,
     keywords: localizedTags.join(", "),
     wordCount: articleWordCount,
     inLanguage: LOCALE_TAGS[locale],
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `https://www.bisolutions.group${localizedPathPrefix}/blog/${post.slug}`,
-    },
   };
   return (
     <div className="resource-page min-h-screen bg-[var(--surface-paper)] font-sans text-foreground" data-hero-overlay="true">
@@ -344,14 +335,25 @@ export default function BlogPost() {
         title={localizedSeoTitle}
         description={localizedExcerpt}
         path={`/blog/${post.slug}`}
-        image={post.featuredImage}
+        image={image}
         type="article"
-        robots={robots}
-        structuredData={articleStructuredData}
+        robots={guide ? "index,follow" : "noindex,follow"}
+        structuredData={[
+          articleStructuredData,
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: translatePageCopy("Home", locale), item: `${CANONICAL_SITE_ORIGIN}${localePrefix(locale)}/` },
+              { "@type": "ListItem", position: 2, name: t.nav.insights, item: blogUrl },
+              { "@type": "ListItem", position: 3, name: localizedSeoTitle, item: articleUrl },
+            ],
+          },
+        ]}
       />
       <Navbar />
 
-      <main className="pb-20">
+      <main id="main-content" tabIndex={-1} className="pb-20">
         <ResourcePageHero
           eyebrow={localizedCategory}
           title={localizedTitle}
@@ -359,22 +361,25 @@ export default function BlogPost() {
           className="resource-page-hero--article"
           footer={
             <div className="flex flex-col items-center gap-6">
-              <Link
-                href="/blog"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-medium text-white/80 transition-colors hover:border-white/60 hover:bg-white/10 hover:text-white"
-              >
-                <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-                Back to blog
-              </Link>
+              <div className="flex flex-wrap items-center justify-center gap-3 text-sm font-medium">
+                <a href="#article" className="inline-flex min-h-11 items-center rounded-full bg-white px-5 py-3 text-black hover:bg-gray-100">
+                  {labels.read}
+                </a>
+                {localizedContent.includes("## FAQ") && (
+                  <a href="#faq" className="inline-flex min-h-11 items-center px-2 text-white underline underline-offset-4">
+                    {labels.faq}
+                  </a>
+                )}
+              </div>
               <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm text-white/75">
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="h-4 w-4" />
-                  Published {post.date}
+                  Published <time dateTime={toSchemaDate(post.date)}>{post.date}</time>
                 </span>
-                {post.updatedDate ? (
+                {post.updatedDate && post.updatedDate !== post.date ? (
                   <span className="inline-flex items-center gap-1">
                     <RefreshCw className="h-4 w-4" />
-                    Updated {post.updatedDate}
+                    Updated <time dateTime={toSchemaDate(post.updatedDate)}>{post.updatedDate}</time>
                   </span>
                 ) : null}
                 <span className="inline-flex items-center gap-1">
@@ -383,7 +388,7 @@ export default function BlogPost() {
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Tag className="h-4 w-4" />
-                  By {ARTICLE_AUTHOR.name}
+                  By <Link href="/about" className="underline underline-offset-4">{author.name}</Link>
                 </span>
               </div>
             </div>
@@ -391,6 +396,13 @@ export default function BlogPost() {
         />
 
         <section className="site-container pt-10 md:pt-14">
+          <nav aria-label="Breadcrumb" className="reading-panel mb-6 flex flex-wrap items-center gap-2 text-sm text-gray-600">
+            <Link href="/" className="underline-offset-4 hover:underline">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/blog" className="underline-offset-4 hover:underline">{t.nav.insights}</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="text-gray-950 [overflow-wrap:anywhere]">{localizedSeoTitle}</span>
+          </nav>
           <ScrollReveal width="100%">
             <div className="content-panel reading-panel overflow-hidden p-0">
               <div className="aspect-[16/9] bg-gray-100">
@@ -402,9 +414,19 @@ export default function BlogPost() {
 
         <section className="site-container mt-12">
           <ScrollReveal width="100%">
-            <article className="content-panel reading-panel [overflow-wrap:anywhere]">
+            <article id="article" className="content-panel reading-panel scroll-mt-28 [overflow-wrap:anywhere]">
               <div className="prose prose-gray mx-auto max-w-[74ch]">
                 {renderContent(localizedContent, locale)}
+                {resource && (
+                  <Link
+                    href={resource.href}
+                    onClick={() => trackEvent(guide?.example ? "article_to_example" : "article_to_service", { article: slug, target: resource.href })}
+                    className="mt-7 inline-flex min-h-11 items-center gap-3 font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4 hover:text-gray-600"
+                  >
+                    {resource.label}
+                    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  </Link>
+                )}
               </div>
 
               <aside
@@ -415,12 +437,12 @@ export default function BlogPost() {
                   About the author
                 </p>
                 <h2 className="mt-2 text-xl font-bold font-heading text-gray-950">
-                  <Link href={ARTICLE_AUTHOR.profileUrl} className="hover:underline">
-                    {ARTICLE_AUTHOR.name}
+                  <Link href="/about" className="hover:underline">
+                    {author.name}
                   </Link>
                 </h2>
                 <p className="mt-3 max-w-3xl text-sm leading-6 text-gray-600">
-                  {ARTICLE_AUTHOR.bio}
+                  Founder of BI Solutions Group and a data scientist and AI developer with 9+ years of experience across business intelligence, applied AI, data strategy, and analytics engineering.
                 </p>
               </aside>
 
@@ -472,7 +494,7 @@ export default function BlogPost() {
                 Related articles
               </p>
               <h2 className="section-title mt-4 text-gray-950">
-                Continue with adjacent reads.
+                {labels.related}
               </h2>
             </ScrollReveal>
 
@@ -512,32 +534,32 @@ export default function BlogPost() {
               <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div className="max-w-3xl">
                   <h2 className="section-title">
-                    Move from the article into a scoped analytics or AI engagement.
+                    {labels.contact}
                   </h2>
                   <p className="mt-4 text-lg leading-relaxed text-gray-300">
-                    We can turn the idea into architecture, a reporting workflow,
-                    a product surface, or an implementation plan tailored to
-                    your operating environment.
+                    {labels.brief}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <Button asChild className="h-auto min-h-11 max-w-full whitespace-normal rounded-full bg-white px-6 py-3 text-center text-black hover:bg-gray-100">
                     <Link
-                      href={`/start-a-project?source=insight&article=${encodeURIComponent(post.slug)}`}
-                      onClick={() => trackEvent("article_to_contact", { article: post.slug })}
+                      href={`/start-a-project?${projectParams}`}
+                      onClick={() => trackEvent("article_to_contact", { article: slug, service: guide?.service })}
                     >
                       Start a project
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
-                  <Button asChild variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal rounded-full border-gray-600 bg-transparent px-6 py-3 text-center text-white hover:bg-white/10 hover:text-white">
-                    <a
-                      href={`${localizedPathPrefix}${relatedService.href}`}
-                      onClick={() => trackEvent("article_to_service", { article: post.slug, target: relatedService.href })}
-                    >
-                      {relatedService.label}
-                    </a>
-                  </Button>
+                  {relatedService && (
+                    <Button asChild variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal rounded-full border-gray-600 bg-transparent px-6 py-3 text-center text-white hover:bg-white/10 hover:text-white">
+                      <Link
+                        href={relatedService.href}
+                        onClick={() => trackEvent("article_to_service", { article: slug, target: relatedService.href })}
+                      >
+                        {relatedService[locale]}
+                      </Link>
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>

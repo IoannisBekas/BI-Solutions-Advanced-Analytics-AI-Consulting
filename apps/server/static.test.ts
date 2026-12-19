@@ -6,6 +6,9 @@ const shell = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Home</title>
+  <link rel="alternate" href="https://www.bisolutions.group/el/" hreflang="el-GR" data-seo-alternate="" />
+  <link rel="preload" as="image" href="/scroll-world-v4/posters/clip-01.webp" />
+  <link rel="stylesheet" href="/assets/site.css" />
   <meta name="description" content="Home description" />
   <meta property="og:title" content="Home" />
   <meta property="og:description" content="Home description" />
@@ -30,6 +33,12 @@ function notFound(path: string) {
     robots: "noindex,follow",
   }, nonce);
 }
+
+test("unlisted pages do not inherit homepage alternates or the hero preload", () => {
+  const html = notFound("/missing");
+  assert.doesNotMatch(html, /hreflang|scroll-world-v4/);
+  assert.match(html, /href="\/assets\/site.css"/);
+});
 
 test("HTML metacharacters in a fallback URL are escaped", () => {
   const html = notFound('/guides/"Sales & Ops" <2026>');

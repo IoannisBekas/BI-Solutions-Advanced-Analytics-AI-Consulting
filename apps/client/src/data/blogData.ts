@@ -124,7 +124,7 @@ Selected delivery examples and case-study material are the proof layer for this 
 **What matters most for Google visibility?** Helpful content, clean technical structure, strong page experience, internal linking, and clear evidence of expertise matter more than keyword repetition. The goal is to answer real buyer questions better than competing pages.`,
     author: "BI Solutions",
     date: "April 22, 2026",
-    updatedDate: "April 22, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "8 min read",
     category: "Web Development",
     tags: [
@@ -169,7 +169,7 @@ In a separate client project, BI Solutions Group connected Microsoft Dataverse t
 For a <a href="/services/power-bi-consulting">Power BI consulting engagement</a> with Ioannis Bekas, start with the decision, the expected result and the discrepancy. A short description is enough for the first conversation.`,
     author: "BI Solutions",
     date: "April 21, 2026",
-    updatedDate: "December 16, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "3 min read",
     category: "BI & Analytics",
     tags: [
@@ -218,7 +218,7 @@ Keep one row per item in OrderLines. Give each row an order ID, a product ID and
 If several reports share the same discrepancy, bring one example with the expected total, the actual total and the filters used. A <a href="/services/power-bi-consulting">Power BI consulting review</a> can trace the difference from the source through Power Query, relationships and DAX to the final visual.`,
     author: "BI Solutions",
     date: "April 20, 2026",
-    updatedDate: "December 16, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "3 min read",
     category: "BI & Analytics",
     tags: [
@@ -286,7 +286,7 @@ This is where <a href="/services/ai-governance-literacy-adoption" class="text-gr
 **Can AI consulting include custom software?** Yes. Many useful AI workflows become small web apps, internal tools, dashboards, or document portals when the business needs repeatability and access control.`,
     author: "BI Solutions",
     date: "April 18, 2026",
-    updatedDate: "July 11, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "8 min read",
     category: "AI & Technology",
     tags: [
@@ -354,7 +354,7 @@ BI Solutions connects this planning to <a href="/services/digital-transformation
 **How does data strategy support SEO or web development?** Website forms, analytics events, campaign sources, and customer journeys all create data. A clean data strategy makes that information useful for reporting, lead quality, and future AI workflows.`,
     author: "BI Solutions",
     date: "April 16, 2026",
-    updatedDate: "April 22, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "8 min read",
     category: "Data Strategy",
     tags: [
@@ -448,7 +448,7 @@ The best starting point is a workflow that already has value. Productionize that
 After one workflow is stable, the team has a pattern it can reuse. That is how MLOps becomes a delivery habit rather than an enterprise buzzword.`,
     author: "BI Solutions",
     date: "April 12, 2026",
-    updatedDate: "July 11, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "5 min read",
     category: "MLOps & AI",
     tags: [
@@ -496,6 +496,7 @@ Governance is often framed as compliance, but the stronger business outcome is t
 As analytics scales, governance becomes the reason teams can keep moving without losing control.`,
     author: "BI Solutions",
     date: "April 10, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "5 min read",
     category: "Data Strategy",
     tags: [
@@ -543,7 +544,7 @@ The safest path is to build habits first. Start with controlled use cases, teach
 AI literacy turns AI from an informal shortcut into a professional capability. That is what makes adoption more useful and less risky.`,
     author: "BI Solutions",
     date: "April 8, 2026",
-    updatedDate: "July 11, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "5 min read",
     category: "AI & Technology",
     tags: [
@@ -781,7 +782,7 @@ For Power BI projects, this also connects to semantic modeling. If a requirement
 **Should requirements include design examples?** Yes, but examples should support the business question. Visual references are useful only after the team agrees what the dashboard needs to decide or monitor.`,
     author: "BI Solutions",
     date: "April 2, 2026",
-    updatedDate: "April 22, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "6 min read",
     category: "BI & Analytics",
     tags: ["Power BI", "Dashboard Requirements", "KPI Design", "Business Intelligence", "Reporting"],
@@ -822,7 +823,7 @@ Link each entry to its measure in the <a href="/blog/semantic-modeling-power-bi-
 If two teams still disagree, choose one disputed KPI for a <a href="/services/power-bi-consulting">Power BI review</a>. Bring the two definitions and a few anonymized records that one team includes and the other excludes.`,
     author: "BI Solutions",
     date: "April 1, 2026",
-    updatedDate: "December 16, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "3 min read",
     category: "BI & Analytics",
     tags: ["KPI Dictionary", "Metrics", "Business Intelligence", "Semantic Models", "Governance"],
@@ -911,7 +912,7 @@ Even simple checks can prevent expensive confusion: duplicate customer IDs, miss
 **Should data quality be owned by IT or the business?** Both. Technical teams can automate checks, but business owners must define what values, metrics, and exceptions actually mean.`,
     author: "BI Solutions",
     date: "March 30, 2026",
-    updatedDate: "April 22, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "5 min read",
     category: "Data Strategy",
     tags: ["Data Quality", "Analytics", "Data Governance", "Dashboards", "AI Readiness"],
@@ -1000,7 +1001,7 @@ For professional services, this is often the difference between useful assistanc
 **What should an AI document workflow define?** It should define source access, prompt instructions, output format, privacy rules, review ownership, and escalation paths.`,
     author: "BI Solutions",
     date: "March 28, 2026",
-    updatedDate: "July 11, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "5 min read",
     category: "AI & Technology",
     tags: ["AI Workflows", "Professional Services", "Documents", "Automation", "Responsible AI"],
@@ -1045,7 +1046,7 @@ When the review criteria are explicit, AI use becomes easier to govern. The team
 **How does prompt workflow design support AI adoption?** It gives teams reusable patterns, improves quality, and reduces risky one-off AI use.`,
     author: "BI Solutions",
     date: "March 27, 2026",
-    updatedDate: "July 11, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "5 min read",
     category: "AI & Technology",
     tags: ["Prompt Engineering", "AI Workflows", "AI Literacy", "Automation", "Change Management"],
@@ -1090,7 +1091,7 @@ BI Solutions treats AI governance as part of adoption. The aim is not to block u
 **Who should own AI assistant governance?** Ownership should involve business leadership, operations, IT, privacy or legal stakeholders, and the teams using AI in daily work.`,
     author: "BI Solutions",
     date: "March 26, 2026",
-    updatedDate: "July 11, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "5 min read",
     category: "AI & Technology",
     tags: ["AI Governance", "Responsible AI", "Company Policy", "AI Literacy", "Risk"],
@@ -1135,7 +1136,7 @@ This is also important for AI adoption. People trust predictive analytics more w
 **How does BI Solutions approach predictive analytics?** The work starts with business context, data quality, assumptions, review rules, and how the prediction will support a decision.`,
     author: "BI Solutions",
     date: "March 25, 2026",
-    updatedDate: "July 11, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "5 min read",
     category: "AI & Technology",
     tags: ["Predictive Analytics", "Forecasting", "Machine Learning", "Decision Support", "Statistics"],
@@ -1182,7 +1183,7 @@ Visible wins matter because analytics programs lose support when they stay invis
 **What is a good first analytics deliverable?** A focused Power BI model, data-quality cleanup, executive dashboard, or automated reporting workflow can create early value.`,
     author: "BI Solutions",
     date: "March 24, 2026",
-    updatedDate: "April 22, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "5 min read",
     category: "Data Strategy",
     tags: ["Analytics Roadmap", "Data Strategy", "BI", "AI", "Transformation"],
@@ -1227,7 +1228,7 @@ This matters for GDPR, security, and business continuity. It also prepares the c
 **How does a cloud warehouse support AI?** It gives AI workflows cleaner sources, access controls, documented transformations, and a stronger base for retrieval or analytics use cases.`,
     author: "BI Solutions",
     date: "March 23, 2026",
-    updatedDate: "April 22, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "5 min read",
     category: "Cloud & Data",
     tags: ["Cloud Warehouse", "Spreadsheets", "Data Platform", "Reporting", "Cloud Migration"],
@@ -1316,7 +1317,7 @@ For small and mid-sized teams, this can stay lightweight. A weekly review sample
 **When should an AI workflow be paused?** Pause it when outputs become unreliable, data sources change unexpectedly, sensitive data is mishandled, or review teams lose confidence.`,
     author: "BI Solutions",
     date: "March 21, 2026",
-    updatedDate: "July 11, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "5 min read",
     category: "MLOps & AI",
     tags: ["Model Monitoring", "MLOps", "AI Workflows", "Productionization", "Quality"],
@@ -1449,7 +1450,7 @@ That approach keeps delivery realistic and gives the business evidence before in
 **What should the first version include?** The first version should include the core workflow, essential data integrations, permissions, reporting hooks, and a maintainable path for future changes.`,
     author: "BI Solutions",
     date: "March 18, 2026",
-    updatedDate: "April 22, 2026",
+    updatedDate: "December 19, 2026",
     readTime: "5 min read",
     category: "Web Development",
     tags: ["Internal Tools", "SaaS", "Build vs Buy", "Web Apps", "Operations"],
@@ -1640,9 +1641,10 @@ export const secondaryBlogSlugs = [
 ] as const;
 
 const visibleBlogSlugs = [...prominentBlogSlugs, ...secondaryBlogSlugs];
+export type VisibleBlogSlug = (typeof visibleBlogSlugs)[number];
 const visibleBlogSlugSet = new Set<string>(visibleBlogSlugs);
 
-function getPostsForSlugs(slugs: readonly string[]) {
+export function getPostsForSlugs(slugs: readonly VisibleBlogSlug[]) {
   return slugs
     .map((slug) => blogPosts.find((post) => post.slug === slug))
     .filter((post): post is BlogPost => Boolean(post));
@@ -1653,7 +1655,7 @@ export const prominentBlogPosts = getPostsForSlugs(prominentBlogSlugs);
 export const secondaryBlogPosts = getPostsForSlugs(secondaryBlogSlugs);
 export const visibleBlogPosts = getPostsForSlugs(visibleBlogSlugs);
 
-export function isBlogPostIndexable(slug: string) {
+export function isBlogPostIndexable(slug: string): slug is VisibleBlogSlug {
   return visibleBlogSlugSet.has(slug);
 }
 

@@ -1,4 +1,5 @@
 import { ArrowUp, Github, Instagram, Linkedin } from "lucide-react";
+import { ResourceLink } from "./ResourceLink";
 import { Link } from "wouter";
 import { OPEN_COOKIE_SETTINGS_EVENT } from "@/components/CookieConsent";
 import { trackEvent, trackNavClick } from "@/lib/analytics";
@@ -46,7 +47,7 @@ export function Footer() {
   const resourceLinks = [
     { label: locale === "el" ? "Προϊόντα & εργαλεία" : locale === "de" ? "Produkte & Werkzeuge" : "Products & tools", href: "/tools" },
     { label: locale === "el" ? "Έργα ιστοσελίδων & εφαρμογών" : locale === "de" ? "Website- & App-Projekte" : "Website & app projects", href: "/projects" },
-    { label: locale === "el" ? "Μάθε AI στην πράξη" : locale === "de" ? "KI praktisch lernen" : "Learn AI by doing", href: "/resources/ai-prompt-packs" },
+    { label: locale === "el" ? "Μάθε AI στην πράξη" : locale === "de" ? "KI praktisch lernen (EN)" : "Learn AI by doing", href: "/resources/ai-prompt-packs" },
     { label: t.footer.insights, href: "/blog" },
     { label: t.footer.privacy, href: "/privacy-policy" },
     { label: t.footer.terms, href: "/terms-of-service" },
@@ -72,7 +73,7 @@ export function Footer() {
               onClick={() => trackNavClick("BI Solutions Group", "/", "footer")}
             >
               <img
-                src={withAssetBase("bi-solutions-logo.png")}
+                src={withAssetBase("bi-solutions-logo.png")} width={40} height={40}
                 alt=""
                 className="h-10 w-10 invert"
                 loading="lazy"
@@ -173,7 +174,7 @@ export function Footer() {
             <ul className="space-y-4 text-sm">
               {resourceLinks.map((item) => (
                 <li key={item.href}>
-                  <Link
+                  <ResourceLink
                     href={item.href}
                     className="text-gray-400 transition-colors hover:text-white"
                     onClick={() =>
@@ -181,7 +182,7 @@ export function Footer() {
                     }
                   >
                     {item.label}
-                  </Link>
+                  </ResourceLink>
                 </li>
               ))}
               <li>

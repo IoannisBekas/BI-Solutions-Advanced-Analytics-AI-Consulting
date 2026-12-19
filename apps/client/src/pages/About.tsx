@@ -256,7 +256,7 @@ export default function About() {
           "@graph": [
             {
               "@type": "ProfilePage",
-              "@id": CANONICAL_SITE_ORIGIN + pathForLocale("/about", locale) + "#profile",
+              "@id": CANONICAL_SITE_ORIGIN + pathForLocale("/about", locale) + "#webpage",
               url: CANONICAL_SITE_ORIGIN + pathForLocale("/about", locale),
               name: copy.seoTitle,
               inLanguage: LOCALE_TAGS[locale],
@@ -386,6 +386,8 @@ export default function About() {
                   >
                     <img
                       src={founderPhoto}
+                      width={1295}
+                      height={1472}
                       alt="Ioannis Bekas"
                       className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                     />

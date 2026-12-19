@@ -55,6 +55,11 @@ The following three Power BI analyses use illustrative data. The organizations r
 
 The [project directory](https://www.bisolutions.group/projects) also covers websites, interactive dashboards and independent concepts. Each entry describes its context.
 
+## Self-service tools
+
+- [Tools and workspaces](https://www.bisolutions.group/tools) include Power BI model diagnostics, investment research and a loyalty programme demo.
+- [AI prompt packs](https://www.bisolutions.group/resources/ai-prompt-packs) and [Greek learning resources](https://www.bisolutions.group/el/resources/ai-prompt-packs).
+
 ## Practical guides
 
 - [BI consulting and reporting checks](https://www.bisolutions.group/blog/power-bi-consulting-dashboards-business-infrastructure)
@@ -63,4 +68,9 @@ The [project directory](https://www.bisolutions.group/projects) also covers webs
 - [Dashboard requirements](https://www.bisolutions.group/blog/dashboard-requirements-before-power-bi-build)
 - [AI consulting for Greek businesses](https://www.bisolutions.group/blog/ai-consulting-greek-businesses-practical-use-cases)
 - [AI document workflows for professional services](https://www.bisolutions.group/blog/ai-document-workflows-professional-services)
+- [Website or web application](https://www.bisolutions.group/blog/website-web-app-development-greece-business-needs)
+- [Data quality checks](https://www.bisolutions.group/blog/data-quality-checklist-analytics-projects)
+- [AI workflow monitoring](https://www.bisolutions.group/blog/model-monitoring-ai-workflows)
+- [Οδηγοί στα ελληνικά](https://www.bisolutions.group/el/blog)
+- [Leitfäden auf Deutsch](https://www.bisolutions.group/de/blog)
 - [All guides](https://www.bisolutions.group/blog)

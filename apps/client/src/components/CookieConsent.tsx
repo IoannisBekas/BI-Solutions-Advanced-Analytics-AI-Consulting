@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import type { Locale } from "@/i18n/config";
 import {
@@ -99,6 +99,35 @@ export function CookieConsent() {
   const [expanded, setExpanded] = useState(false);
   const [choices, setChoices] = useState<MeasurementConsent>({ analytics: false, ads: false });
   const [error, setError] = useState("");
+  const notice = useRef<HTMLElement>(null);
+
+  // Keyboard users can fill a form without first choosing a cookie preference.
+  // The browser's default focus scrolling ignores fixed overlays.
+  useEffect(() => {
+    if (!visible) return;
+    let frame = 0;
+    const revealFocusedField = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const target = document.activeElement;
+        if (!(target instanceof HTMLElement) || !target.closest("main form, [data-direct-contact]")) return;
+        const banner = notice.current?.getBoundingClientRect();
+        if (!banner?.height) return;
+        const rect = target.getBoundingClientRect();
+        if (rect.left >= banner.right || rect.right <= banner.left || rect.bottom <= banner.top) return;
+        const header = document.querySelector("[data-site-header]")?.getBoundingClientRect().bottom ?? 0;
+        const shift = Math.min(rect.bottom - banner.top + 12, rect.top - header - 12);
+        if (shift > 0) window.scrollBy({ top: shift, behavior: "instant" });
+      });
+    };
+    document.addEventListener("focusin", revealFocusedField);
+    window.addEventListener("resize", revealFocusedField);
+    return () => {
+      document.removeEventListener("focusin", revealFocusedField);
+      window.removeEventListener("resize", revealFocusedField);
+      cancelAnimationFrame(frame);
+    };
+  }, [visible]);
 
   useEffect(() => {
     const syncConsent = (event: StorageEvent) => {
@@ -108,6 +137,7 @@ export function CookieConsent() {
         applyMeasurementConsent(next);
         syncSearchAttribution();
         setChoices(next);
+        if (!consent) document.documentElement.removeAttribute("data-cookie-consent");
         setVisible(!consent);
       }
     };
@@ -137,6 +167,7 @@ export function CookieConsent() {
       return;
     }
     setChoices(consent);
+    setVisible(false);
     document.documentElement.setAttribute("data-cookie-consent", "saved");
   }, []);
 
@@ -167,6 +198,7 @@ export function CookieConsent() {
 
   return (
     <section
+      ref={notice}
       data-cookie-consent-banner
       className={`fixed inset-x-3 bottom-3 z-[120] max-h-[85dvh] overflow-y-auto rounded-2xl border border-white/20 bg-gray-950 p-4 text-white shadow-2xl ${layoutClass}`}
       role="dialog"
@@ -176,7 +208,7 @@ export function CookieConsent() {
       <div className={expanded ? undefined : "lg:flex lg:items-center lg:gap-6"}>
         <div className="min-w-0 lg:flex-1">
           {/* The wide bar drops the visible heading to stay short; it still names the dialog. */}
-          <h2 id="cookie-consent-title" className={expanded ? "text-base font-semibold" : "text-base font-semibold lg:sr-only"}>{copy.title}</h2>
+          <h2 id="cookie-consent-title" className={expanded ? "text-base font-semibold" : "text-base font-semibold min-[375px]:pr-24 lg:sr-only"}>{copy.title}</h2>
           <p id="cookie-consent-description" className={expanded ? "mt-1.5 text-sm leading-snug text-gray-200" : "mt-1.5 text-sm leading-snug text-gray-200 lg:mt-0"}>
             {ADVANCED_MEASUREMENT ? cookielessNotice[locale] : expanded ? copy.description : copy.summary}{" "}
             <a
@@ -211,7 +243,7 @@ export function CookieConsent() {
           </div>
           <button
             type="button"
-            className="mt-1 min-h-11 self-start text-xs text-gray-200 underline decoration-white/40 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:mt-0 lg:self-auto"
+            className={`mt-1 min-h-11 self-start text-xs text-gray-200 underline decoration-white/40 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:mt-0 lg:self-auto ${expanded ? "" : "min-[375px]:max-lg:absolute min-[375px]:max-lg:right-4 min-[375px]:max-lg:top-0.5"}`}
             aria-expanded={expanded}
             aria-controls="cookie-consent-options"
             onClick={() => setExpanded(!expanded)}

@@ -51,7 +51,7 @@ export default function Projects({
   const visibleCaseStudies = category ? [] : caseStudies;
   const entries = [
     ...visibleCaseStudies.map((caseStudy) => ({
-      name: caseStudy.cardTitle,
+      name: translatePageCopy(caseStudy.cardTitle, locale),
       url: portfolioCanonicalUrl(
         `/case-studies/${caseStudy.slug}`,
         caseStudyLocale(caseStudy, locale),
@@ -106,7 +106,7 @@ export default function Projects({
           {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            "@id": `${url}#page`,
+            "@id": `${url}#webpage`,
             name: title,
             description,
             url,

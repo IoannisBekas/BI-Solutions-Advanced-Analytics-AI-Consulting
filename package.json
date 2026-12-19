@@ -18,7 +18,7 @@
     "check": "node ./node_modules/typescript/bin/tsc",
     "generate:translations": "node script/generate-page-translations.mjs",
     "generate:sitemap": "node script/generate-sitemap.mjs",
-    "test:search": "node --test script/sitemap.test.cjs && node --import tsx --test apps/server/canonicalHost.test.ts apps/server/publicRedirects.test.ts apps/server/static.test.ts",
+    "test:search": "node --test script/sitemap.test.cjs && node --import tsx --test apps/server/canonicalHost.test.ts apps/server/publicRedirects.test.ts apps/server/static.test.ts apps/client/src/data/serviceDetails.test.ts apps/client/src/components/blog/articleGuides.test.ts",
     "check:seo": "npm run test:search && node script/check-seo.cjs && node script/check-translations.mjs && node --test script/translation-quality.test.mjs script/portfolio.test.mjs",
     "scan:env": "node script/scan-env-secrets.cjs",
     "check:encoding": "node script/check-encoding.cjs",
@@ -26,6 +26,8 @@
     "bonusaki:qr": "node script/bonusaki-generate-qr-batch.cjs --config docs/bonusaki/sample-cafe-pilot.json"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@hookform/resolvers": "^3.10.0",
     "@jridgewell/trace-mapping": "^0.3.25",
     "@radix-ui/react-accordion": "^1.2.12",

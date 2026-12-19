@@ -209,7 +209,7 @@ function MotifLabel({ x, y, fill, term, maxWidth = 72, fontSize = 13 }: {
   const { locale } = useLocale();
   const text = motifLabels[locale][term];
   const size = Math.min(fontSize, maxWidth / (text.length * 0.75));
-  return <text x={x} y={y} textAnchor="middle" fill={fill} fontFamily="Inter, Arial, sans-serif" fontSize={size} fontWeight="800" data-label-width={maxWidth}>{text}</text>;
+  return <text x={x} y={y} textAnchor="middle" fill={fill} fontFamily="Inter Variable, Arial, sans-serif" fontSize={size} fontWeight="800" data-label-width={maxWidth}>{text}</text>;
 }
 
 function RiskMotif({ p }: { p: Palette }) {
@@ -480,6 +480,8 @@ export function ArticleVisual({ post, className }: ArticleVisualProps) {
         <img
           src={withAssetBase(post.featuredImage)}
           alt={localizedTitle}
+          width={1920}
+          height={1080}
           className="h-full w-full object-cover"
           loading="lazy"
           decoding="async"
@@ -551,11 +553,11 @@ export function ArticleVisual({ post, className }: ArticleVisualProps) {
         </g>
 
         <rect x="72" y="82" width={Math.min(246, 40 + categoryLabel.length * categoryFontSize * 0.7)} height="30" rx="15" fill={palette.ink} />
-        <text x="92" y="102" fill="#FFFFFF" fontFamily="Inter, Arial, sans-serif" fontSize={categoryFontSize} fontWeight="800" letterSpacing="0">
+        <text x="92" y="102" fill="#FFFFFF" fontFamily="Inter Variable, Arial, sans-serif" fontSize={categoryFontSize} fontWeight="800" letterSpacing="0">
           {categoryLabel}
         </text>
 
-        <text x="72" y="166" fill={palette.ink} fontFamily="Inter, Arial, sans-serif" fontSize={coverFontSize} fontWeight="850" letterSpacing="0">
+        <text x="72" y="166" fill={palette.ink} fontFamily="Inter Variable, Arial, sans-serif" fontSize={coverFontSize} fontWeight="850" letterSpacing="0">
           {coverLabel.map((line, index) => (
             <tspan key={line} x="72" dy={index === 0 ? 0 : 44}>
               {line}

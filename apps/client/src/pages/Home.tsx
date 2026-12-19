@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { CinematicHero } from "@/components/sections/CinematicHero";
+import { ConsultingExamples } from "@/components/sections/ConsultingExamples";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { Seo } from "@/components/seo/Seo";
 import { Button } from "@/components/ui/button";
@@ -62,13 +63,14 @@ export default function Home() {
         ]}
       />
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {/* Keep the sticky hero scoped to its own stage so it releases before
             the rest of the homepage content. */}
         <div className="cinematic-hero-stage">
           <CinematicHero />
         </div>
 
+        <ConsultingExamples />
         <ReviewsSection />
 
         <section className="section-space bg-[var(--surface-paper)]">
@@ -77,8 +79,8 @@ export default function Home() {
               <div className="content-panel border-black bg-black text-white">
                 <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
                   <div className="max-w-3xl">
-                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
-                      Start a project
+                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-300">
+                      {t.nav.startProject}
                     </p>
                     <h2 className="section-title mt-4">
                       What are you trying to improve?
@@ -99,7 +101,7 @@ export default function Home() {
                     className="h-12 rounded-full bg-white px-7 text-base text-black hover:bg-gray-200"
                   >
                     <Link
-                      href="/start-a-project"
+                      href="/start-a-project?source=homepage&context=final"
                       onClick={() =>
                         trackEvent("contact_cta_click", {
                           placement: "homepage_final",
@@ -107,7 +109,7 @@ export default function Home() {
                         })
                       }
                     >
-                      Start a project
+                      {t.nav.startProject}
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </Button>

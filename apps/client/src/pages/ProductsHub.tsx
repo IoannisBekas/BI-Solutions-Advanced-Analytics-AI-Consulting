@@ -2,9 +2,9 @@ import { ArrowUpRight } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Seo } from "@/components/seo/Seo";
-import type { Locale } from "@/i18n/config";
+import { pathForLocale, type Locale } from "@/i18n/config";
 import { useLocale } from "@/i18n/LocaleProvider";
-import { withSiteBase } from "@/lib/site";
+import { CANONICAL_SITE_ORIGIN, withSiteBase } from "@/lib/site";
 
 const products = [
   { name: "Quantus Investing", href: "/quantus/workspace/" },
@@ -53,10 +53,33 @@ const copy: Record<Locale, {
 export default function ProductsHub() {
   const { locale } = useLocale();
   const page = copy[locale];
+  const url = CANONICAL_SITE_ORIGIN + pathForLocale("/tools", locale);
 
   return (
     <div className="min-h-screen bg-white text-gray-950">
-      <Seo title={page.title} description={page.description} path="/tools" />
+      <Seo
+        title={page.title}
+        description={page.description}
+        path="/tools"
+        structuredData={[
+          {
+            "@type": "CollectionPage",
+            mainEntity: { "@id": url + "#tools" },
+          },
+          {
+            "@type": "ItemList",
+            "@id": url + "#tools",
+            numberOfItems: products.length,
+            itemListElement: products.map(({ name, href }, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              url: CANONICAL_SITE_ORIGIN + href,
+              name,
+              description: page.descriptions[index],
+            })),
+          },
+        ]}
+      />
       <Navbar />
       <main className="page-main">
         <div className="site-container py-16 sm:py-24">
