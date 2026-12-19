@@ -3,16 +3,11 @@ import { createPortal } from "react-dom";
 import { Link, useLocation } from "wouter";
 import {
   ArrowUpRight,
-  BarChart3,
-  Bot,
   ChevronDown,
-  Database,
-  Files,
-  Globe,
-  GraduationCap,
   Menu,
   X,
 } from "lucide-react";
+import { servicesForLocale } from "@/data/serviceNavigation";
 import { Button } from "@/components/ui/button";
 import { ResourceLink } from "./ResourceLink";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
@@ -24,76 +19,6 @@ import { withAssetBase } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type DropdownName = "services";
-
-const serviceLinks = [
-  {
-    name: "All services",
-    href: "/services",
-    description: "See every capability on one page.",
-    icon: ArrowUpRight,
-  },
-  {
-    name: "Business Intelligence & Power BI",
-    href: "/services/power-bi-consulting",
-    description: "Trusted reporting, semantic models, and decision systems.",
-    icon: BarChart3,
-  },
-  {
-    name: "AI Consulting & Automation",
-    href: "/services/ai-automation",
-    description: "Practical AI workflows, strategy, and adoption.",
-    icon: Bot,
-  },
-  {
-    name: "Data Strategy & Cloud",
-    href: "/services#data-strategy-governance",
-    description: "Reliable foundations, governance, and cloud delivery.",
-    icon: Database,
-  },
-  {
-    name: "Web & Search Visibility",
-    href: "/services#website-app-development",
-    description: "Websites and apps with technical SEO and AI-search foundations.",
-    icon: Globe,
-  },
-  {
-    name: "Content Operations & Digital Products",
-    href: "/services#content-operations-automation",
-    description: "Repurposing systems, distribution workflows, and digital assets.",
-    icon: Files,
-  },
-  {
-    name: "Enablement & Mentorship",
-    href: "/services#data-career-enablement-mentorship",
-    description: "Team training, adoption support, and career development.",
-    icon: GraduationCap,
-  },
-] as const;
-
-const serviceLinkCopy: Record<
-  Locale,
-  ReadonlyArray<{ name: string; description: string }>
-> = {
-  en: serviceLinks,
-  el: [
-    { name: "Όλες οι υπηρεσίες", description: "Δείτε όλες τις δυνατότητες σε μία σελίδα." },
-    { name: "Business Intelligence & Power BI", description: "Αξιόπιστες αναφορές, σημασιολογικά μοντέλα και συστήματα αποφάσεων." },
-    { name: "Συμβουλευτική AI & αυτοματοποίηση", description: "Πρακτικές ροές AI, στρατηγική και υποστήριξη υιοθέτησης." },
-    { name: "Στρατηγική δεδομένων & cloud", description: "Αξιόπιστες βάσεις, διακυβέρνηση και υλοποίηση στο cloud." },
-    { name: "Web & ορατότητα αναζήτησης", description: "Ιστότοποι και εφαρμογές με τεχνικό SEO και βάσεις για αναζήτηση AI." },
-    { name: "Content operations & ψηφιακά προϊόντα", description: "Συστήματα επαναχρησιμοποίησης, διανομής και ψηφιακών πόρων." },
-    { name: "Εκπαίδευση & mentoring", description: "Εκπαίδευση ομάδων, υποστήριξη υιοθέτησης και εξέλιξη καριέρας." },
-  ],
-  de: [
-    { name: "Alle Leistungen", description: "Alle Kompetenzen auf einer Seite ansehen." },
-    { name: "Business Intelligence & Power BI", description: "Verlässliches Reporting, semantische Modelle und Entscheidungssysteme." },
-    { name: "KI-Beratung & Automatisierung", description: "Praxisnahe KI-Workflows, Strategie und Adoptionsbegleitung." },
-    { name: "Datenstrategie & Cloud", description: "Belastbare Grundlagen, Governance und Cloud-Umsetzung." },
-    { name: "Web & Suchsichtbarkeit", description: "Websites und Anwendungen mit technischem SEO und Grundlagen für KI-Suche." },
-    { name: "Content Operations & digitale Produkte", description: "Systeme für Wiederverwendung, Distribution und digitale Assets." },
-    { name: "Enablement & Mentoring", description: "Teamtraining, Adoptionsbegleitung und Karriereentwicklung." },
-  ],
-};
 
 const navigationCopy: Record<
   Locale,
@@ -152,10 +77,7 @@ export function Navbar({ untranslatedPath }: { untranslatedPath?: string } = {})
   const [location] = useLocation();
   const { locale, t } = useLocale();
   const localizedHref = useLocalizedHref();
-  const localizedServiceLinks = serviceLinks.map((item, index) => ({
-    ...item,
-    ...serviceLinkCopy[locale][index],
-  }));
+  const localizedServiceLinks = servicesForLocale(locale);
   const navCopy = navigationCopy[locale];
   const desktopNavRef = useRef<HTMLElement>(null);
   const mobileDialogRef = useRef<HTMLDivElement>(null);

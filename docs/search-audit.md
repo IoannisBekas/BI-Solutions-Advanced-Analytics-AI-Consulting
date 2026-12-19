@@ -10,26 +10,26 @@ The public [sitemap](https://www.bisolutions.group/sitemap.xml) matched the 205 
 
 ## Before and after
 
-The two local production builds used the same route set. Counts below cover 202 marketing pages. The three self-contained treasury dashboards received separate metadata and schema checks. Payment pages and product workspaces stay outside the marketing sitemap.
+The homepage, navigation and structured data now list the same six service areas. The enquiry form starts with a neutral choice. The two local production builds used the same route set. Counts below cover 202 marketing pages. The three self-contained treasury dashboards received separate metadata and schema checks. Payment pages and product workspaces stay outside the marketing sitemap.
 
 | Measure | Baseline | Revised |
 | --- | ---: | ---: |
-| Distinct internal page-to-page links, excluding self-links | 3,539 | 3,764 |
+| Distinct internal page-to-page links, excluding self-links | 3,539 | 3,758 |
 | German links through a redirect to learning resources | 130 | 0 |
 | Marketing pages with a WebPage node or subtype | 24 | 202 |
 | Pages with breadcrumb markup | 115 | 172 |
 | Pages unreachable from the homepage | 0 | 0 |
 | Maximum clicks from the homepage | 3 | 3 |
 | Duplicate titles or descriptions | 0 | 0 |
-| English homepage JavaScript | 207,292 B | 122,375 B (−41%) |
-| Greek homepage JavaScript | 473,563 B | 298,036 B (−37%) |
-| German homepage JavaScript | 473,563 B | 271,788 B (−43%) |
+| English homepage JavaScript | 207,292 B | 120,844 B (−42%) |
+| Greek homepage JavaScript | 473,563 B | 296,505 B (−37%) |
+| German homepage JavaScript | 473,563 B | 270,257 B (−43%) |
 
 JavaScript figures count each imported file once per language, compressed separately with Node gzip level 6. The measurement covers the entry module, homepage, static dependencies and applicable dictionary. It excludes HTML, fonts, images, styles and subsequent navigation. `npm run check:seo` prints this measurement for the current build.
 
 ## Loading and usability
 
-Local measurements used the English homepage, with three cold Chrome navigations per build and the median largest contentful paint (LCP). Desktop used an unthrottled connection. Mobile used a 390 × 844 viewport, 4× CPU slowdown, 80 ms latency and a 4 Mbps downlink.
+The timing and Lighthouse results below come from the first review build (b92ed68), before the six-service homepage revision. Local measurements used the English homepage, with three cold Chrome navigations per build and the median largest contentful paint (LCP). Desktop used an unthrottled connection. Mobile used a 390 × 844 viewport, 4× CPU slowdown, 80 ms latency and a 4 Mbps downlink.
 
 | Lab measurement | Baseline | Revised |
 | --- | ---: | ---: |
@@ -40,7 +40,7 @@ Local measurements used the English homepage, with three cold Chrome navigations
 
 The main heading painted 604 ms sooner on the simulated phone and 22 ms later on desktop. Individual mobile results ranged from 1,392 to 2,172 ms before the changes and 844 to 1,072 ms afterwards. These small samples are directional. The new build serves variable fonts directly, gives the heading font priority over the body font and reserves media dimensions. Compare production mobile and desktop field data after release, especially font delivery and time to first byte. Use the 75th percentile targets of 2.5 seconds for LCP, 200 ms for interaction to next paint and 0.1 for cumulative layout shift from [Web Vitals guidance](https://web.dev/articles/vitals).
 
-On first visit at 390 × 844, the project button cleared the consent notice by 90 px in English, 76 px in Greek and 91 px in German. Consent choices remain separate. A visitor can enter a brief and switch to requesting a call without losing their text.
+On first visit at 390 × 844, the project button cleared the consent notice by 128 px in English, 53 px in Greek and 114 px in German. Consent choices remain separate. A visitor can enter a brief and switch to requesting a call without losing their text.
 
 ## What changed for buyers
 
@@ -69,7 +69,7 @@ These public pages appeared in searches for relevant consulting services. They a
 
 ## Verification and release measurement
 
-The production build, TypeScript, encoding checks, 45 search, translation and portfolio tests, and 24 lead and analytics tests passed. The crawler checked 10,153 internal anchors and 1,972 fragment links. Chrome rendered 202 pages at both 390 and 1,440 px with no horizontal overflow or browser errors. All 97 production route checks passed. In each language, browser tests exercised service and article search, homepage preferences and project enquiry prefills. Nine consent and submission scenarios used mocked delivery and analytics.
+The production build, TypeScript, encoding checks, 45 search, translation and portfolio tests, and 24 lead and analytics tests passed. The crawler checked 10,159 internal anchors and 1,984 fragment links. Chrome rendered 202 pages at both 390 and 1,440 px with no horizontal overflow or browser errors. All 97 production route checks passed. In each language, browser tests exercised service and article search, homepage preferences and project enquiry prefills. Nine consent and submission scenarios used mocked delivery and analytics.
 
 1. **At release**, record the release time and use Search Console to check the sitemap, selected canonical and rendered copy for each homepage, a service, an article and the Risenfire page. Confirm the hosting layer serves the localized bundles and fonts without errors.
 2. **Every week**, count distinct confirmed enquiries, qualified opportunities and paying clients separately. Follow the [lead measurement guide](./lead-measurement.md) to avoid counting the same submission twice. A goal of ten new clients a week requires ten recorded wins. At a hypothetical 20% close rate, that means 50 qualified opportunities each week.

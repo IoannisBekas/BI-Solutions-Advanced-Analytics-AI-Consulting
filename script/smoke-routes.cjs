@@ -47,9 +47,11 @@ const publicRoutes = [
   },
   {
     path: "/",
-    title: "Power BI Consulting & AI Automation",
-    body: ["Better reporting. Practical AI. Systems that last.", 'id="hero-need"', 'id="hero-timing"', "What are you trying to improve?"],
+    title: "Technology Consulting & Digital Services",
+    body: ["Technology that fits how you work.", 'id="home-services-title"', 'id="hero-need"', 'id="hero-timing"', "What are you trying to improve?"],
     absent: [
+      "Can we take on another project?",
+      "Which documents need a human check?",
       "AI Products",
       "How engagements work",
       "Two focused workspaces",

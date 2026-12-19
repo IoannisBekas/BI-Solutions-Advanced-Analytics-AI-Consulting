@@ -1,6 +1,6 @@
 # BI Solutions Group
 
-> Ioannis Bekas (Ιωάννης Μπέκας) leads BI Solutions Group, a business intelligence and AI consultancy based in Greece. He works remotely with teams in Greece, elsewhere in Europe, the United States and Canada. The practice builds Power BI reports and data models, integrates data sources and automates business workflows.
+> Ioannis Bekas (Ιωάννης Μπέκας) leads BI Solutions Group, a technology consultancy based in Greece serving teams across Europe, the United States and Canada. Services include business intelligence and Power BI, AI consulting and automation, data strategy and cloud infrastructure, web development and search visibility, content operations and digital products, and team training and mentorship.
 
 ## Consultant and contact
 

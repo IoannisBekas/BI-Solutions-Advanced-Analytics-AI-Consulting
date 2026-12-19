@@ -331,6 +331,20 @@ for (const canonicalUrl of sitemapUrls) {
   if (basePath === "/" && (organizationTypes.length !== 1 || organizationTypes[0] !== "ProfessionalService")) {
     fail(`${routePath} must define its organization exactly once as ProfessionalService.`);
   }
+  if (basePath === "/") {
+    const section = content.match(/<section\b[^>]*aria-labelledby="home-services-title"[^>]*>([\s\S]*?)<\/section>/i)?.[1] ?? "";
+    const offers = nodes.find(node => node["@type"] === "ProfessionalService")?.makesOffer ?? [];
+    const targets = new Set(offers.map(offer => offer.itemOffered?.url));
+    if (targets.size !== 6 || (section.match(/<h3\b/g) ?? []).length !== 6) {
+      fail(routePath + " must present all six service areas on the homepage and in structured data.");
+    }
+    for (const target of targets) {
+      const url = new URL(target);
+      if (!section.includes('href="' + buildBase + url.pathname + url.hash + '"')) {
+        fail(routePath + " is missing the service link for " + target);
+      }
+    }
+  }
   if (schemaTypes.has("FAQPage")) {
     fail(`${routePath} contains FAQPage schema, which is not useful for this commercial site.`);
   }

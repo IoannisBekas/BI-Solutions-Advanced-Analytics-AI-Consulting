@@ -7,25 +7,7 @@ import { CONTACT_EMAIL, START_PROJECT_PATH } from "@/lib/contact";
 import { IntroCallLink, trackDirectContact } from "@/components/contact/DirectContact";
 import { withAssetBase } from "@/lib/site";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
-
-/** Service slugs whose footer labels come from the locale catalogue. */
-const serviceSlugs = [
-  "business-intelligence-semantic-modeling",
-  "advanced-analytics-ai",
-  "data-strategy-governance",
-  "website-app-development",
-  "content-operations-automation",
-  "data-career-enablement-mentorship",
-] as const;
-
-const serviceFallbackLabels: Record<string, string> = {
-  "business-intelligence-semantic-modeling": "Business Intelligence & Power BI",
-  "advanced-analytics-ai": "AI Consulting & Automation",
-  "data-strategy-governance": "Data Strategy & Cloud",
-  "website-app-development": "Web & Search Visibility",
-  "content-operations-automation": "Content Operations & Digital Products",
-  "data-career-enablement-mentorship": "Enablement & Mentorship",
-};
+import { servicesForLocale } from "@/data/serviceNavigation";
 
 export function Footer() {
   const { t, locale } = useLocale();
@@ -33,14 +15,7 @@ export function Footer() {
 
   const serviceLinks = [
     { label: t.footer.servicesOverview, href: "/services" },
-    ...serviceSlugs.map((slug) => ({
-      label: t.services.items[slug]?.title ?? serviceFallbackLabels[slug],
-      href: slug === "business-intelligence-semantic-modeling"
-        ? "/services/power-bi-consulting"
-        : slug === "advanced-analytics-ai"
-          ? "/services/ai-automation"
-          : `/services#${slug}`,
-    })),
+    ...servicesForLocale(locale).slice(1).map(({ name, href }) => ({ label: name, href })),
     ...(locale === "el" ? [{ label: "Online παραγγελίες για εστίαση", href: "/online-paraggelies" }] : []),
   ];
 

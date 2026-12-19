@@ -4,7 +4,8 @@ import { Link } from "wouter";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { CinematicHero } from "@/components/sections/CinematicHero";
-import { ConsultingExamples } from "@/components/sections/ConsultingExamples";
+import { HomeServices } from "@/components/sections/HomeServices";
+import { servicesForLocale } from "@/data/serviceNavigation";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { Seo } from "@/components/seo/Seo";
 import { Button } from "@/components/ui/button";
@@ -16,14 +17,15 @@ import { consultancy, founder, organizationId } from "@/components/seo/consultan
 import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
 
 const nextSteps = {
-  en: { founder: "Meet Ioannis Bekas", example: "Power BI for Risenfire in Canada", bi: "Power BI consulting", ai: "AI workflow automation" },
-  el: { founder: "Γνωρίστε τον Ιωάννη Μπέκα", example: "Power BI για τη Risenfire στον Καναδά", bi: "Συμβουλευτική Power BI", ai: "Αυτοματισμοί με AI" },
-  de: { founder: "Ioannis Bekas kennenlernen", example: "Power BI für Risenfire in Kanada", bi: "Power BI-Beratung", ai: "KI-Automatisierung" },
+  en: { founder: "Meet Ioannis Bekas", projects: "Browse projects" },
+  el: { founder: "Γνωρίστε τον Ιωάννη Μπέκα", projects: "Δείτε τα έργα μας" },
+  de: { founder: "Ioannis Bekas kennenlernen", projects: "Projekte ansehen" },
 };
 
 export default function Home() {
   const { t, locale } = useLocale();
   const links = nextSteps[locale];
+  const services = servicesForLocale(locale).slice(1);
   return (
     <div
       className="min-h-screen bg-background font-sans text-foreground"
@@ -42,20 +44,17 @@ export default function Home() {
             url: "https://www.bisolutions.group/",
             inLanguage: Object.values(LOCALE_TAGS),
             publisher: { "@id": organizationId },
-            about: ["Power BI consulting", "semantic modeling", "AI workflow automation"],
+            about: services.map(service => service.name),
           },
           {
             "@context": "https://schema.org",
             ...consultancy(locale),
             description: t.home.seoDescription,
-            makesOffer: [
-              [links.bi, "/services/power-bi-consulting"],
-              [links.ai, "/services/ai-automation"],
-            ].map(([name, path]) => {
+            makesOffer: services.map(({ name, href: path }) => {
               const url = CANONICAL_SITE_ORIGIN + pathForLocale(path, locale);
               return {
                 "@type": "Offer",
-                itemOffered: { "@type": "Service", "@id": url + "#service", name, url },
+                itemOffered: { "@type": "Service", "@id": path.includes("#") ? url : url + "#service", name, url },
               };
             }),
           },
@@ -70,7 +69,7 @@ export default function Home() {
           <CinematicHero />
         </div>
 
-        <ConsultingExamples />
+        <HomeServices services={services} />
         <ReviewsSection />
 
         <section className="section-space bg-[var(--surface-paper)]">
@@ -87,9 +86,8 @@ export default function Home() {
                     </h2>
                     <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-base text-gray-300">
                       {[
-                        [links.bi, "/services/power-bi-consulting"],
-                        [links.ai, "/services/ai-automation"],
-                        [links.example, "/case-studies/risenfire-workforce-reporting"],
+                        [t.services.seeAll, "/services"],
+                        [links.projects, "/projects"],
                         [links.founder, "/about"],
                       ].map(([label, href]) => (
                         <Link key={href} href={href} className="inline-flex min-h-10 items-center underline decoration-white/40 underline-offset-4 hover:text-white">{label}</Link>

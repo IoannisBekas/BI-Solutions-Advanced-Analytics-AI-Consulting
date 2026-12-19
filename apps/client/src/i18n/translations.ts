@@ -56,9 +56,9 @@ export interface TranslationCatalogue {
 
 const en: TranslationCatalogue = {
   home: {
-    seoTitle: "Power BI Consulting & AI Automation",
+    seoTitle: "Technology Consulting & Digital Services",
     seoDescription:
-      "Work with Ioannis Bekas on Power BI dashboards, data models and AI automation. Based in Greece, serving teams across Europe, the US and Canada remotely.",
+      "Ioannis Bekas helps teams in Europe, the US and Canada with business intelligence, AI, cloud data, web development, content and training.",
   },
   nav: {
     services: "Services",
@@ -70,10 +70,10 @@ const en: TranslationCatalogue = {
     language: "Language",
   },
   hero: {
-    eyebrow: "Power BI consulting & AI automation",
-    title: "Better reporting. Practical AI. Systems that last.",
+    eyebrow: "Consulting, development & training",
+    title: "Technology that fits how you work.",
     subtitle:
-      "Based in Greece, Ioannis Bekas builds Power BI reports and AI workflows for teams in Europe, the US and Canada.",
+      "We build data platforms, AI workflows, websites and digital products, then train your team to run them.",
     needLabel: "I want to",
     timingLabel: "Timeline",
     submit: "Start a project",
@@ -86,7 +86,7 @@ const en: TranslationCatalogue = {
       "content-operations": "Scale content or a digital product",
       "team-enablement": "Upskill my team",
       "career-mentorship": "Grow my data or AI career",
-      "not-sure": "Clarify what I need",
+      "not-sure": "Find the right service",
     },
     timings: {
       asap: "As soon as practical",
@@ -132,9 +132,9 @@ const en: TranslationCatalogue = {
 
 const el: TranslationCatalogue = {
   home: {
-    seoTitle: "Σύμβουλος Power BI και AI στην Ελλάδα",
+    seoTitle: "Συμβουλευτική τεχνολογίας και ψηφιακές υπηρεσίες",
     seoDescription:
-      "Ο Ιωάννης Μπέκας βοηθά επιχειρήσεις στην Ελλάδα και το εξωτερικό με αναφορές Power BI, ανάλυση δεδομένων και αυτοματισμούς AI. Δείτε έργα και υπηρεσίες.",
+      "Ο Ιωάννης Μπέκας βοηθά ομάδες στην Ελλάδα και το εξωτερικό με ανάλυση δεδομένων, AI, υποδομές cloud, ιστοσελίδες, ψηφιακό περιεχόμενο και εκπαίδευση.",
   },
   nav: {
     services: "Υπηρεσίες",
@@ -146,10 +146,10 @@ const el: TranslationCatalogue = {
     language: "Γλώσσα",
   },
   hero: {
-    eyebrow: "Ιωάννης Μπέκας · Σύμβουλος BI",
-    title: "Αναφορές Power BI και αυτοματισμοί με AI",
+    eyebrow: "Συμβουλευτική και ανάπτυξη",
+    title: "Τεχνολογία στα μέτρα της ομάδας σας",
     subtitle:
-      "Από την Ελλάδα, σχεδιάζουμε αναφορές και αυτοματοποιούμε εργασίες για ομάδες στην Ευρώπη, τις ΗΠΑ και τον Καναδά.",
+      "Δημιουργούμε υποδομές δεδομένων, αυτοματισμούς AI, ιστοσελίδες και ψηφιακά προϊόντα και σας εκπαιδεύουμε στη χρήση τους.",
     needLabel: "Θέλω να",
     timingLabel: "Χρονοδιάγραμμα",
     submit: "Ξεκινήστε ένα έργο",
@@ -162,7 +162,7 @@ const el: TranslationCatalogue = {
       "content-operations": "Αναπτύξω το περιεχόμενο ή ένα ψηφιακό προϊόν",
       "team-enablement": "Αναβαθμίσω τις δεξιότητες της ομάδας μου",
       "career-mentorship": "Εξελίξω την καριέρα μου στα δεδομένα ή την AI",
-      "not-sure": "Ξεκαθαρίσω τι χρειάζομαι",
+      "not-sure": "Βρω την κατάλληλη υπηρεσία",
     },
     timings: {
       asap: "Το συντομότερο δυνατό",
@@ -228,9 +228,9 @@ const el: TranslationCatalogue = {
 
 const de: TranslationCatalogue = {
   home: {
-    seoTitle: "Power-BI-Beratung & KI-Automatisierung",
+    seoTitle: "Technologieberatung und digitale Services",
     seoDescription:
-      "Power BI-Beratung mit Ioannis Bekas für Teams in Europa, den USA und Kanada. Datenmodelle, DAX, Berichte und KI-Automatisierung aus Griechenland.",
+      "Ioannis Bekas unterstützt Teams in Europa, den USA und Kanada mit Datenanalyse, KI, Cloud, Webentwicklung, digitalen Inhalten und Schulungen.",
   },
   nav: {
     services: "Leistungen",
@@ -242,10 +242,10 @@ const de: TranslationCatalogue = {
     language: "Sprache",
   },
   hero: {
-    eyebrow: "Ioannis Bekas · BI-Berater",
-    title: "Power BI und KI für Ihr Unternehmen",
+    eyebrow: "Beratung und Entwicklung",
+    title: "Technik, die zu Ihrer Arbeit passt",
     subtitle:
-      "Von Griechenland aus entwickelt Ioannis Bekas Power-BI-Berichte und automatisiert Abläufe für Teams in Europa, den USA und Kanada.",
+      "Wir entwickeln Datenplattformen, KI-Workflows, Websites und digitale Produkte und schulen Ihr Team im Umgang damit.",
     needLabel: "Ich möchte",
     timingLabel: "Zeitrahmen",
     submit: "Projekt starten",
@@ -258,7 +258,7 @@ const de: TranslationCatalogue = {
       "content-operations": "Content oder ein digitales Produkt skalieren",
       "team-enablement": "Mein Team weiterbilden",
       "career-mentorship": "Meine Karriere im Daten- oder KI-Bereich weiterentwickeln",
-      "not-sure": "Klären, was ich brauche",
+      "not-sure": "Die passende Leistung finden",
     },
     timings: {
       asap: "So bald wie möglich",

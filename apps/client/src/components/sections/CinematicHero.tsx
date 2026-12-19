@@ -20,7 +20,7 @@ const timingValues = projectTimingOptions.map((option) => option.value);
 export function CinematicHero() {
   const [, navigate] = useLocation();
   const { t, locale } = useLocale();
-  const [need, setNeed] = useState<string>(heroNeedValues[0]);
+  const [need, setNeed] = useState<string>("not-sure");
   const [timing, setTiming] = useState(timingValues[1]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {

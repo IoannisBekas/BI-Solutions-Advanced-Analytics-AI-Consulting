@@ -405,8 +405,8 @@ const routeMetaMap: Record<string, RouteMeta> = {
     path: service.path,
   }])),
   "/": {
-    title: "Power BI Consulting & AI Automation | BI Solutions Group",
-    description: "Build reliable Power BI reporting and automate repeatable work with senior-led consulting for US and international teams.",
+    title: "Technology Consulting & Digital Services | BI Solutions Group",
+    description: "Ioannis Bekas helps teams in Europe, the US and Canada with business intelligence, AI, cloud data, web development, content and training.",
     path: "/",
   },
   "/tools": {
@@ -471,7 +471,7 @@ function getOrganizationSchema() {
     logo: ORGANIZATION_LOGO_IMAGE,
     image: DEFAULT_OG_IMAGE,
     description:
-      "Build reliable Power BI reporting and automate repeatable work with senior-led consulting for US and international teams.",
+      "Ioannis Bekas helps teams in Europe, the US and Canada with business intelligence, AI, cloud data, web development, content and training.",
     areaServed: "Worldwide",
     address: { "@type": "PostalAddress", addressCountry: "GR" },
     founder: {
