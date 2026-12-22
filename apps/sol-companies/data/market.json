@@ -1,60 +1,60 @@
 {
   "currency": "USD",
   "source": "Daily closes from Yahoo Finance; company dashboard feeds",
-  "updatedAt": "2026-12-19T00:59:17.299Z",
+  "updatedAt": "2026-12-22T02:58:34.790Z",
   "quotes": {
     "SKYA": {
-      "close": 1.01,
-      "date": "2026-12-18",
+      "close": 0.939,
+      "date": "2026-12-21",
       "source": "Yahoo Finance"
     },
     "DFDV": {
-      "close": 2.05,
-      "date": "2026-12-18",
+      "close": 1.95,
+      "date": "2026-12-21",
       "source": "Yahoo Finance"
     },
     "FWDI": {
-      "close": 2.65,
-      "date": "2026-12-18",
+      "close": 2.57,
+      "date": "2026-12-21",
       "source": "Yahoo Finance"
     },
     "HSDT": {
-      "close": 1.27,
-      "date": "2026-12-18",
+      "close": 1.255,
+      "date": "2026-12-21",
       "source": "Yahoo Finance"
     },
     "UPXI": {
-      "close": 0.3159,
-      "date": "2026-12-18",
+      "close": 0.279,
+      "date": "2026-12-21",
       "source": "Yahoo Finance"
     },
     "STKE": {
-      "close": 0.699,
-      "date": "2026-12-18",
+      "close": 0.657,
+      "date": "2026-12-21",
       "source": "Yahoo Finance"
     },
     "GLXY": {
-      "close": 10.88,
-      "date": "2026-12-18",
+      "close": 10.41,
+      "date": "2026-12-21",
       "source": "Yahoo Finance"
     },
     "YDKG": {
-      "close": 0.5379,
-      "date": "2026-12-18",
+      "close": 0.55,
+      "date": "2026-12-21",
       "source": "Yahoo Finance"
     }
   },
   "companies": {
     "dfdv": {
-      "totalSolHeld": 2638966,
+      "totalSolHeld": 2643916,
       "debtUsd": 162051982,
       "solDebt": 487000,
       "preferredUsd": 16012620,
       "cashUsd": 21469000,
       "marketCapShares": 39742137,
       "asOf": {
-        "sol": "2026-12-14",
-        "balanceSheet": "2026-12-19",
+        "sol": "2026-12-21",
+        "balanceSheet": "2026-12-22",
         "shares": "2026-10-23"
       }
     }
