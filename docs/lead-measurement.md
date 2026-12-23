@@ -20,6 +20,13 @@ Use the [contact delivery records](contact-inquiries.md) for all recorded form s
 - Start the new form-completion baseline on release day. Project starts now require a field change or submission, so historical focus-only counts differ. Use legacy submission counts for earlier periods.
 - Analytics requires permission. Search attribution uses a recognized referrer or source tag in the current tab. Some visits lack this information, and a Google Search referral cannot identify an AI Overview. Referral counts measure observable visits, never total AI mentions or citations.
 
+## Reading the service journey
+
+- On the initial page load, consenting visitors contribute a language and, where known, a service family to the page view and recognized search referral. A general landing page may have no family. Later choices can change which service gets the enquiry.
+- Compare sessions with a service example or review click (`service_example_click`), a worksheet download (`service_brief_download`), or a direct contact link click (`contact_click`) against sessions with confirmed enquiries. These actions show interest. A downloaded brief stays on the visitor's device and a click on an email link does not confirm delivery.
+- For each of the six families, compare sessions with a confirmed enquiry to sessions that reached the service. Show both counts alongside the percentage. Report direct form arrivals separately. Use the same language, consent settings and complete reporting window for both periods.
+- For answer visibility, repeat the same buyer questions below in all three languages. Record the date, tool, question, linked page and whether the answer actually cites the business. Keep cited answers separate from referral visits and confirmed enquiries. Allow a full reporting period after release before drawing conclusions about changes.
+
 ## Campaign attribution
 
 Use UTMs on inbound campaign links only. Keep the original source and medium together. Internal placements use `entry_point` or `placement`, and outbound evidence links use `proof_source`. An incoming GitHub referral is separate from a visitor clicking a GitHub example. Use the GA4 session acquisition report for channel totals. Missing referral information can still produce direct or unassigned traffic. These changes apply prospectively.

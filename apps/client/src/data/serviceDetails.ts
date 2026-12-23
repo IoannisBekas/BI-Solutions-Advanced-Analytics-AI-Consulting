@@ -37,15 +37,15 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "power-bi-consulting",
     path: "/services/power-bi-consulting",
     title: "Power BI consulting",
-    seoTitle: "Power BI Consulting & Dashboard Development",
+    seoTitle: "Power BI Consulting in Greece | Dashboards, DAX & Reporting",
     description:
-      "Build or repair Power BI dashboards with BI Solutions Group. Get help with DAX, semantic models, scheduled refreshes and reporting across Excel and Dataverse.",
+      "Get help with slow Power BI dashboards, failed refreshes or sales totals that differ from Excel. Ioannis Bekas reviews your model and tests the fix with you.",
     eyebrow: "Business intelligence · Senior-led delivery",
     introduction:
-      "BI Solutions Group builds and repairs Power BI reports for finance and operations teams. Based in Greece, founder Ioannis Bekas works remotely with teams worldwide to connect data sources, reconcile KPIs and fix slow dashboards or failed refreshes.",
+      "BI Solutions Group builds and repairs Power BI reports for finance and operations teams. Based in Greece, Ioannis Bekas works remotely with your team to trace discrepancies, speed up dashboards and check each figure against its source.",
     need: "business-intelligence",
     startingPoint:
-      "If Excel and Power BI show different totals, start with one KPI and one reporting period. We trace the difference through source records, filters and DAX calculations.",
+      "When a dashboard feels slow, time the same filter change on two pages. If one takes much longer, start with the visuals and measures on that page. Record the steps so someone else can reproduce the delay.",
     fitHeading: "When can a Power BI consultant help?",
     decision: {
       question: "Repair one report or rebuild the model?",
@@ -110,7 +110,7 @@ export const serviceDetails: ServiceDetail[] = [
     fees: {
       question: "How much does Power BI consulting cost?",
       answer:
-        "The fee depends on the reporting work involved. For a failed refresh, the review may cover a single dataset and its connections. A reporting rollout can also involve data modelling, reconciliation, access rules and training. We agree the fee before implementation and identify any Microsoft licensing costs separately.",
+        "For an estimate, tell us how many reports and data sources are involved and whether you need a repair or a new rollout. A failed refresh may need one connection checked. A rollout also takes time for modelling, reconciliation, permissions and training. We agree the fee before work starts and list Microsoft licences separately.",
     },
     scopeDrivers: [
       "Number, condition, and accessibility of data sources",
@@ -126,6 +126,10 @@ export const serviceDetails: ServiceDetail[] = [
       action: "Discuss a Power BI project",
     },
     questions: [
+      {
+        question: "Why do my Power BI and Excel sales totals disagree?",
+        answer: "Different date fields, filters or treatment of returns can change a sales total. Compare one month by invoice number. A €500 order placed on 30 June and invoiced on 1 July counts in different months if Excel uses the order date and Power BI uses the invoice date. Align the dates, then check credits and missing or repeated lines.",
+      },
       {
         question: "Can you fix an existing Power BI report?",
         answer:
@@ -195,15 +199,15 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "ai-automation",
     path: "/services/ai-automation",
     title: "AI workflow automation",
-    seoTitle: "AI Workflow Automation Consulting",
+    seoTitle: "AI Automation Consulting in Greece | Business Workflows",
     description:
-      "Automate document processing, request routing and internal knowledge searches. BI Solutions Group helps you test accuracy, plan human review and estimate costs.",
+      "Automate document checks, request routing and internal search with BI Solutions Group. Test one workflow, review exceptions and estimate running costs.",
     eyebrow: "Applied AI · Controlled business workflows",
     introduction:
-      "BI Solutions Group helps teams use AI to extract data from documents, route requests and search approved internal knowledge. Based in Greece, founder Ioannis Bekas works remotely with teams worldwide to connect existing tools and decide which steps need human approval.",
+      "BI Solutions Group connects AI to the tools your team already uses. Based in Greece, Ioannis Bekas works remotely with your team to test one task on approved examples and identify which decisions need human approval.",
     need: "ai-automation",
     startingPoint:
-      "For an invoice pilot, AI could extract the supplier, invoice number and total. Rules flag missing fields or duplicates. A reviewer checks the draft against the invoice before posting it.",
+      "Take a week of support requests. Ask the system to suggest a destination for each one. Compare its choices with the team’s decisions and flag cases that need more information.",
     fitHeading: "Which workflows are worth automating?",
     decision: {
       question: "How do we test an exception before going live?",
@@ -268,7 +272,7 @@ export const serviceDetails: ServiceDetail[] = [
     fees: {
       question: "How much does AI workflow automation cost?",
       answer:
-        "The initial fee covers the agreed design, integrations and testing. Running costs can include model usage, hosting, subscriptions and support. We estimate those separately using the expected number of requests and the work each request requires.",
+        "The project fee covers design, connections and tests. For an invoice pilot, give us an approximate monthly invoice count, typical page count and how often a reviewer must intervene. We use those figures to estimate model usage and review time, with hosting, subscriptions and support listed separately.",
     },
     scopeDrivers: [
       "Variation, volume, language, and quality of incoming material",
@@ -284,6 +288,10 @@ export const serviceDetails: ServiceDetail[] = [
       action: "Discuss an AI workflow",
     },
     questions: [
+      {
+        question: "How do I automate invoice checks and keep payment approval with a person?",
+        answer: "Give the workflow permission to prepare a draft and reserve payment authority for a named approver. Match the supplier, order number and amount against the purchase order. If an invoice shows €1,250 against a €1,200 order, show the €50 difference with both documents. Even an exact match still needs the approver’s decision.",
+      },
       {
         question: "What is a suitable first AI automation project?",
         answer:
@@ -342,10 +350,10 @@ export const serviceDetails: ServiceDetail[] = [
     path: "/services/data-strategy-cloud",
     need: "data-strategy",
     title: "Data strategy and cloud consulting",
-    seoTitle: "Data Strategy, Cloud Integration & Data Engineering",
-    description: "Connect sales, finance and operations data. BI Solutions Group maps sources, builds cloud data pipelines and checks that reports match your records.",
+    seoTitle: "Data Strategy & Cloud Consulting | CRM and ERP Integration",
+    description: "Connect CRM, ERP and spreadsheet data without counting sales twice. BI Solutions Group maps your sources, builds cloud pipelines and checks report totals.",
     eyebrow: "Data engineering · Integration and governance",
-    introduction: "BI Solutions Group helps teams replace manual exports with reliable data feeds. Ioannis Bekas maps how records reach your reports, identifies gaps and builds the connections, quality checks and access controls you need.",
+    introduction: "BI Solutions Group helps finance and sales teams in Greece and abroad agree on one set of figures. Ioannis Bekas maps how orders move from your CRM to your ERP, then designs the connections and checks you need to replace manual exports.",
     startingPoint: "Pick one report that breaks when somebody changes a spreadsheet. Trace each column back to its source and identify who can correct the data.",
     fitHeading: "Where does your data process break down?",
     fit: [
@@ -402,7 +410,7 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     fees: {
       question: "What does a cloud data project cost?",
-      answer: "A source review can end with a diagram and a costed implementation plan. Building and running the pipelines is a separate scope. We distinguish implementation fees from recurring storage, processing and licensing costs.",
+      answer: "A source review can end with a diagram and a costed implementation plan. Building and running the pipelines is a separate step. Tell us how much history you need and whether reports must update hourly or daily so we can estimate recurring storage, processing and licensing costs.",
     },
     scopeDrivers: [
       "Number of sources and available connectors",
@@ -416,6 +424,10 @@ export const serviceDetails: ServiceDetail[] = [
       action: "Discuss your data sources",
     },
     questions: [
+      {
+        question: "How do we combine CRM and ERP data without counting orders twice?",
+        answer: "Choose one source for confirmed orders and match records by order ID. An ERP order for €300 might have two lines of €100 and €200. Repeating the order total on both lines gives €600. Sum the lines by order before matching each order to a single CRM record. Check the order count and total against the ERP.",
+      },
       {
         question: "Can we keep our ERP and CRM?",
         answer: "Often, yes. We check the exports or APIs they offer and whether they expose stable keys, updates and deletions. Missing information can limit how often the feed runs.",
@@ -456,10 +468,10 @@ export const serviceDetails: ServiceDetail[] = [
     path: "/services/web-development-seo",
     need: "web-app",
     title: "Web development and SEO",
-    seoTitle: "Website Development, Web Apps & Technical SEO",
-    description: "Build or improve a business website with BI Solutions Group. Get technical SEO, accessible mobile pages, enquiry forms and measurement from search to contact.",
+    seoTitle: "Website Development & Technical SEO in Greece | Web Apps",
+    description: "Build a mobile-friendly website or web app with BI Solutions Group. Improve technical SEO, connect bookings and track which pages bring in enquiries.",
     eyebrow: "Websites · Applications · Organic search",
-    introduction: "BI Solutions Group builds business websites and custom web applications in Greece and for international teams. Ioannis Bekas helps customers find your services, compare examples and complete an enquiry, booking or order on their phone.",
+    introduction: "BI Solutions Group builds websites and web applications for businesses in Greece and abroad. Ioannis Bekas helps customers find the right service, see relevant work and send an enquiry or book an appointment from their phone.",
     startingPoint: "Search for the service as a customer would. Open the landing page on a phone, find a relevant example and try the contact form. Check that the request reaches the right person.",
     fitHeading: "What should visitors be able to do?",
     fit: [
@@ -516,7 +528,7 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     fees: {
       question: "How much does a business website cost?",
-      answer: "A small service site can reuse a few page layouts. A booking tool or portal also needs data connections, permissions and testing. We quote the agreed work and list hosting, software and ongoing support separately.",
+      answer: "A service website can reuse a few layouts. A booking tool or portal also needs data connections, permissions and tests. For a useful quote, list your page types, languages and what must happen after a customer submits a request. We list hosting, software and ongoing support separately.",
     },
     scopeDrivers: [
       "Page layouts, languages and material to migrate",
@@ -531,6 +543,10 @@ export const serviceDetails: ServiceDetail[] = [
     },
     questions: [
       {
+        question: "Does my business need a website or a web application?",
+        answer: "A website is usually enough to explain your services, show your work and collect enquiries. A repair shop can add a booking link to a service page. If customers need to sign in, check repair status and approve a quote, they need application features. Check whether your existing software offers them before commissioning a portal.",
+      },
+      {
         question: "Can you improve SEO without a redesign?",
         answer: "Yes. We can review priority URLs, navigation, page titles, indexability and content gaps, then check the changes against search impressions and enquiries.",
       },
@@ -543,8 +559,8 @@ export const serviceDetails: ServiceDetail[] = [
         answer: "Keep useful URLs where possible. Map changed addresses to their closest replacements, update internal links and test the old URLs after launch.",
       },
       {
-        question: "When is a custom application worthwhile?",
-        answer: "Compare your process with available tools first. Custom development can make sense if essential permissions, calculations or system connections are missing from existing products.",
+        question: "How do we know which service pages bring in enquiries?",
+        answer: "Record the landing page and the service selected when a visitor submits a form successfully, subject to consent. Compare confirmed enquiries with form starts and errors by page. A booking link click alone tells you only that someone opened the booking tool.",
       },
     ],
     resources: [
@@ -574,10 +590,10 @@ export const serviceDetails: ServiceDetail[] = [
     path: "/services/content-operations-digital-products",
     need: "content-operations",
     title: "Content operations and digital products",
-    seoTitle: "Content Repurposing & Digital Product Development",
-    description: "Turn recordings and expert material into articles, newsletters, templates or guides. BI Solutions Group builds review, publishing and product delivery workflows.",
+    seoTitle: "Content Operations | Repurposing & Digital Products",
+    description: "Turn webinars and interviews into courses, guides and newsletters. Set up editorial review, publication and digital product delivery with BI Solutions Group.",
     eyebrow: "Editorial workflows · Digital products",
-    introduction: "BI Solutions Group helps experts and marketing teams reuse material they already own. We turn a webinar, interview or workshop into reviewed content, then build the workflow to publish it or deliver a digital product.",
+    introduction: "From Greece, BI Solutions Group helps experts and marketing teams turn approved recordings into online courses and guides. We plan lessons with the speaker, review each draft and set up delivery so readers receive the right version.",
     startingPoint: "Choose a recording and one question the audience asked. Draft a short answer for a newsletter and a checklist readers can use. Ask the speaker to verify both against the recording.",
     fitHeading: "Where does publication slow down?",
     fit: [
@@ -634,7 +650,7 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     fees: {
       question: "What determines the cost of a content workflow?",
-      answer: "A pilot can cover one source and one output. A product library adds selection, access, delivery and maintenance. We separate initial setup from recurring editorial work and platform costs.",
+      answer: "A pilot can cover one recording and one guide. A course library also needs selection, access, delivery and maintenance. Tell us the length of the source, the formats you need and who approves edits. We price setup, recurring editorial work and platform costs separately.",
     },
     scopeDrivers: [
       "Length, quality and language of the source material",
@@ -649,8 +665,12 @@ export const serviceDetails: ServiceDetail[] = [
     },
     questions: [
       {
-        question: "Can we start with a single webinar?",
-        answer: "Yes. A pilot can turn one approved segment into a draft article and a downloadable checklist. Review the editing time and audience response before committing to a series.",
+        question: "How do I turn a webinar into a course and reusable guides?",
+        answer: "Give each lesson one task and turn the steps into a guide people can use without the video. For a webinar on checking a sales report, pair the demonstration with a sample spreadsheet, a reconciliation exercise and an answer key. Ask a learner to try the guide on a second month and revise any step they cannot follow.",
+      },
+      {
+        question: "How do we keep a course and its guides in sync?",
+        answer: "Keep a list linking each lesson to the source recording, exercises and downloads. When a step changes, update the linked files, have the speaker check them and test the download as a learner before publishing the new version.",
       },
       {
         question: "What can AI draft safely for review?",
@@ -688,10 +708,10 @@ export const serviceDetails: ServiceDetail[] = [
     path: "/services/training-mentorship",
     need: "team-enablement",
     title: "Team training and mentoring",
-    seoTitle: "Power BI & AI Training for Teams | Data Mentoring",
-    description: "Practise Power BI, data analysis and AI workflows with Ioannis Bekas. Choose a team workshop or one-to-one mentoring with feedback on your own project.",
+    seoTitle: "Power BI Mentoring & Team Training in Greece | Data and AI",
+    description: "Choose a Power BI workshop, hands-on AI training or one-to-one mentoring with Ioannis Bekas. Practise on a report and get feedback on your analysis.",
     eyebrow: "Practical workshops · Individual mentoring",
-    introduction: "Ioannis Bekas teaches teams how to check a Power BI report, use AI on approved tasks and explain their results. Individual mentoring focuses on your next role, your portfolio and the skills you can demonstrate through a project.",
+    introduction: "Ioannis Bekas teaches analysts to check Power BI reports, evaluate AI outputs and explain their findings. Teams practise a shared task. In individual mentoring, you can bring a portfolio project and work through the decisions behind it.",
     startingPoint: "Give two people the same sales question and ask them to explain their answers. A difference in filters, calculation or interpretation makes a useful workshop exercise.",
     fitHeading: "What do you want to do independently?",
     fit: [
@@ -700,8 +720,8 @@ export const serviceDetails: ServiceDetail[] = [
       "You want feedback on an analysis, portfolio project or technical interview explanation.",
     ],
     decision: {
-      question: "Should I choose a workshop or one-to-one mentoring?",
-      answer: "Choose a workshop when colleagues share a task and need to agree on a method. Choose mentoring when you want feedback on your own work, such as a dashboard you plan to present in an interview.",
+      question: "What should I bring to a mentoring session?",
+      answer: "Bring one piece of work you can share and a decision you found difficult. For a portfolio dashboard, explain who would use it and why you chose one metric. A useful review gives you a change to try and a way to check whether it helps.",
       href: "/services#mentorship-reviews",
       label: "Read feedback from people Ioannis has mentored",
     },
@@ -748,7 +768,7 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     fees: {
       question: "How are workshops and mentoring priced?",
-      answer: "A workshop depends on preparation, group size and the exercises involved. Individual mentoring depends on the review work and session plan. We agree the format and fee before booking.",
+      answer: "For a workshop quote, tell us the group size, experience level and one task everyone needs to practise. For individual mentoring, describe the work you want reviewed and how much follow-up you need. We agree the format and fee before booking.",
     },
     scopeDrivers: [
       "Participant roles, experience and group size",
@@ -763,6 +783,10 @@ export const serviceDetails: ServiceDetail[] = [
     },
     mentorshipAction: "Ask about mentoring",
     questions: [
+      {
+        question: "Should our analysts choose a team workshop or individual mentoring?",
+        answer: "Choose a workshop when several analysts need a common method, such as calculating customer retention from the same data. Choose individual mentoring when one analyst needs feedback on a specific model or presentation. If the team agrees on the formula but one person struggles to implement it in DAX, follow the workshop with a focused review.",
+      },
       {
         question: "Can a beginner join a Power BI workshop?",
         answer: "Yes. A first exercise can cover importing a table, filtering it and checking a total. A more experienced group can work on model relationships or DAX.",

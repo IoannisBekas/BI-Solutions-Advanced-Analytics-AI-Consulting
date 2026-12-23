@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, Check, Plus } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Download, Plus } from "lucide-react";
 import { Link, useParams } from "wouter";
 
 import { DirectContactPanel, IntroCallLink } from "@/components/contact/DirectContact";
@@ -7,10 +7,11 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Seo } from "@/components/seo/Seo";
 import { Button } from "@/components/ui/button";
 import { getServiceDetailBySlug } from "@/data/serviceDetails";
+import { exampleLabels, serviceExamples, serviceWorksheet } from "@/data/serviceExamples";
 import { greekServiceDetailLabels } from "@/data/serviceDetails.el";
 import { specialistServiceDetails } from "@/data/specialistServiceDetails";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
-import { pathForLocale } from "@/i18n/config";
+import { LOCALE_TAGS, pathForLocale } from "@/i18n/config";
 import { translatePageCopy } from "@/i18n/localizeDocument";
 import { trackEvent } from "@/lib/analytics";
 import { CANONICAL_SITE_ORIGIN as origin } from "@/lib/site";
@@ -44,10 +45,24 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
     `/start-a-project?${new URLSearchParams({ source: "service-detail", service: service.slug, need })}`;
   const projectHref = projectLink(service.need);
   const contactHref = localizedHref(projectHref);
+  const example = serviceExamples[service.slug];
+  const featured = example && service.questions[0];
+  const copy = exampleLabels[locale];
+  const serviceContext = { locale, service: service.slug, selected_need: service.need };
+  function downloadBrief() {
+    if (!service) return;
+    const link = document.createElement("a");
+    link.download = `bi-solutions-${service.slug}-${locale}.txt`;
+    const content = serviceWorksheet(service, locale, url);
+    link.href = URL.createObjectURL(new Blob(["\uFEFF", content], { type: "text/plain;charset=utf-8" }));
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    trackEvent("service_brief_download", serviceContext);
+  }
   const specialistServices = locale === "en"
     ? specialistServiceDetails.filter((item) => item.relatedService.href === service.path)
     : [];
-  const trackEnquiry = (placement: "service_intro" | "service_fees", need = service.need) =>
+  const trackEnquiry = (placement: "service_intro" | "service_fees" | "service_answer", need = service.need) =>
     trackEvent("contact_cta_click", { placement, locale, service: service.slug, selected_need: need });
   const mentorshipLink = (placement: "service_intro" | "service_fees") =>
     service.mentorshipAction && (
@@ -75,6 +90,17 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
             areaServed: serviceAreas,
             provider: consultancy(locale),
             mainEntityOfPage: { "@id": `${url}#webpage` },
+            ...(featured && {
+              subjectOf: {
+                "@type": "WebPageElement",
+                "@id": url + "#buyer-question",
+                url: url + "#buyer-question",
+                isPartOf: { "@id": url + "#webpage" },
+                inLanguage: LOCALE_TAGS[locale],
+                name: featured.question,
+                text: featured.answer,
+              },
+            }),
             isRelatedTo: [service.relatedService.href, ...specialistServices.map((item) => item.path)]
               .map((path) => ({ "@id": `${origin}${pathForLocale(path, locale)}#service` })),
           },
@@ -101,7 +127,7 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
             <span aria-current="page" className="text-gray-950">{service.title}</span>
           </nav>
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-end lg:gap-16">
+          <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-14">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">{service.eyebrow}</p>
               <h1 className={`page-title mt-5 [overflow-wrap:anywhere]${locale !== "en" ? " max-sm:text-[clamp(1.75rem,9vw,2.25rem)]" : ""}`}>{service.title}</h1>
@@ -114,16 +140,32 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
                 <IntroCallLink
                   placement="service-detail"
                   projectHref={contactHref}
+                  selectedNeed={service.need}
                   className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4"
                 />
               </div>
             </div>
 
-            <aside className="content-panel border-gray-950 bg-gray-950 text-white">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">{label("A useful starting point")}</p>
-              <p className="mt-6 text-xl leading-relaxed tracking-tight">{service.startingPoint}</p>
-              <p className="mt-7 border-t border-white/20 pt-5 text-sm leading-relaxed text-white/70">{label("Clear scope, agreed fees, review points, and a documented handoff.")}</p>
-            </aside>
+            {featured ? (
+              <section id="buyer-question" aria-labelledby="buyer-title" className="scroll-mt-28 rounded-2xl bg-gray-950 p-6 text-white [overflow-wrap:anywhere] md:p-8 lg:p-9">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">{copy.example}</p>
+                <h2 id="buyer-title" className="mt-4 text-balance font-heading text-2xl font-bold leading-tight tracking-tight">{featured.question}</h2>
+                <p className="mt-4 text-base leading-relaxed text-white/85">{featured.answer}</p>
+                <a
+                  href={example.href.startsWith("/") ? localizedHref(example.href) : example.href}
+                  onClick={() => trackEvent("service_example_click", { ...serviceContext, target: example.href })}
+                  className="mt-5 flex min-h-11 items-center justify-between gap-4 border-t border-white/25 pt-4 text-sm font-semibold leading-relaxed underline-offset-4 hover:underline"
+                >
+                  {example[locale]} <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+                </a>
+              </section>
+            ) : (
+              <aside className="content-panel border-gray-950 bg-gray-950 text-white">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">{label("A useful starting point")}</p>
+                <p className="mt-6 text-xl leading-relaxed tracking-tight">{service.startingPoint}</p>
+                <p className="mt-7 border-t border-white/20 pt-5 text-sm leading-relaxed text-white/70">{label("Clear scope, agreed fees, review points, and a documented handoff.")}</p>
+              </aside>
+            )}
           </div>
 
           <nav aria-label={label("On this page")} className="mt-14 flex flex-wrap gap-x-7 gap-y-1 border-y border-gray-950/20 py-3">
@@ -140,6 +182,7 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">{label("When to bring us in")}</p>
               <h2 className="section-title mt-4">{service.fitHeading}</h2>
+              {featured && <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-700">{service.startingPoint}</p>}
             </div>
             <ul className="divide-y divide-gray-950/15 border-y border-gray-950/15">
               {service.fit.map((item) => (
@@ -197,6 +240,11 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
             <div className="mt-9 grid gap-10 lg:grid-cols-2 lg:gap-16">
               <div>
                 <h3 className="card-title">{label("What to prepare")}</h3>
+                {featured && (
+                  <button type="button" onClick={downloadBrief} className="mt-3 inline-flex min-h-11 items-center gap-2 text-left text-sm font-semibold underline decoration-gray-400 underline-offset-4 hover:decoration-current">
+                    <Download aria-hidden="true" className="size-4 shrink-0" /> {copy.download}
+                  </button>
+                )}
                 <ul className="mt-5 space-y-4">
                   {service.prerequisites.map((item) => (
                     <li key={item} className="flex gap-3 text-sm leading-relaxed text-gray-700"><Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" /><span>{item}</span></li>
@@ -247,9 +295,14 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">{label("Questions before we start")}</p>
               <h2 className="section-title mt-4">{label("The practical details.")}</h2>
+              {featured && (
+                <Link href={projectHref} onClick={() => trackEnquiry("service_answer")} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
+                  {service.enquiry.action} <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                </Link>
+              )}
             </div>
             <div className="divide-y divide-gray-950/20 border-y border-gray-950/20">
-              {service.questions.map((item) => (
+              {service.questions.slice(featured ? 1 : 0).map((item) => (
                 <details key={item.question} className="group py-5">
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-5 text-base font-semibold leading-relaxed marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
                     {item.question}<Plus aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 transition-transform group-open:rotate-45" />
@@ -306,7 +359,7 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
               <h2 className="section-title mt-4 max-w-3xl">{service.enquiry.heading}</h2>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/70">{service.enquiry.brief}</p>
             </div>
-            <DirectContactPanel placement="service-detail" projectHref={contactHref} />
+            <DirectContactPanel placement="service-detail" projectHref={contactHref} selectedNeed={service.need} />
           </div>
         </section>
       </main>

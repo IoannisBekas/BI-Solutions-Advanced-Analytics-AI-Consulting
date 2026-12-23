@@ -1,6 +1,12 @@
 // Exercise the real hostname and referral rules without ever delivering a form or sending a tag.
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
+import { tsImport } from "tsx/esm/api";
+
+const { getServiceDetailBySlug } = await tsImport("../apps/client/src/data/serviceDetails.ts", import.meta.url);
+const { serviceExamples, exampleLabels } = await tsImport("../apps/client/src/data/serviceExamples.ts", import.meta.url);
+const { projectBriefFor } = await tsImport("../apps/client/src/lib/projectBrief.ts", import.meta.url);
 
 const live = "https://www.bisolutions.group";
 const preview = new URL(process.env.SMOKE_BASE_URL || "http://127.0.0.1:5126");
@@ -13,6 +19,75 @@ const services = {
   "content-operations-digital-products": "content-operations",
   "training-mentorship": "team-enablement",
 };
+
+async function checkEvents(page, name, locale, need, count = 1) {
+  const events = await page.evaluate(key =>
+    window.dataLayer.filter(row => row[1] === key).map(row => row[2]), name);
+  assert.equal(events.length, count, name + " count");
+  for (const event of events) {
+    assert.equal(event.locale, locale, name + " locale");
+    assert.equal(event.service_family, need, name + " service");
+  }
+  assert.doesNotMatch(JSON.stringify(events), /example.invalid|Isolated|service_check|"source"|"medium"/);
+  return events[0];
+}
+
+async function checkService(page, locale, slug, need, prefix, url, projectHref) {
+  const service = getServiceDetailBySlug(slug, locale);
+  const featured = service.questions[0];
+  const example = serviceExamples[slug];
+  const brief = projectBriefFor(need, locale);
+  const copy = exampleLabels[locale];
+  const main = page.locator("main");
+  const card = main.locator("#buyer-question");
+  await card.getByRole("heading", { name: featured.question, exact: true }).waitFor();
+  await card.getByText(featured.answer, { exact: true }).waitFor();
+  for (const text of [featured.question, featured.answer]) {
+    assert.equal(await main.getByText(text, { exact: true }).count(), 1, "Repeated featured text");
+  }
+  const schema = await page.waitForFunction(canonical => {
+    const script = document.querySelector("#seo-structured-data:not([data-smoke-prerender])");
+    if (!window.dataLayer || !script) return;
+    return JSON.parse(script.textContent).find(node => node["@type"] === "Service" && node.url === canonical);
+  }, url);
+  const { subjectOf } = await schema.jsonValue();
+  assert.equal(subjectOf.url, url + "#buyer-question");
+  assert.equal(subjectOf.inLanguage, await page.locator("html").getAttribute("lang"));
+  assert.equal(subjectOf.name, featured.question);
+  assert.equal(subjectOf.text, featured.answer);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Service page overflows");
+  if (process.env.SERVICE_SCREENSHOTS === "1") {
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: "output/playwright/" + locale + "-" + slug + ".png" });
+    await card.screenshot({ path: "output/playwright/" + locale + "-" + slug + "-example.png" });
+  }
+
+  const leadCount = () => page.evaluate(() => window.dataLayer.filter(row => row[1] === "generate_lead").length);
+  const before = await leadCount();
+  const proof = card.getByRole("link", { name: example[locale], exact: true });
+  assert.equal(await proof.getAttribute("href"), example.href.startsWith("/") ? prefix + example.href : example.href);
+  // Exercise the real click handler without following reviews to a third party.
+  await proof.evaluate(link => link.addEventListener("click", e => e.preventDefault(), { once: true }));
+  await proof.click();
+  const click = await checkEvents(page, "service_example_click", locale, need);
+  assert.equal(click.target, example.href);
+
+  const cta = main.locator("#questions").getByRole("link", { name: service.enquiry.action, exact: true });
+  await cta.waitFor();
+  assert.equal(await cta.getAttribute("href"), projectHref);
+  const button = main.locator("#scope").getByRole("button", { name: copy.download, exact: true });
+  const [download] = await Promise.all([page.waitForEvent("download"), button.click()]);
+  assert.equal(download.suggestedFilename(), "bi-solutions-" + slug + "-" + locale + ".txt");
+  const worksheet = await readFile(await download.path(), "utf8");
+  for (const text of [service.title, copy.privacy, brief.prompt, brief.example, copy.result, copy.timing, service.enquiry.action]) {
+    assert.ok(worksheet.includes(text), "Missing worksheet text " + text);
+  }
+  assert.ok(worksheet.trimEnd().endsWith(url + "#scope"), "Wrong worksheet return link");
+  assert.doesNotMatch(worksheet, /utm_|gclid|example.invalid|Isolated|service_check/);
+  await checkEvents(page, "service_brief_download", locale, need);
+  assert.equal(await leadCount(), before, "Proof and worksheet clicks must not count as leads");
+}
+
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const pages = [];
 async function check(locale, slug, need, width) {
@@ -22,7 +97,12 @@ async function check(locale, slug, need, width) {
   });
   const errors = [];
   const submissions = [];
+  const retry = locale === "en" && slug === "content-operations-digital-products";
   await context.addInitScript(() => {
+    // The SEO component replaces the static script when the lazy route becomes interactive.
+    document.addEventListener("bi:hydrate", () => {
+      document.getElementById("seo-structured-data")?.setAttribute("data-smoke-prerender", "");
+    }, { once: true });
     localStorage.setItem("bi-measurement-consent-v2", JSON.stringify({ analytics: true, ads: false, savedAt: Date.now() }));
   });
   await context.route("**/*", async route => {
@@ -32,6 +112,7 @@ async function check(locale, slug, need, width) {
     if (req.method() === "POST" && url.pathname === "/api/contact") {
       const body = req.postDataJSON();
       submissions.push(body);
+      if (retry && submissions.length === 1) return route.fulfill({ status: 503, json: { success: false } });
       return route.fulfill({ status: 200, json: { success: true, inquiryId: body.inquiryId } });
     }
     if (req.method() !== "GET") return route.abort();
@@ -62,31 +143,62 @@ async function check(locale, slug, need, width) {
     await page.evaluate(() => document.fonts.ready);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Horizontal overflow on " + path);
     const detail = page.locator('main a[href*="source=service-detail"][href*="need=' + need + '"]').first();
-    assert.doesNotMatch(await detail.getAttribute("href"), /utm_|gclid/);
+    const projectHref = await detail.getAttribute("href");
+    assert.doesNotMatch(projectHref, /utm_|gclid/);
+    assert.equal(new URL(projectHref, live).searchParams.get("service"), slug);
     await detail.click();
     await page.waitForURL(live + prefix + "/start-a-project?**");
     await page.waitForFunction(value => document.querySelector("select[name=need]")?.value === value, need);
+    assert.ok(await page.locator("select[name=need]").isVisible());
+    const brief = projectBriefFor(need, locale);
+    const description = page.locator("textarea[name=description]");
+    const prompt = page.locator("#project-prompt");
+    await prompt.waitFor();
+    assert.equal((await prompt.textContent()).trim(), brief.prompt);
+    assert.ok((await description.getAttribute("aria-describedby")).split(/\s+/).includes("project-prompt"));
+    assert.ok((await description.getAttribute("placeholder")).includes(brief.example));
+    assert.equal(await description.inputValue(), "");
     await page.locator('input[name=name]').fill("Isolated browser check");
     await page.locator('input[name=email]').fill("example@example.invalid");
-    await page.locator("textarea[name=description]").fill("Isolated test of the project selection. This is never delivered.");
+    const message = "Isolated test of the project selection. This is never delivered.";
+    await description.fill(message);
     if (!(await page.locator("select[name=timing]").isVisible())) {
       await page.locator("main details summary").click();
     }
     await page.locator("select[name=timing]").selectOption({index:1});
     await page.locator("input[name=consent]").check();
-    await page.locator("main button[type=submit]").click();
+    const submit = page.locator("main button[type=submit]");
+    await submit.click();
+    if (retry) {
+      await page.getByRole("alert").waitFor();
+      assert.equal(submissions.length, 1);
+      const failure = await checkEvents(page, "contact_form_error", locale, need);
+      assert.equal(failure.reason, "submission");
+      for (const event of ["contact_form_submit", "generate_lead", "conversion"]) {
+        await checkEvents(page, event, locale, need, 0);
+      }
+      assert.equal(await description.inputValue(), message);
+      await submit.click();
+    }
     await page.waitForFunction(() => window.dataLayer?.some(row => row[1] === "generate_lead"));
-    const leads = await page.evaluate(() => window.dataLayer.filter(row => row[1] === "generate_lead").map(row => row[2]));
-    assert.equal(submissions.length, 1);
-    assert.ok(submissions[0].message.includes("utm_campaign: service_check"));
-    assert.equal(leads.length, 1);
-    assert.equal(leads[0].locale, locale);
-    assert.equal(leads[0].entry_point, "service-detail");
-    assert.equal(leads[0].service_family, need);
-    assert.equal(leads[0].landing_path, landing);
-    assert.equal(leads[0].referral_source, "ChatGPT");
-    assert.equal(leads[0].referral_channel, "ai_search");
-    assert.doesNotMatch(JSON.stringify(leads), /example.invalid|Isolated|service_check|"source"|"medium"/);
+    assert.equal(submissions.length, retry ? 2 : 1);
+    assert.ok(submissions[0].inquiryId);
+    assert.equal(submissions.at(-1).inquiryId, submissions[0].inquiryId);
+    assert.ok(submissions.at(-1).message.includes("utm_campaign: service_check"));
+    assert.ok(submissions.at(-1).message.includes(message));
+    await checkEvents(page, "contact_form_start", locale, need);
+    await checkEvents(page, "contact_form_attempt", locale, need, submissions.length);
+    await checkEvents(page, "contact_form_submit", locale, need);
+    const lead = await checkEvents(page, "generate_lead", locale, need);
+    assert.equal(lead.entry_point, "service-detail");
+    assert.equal(lead.landing_path, landing);
+    assert.equal(lead.referral_source, "ChatGPT");
+    assert.equal(lead.referral_channel, "ai_search");
+
+    // Keep the original fast CTA journey above, then exercise the interactive service page.
+    await page.goBack({ waitUntil: "domcontentloaded" });
+    await page.waitForURL(live + path);
+    await checkService(page, locale, slug, need, prefix, live + path, projectHref);
     assert.deepEqual(errors, []);
     console.log("PASS", path, width, need);
   } finally {

@@ -12,21 +12,21 @@ const publicRoutes = [
   },
   {
     path: "/services/ai-automation",
-    title: "AI Workflow Automation",
+    title: "AI Automation Consulting in Greece",
     body: ["Integration and human review", "What determines scope and fees", "Based in Greece"],
     canonical: "https://www.bisolutions.group/services/ai-automation",
     robots: "index,follow",
   },
   {
     path: "/el/services/power-bi-consulting",
-    title: "Συμβουλευτική Power BI & Dashboards",
+    title: "Συμβουλευτική Power BI στην Ελλάδα",
     body: ["Συμβουλευτική Power BI", "Risenfire", "Dataverse", "/el/case-studies/risenfire-workforce-reporting"],
     canonical: "https://www.bisolutions.group/el/services/power-bi-consulting",
     robots: "index,follow",
   },
   {
     path: "/el/services/ai-automation",
-    title: "Αυτοματοποίηση ροών με AI για επιχειρήσεις",
+    title: "Συμβουλευτική AI και αυτοματοποίηση ροών εργασίας",
     body: ["Αυτοματοποίηση ροών εργασίας με AI", "Διασύνδεση συστημάτων και ανθρώπινη έγκριση"],
     canonical: "https://www.bisolutions.group/el/services/ai-automation",
     robots: "index,follow",
@@ -40,7 +40,7 @@ const publicRoutes = [
   },
   {
     path: "/de/services/ai-automation",
-    title: "KI-Automatisierung",
+    title: "KI-Beratung und Automatisierung von Geschäftsprozessen",
     body: ["Abläufe mit KI automatisieren", "Integration und Freigabe", "Wie wir vorgehen", "/de/services/power-bi-consulting"],
     canonical: "https://www.bisolutions.group/de/services/ai-automation",
     robots: "index,follow",

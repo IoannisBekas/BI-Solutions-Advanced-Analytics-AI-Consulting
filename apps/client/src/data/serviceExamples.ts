@@ -1,0 +1,91 @@
+import type { Locale } from "@/i18n/config";
+import type { ServiceDetail } from "./serviceDetails";
+import { projectBriefFor } from "@/lib/projectBrief";
+
+type Copy = Record<Locale, string>;
+
+// Each example points to published work or a review that describes that work.
+// The numerical illustrations in the answers are separate from client results.
+export const serviceExamples: Record<string, Copy & { href: string }> = {
+  "power-bi-consulting": {
+    href: "/case-studies/risenfire-workforce-reporting",
+    en: "See how Risenfire reports staff capacity",
+    el: "Πώς παρακολουθεί η Risenfire τη διαθεσιμότητα της ομάδας της",
+    de: "So plant Risenfire die Personalkapazität",
+  },
+  "ai-automation": {
+    href: "https://maps.app.goo.gl/dRfe4tXaRSymdoxz5",
+    en: "Read an accounting firm’s review of our automation work",
+    el: "Διαβάστε την αξιολόγηση ενός λογιστικού γραφείου για τους αυτοματισμούς μας",
+    de: "Lesen Sie die Bewertung einer Kanzlei zu unserer Automatisierungsarbeit",
+  },
+  "data-strategy-cloud": {
+    href: "/blog/data-quality-checklist-analytics-projects",
+    en: "Check data quality before and after a join",
+    el: "Ελέγξτε την ποιότητα των δεδομένων πριν και μετά τη συνένωση",
+    de: "Datenqualität vor und nach einem Join prüfen",
+  },
+  "web-development-seo": {
+    href: "/projects/paroli-direct-ordering",
+    en: "Try the PAROLI ordering demo",
+    el: "Δείτε πώς γίνεται μια παραγγελία στο demo του PAROLI",
+    de: "Die PAROLI-Bestelldemo ausprobieren",
+  },
+  "content-operations-digital-products": {
+    href: "/blog/prompt-workflow-design-business-teams",
+    en: "Build a drafting and review process",
+    el: "Οργανώστε τη σύνταξη και τον έλεγχο του υλικού",
+    de: "Entwürfe erstellen und prüfen lassen",
+  },
+  "training-mentorship": {
+    href: "https://maps.app.goo.gl/571qzc3kzVF6F3Eu8",
+    en: "Read a learner’s review of data analysis mentoring",
+    el: "Διαβάστε αξιολόγηση για το mentoring στην ανάλυση δεδομένων",
+    de: "Erfahrungsbericht zum Mentoring in der Datenanalyse lesen",
+  },
+};
+
+export const exampleLabels = {
+  en: {
+    example: "Practical example",
+    download: "Download the project brief template (.txt)",
+    outline: "What do you want to change?",
+    result: "What result would tell you the work is complete?",
+    timing: "Who will review the work and when do you need it?",
+    privacy: "Keep private data, files and passwords out of your enquiry.",
+  },
+  el: {
+    example: "Πρακτικό παράδειγμα",
+    download: "Κατεβάστε το υπόδειγμα περιγραφής έργου (.txt)",
+    outline: "Τι θέλετε να αλλάξετε;",
+    result: "Με ποιο αποτέλεσμα θα θεωρήσετε το έργο ολοκληρωμένο;",
+    timing: "Ποιος θα το ελέγξει και πότε το χρειάζεστε;",
+    privacy: "Μην συμπεριλάβετε προσωπικά δεδομένα, αρχεία ή κωδικούς στο αίτημά σας.",
+  },
+  de: {
+    example: "Praxisbeispiel",
+    download: "Vorlage für die Projektanfrage herunterladen (.txt)",
+    outline: "Was möchten Sie ändern?",
+    result: "An welchem Ergebnis erkennen Sie, dass die Arbeit abgeschlossen ist?",
+    timing: "Wer prüft das Ergebnis und wann benötigen Sie es?",
+    privacy: "Bitte senden Sie keine vertraulichen Daten, Dateien oder Passwörter mit Ihrer Anfrage.",
+  },
+};
+
+/** Build the worksheet on demand. No visitor data or tracking parameters enter the file. */
+export function serviceWorksheet(service: ServiceDetail, locale: Locale, url: string) {
+  const copy = exampleLabels[locale];
+  const brief = projectBriefFor(service.need, locale);
+  return [
+    service.title + "  |  BI Solutions Group", url, "",
+    copy.privacy, "",
+    "1. " + copy.outline, brief?.prompt ?? service.enquiry.brief, "",
+    ...(brief ? [copy.example, brief.example, ""] : []),
+    "__________________________________________________", "",
+    "2. " + copy.result, "__________________________________________________", "",
+    "3. " + copy.timing, "__________________________________________________", "",
+    service.fees.question, service.fees.answer, "",
+    ...service.scopeDrivers.map(item => "[ ] " + item),
+    "", service.enquiry.action, url + "#scope",
+  ].join("\r\n");
+}

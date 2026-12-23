@@ -324,6 +324,12 @@ export default function BlogPost() {
     url: articleUrl,
     isPartOf: { "@id": blogUrl + "#blog" },
     mainEntityOfPage: { "@id": articleUrl + "#webpage" },
+    ...(guide?.application && {
+      mentions: {
+        "@type": "Service",
+        "@id": CANONICAL_SITE_ORIGIN + localePrefix(locale) + guide.application.href.split("#")[0] + "#service",
+      },
+    }),
     headline: localizedTitle,
     description: localizedExcerpt,
     image: new URL(image, CANONICAL_SITE_ORIGIN).href,

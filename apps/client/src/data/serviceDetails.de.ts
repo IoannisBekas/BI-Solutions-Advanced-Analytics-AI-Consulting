@@ -34,14 +34,14 @@ export const germanServiceDetailLabels: Record<keyof typeof greekServiceDetailLa
 export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "path" | "need">> = {
   "power-bi-consulting": {
     title: "Power BI-Beratung",
-    seoTitle: "Power BI-Beratung für Dashboards, Datenmodelle und DAX",
+    seoTitle: "Power BI-Beratung aus Griechenland | Dashboards und DAX",
     description:
-      "Ioannis Bekas entwickelt und optimiert Power BI-Berichte. Er prüft Datenmodelle, DAX und Aktualisierungen und dokumentiert die Lösung für Ihr Team.",
+      "Lädt Ihr Power BI-Bericht langsam oder weichen die Umsätze von Excel ab? Ioannis Bekas prüft das Datenmodell und testet die Lösung mit Ihrem Team.",
     eyebrow: "Business Intelligence · Berichte und Datenmodelle",
     introduction:
-      "Bei BI Solutions Group arbeiten Sie direkt mit Power BI-Berater Ioannis Bekas. Von Griechenland aus unterstützt er Ihr Team dabei, Daten aus verschiedenen Systemen zusammenzuführen, Kennzahlen einheitlich zu berechnen und bestehende Berichte zu beschleunigen.",
+      "BI Solutions Group erstellt und optimiert Power BI-Berichte für Finanz- und Betriebsteams. Von Griechenland aus hilft Ioannis Bekas Ihrem Team, Abweichungen zu erklären, Ladezeiten zu verkürzen und die Zahlen mit den Quelldaten abzugleichen.",
     startingPoint:
-      "Ihre Monatszahlen in Excel stimmen mit dem Dashboard nicht überein? Zeigen Sie uns, bei welcher Kennzahl die Werte abweichen. Wir verfolgen die Berechnung bis zur Datenquelle zurück.",
+      "Bei einem langsamen Bericht messen Sie, wie lange derselbe Filterwechsel auf zwei Seiten dauert. Braucht eine Seite deutlich länger, prüfen Sie dort zuerst die Diagramme und Berechnungen. Halten Sie die Schritte für einen zweiten Test fest.",
     fitHeading: "Wann lohnt sich eine Power BI-Beratung?",
     decision: {
       question: "Einen Bericht reparieren oder das Modell neu aufbauen?",
@@ -105,7 +105,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     ],
     fees: {
       question: "Was kostet eine Power BI-Beratung?",
-      answer: "Bei einer fehlgeschlagenen Aktualisierung reicht es mitunter, eine einzelne Verbindung zu prüfen. Für neue Berichte kalkulieren wir auch das Datenmodell, den Abgleich der Zahlen, Zugriffsrechte und Schulungen ein. Wir vereinbaren das Honorar vor der Umsetzung und weisen Microsoft-Lizenzen separat aus.",
+      answer: "Für ein Angebot nennen Sie uns die Anzahl der Berichte und Datenquellen sowie die geplante Änderung. Bei einer fehlgeschlagenen Aktualisierung genügt mitunter die Prüfung einer Verbindung. Für neue Berichte kalkulieren wir auch das Modell, den Zahlenabgleich, Zugriffsrechte und Schulungen ein. Wir vereinbaren das Honorar vor der Umsetzung und weisen Microsoft-Lizenzen separat aus.",
     },
     enquiry: {
       heading: "Welchen Bericht möchten Sie verbessern?",
@@ -121,6 +121,10 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     maintenance:
       "Bei Bedarf unterstützen wir Sie bei fehlgeschlagenen Aktualisierungen, Änderungen an den Datenquellen, neuen Kennzahlen und langen Ladezeiten. Für die laufende Betreuung vereinbaren wir Zuständigkeiten, Prüftermine, Zugänge und Reaktionszeiten.",
     questions: [
+      {
+        question: "Warum unterscheiden sich die Umsatzsummen in Power BI und Excel?",
+        answer: "Unterschiedliche Datumsfelder, Filter oder Gutschriften können die Summe verändern. Vergleichen Sie einen Monat nach Rechnungsnummer. Eine Bestellung über 500 € vom 30. Juni mit Rechnungsdatum 1. Juli zählt in Excel zum Juni und in Power BI zum Juli, wenn Excel das Bestelldatum und Power BI das Rechnungsdatum nutzt. Gleichen Sie die Datumsfelder ab und prüfen Sie Gutschriften sowie fehlende oder doppelte Positionen.",
+      },
       {
         question: "Können Sie einen bestehenden Power BI-Bericht reparieren?",
         answer:
@@ -188,14 +192,14 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
   },
   "ai-automation": {
     title: "Abläufe mit KI automatisieren",
-    seoTitle: "KI-Automatisierung für Geschäftsprozesse und Dokumente",
+    seoTitle: "KI-Beratung und Automatisierung von Geschäftsprozessen",
     description:
-      "Ioannis Bekas entwickelt KI-Workflows für Dokumente und Anfragen. Gemeinsam planen Sie die Anbindung Ihrer Systeme, Qualitätsprüfungen und Freigaben.",
+      "Dokumente prüfen, Anfragen zuordnen und interne Informationen finden. Testen Sie mit BI Solutions Group einen Ablauf und schätzen Sie die laufenden Kosten ab.",
     eyebrow: "Angewandte KI · Prozessautomatisierung",
     introduction:
-      "Ihr Team liest täglich ähnliche Anfragen, überträgt Daten aus Dokumenten oder sucht in internen Unterlagen? Ioannis Bekas, Gründer der BI Solutions Group in Griechenland, entwickelt mit Ihnen einen KI-Workflow, der Ihre bestehenden Systeme nutzt und klare Freigaben vorsieht.",
+      "BI Solutions Group verbindet KI mit den Werkzeugen, die Ihr Team bereits nutzt. Mit Ioannis Bekas wählen Sie eine Aufgabe aus, testen den Ablauf an freigegebenen Beispielen und legen fest, wer welche Schritte genehmigt.",
     startingPoint:
-      "Nehmen wir eine eingehende Rechnung. Welche Felder muss das System erfassen? Welche Werte lassen sich mit der Bestellung abgleichen? Wer prüft den Vorgang, wenn der Betrag abweicht?",
+      "Nehmen Sie die Supportanfragen einer Woche. Lassen Sie die KI für jede Anfrage ein zuständiges Team vorschlagen. Vergleichen Sie die Vorschläge mit den tatsächlichen Zuweisungen und prüfen Sie, wo Informationen fehlen.",
     fitHeading: "Welche Abläufe eignen sich für die Automatisierung?",
     decision: {
       question: "Wie testen wir einen Sonderfall vor dem Start?",
@@ -259,7 +263,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     ],
     fees: {
       question: "Was kostet die Automatisierung eines Prozesses mit KI?",
-      answer: "Der Projektaufwand hängt vor allem von der Anzahl der Schnittstellen, der Datenaufbereitung und den erforderlichen Prüfungen ab. Hinzu kommen je nach Lösung laufende Kosten für Modelle, Hosting, Software und Betreuung. Wir besprechen beide Kostenarten vor der Umsetzung.",
+      answer: "Das Projekthonorar deckt Planung, Schnittstellen und Tests ab. Für einen Pilotversuch nennen Sie uns die monatliche Rechnungsmenge, die typische Seitenzahl und die Häufigkeit manueller Eingriffe. Damit schätzen wir Modellnutzung und Prüfaufwand ab. Hosting, Abonnements und Betreuung weisen wir separat aus.",
     },
     enquiry: {
       heading: "Welche Aufgabe würden Sie zuerst automatisieren?",
@@ -275,6 +279,10 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     maintenance:
       "Ändern sich Dokumentvorlagen, Modelle, Prompts oder angebundene Systeme, sollten Sie die Ergebnisse erneut prüfen. Wir können Fehler untersuchen, Testfälle aktualisieren und Qualität sowie Nutzungskosten überwachen. Den Umfang der Betreuung und die Zuständigkeiten vereinbaren wir gesondert.",
     questions: [
+      {
+        question: "Wie automatisiere ich die Rechnungsprüfung, wenn ein Mensch die Zahlung freigeben soll?",
+        answer: "Lassen Sie die Automatisierung einen Entwurf erstellen. Nur eine dazu berechtigte Person darf die Zahlung freigeben. Gleichen Sie Lieferant, Bestellnummer und Betrag mit der Bestellung ab. Stellen Sie bei einer Rechnung über 1.250 € und einer Bestellung über 1.200 € die Differenz von 50 € neben beiden Belegen dar. Auch bei vollständiger Übereinstimmung bleibt die Freigabe erforderlich.",
+      },
       {
         question: "Welcher Prozess eignet sich für ein erstes KI-Projekt?",
         answer:
@@ -330,10 +338,10 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
   },
   "data-strategy-cloud": {
     title: "Datenstrategie und Cloud-Beratung",
-    seoTitle: "Datenstrategie, Cloud-Integration und Data Engineering",
-    description: "Verbinden Sie Daten aus Vertrieb, Finanzen und Betrieb. BI Solutions Group richtet Datenflüsse ein und prüft, ob die Berichte mit den Quelldaten übereinstimmen.",
+    seoTitle: "Datenstrategie und Cloud-Beratung | CRM und ERP verbinden",
+    description: "Verbinden Sie CRM, ERP und Excel, ohne Umsätze doppelt zu zählen. BI Solutions Group automatisiert Datenflüsse und gleicht Berichte mit den Quelldaten ab.",
     eyebrow: "Datenintegration · Datenqualität",
-    introduction: "BI Solutions Group hilft Teams, manuelle Exporte durch verlässliche Datenflüsse zu ersetzen. Ioannis Bekas verfolgt den Weg vom einzelnen Datensatz bis zum Bericht, ermittelt Lücken und richtet Schnittstellen, Qualitätsprüfungen und Zugriffsrechte ein.",
+    introduction: "BI Solutions Group hilft Vertrieb und Buchhaltung, mit denselben Zahlen zu arbeiten. Ioannis Bekas verfolgt den Weg einer Bestellung vom CRM ins ERP und plant die Schnittstellen und Prüfungen, die manuelle Exporte ersetzen.",
     startingPoint: "Wählen Sie einen Bericht, der nach einer Änderung an einer Excel-Datei ausfällt. Verfolgen Sie jede Spalte bis zur Quelle und klären Sie, wer dort Fehler korrigieren kann.",
     fitHeading: "Wo stockt die Datenverarbeitung?",
     fit: [
@@ -390,7 +398,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     ],
     fees: {
       question: "Was kostet die Datenintegration in der Cloud?",
-      answer: "Eine Bestandsaufnahme kann mit einem Schaubild und einer Aufwandsschätzung abschließen. Aufbau und Betrieb der Datenflüsse vereinbaren wir separat. Das Angebot trennt das Projekthonorar von laufenden Speicher-, Rechen- und Lizenzkosten.",
+      answer: "Die Bestandsaufnahme kann mit einem Schaubild und einer Aufwandsschätzung abschließen. Aufbau und Betrieb der Datenflüsse vereinbaren wir separat. Teilen Sie uns mit, wie weit Ihre Daten zurückreichen müssen und ob eine stündliche oder tägliche Aktualisierung nötig ist. So lassen sich die laufenden Speicher-, Rechen- und Lizenzkosten abschätzen.",
     },
     scopeDrivers: [
       "Anzahl der Quellen und verfügbare Schnittstellen",
@@ -404,6 +412,10 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
       action: "Datenintegration besprechen",
     },
     questions: [
+      {
+        question: "Wie verknüpfen wir CRM- und ERP-Daten, ohne Bestellungen doppelt zu zählen?",
+        answer: "Legen Sie eine Quelle für bestätigte Bestellungen fest und verknüpfen Sie die Daten über die Bestellnummer. Eine ERP-Bestellung über 300 € enthält zum Beispiel zwei Positionen zu 100 € und 200 €. Wer pro Position den Gesamtbetrag ansetzt, erhält 600 €. Summieren Sie die Positionen je Bestellung vor der Zuordnung zu einem einzelnen CRM-Eintrag. Prüfen Sie Anzahl und Gesamtwert anhand des ERP.",
+      },
       {
         question: "Können wir ERP und CRM behalten?",
         answer: "Oft ja. Wir prüfen, ob Exporte oder Schnittstellen eindeutige Schlüssel, Änderungen und Löschungen bereitstellen. Davon hängt auch ab, wie häufig sich Daten aktualisieren lassen.",
@@ -441,10 +453,10 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
   },
   "web-development-seo": {
     title: "Webentwicklung und SEO",
-    seoTitle: "Webentwicklung, Webanwendungen und technische SEO",
-    description: "BI Solutions Group entwickelt Websites und Webanwendungen mit technischer SEO, mobilen Formularen und messbaren Kontaktwegen von der Suche bis zur Anfrage.",
+    seoTitle: "Webentwicklung und technische SEO aus Griechenland",
+    description: "Planen Sie mit BI Solutions Group eine Website oder Webanwendung. Verbessern Sie die technische SEO und messen Sie, welche Seiten Anfragen bringen.",
     eyebrow: "Websites · Anwendungen · Organische Suche",
-    introduction: "BI Solutions Group entwickelt Unternehmenswebsites und individuelle Webanwendungen für Kunden in Griechenland und im Ausland. Ioannis Bekas gestaltet den Weg von der Suche nach einer Leistung bis zur Anfrage, Buchung oder Bestellung am Smartphone.",
+    introduction: "BI Solutions Group entwickelt Websites und Webanwendungen für Unternehmen in Griechenland und im Ausland. Ioannis Bekas gestaltet die Seiten so, dass Ihre Kunden passende Leistungen und Referenzen finden und mobil eine Anfrage stellen oder einen Termin buchen können.",
     startingPoint: "Suchen Sie wie ein Kunde nach Ihrer Leistung. Öffnen Sie die Seite am Smartphone, suchen Sie ein passendes Beispiel und testen Sie das Formular. Erreicht die Anfrage die richtige Person?",
     fitHeading: "Was sollen Besucher erledigen können?",
     fit: [
@@ -501,7 +513,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     ],
     fees: {
       question: "Was kostet eine Unternehmenswebsite?",
-      answer: "Für eine kleine Website reichen oft wenige Seitenvorlagen. Ein Buchungssystem oder Kundenportal erfordert zusätzlich Datenanbindungen, Berechtigungen und Tests. Wir weisen Hosting, Software und laufende Betreuung separat aus.",
+      answer: "Für eine Unternehmenswebsite genügen oft wenige Seitenvorlagen. Ein Buchungssystem oder Kundenportal erfordert zusätzlich Datenanbindungen, Berechtigungen und Tests. Für ein Angebot nennen Sie uns Seitentypen, Sprachen und den gewünschten Ablauf nach einer Anfrage. Hosting, Software und laufende Betreuung weisen wir separat aus.",
     },
     scopeDrivers: [
       "Vorlagen, Sprachen und zu übernehmende Inhalte",
@@ -516,6 +528,10 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     },
     questions: [
       {
+        question: "Braucht mein Unternehmen eine Website oder eine Webanwendung?",
+        answer: "Für Leistungen, Arbeitsproben und Anfragen reicht meist eine Website. Eine Werkstatt kann dort einen Link zur Terminbuchung einbinden. Wenn Kunden sich anmelden, den Reparaturstand einsehen und einen Kostenvoranschlag freigeben sollen, brauchen sie Anwendungsfunktionen. Prüfen Sie vor der Entwicklung eines eigenen Portals, ob Ihre Software diese Aufgaben bereits abdeckt.",
+      },
+      {
         question: "Ist SEO ohne Neugestaltung möglich?",
         answer: "Ja. Wir prüfen wichtige URLs, Navigation, Seitentitel, Indexierbarkeit und fehlende Inhalte. Nach den Änderungen beobachten wir die Einblendungen in der Suche und die Anfragen.",
       },
@@ -528,8 +544,8 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
         answer: "Bewährte URLs bleiben möglichst erhalten. Bei Änderungen richten wir Weiterleitungen zur jeweils passendsten Seite ein, aktualisieren interne Links und testen die alten Adressen nach dem Start.",
       },
       {
-        question: "Wann lohnt sich eine eigene Webanwendung?",
-        answer: "Vergleichen Sie Ihren Ablauf zunächst mit vorhandenen Produkten. Eine Eigenentwicklung kann sinnvoll sein, wenn wichtige Berechtigungen, Berechnungen oder Systemanbindungen fehlen.",
+        question: "Welche Leistungsseiten führen zu Anfragen?",
+        answer: "Erfassen Sie mit Einwilligung des Besuchers bei einer erfolgreichen Anfrage die Einstiegsseite und die gewählte Leistung. Vergleichen Sie je Seite, wie oft Besucher das Formular beginnen, auf Fehler stoßen oder es erfolgreich abschicken. Ein Klick auf den Buchungslink allein belegt keine Buchung.",
       },
     ],
     resources: [
@@ -556,10 +572,10 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
   },
   "content-operations-digital-products": {
     title: "Redaktionsprozesse und digitale Produkte",
-    seoTitle: "Inhalte mehrfach nutzen und digitale Produkte entwickeln",
-    description: "Verwandeln Sie Aufnahmen in Artikel, Newsletter und Vorlagen. BI Solutions Group organisiert Redaktion, Freigabe und Auslieferung digitaler Produkte.",
+    seoTitle: "Redaktionsprozesse | Onlinekurse und digitale Produkte",
+    description: "Machen Sie aus Webinaren und Interviews Kurse, Leitfäden und Newsletter. BI Solutions Group organisiert Redaktion, Veröffentlichung und Auslieferung.",
     eyebrow: "Redaktion · Digitale Produkte",
-    introduction: "BI Solutions Group hilft Fachleuten und Marketingteams, vorhandenes Material mehrfach zu nutzen. Aus einem Webinar, Interview oder Workshop entstehen geprüfte Inhalte. Wir richten die Abläufe für Veröffentlichung und Produktauslieferung ein.",
+    introduction: "BI Solutions Group unterstützt Fachleute und Marketingteams dabei, freigegebene Aufnahmen mehrfach zu nutzen. Wir planen Lektionen, prüfen die Leitfäden mit den Vortragenden und sorgen dafür, dass Leser die passende Version erhalten.",
     startingPoint: "Wählen Sie eine Aufnahme und eine Frage aus dem Publikum. Entwerfen Sie eine kurze Antwort für den Newsletter und eine Checkliste. Lassen Sie beides anhand der Aufnahme fachlich prüfen.",
     fitHeading: "Wo verzögert sich die Veröffentlichung?",
     fit: [
@@ -616,7 +632,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     ],
     fees: {
       question: "Was kostet die Einrichtung eines Redaktionsprozesses?",
-      answer: "Ein Pilot kann eine Quelle und ein Format umfassen. Bei einer Produktbibliothek kommen Auswahl, Zugang, Auslieferung und Pflege hinzu. Wir trennen die Einrichtung von laufender Redaktion und Plattformkosten.",
+      answer: "Ein Pilotprojekt kann eine Aufnahme und einen Leitfaden umfassen. Bei einer Kursbibliothek kommen Auswahl, Zugang, Auslieferung und Pflege hinzu. Nennen Sie uns die Länge der Aufnahme, die gewünschten Formate und die für die Freigabe zuständige Person. Einrichtung, laufende Redaktion und Plattformkosten kalkulieren wir getrennt.",
     },
     scopeDrivers: [
       "Länge, Qualität und Sprache des Ausgangsmaterials",
@@ -631,8 +647,12 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     },
     questions: [
       {
-        question: "Können wir mit einem Webinar beginnen?",
-        answer: "Ja. Aus einer freigegebenen Passage können ein Artikelentwurf und eine Checkliste zum Herunterladen entstehen. Prüfen Sie Aufwand und Resonanz, bevor Sie eine Reihe beauftragen.",
+        question: "Wie mache ich aus einem Webinar einen Onlinekurs und praktische Leitfäden?",
+        answer: "Wählen Sie für jede Lektion eine Aufgabe und schreiben Sie die Schritte so auf, dass sie auch ohne Video verständlich sind. Ergänzen Sie etwa ein Webinar zur Umsatzprüfung um eine Beispieltabelle, eine Übung zum Zahlenabgleich und eine Musterlösung. Lassen Sie jemanden mit dem Leitfaden einen zweiten Monat prüfen und überarbeiten Sie unklare Schritte.",
+      },
+      {
+        question: "Wie halten wir Kurs und Leitfäden auf demselben Stand?",
+        answer: "Ordnen Sie jeder Lektion die Aufnahme, Übungen und Downloads zu. Ändert sich ein Schritt, aktualisieren Sie die zugehörigen Dateien. Lassen Sie die Inhalte fachlich prüfen und testen Sie den Download aus Sicht eines Teilnehmers, bevor Sie die neue Version veröffentlichen.",
       },
       {
         question: "Welche Entwürfe kann KI vorbereiten?",
@@ -667,10 +687,10 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
   },
   "training-mentorship": {
     title: "Teamschulungen und Mentoring",
-    seoTitle: "Power BI- und KI-Schulungen für Teams | Datenanalyse-Mentoring",
-    description: "Üben Sie Power BI, Datenanalyse und KI-Anwendungen mit Ioannis Bekas. Wählen Sie einen Teamworkshop oder Einzelmentoring mit Rückmeldung zum eigenen Projekt.",
+    seoTitle: "Power BI-Mentoring und Workshops für Datenanalyse und KI",
+    description: "Wählen Sie einen Power BI-Workshop, eine KI-Schulung oder Einzelmentoring mit Ioannis Bekas. Üben Sie an einem Bericht und erhalten Sie gezieltes Feedback.",
     eyebrow: "Praxisworkshops · Persönliches Mentoring",
-    introduction: "Ioannis Bekas zeigt Teams, wie sie Power BI-Berichte prüfen, KI für freigegebene Aufgaben nutzen und Ergebnisse erklären. Im Einzelmentoring arbeiten Sie an Ihrem Portfolio und an Fähigkeiten, die Sie für Ihre nächste Rolle nachweisen möchten.",
+    introduction: "Ioannis Bekas zeigt Analysten, wie sie Power BI-Berichte prüfen, KI-Ergebnisse bewerten und ihre Erkenntnisse erklären. Im Workshop bearbeitet das Team eine gemeinsame Aufgabe. Im Einzelmentoring besprechen Sie die Entscheidungen hinter Ihrem eigenen Portfolioprojekt.",
     startingPoint: "Geben Sie zwei Personen dieselbe Frage zum Umsatz. Lassen Sie beide erklären, wie sie auf ihre Antwort gekommen sind. Unterschiede bei Filtern, Formeln oder der Auslegung ergeben eine praktische Übung.",
     fitHeading: "Was möchten Sie selbstständig beherrschen?",
     fit: [
@@ -679,8 +699,8 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
       "Sie möchten Rückmeldung zu einer Analyse, einem Portfolioprojekt oder Ihrer Präsentation im Bewerbungsgespräch.",
     ],
     decision: {
-      question: "Teamworkshop oder persönliches Mentoring?",
-      answer: "Ein Workshop eignet sich, wenn mehrere Personen dieselbe Aufgabe lösen und sich auf eine Methode einigen müssen. Mentoring passt, wenn Sie Rückmeldung zu Ihrer eigenen Arbeit wünschen, etwa zu einem Dashboard für ein Bewerbungsgespräch.",
+      question: "Was sollte ich zum Mentoring mitbringen?",
+      answer: "Bringen Sie eine Arbeitsprobe mit, die Sie teilen dürfen, und eine Entscheidung, die Ihnen schwergefallen ist. Erklären Sie bei einem Dashboard aus Ihrem Portfolio, wer es nutzen soll und warum Sie eine bestimmte Kennzahl gewählt haben. Vereinbaren Sie eine konkrete Änderung und eine Möglichkeit, deren Wirkung zu prüfen.",
       href: "/services#mentorship-reviews",
       label: "Erfahrungsberichte zum Mentoring lesen",
     },
@@ -727,7 +747,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     ],
     fees: {
       question: "Was kosten Workshops und Mentoring?",
-      answer: "Der Preis eines Workshops richtet sich nach Vorbereitung, Gruppengröße und Übungen. Beim Mentoring bestimmen Projektprüfung und geplante Termine den Aufwand. Format und Honorar vereinbaren wir vor der Buchung.",
+      answer: "Für ein Workshopangebot nennen Sie uns Gruppengröße, Vorkenntnisse und eine Aufgabe, die alle üben sollen. Beim Einzelmentoring beschreiben Sie die Arbeit, zu der Sie Feedback möchten, und den gewünschten Umfang der Nachbetreuung. Format und Honorar vereinbaren wir vor der Buchung.",
     },
     scopeDrivers: [
       "Rollen, Vorkenntnisse und Gruppengröße",
@@ -742,6 +762,10 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     },
     mentorshipAction: "Mentoring anfragen",
     questions: [
+      {
+        question: "Sollten wir für unsere Analysten einen Teamworkshop oder Einzelmentoring wählen?",
+        answer: "Ein Workshop passt, wenn mehrere Analysten eine gemeinsame Methode brauchen, etwa zur Berechnung der Kundenbindungsrate aus denselben Daten. Einzelmentoring eignet sich für gezieltes Feedback zu einem Modell oder einer Präsentation. Ist die Formel im Team geklärt und nur eine Person braucht Hilfe bei der Umsetzung in DAX, bietet sich anschließend eine Einzelstunde an.",
+      },
       {
         question: "Eignet sich ein Power BI-Workshop für Einsteiger?",
         answer: "Ja. Die erste Übung kann darin bestehen, eine Tabelle zu importieren, zu filtern und eine Summe zu prüfen. Fortgeschrittene arbeiten an Modellbeziehungen oder DAX.",

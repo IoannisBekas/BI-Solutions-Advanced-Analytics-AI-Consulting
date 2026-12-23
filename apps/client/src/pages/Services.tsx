@@ -56,18 +56,18 @@ const pillarCopy: Record<string, { number: string; eyebrow: string; example: Rec
     number: "04",
     eyebrow: "Web apps & search visibility",
     example: {
-      en: "Help customers find the right service in search and complete an enquiry on their phone.",
-      el: "Βοηθήστε τους πελάτες να βρουν την υπηρεσία σας στην αναζήτηση και να στείλουν αίτημα από το κινητό.",
-      de: "Helfen Sie Kunden, Ihre Leistung über die Suche zu finden und direkt am Handy anzufragen.",
+      en: "Decide whether a service page and enquiry form are enough or customers need an app.",
+      el: "Δείτε πότε αρκεί μια σελίδα με φόρμα επικοινωνίας και πότε οι πελάτες χρειάζονται εφαρμογή.",
+      de: "Prüfen Sie, ob eine Seite mit Anfrageformular genügt oder Ihre Kunden eine Webanwendung brauchen.",
     },
   },
   "content-operations-automation": {
     number: "05",
     eyebrow: "Content systems",
     example: {
-      en: "Turn a recorded workshop into a reviewed article, a newsletter and a downloadable guide.",
-      el: "Αξιοποιήστε τη βιντεοσκόπηση ενός σεμιναρίου για να ετοιμάσετε άρθρο, ενημερωτικό δελτίο και οδηγό PDF.",
-      de: "Entwickeln Sie aus einer Workshop-Aufzeichnung einen Fachartikel, einen Newsletter und einen Leitfaden.",
+      en: "Turn a webinar recording into a short course and a set of practical guides.",
+      el: "Μετατρέψτε ένα βιντεοσκοπημένο σεμινάριο σε σύντομα μαθήματα και πρακτικούς οδηγούς.",
+      de: "Erstellen Sie aus einer Webinar-Aufzeichnung einen kurzen Kurs und praktische Leitfäden."
     },
   },
   "data-career-enablement-mentorship": {
@@ -166,21 +166,21 @@ const overviewCopy = {
     description: "Compare BI Solutions Group services for Power BI, AI automation, cloud data, websites, digital products and training. See project examples and what affects fees.",
     eyebrow: "BI Solutions Group · Greece",
     heading: "Data, AI and digital services",
-    summary: "Work directly with Ioannis Bekas to fix a report, automate a task, build a website or train your team. See project examples and what affects each fee. Based in Greece, Ioannis works remotely with teams across Europe, the US and Canada.",
+    summary: "Compare projects in reporting, AI automation, cloud data, web development, digital publishing and training. See a practical example and what affects the cost of each service. Work directly with Ioannis Bekas in Greece or remotely across Europe, the US and Canada.",
   },
   el: {
     title: "Υπηρεσίες Power BI, AI, ιστοσελίδων και εκπαίδευσης",
     description: "Δείτε παραδείγματα έργων και τι επηρεάζει το κόστος για Power BI, αυτοματοποίηση με AI, δεδομένα στο cloud, ιστοσελίδες, ψηφιακά προϊόντα και εκπαίδευση.",
     eyebrow: "BI Solutions Group · Ελλάδα",
     heading: "Υπηρεσίες δεδομένων, AI και ψηφιακής ανάπτυξης",
-    summary: "Συνεργαστείτε με τον Ιωάννη Μπέκα για να διορθώσετε μια αναφορά, να αυτοματοποιήσετε μια εργασία, να φτιάξετε ιστοσελίδα ή να εκπαιδεύσετε την ομάδα σας. Δείτε παραδείγματα έργων και τι διαμορφώνει το κόστος κάθε υπηρεσίας.",
+    summary: "Συγκρίνετε έργα αναφορών, αυτοματισμών με AI, δεδομένων στο cloud, ανάπτυξης ιστοσελίδων, ψηφιακών προϊόντων και εκπαίδευσης. Δείτε ένα πρακτικό παράδειγμα και τι επηρεάζει το κόστος κάθε υπηρεσίας. Συνεργάζεστε απευθείας με τον Ιωάννη Μπέκα.",
   },
   de: {
     title: "BI-Beratung, KI, Webentwicklung und Schulungen",
     description: "Vergleichen Sie Leistungen, Beispiele und Kostenfaktoren für Power BI, KI-Automatisierung, Cloud-Daten, Websites, digitale Produkte und Schulungen.",
     eyebrow: "BI Solutions Group · Griechenland",
     heading: "Daten, KI und digitale Produkte",
-    summary: "Ioannis Bekas unterstützt Sie bei Berichten, automatisierten Abläufen, Websites und Schulungen. Vergleichen Sie Projektbeispiele, Leistungen und Kostenfaktoren. Die Zusammenarbeit erfolgt remote von Griechenland aus.",
+    summary: "Vergleichen Sie Projekte für Berichte, KI-Automatisierung, Cloud-Daten, Webentwicklung, digitale Produkte und Schulungen. Für jede Leistung finden Sie ein Praxisbeispiel und die wichtigsten Kostenfaktoren. Sie arbeiten direkt mit Ioannis Bekas zusammen.",
   },
 };
 
@@ -255,8 +255,10 @@ function ServiceSection({ id, number, eyebrow, title, icon: Icon, expanded, hidd
       </details>
       {detail && (
         <div className="mx-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-gray-950/15 py-3">
-          <p className="max-w-2xl text-sm leading-relaxed text-gray-700">{pillarCopy[id].example[locale]}</p>
-          <Link href={detail.href} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4">
+          <Link href={detail.href + "#buyer-question"} onClick={() => trackEvent("service_card_click", { locale, target: detail.href, placement: "catalogue_example" })} className="inline-flex min-h-11 max-w-2xl items-center gap-2 text-sm leading-relaxed text-gray-700 underline-offset-4 hover:underline">
+            {pillarCopy[id].example[locale]} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </Link>
+          <Link href={detail.href} onClick={() => trackEvent("service_card_click", { locale, target: detail.href, placement: "catalogue_detail" })} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4">
             {detail.name} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
           </Link>
         </div>

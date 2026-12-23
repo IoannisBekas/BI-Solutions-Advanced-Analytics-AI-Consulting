@@ -5,7 +5,7 @@
 ## Consultant and contact
 
 - [Ioannis Bekas](https://www.bisolutions.group/about): founder, experience, education, technical background and professional profiles.
-- [Project enquiries](https://www.bisolutions.group/start-a-project): describe a reporting problem or workflow, preferred timing and time zone. Email info@bisolutions.group.
+- [Project enquiries](https://www.bisolutions.group/start-a-project): choose a service and describe the result you need, preferred timing and time zone. Email info@bisolutions.group.
 - [Services](https://www.bisolutions.group/services): consulting, data engineering, cloud, web applications, digital products, training and mentorship.
 - [Company on LinkedIn](https://www.linkedin.com/company/bi-solutions-group-bekas/)
 - [Company on Clutch](https://clutch.co/profile/bi-solutions-group)
@@ -20,6 +20,15 @@
 - [Website development and SEO](https://www.bisolutions.group/services/web-development-seo): websites, web applications and technical search visibility.
 - [Content operations and digital products](https://www.bisolutions.group/services/content-operations-digital-products): turn existing material into courses, guides and campaigns.
 - [Training and mentorship](https://www.bisolutions.group/services/training-mentorship): team workshops and individual coaching.
+
+## Practical questions and project briefs
+
+- [Why do Power BI and Excel sales totals disagree?](https://www.bisolutions.group/services/power-bi-consulting#buyer-question)
+- [How can we automate invoice checks and keep human approval?](https://www.bisolutions.group/services/ai-automation#buyer-question)
+- [How can we combine CRM and ERP data without counting orders twice?](https://www.bisolutions.group/services/data-strategy-cloud#buyer-question)
+- [Does my business need a website or a web application?](https://www.bisolutions.group/services/web-development-seo#buyer-question)
+- [How can we turn a webinar into a course and reusable guides?](https://www.bisolutions.group/services/content-operations-digital-products#buyer-question)
+- [When should a team choose a workshop or individual mentoring?](https://www.bisolutions.group/services/training-mentorship#buyer-question)
 
 ## Specialist services
 

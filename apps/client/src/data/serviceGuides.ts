@@ -45,8 +45,8 @@ export const serviceGuides: Record<string, ServiceGuide> = {
     label: { en: "When to build a custom application", el: "Πότε αξίζει να αναπτύξετε δική σας εφαρμογή", de: "Wann sich eine eigene Anwendung lohnt" },
   },
   "content-operations-automation": {
-    href: "/blog/website-web-app-development-greece-business-needs",
-    label: { en: "Planning a business website or app", el: "Σχεδιασμός εταιρικής ιστοσελίδας ή εφαρμογής", de: "Eine Website oder App für Ihr Unternehmen planen" },
+    href: "/blog/prompt-workflow-design-business-teams",
+    label: { en: "Plan how your team drafts and reviews content", el: "Οργανώστε τη σύνταξη και τον έλεγχο του περιεχομένου", de: "So erstellt und prüft Ihr Team Inhalte" },
   },
   "data-career-enablement-mentorship": {
     href: "/blog/ai-literacy-teams-adopt-ai-without-operational-risk",

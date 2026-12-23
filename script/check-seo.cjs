@@ -193,6 +193,8 @@ const otherDestinations = new Set([
 ]);
 const fragments = [];
 const identifiers = new Map();
+const homepageServices = new Set();
+const answeredServices = new Set();
 const outgoing = new Map();
 let internalAnchors = 0;
 let breadcrumbs = 0;
@@ -340,6 +342,7 @@ for (const canonicalUrl of sitemapUrls) {
     }
     for (const target of targets) {
       const url = new URL(target);
+      homepageServices.add(target);
       const localized = splitLocalizedPath(url.pathname);
       if (url.origin !== siteOrigin || url.hash || url.search || localized.locale !== locale ||
           !localized.path.startsWith("/services/") || !canonicalPaths.has(url.pathname) ||
@@ -356,6 +359,20 @@ for (const canonicalUrl of sitemapUrls) {
     if (service?.["@id"] !== canonicalUrl + "#service" || service.url !== canonicalUrl) {
       fail(routePath + " needs a Service entity matching the canonical page.");
     }
+    if (service?.subjectOf) {
+      const answer = service.subjectOf;
+      const section = content.match(/<section\b[^>]*id="buyer-question"[^>]*>([\s\S]*?)<\/section>/i)?.[1] ?? "";
+      const escaped = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
+      if (answer["@type"] !== "WebPageElement" || answer.url !== canonicalUrl + "#buyer-question" ||
+          answer["@id"] !== answer.url || answer.isPartOf?.["@id"] !== canonicalUrl + "#webpage" ||
+          answer.inLanguage !== htmlLang || !answer.name || !answer.text ||
+          !section.includes(">" + escaped(answer.name) + "</h2>") ||
+          !section.includes(">" + escaped(answer.text) + "</p>") || !section.includes('href="')) {
+        fail(routePath + " needs a visible question, answer and reference matching its Service markup.");
+      }
+      answeredServices.add(canonicalUrl);
+    }
   }
   if (schemaTypes.has("FAQPage")) {
     fail(`${routePath} contains FAQPage schema, which is not useful for this commercial site.`);
@@ -367,6 +384,9 @@ for (const canonicalUrl of sitemapUrls) {
   }
 }
 
+for (const url of homepageServices) {
+  if (!answeredServices.has(url)) fail(url + " is missing its practical example.");
+}
 for (const [source, pathname, fragment] of fragments) {
   if (!identifiers.get(pathname)?.has(fragment)) fail(source + " links to missing " + pathname + "#" + fragment);
 }

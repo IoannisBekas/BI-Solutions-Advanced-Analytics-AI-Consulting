@@ -63,6 +63,44 @@ test("six main service links lead to distinct, localized project guidance and en
   }
 });
 
+test("all six services have distinct, localized buyer questions and compact search previews", () => {
+  const featuredQuestions = new Set<string>();
+  const previews = new Set<string>();
+
+  for (const { href } of servicesForLocale("en").slice(1)) {
+    const english = serviceDetails.find((item) => item.path === href);
+    assert.ok(english, href);
+    for (const locale of LOCALES) {
+      const detail = getServiceDetailBySlug(english.slug, locale);
+      assert.ok(detail);
+      const path = pathForLocale(href, locale);
+      assert.ok(detail.seoTitle.trim() && detail.seoTitle.length <= 60, path);
+      assert.ok(detail.description.length >= 50 && detail.description.length <= 160, path);
+      assert.ok(!previews.has(detail.description), path);
+      previews.add(detail.description);
+
+      const [featured] = detail.questions;
+      assert.ok(featured?.answer.trim(), path);
+      assert.ok(featured.question.endsWith(locale === "el" ? ";" : "?"), path);
+      assert.ok(!featuredQuestions.has(featured.question), path);
+      featuredQuestions.add(featured.question);
+
+      const questions = [detail.fees, ...detail.questions];
+      if (detail.decision) questions.push(detail.decision);
+      assert.equal(new Set(questions.map((item) => item.question)).size, questions.length, path);
+      for (const item of questions) {
+        assert.ok(item.question.trim() && item.answer.trim(), path);
+      }
+      if (locale !== "en") {
+        assert.notEqual(featured.answer, english.questions[0].answer, path);
+        assert.notEqual(detail.introduction, english.introduction, path);
+        assert.notEqual(detail.fees.answer, english.fees.answer, path);
+      }
+    }
+  }
+  assert.equal(featuredQuestions.size, 6 * LOCALES.length);
+});
+
 test("catalogue guides belong to a real section and use indexed destinations in every locale", () => {
   const sections = new Set([...servicePillarPages, ...aiCapabilityPages].map((page) => page.slug));
   for (const [slug, guide] of Object.entries(serviceGuides)) {

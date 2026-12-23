@@ -24,8 +24,8 @@ const fit = async () => {
   }));
   assert.equal(clipped, false, "service heading or label is clipped");
 };
-const allClosed = () => page.waitForFunction(() => document.querySelectorAll(".service-section details[open]").length === 0);
-const allOpen = () => page.waitForFunction(() => document.querySelectorAll(".service-section details[open]").length === 7);
+const allClosed = () => page.waitForFunction(() => document.querySelectorAll(".service-section > details[open]").length === 0);
+const allOpen = () => page.waitForFunction(() => document.querySelectorAll(".service-section > details[open]").length === 7);
 
 try {
   await page.goto(origin, { waitUntil: "networkidle" });
@@ -37,7 +37,11 @@ try {
     await page.goto(`${origin}${prefix}/services`, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     await allClosed();
-    assert.equal(await page.locator(".service-section summary").count(), 7);
+    assert.equal(await page.locator(".service-section > details > summary").count(), 7);
+    const examples = await page.locator('.service-section a[href$="#buyer-question"]').evaluateAll(links => links.map(link => link.getAttribute("href")));
+    assert.equal(examples.length, 6);
+    assert.equal(new Set(examples).size, 6);
+    assert.ok(examples.every(href => href.startsWith(prefix + "/services/")));
     const initial = await page.evaluate(() => ({
       height: document.documentElement.scrollHeight,
       paragraphs: [...document.querySelectorAll("main p")].map((el) => el.textContent.replace(/\s+/g, " ").trim()),
@@ -60,11 +64,11 @@ try {
     const screenshot = (locale === "en" && width === 1440) || (locale === "el" && width === 390);
     if (screenshot) await page.screenshot({ path: `${output}/after-${locale}-${width}.png` });
 
-    const first = page.locator(".service-section summary").first();
+    const first = page.locator(".service-section > details > summary").first();
     await first.focus();
     assert.ok(await first.evaluate((el) => parseFloat(getComputedStyle(el).outlineWidth) >= 2));
     await first.press("Space");
-    await page.waitForFunction(() => document.querySelectorAll(".service-section details[open]").length === 1);
+    await page.waitForFunction(() => document.querySelectorAll(".service-section > details[open]").length === 1);
     await first.press("Enter");
     await allClosed();
     await page.getByRole("button", { name: labels.details, exact: true }).click();
@@ -156,10 +160,15 @@ try {
       const noJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 1050 } });
       const tab = await noJs.newPage();
       await tab.goto(`${origin}${locale === "en" ? "" : `/${locale}`}/services`, { waitUntil: "load" });
-      assert.equal(await tab.locator(".service-section summary").count(), 7);
-      await tab.locator(".service-section summary").first().click();
-      assert.equal(await tab.locator(".service-section details[open]").count(), 1);
+      assert.equal(await tab.locator(".service-section > details > summary").count(), 7);
+      await tab.locator(".service-section > details > summary").first().click();
+      assert.equal(await tab.locator(".service-section > details[open]").count(), 1);
       assert.equal(await tab.locator(".service-section__content p").first().isVisible(), true);
+      await tab.goto(origin + (locale === "en" ? "" : "/" + locale) + "/start-a-project");
+      const form = tab.locator('form[aria-labelledby="project-form-title"]');
+      assert.equal(await form.getAttribute("method"), "post");
+      assert.ok(await form.locator('button[type="submit"]').isDisabled());
+      assert.ok(await tab.locator('main a[href^="mailto:"]').count());
       report.noJavaScript.push({ locale, nativeDetails: true });
       await noJs.close();
     }

@@ -58,6 +58,12 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     service: "power-bi-consulting",
     related: ["dashboard-requirements-before-power-bi-build", "data-quality-checklist-analytics-projects"],
     specialist: { href: "/services/dataverse-power-bi-reporting", label: "How we connect Microsoft Dataverse to Power BI" },
+    application: {
+      href: "/services/power-bi-consulting#buyer-question",
+      en: "Reconcile Excel and Power BI sales by invoice date",
+      el: "Συμφωνία πωλήσεων σε Excel και Power BI με βάση την ημερομηνία τιμολόγησης",
+      de: "Umsätze in Excel und Power BI nach Rechnungsdatum abgleichen",
+    },
   },
   "semantic-modeling-power-bi-clean-models": {
     en: "For orders with several items, sum each line’s net amount and count distinct order IDs. Repeating the order total on each line turns €150 of sales into €250 in this example.",
@@ -112,6 +118,12 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
       el: "Δείτε το παράδειγμα παραγγελίας στο PAROLI, από το μενού μέχρι το ταμείο",
       de: "Die PAROLI-Bestelldemo von der Speisekarte bis zur Kasse ansehen",
     },
+    application: {
+      href: "/services/web-development-seo#buyer-question",
+      en: "Compare a booking link with a customer portal",
+      el: "Συγκρίνετε έναν σύνδεσμο κράτησης με μια πύλη πελατών",
+      de: "Buchungslink und Kundenportal vergleichen",
+    },
   },
   "kpi-dictionary-business-intelligence": {
     en: "A KPI dictionary records the formula, source, exclusions and owner for each metric. In this example, excluding overdue open shipments raises the on-time rate from 87.5% to 91.3%.",
@@ -137,6 +149,12 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
       en: "Explore how a Power BI demo compares laboratory measurements by location, date and accuracy",
       el: "Δείτε πώς ένα παράδειγμα Power BI συγκρίνει εργαστηριακές μετρήσεις ανά τοποθεσία, ημερομηνία και ακρίβεια",
       de: "Wie eine Power BI-Demo Messwerte nach Standort, Datum und Genauigkeit vergleicht",
+    },
+    application: {
+      href: "/services/data-strategy-cloud#buyer-question",
+      en: "Avoid counting the same CRM and ERP order twice",
+      el: "Πώς να αποφύγετε τη διπλή καταμέτρηση παραγγελιών σε CRM και ERP",
+      de: "Doppelzählungen von Aufträgen in CRM und ERP vermeiden",
     },
   },
   "analytics-roadmap-first-90-days": {
@@ -205,6 +223,12 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     service: "ai-automation",
     related: ["prompt-workflow-design-business-teams", "model-monitoring-ai-workflows"],
     specialist: { href: "/services/ai-document-processing", label: "How we scope document extraction and human review" },
+    application: {
+      href: "/services/ai-automation#buyer-question",
+      en: "See how a €50 discrepancy reaches the approver",
+      el: "Πώς φτάνει μια διαφορά 50 € στον υπεύθυνο έγκρισης",
+      de: "So gelangt eine Abweichung von 50 € zur Freigabe",
+    },
   },
   "prompt-workflow-design-business-teams": {
     en: "A reusable prompt names the source, required inputs, output format and review criteria. Test what happens when a field is missing and specify who resolves the gap.",
@@ -225,10 +249,10 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
       },
     },
     application: {
-      href: "/services/content-operations-digital-products",
-      en: "Set up drafting and approval steps for recurring content",
-      el: "Οργανώστε τη σύνταξη και την έγκριση περιεχομένου που δημοσιεύετε τακτικά",
-      de: "Entwürfe und Freigaben für wiederkehrende Inhalte organisieren",
+      href: "/services/content-operations-digital-products#buyer-question",
+      en: "Turn a webinar into a course, exercise and reusable guide",
+      el: "Μετατρέψτε ένα webinar σε μάθημα, άσκηση και πρακτικό οδηγό",
+      de: "Aus einem Webinar einen Kurs mit Übung und Leitfaden entwickeln",
     },
   },
   "ai-assistant-governance-company-policy": {
@@ -262,6 +286,12 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
         el: "Δώστε στην ομάδα ένα υποθετικό σημείωμα που γράφει «Την Παρασκευή θα ελέγξουμε το απόθεμα» και μια πρόχειρη απάντηση που γράφει «Η παραγγελία σας αποστέλλεται την Παρασκευή». Ζητήστε από κάθε άτομο να υπογραμμίσει την ατεκμηρίωτη υπόσχεση, να ξαναγράψει την απάντηση και να υποδείξει ποιος μπορεί να επιβεβαιώσει την ημερομηνία αποστολής. Συγκρίνετε τις απαντήσεις πριν εφαρμόσετε τη διαδικασία με πελάτες.",
         de: "Geben Sie dem Team eine erfundene Servicenotiz mit dem Satz „Am Freitag prüfen wir den Bestand“ und einen Antwortentwurf mit „Ihre Bestellung wird am Freitag versandt“. Lassen Sie alle die unbelegte Zusage markieren, die Antwort umformulieren und benennen, wer den Versandtermin bestätigen kann. Vergleichen Sie die Antworten vor dem Einsatz im Kundenkontakt.",
       },
+    },
+    application: {
+      href: "/services/training-mentorship#buyer-question",
+      en: "Choose between a team workshop and individual mentoring",
+      el: "Πότε χρειάζεται ομαδικό σεμινάριο και πότε ατομικό mentoring",
+      de: "Zwischen Teamworkshop und Einzelmentoring wählen",
     },
   },
   "mlops-small-mid-sized-teams-productionize-ai": {

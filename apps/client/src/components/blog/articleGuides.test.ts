@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { LOCALES } from "@/i18n/config";
+import { servicesForLocale } from "@/data/serviceNavigation";
 import { aiCapabilityPages, servicePillarPages } from "@/lib/servicePages";
 import { articleGuides, articleServices } from "./articleGuides";
 import { searchableArticle } from "./articleSearch";
@@ -16,6 +17,7 @@ test("each published article has localized answers, two relevant onward links an
   assert.deepEqual(Object.keys(articleGuides).sort(), published.sort());
   const anchors = new Set([...servicePillarPages, ...aiCapabilityPages].map(({ slug }) => slug));
   const linked = new Set<string>();
+  const examples = new Set<string>();
   for (const [slug, guide] of Object.entries(articleGuides)) {
     assert.equal(new Set([slug, ...guide.related]).size, 3, slug);
     const [page, anchor] = articleServices[guide.service].href.split("#");
@@ -25,7 +27,13 @@ test("each published article has localized answers, two relevant onward links an
       assert(guide[locale].length >= 50, slug);
       assert(pages.get(page)?.includes(locale), page);
       if (guide.example) assert(pages.get(guide.example.href)?.includes(locale), guide.example.href);
-      if (guide.application) assert(pages.get(guide.application.href)?.includes(locale), guide.application.href);
+      if (guide.application) {
+        const [service, fragment] = guide.application.href.split("#");
+        assert(pages.get(service)?.includes(locale), guide.application.href);
+        assert.equal(fragment, "buyer-question");
+        assert(guide.application[locale].trim().length > 10);
+        examples.add(service);
+      }
       if (guide.practice) {
         assert(guide.practice.question[locale].length > 15, slug);
         assert(guide.practice.answer[locale].length > 100, slug);
@@ -37,6 +45,7 @@ test("each published article has localized answers, two relevant onward links an
     }
   }
   assert.deepEqual([...linked].sort(), published, "Every guide should have an incoming related-article link");
+  assert.deepEqual(examples, new Set(servicesForLocale("en").slice(1).map(link => link.href)));
 });
 
 test("article search combines fields, headings and FAQ answers and handles localized terms", () => {
