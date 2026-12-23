@@ -155,6 +155,7 @@ try {
     }
     // Reloading the success route must not fire a second conversion.
     await page.reload();
+    await page.locator('form[aria-labelledby="project-form-title"] button[type="submit"]:enabled').waitFor();
     await page.getByRole("button", { name: "Cookie settings", exact: true }).waitFor();
     assert.equal((await events(page)).filter((event) => event[1] === "conversion").length, 0);
     await page.evaluate(() => { document.cookie = "_gcl_aw=mock; path=/"; document.cookie = "_ga=mock; path=/"; });
@@ -183,6 +184,9 @@ try {
   await crossTab.page.getByRole("button", { name: "Accept both" }).click();
   const otherPage = await crossTab.context.newPage();
   await otherPage.goto(base + "/start-a-project");
+  // Wait for the consent and form handlers, since the footer is also present in static HTML.
+  await otherPage.locator('form[aria-labelledby="project-form-title"] button[type="submit"]:enabled').waitFor();
+  await otherPage.waitForFunction(() => typeof window.gtag === "function");
   await otherPage.getByRole("button", { name: "Cookie settings", exact: true }).click();
   await otherPage.getByRole("button", { name: "Reject optional", exact: true }).click();
   await crossTab.page.waitForFunction(() => typeof window.gtag === "undefined");

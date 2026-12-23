@@ -12,6 +12,7 @@ import { LOCALE_TAGS, localePrefix, type Locale } from "@/i18n/config";
 import { inquiryAttribution, trackConfirmedEnquiry, trackEvent } from "@/lib/analytics";
 import { CONTACT_EMAIL, CONTACT_ENDPOINT, DEFAULT_CONTACT_ENDPOINT, isContactSubmissionAcknowledged } from "@/lib/contact";
 import { projectEntryPoint, serviceFamilyFor } from "@/lib/leadAttribution";
+import { projectBriefFor, projectNeedFromLink } from "@/lib/projectBrief";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
 import {
   type BudgetCurrency,
@@ -86,7 +87,6 @@ const startProjectCopy: Record<Locale, {
   requiredNote: string;
   name: string;
   email: string;
-  workEmail: string;
   company: string;
   careerStage: string;
   careerStagePlaceholder: string;
@@ -95,7 +95,8 @@ const startProjectCopy: Record<Locale, {
   projectDescription: string;
   careerDescription: string;
   projectPlaceholder: string;
-  careerPlaceholder: string;
+  example: string;
+  validation: Record<"name" | "email" | "description" | "consent", string>;
   timing: string;
   selectTiming: string;
   budget: string;
@@ -113,9 +114,9 @@ const startProjectCopy: Record<Locale, {
   budgets: Record<string, string>;
 }> = {
   en: {
-    seoTitle: "Start a Project in Power BI, Data or AI",
-    seoDescription: "Contact BI Solutions Group for Power BI, data engineering or AI automation. Send a project brief, request an introductory call or email us directly.",
-    keywords: ["hire Power BI consultant", "international AI consultant", "business intelligence project", "international data strategy consultant", "fractional data leadership", "managed analytics support", "content operations consulting", "corporate AI training", "data career mentorship"],
+    seoTitle: "Start a Project or Request an Intro Call",
+    seoDescription: "Contact BI Solutions Group about reporting, AI automation, data strategy, websites and SEO, digital products, training or mentoring. Send a brief or ask for a call.",
+    keywords: ["hire Power BI consultant", "international AI consultant", "business intelligence project", "international data strategy consultant", "fractional data leadership", "website development and SEO", "content operations consulting", "corporate AI training", "data career mentorship"],
     schemaName: "Start a project with BI Solutions Group",
     projectEyebrow: "Start a project",
     mentorshipEyebrow: "Mentorship enquiry",
@@ -134,16 +135,21 @@ const startProjectCopy: Record<Locale, {
     requiredNote: "Fields marked with an asterisk are required.",
     name: "Name",
     email: "Email",
-    workEmail: "Work email",
     company: "Company",
     careerStage: "Current role or career stage",
     careerStagePlaceholder: "For example: entry level, data analyst, BI developer",
-    achievement: "What would you like to achieve?",
-    selectNeed: "Select the closest option",
+    achievement: "What do you need help with?",
+    selectNeed: "Choose a service",
     projectDescription: "Project description",
     careerDescription: "Career goals and support needed",
     projectPlaceholder: "What needs to improve, who will use the result, and what would a useful outcome look like?",
-    careerPlaceholder: "What is your current experience, where do you want to go next, and what would you like help with?",
+    example: "For example,",
+    validation: {
+      name: "Enter your name.",
+      email: "Enter a valid email address so we can reply.",
+      description: "Tell us briefly what you’d like help with.",
+      consent: "Please confirm we may use these details to reply.",
+    },
     timing: "Desired timing",
     selectTiming: "Select a timeframe",
     budget: "Budget range",
@@ -161,14 +167,17 @@ const startProjectCopy: Record<Locale, {
       "Advisory and ongoing support": "Advisory and ongoing support",
       Other: "Other",
     },
-    needs: Object.fromEntries(projectNeedOptions.map((option) => [option.value, option.label])),
+    needs: {
+      ...Object.fromEntries(projectNeedOptions.map((option) => [option.value, option.label])),
+      "web-app": "Website, web app or SEO",
+    },
     timings: Object.fromEntries(projectTimingOptions.map((option) => [option.value, option.label])),
     budgets: Object.fromEntries(budgetOptions.map((option) => [option, option])),
   },
   el: {
-    seoTitle: "Ξεκινήστε ένα έργο Power BI ή AI",
-    seoDescription: "Επικοινωνήστε με την BI Solutions Group για Power BI, μηχανική δεδομένων ή αυτοματοποίηση με AI. Στείλτε μια περιγραφή ή ζητήστε μια πρώτη κλήση.",
-    keywords: ["σύμβουλος Power BI", "σύμβουλος τεχνητής νοημοσύνης", "έργο business intelligence", "σύμβουλος στρατηγικής δεδομένων", "διαχειριζόμενη υποστήριξη analytics", "εταιρική εκπαίδευση AI", "mentoring καριέρας δεδομένων"],
+    seoTitle: "Ξεκινήστε ένα έργο ή ζητήστε κλήση",
+    seoDescription: "Μιλήστε με την BI Solutions Group για αναφορές, AI, δεδομένα, ιστοσελίδες και SEO, ψηφιακά προϊόντα ή εκπαίδευση. Στείλτε μια περιγραφή ή ζητήστε κλήση.",
+    keywords: ["σύμβουλος Power BI", "σύμβουλος τεχνητής νοημοσύνης", "έργο business intelligence", "σύμβουλος στρατηγικής δεδομένων", "κατασκευή ιστοσελίδων και SEO", "ψηφιακά προϊόντα", "εταιρική εκπαίδευση AI", "mentoring καριέρας δεδομένων"],
     schemaName: "Ξεκινήστε ένα έργο με τη BI Solutions Group",
     projectEyebrow: "Ξεκινήστε ένα έργο",
     mentorshipEyebrow: "Αίτημα επαγγελματικής καθοδήγησης",
@@ -187,16 +196,21 @@ const startProjectCopy: Record<Locale, {
     requiredNote: "Τα πεδία με αστερίσκο είναι υποχρεωτικά.",
     name: "Όνομα",
     email: "Email",
-    workEmail: "Επαγγελματικό email",
     company: "Εταιρεία",
     careerStage: "Τρέχων ρόλος ή στάδιο καριέρας",
     careerStagePlaceholder: "Για παράδειγμα: αρχικό επίπεδο, data analyst, BI developer",
-    achievement: "Τι θα θέλατε να πετύχετε;",
-    selectNeed: "Επιλέξτε αυτό που σας ταιριάζει περισσότερο",
+    achievement: "Σε τι χρειάζεστε βοήθεια;",
+    selectNeed: "Επιλέξτε υπηρεσία",
     projectDescription: "Περιγραφή έργου",
     careerDescription: "Στόχοι καριέρας και υποστήριξη που χρειάζεστε",
     projectPlaceholder: "Τι χρειάζεται να βελτιωθεί, ποιοι θα χρησιμοποιούν το αποτέλεσμα και πώς θα έμοιαζε ένα χρήσιμο αποτέλεσμα;",
-    careerPlaceholder: "Ποια είναι η εμπειρία σας σήμερα, πού θέλετε να φτάσετε και σε τι θα θέλατε βοήθεια;",
+    example: "Για παράδειγμα,",
+    validation: {
+      name: "Συμπληρώστε το όνομά σας.",
+      email: "Συμπληρώστε ένα έγκυρο email για να σας απαντήσουμε.",
+      description: "Περιγράψτε σύντομα πού χρειάζεστε βοήθεια.",
+      consent: "Επιβεβαιώστε ότι μπορούμε να χρησιμοποιήσουμε τα στοιχεία σας για να σας απαντήσουμε.",
+    },
     timing: "Επιθυμητό χρονοδιάγραμμα",
     selectTiming: "Επιλέξτε χρονικό ορίζοντα",
     budget: "Εύρος προϋπολογισμού",
@@ -218,7 +232,7 @@ const startProjectCopy: Record<Locale, {
       "business-intelligence": "Επιχειρηματική ευφυΐα και αναφορές",
       "ai-automation": "Ροές AI και αυτοματοποίηση",
       "data-strategy": "Μηχανική δεδομένων και υποδομές cloud",
-      "web-app": "Ιστοσελίδα ή διαδικτυακή εφαρμογή",
+      "web-app": "Ιστοσελίδα, εφαρμογή ή SEO",
       "content-operations": "Σύστημα περιεχομένου ή ψηφιακό προϊόν",
       "team-enablement": "Εκπαίδευση και ενδυνάμωση ομάδας",
       "career-mentorship": "Ατομική επαγγελματική καθοδήγηση",
@@ -244,9 +258,9 @@ const startProjectCopy: Record<Locale, {
     },
   },
   de: {
-    seoTitle: "Projekt starten mit Power BI, Daten oder KI",
-    seoDescription: "Kontaktieren Sie BI Solutions Group für Power BI, Data Engineering oder KI-Automatisierung. Beschreiben Sie Ihr Projekt oder fragen Sie ein Erstgespräch an.",
-    keywords: ["Power-BI-Berater beauftragen", "internationaler KI-Berater", "Business-Intelligence-Projekt", "Berater für Datenstrategie", "Managed Analytics Support", "KI-Unternehmenstraining", "Datenkarriere Mentoring"],
+    seoTitle: "Projekt oder Erstgespräch anfragen",
+    seoDescription: "Fragen Sie BI Solutions Group nach Reporting, KI, Datenstrategie, Websites und SEO, digitalen Produkten oder Schulungen. Schreiben Sie uns oder fragen Sie ein Gespräch an.",
+    keywords: ["Power-BI-Berater beauftragen", "internationaler KI-Berater", "Business-Intelligence-Projekt", "Berater für Datenstrategie", "Webentwicklung und SEO", "digitale Produkte", "KI-Unternehmenstraining", "Datenkarriere Mentoring"],
     schemaName: "Projekt mit BI Solutions Group starten",
     projectEyebrow: "Projekt starten",
     mentorshipEyebrow: "Mentoring-Anfrage",
@@ -265,16 +279,21 @@ const startProjectCopy: Record<Locale, {
     requiredNote: "Mit einem Sternchen markierte Felder sind Pflichtfelder.",
     name: "Name",
     email: "E-Mail",
-    workEmail: "Geschäftliche E-Mail",
     company: "Unternehmen",
     careerStage: "Aktuelle Rolle oder Karrierestufe",
     careerStagePlaceholder: "Zum Beispiel: Berufseinstieg, Data Analyst, BI Developer",
-    achievement: "Was möchten Sie erreichen?",
-    selectNeed: "Wählen Sie die passendste Option",
+    achievement: "Wobei brauchen Sie Unterstützung?",
+    selectNeed: "Leistung auswählen",
     projectDescription: "Projektbeschreibung",
     careerDescription: "Karriereziele und benötigte Unterstützung",
     projectPlaceholder: "Was soll verbessert werden, wer wird das Ergebnis nutzen und wie sähe ein hilfreiches Ergebnis aus?",
-    careerPlaceholder: "Welche Erfahrung haben Sie, wohin möchten Sie sich entwickeln und wobei wünschen Sie Unterstützung?",
+    example: "Zum Beispiel",
+    validation: {
+      name: "Geben Sie Ihren Namen ein.",
+      email: "Geben Sie eine gültige E-Mail-Adresse ein, damit wir antworten können.",
+      description: "Beschreiben Sie kurz, wobei Sie Unterstützung brauchen.",
+      consent: "Bestätigen Sie bitte, dass wir Ihre Angaben für die Antwort verwenden dürfen.",
+    },
     timing: "Gewünschter Zeitrahmen",
     selectTiming: "Zeitrahmen auswählen",
     budget: "Budgetrahmen",
@@ -296,7 +315,7 @@ const startProjectCopy: Record<Locale, {
       "business-intelligence": "Business Intelligence und Reporting",
       "ai-automation": "KI-Workflows und Automatisierung",
       "data-strategy": "Data Engineering und Cloud-Grundlagen",
-      "web-app": "Website oder Webanwendung",
+      "web-app": "Website, Webanwendung oder SEO",
       "content-operations": "Content-System oder digitales Produkt",
       "team-enablement": "Teamschulung und Weiterbildung",
       "career-mentorship": "Individuelles Karriere-Mentoring",
@@ -356,34 +375,6 @@ const introRequestCopy = {
   },
 } as const;
 
-const topicPrompts: Record<string, Record<Locale, string>> = {
-  "business-intelligence": {
-    en: "Which report or decision is difficult today? Where does the data come from, and who needs the result?",
-    el: "Ποια αναφορά ή απόφαση σας δυσκολεύει σήμερα; Από πού προέρχονται τα δεδομένα και ποιος χρειάζεται το αποτέλεσμα;",
-    de: "Welcher Bericht oder welche Entscheidung bereitet Ihnen Schwierigkeiten? Woher stammen die Daten und wer braucht das Ergebnis?",
-  },
-  "ai-automation": {
-    en: "Which task repeats, how often, and which steps need a person to check the result?",
-    el: "Ποια εργασία επαναλαμβάνεται, πόσο συχνά και σε ποια βήματα χρειάζεται ανθρώπινος έλεγχος;",
-    de: "Welche Aufgabe wiederholt sich wie oft und bei welchen Schritten muss ein Mensch das Ergebnis prüfen?",
-  },
-  "data-strategy": {
-    en: "Which systems need to share data? Tell us where delays or conflicting numbers show up.",
-    el: "Ποια συστήματα πρέπει να ανταλλάσσουν δεδομένα; Πού υπάρχουν καθυστερήσεις ή αποκλίσεις στα στοιχεία;",
-    de: "Welche Systeme sollen Daten austauschen? Wo treten Verzögerungen oder widersprüchliche Zahlen auf?",
-  },
-  "web-app": {
-    en: "Who will use the website or app? What should they be able to do, and what gets in their way today?",
-    el: "Ποιοι θα χρησιμοποιούν τον ιστότοπο ή την εφαρμογή; Τι θέλουν να κάνουν και τι τους δυσκολεύει σήμερα;",
-    de: "Wer soll die Website oder App nutzen? Was möchten diese Personen erledigen und was erschwert das heute?",
-  },
-  "team-enablement": {
-    en: "Who is the training for, which tools do they use, and what should they be able to do afterwards?",
-    el: "Σε ποιους απευθύνεται η εκπαίδευση, ποια εργαλεία χρησιμοποιούν και τι θέλετε να μπορούν να κάνουν μετά;",
-    de: "Wer soll geschult werden? Mit welchen Werkzeugen arbeitet das Team und was soll es danach beherrschen?",
-  },
-};
-
 export default function StartProject() {
   const { locale } = useLocale();
   const localizedHref = useLocalizedHref();
@@ -407,6 +398,8 @@ export default function StartProject() {
   }), [copy, locale]);
   const [form, setForm] = useState<FormValues>(initialFormValues);
   const [status, setStatus] = useState<SubmissionStatus>("idle");
+  const [formReady, setFormReady] = useState(false);
+  const [invalidFields, setInvalidFields] = useState<Record<string, boolean>>({});
   const [market, setMarket] = useState<"US" | "CA" | null>(null);
   const [isIntroRequest, setIsIntroRequest] = useState(false);
   const [inquiryReference, setInquiryReference] = useState("");
@@ -419,11 +412,9 @@ export default function StartProject() {
   const hasTrackedValidationError = useRef(false);
   const attribution = useRef({ entryPoint: "other", context: "start-project-page" });
   const isMentorship = form.need === "career-mentorship";
+  const brief = projectBriefFor(form.need, locale);
   const timing = resolveProjectTiming(form.timing);
-  const optionalSummary = [
-    copy.needs[form.need],
-    timing && copy.timings[timing.value],
-  ].filter(Boolean).join(" · ");
+  const optionalSummary = timing && [copy.needs[form.need], copy.timings[timing.value]].filter(Boolean).join(" · ");
   const northAmericanService = locale === "en" && market
     ? form.need === "business-intelligence" ? "Power BI" : form.need === "ai-automation" ? "AI automation" : ""
     : "";
@@ -448,6 +439,7 @@ export default function StartProject() {
   };
 
   useEffect(() => {
+    setFormReady(true);
     const params = new URLSearchParams(window.location.search);
     const requestedMarket = params.get("market")?.toUpperCase();
     if (requestedMarket === "US" || requestedMarket === "CA") setMarket(requestedMarket);
@@ -457,11 +449,7 @@ export default function StartProject() {
     const product = params.get("product")?.trim().toLowerCase() || "";
     const demo = params.get("demo")?.trim().toLowerCase() || "";
     const article = params.get("article")?.trim() || "";
-    const matchingNeed = resolveProjectNeed(
-      params.get("need") ||
-        serviceFamilyFor(service) ||
-        (product ? "product-walkthrough" : ""),
-    );
+    const matchingNeed = projectNeedFromLink(params.get("need"), service, product);
     const matchingTiming = resolveProjectTiming(params.get("timing"));
 
     if (matchingNeed || matchingTiming || currency !== initialFormValues.currency) {
@@ -494,20 +482,40 @@ export default function StartProject() {
     setForm((current) => ({ ...current, [field]: value }));
   };
 
-  const measurement = () => ({
+  const measurement = (need = form.need) => ({
     form_name: "project" as const,
     locale,
-    selected_need: resolveProjectNeed(form.need)?.value ?? "unspecified",
-    next_step: isIntroRequest ? "intro_call" : isMentorship ? "mentorship" : "project_brief",
+    selected_need: resolveProjectNeed(need)?.value ?? "unspecified",
+    next_step: isIntroRequest ? "intro_call" : need === "career-mentorship" ? "mentorship" : "project_brief",
     entry_point: attribution.current.entryPoint,
   });
 
-  const trackFormStart = () => {
+  const trackFormStart = (need = form.need) => {
     if (hasTrackedStart.current) return;
-    hasTrackedStart.current = trackEvent("contact_form_start", measurement());
+    hasTrackedStart.current = trackEvent("contact_form_start", measurement(need));
   };
 
-  const handleInvalid = () => {
+  const handleChange = ({ target }: FormEvent<HTMLFormElement>) => {
+    // Capture runs before the field's own state update. Only pass known service options to analytics.
+    trackFormStart(target instanceof HTMLSelectElement && target.name === "need" ? target.value : form.need);
+    if (target instanceof HTMLTextAreaElement) {
+      target.setCustomValidity(target.value && !target.value.trim() ? copy.validation.description : "");
+    }
+    if ((target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) && invalidFields[target.name] && target.validity.valid) {
+      setInvalidFields((current) => ({ ...current, [target.name]: false }));
+    }
+  };
+
+  const fieldError = (name: keyof typeof copy.validation) => invalidFields[name] && (
+    <p id={`error-${name}`} className="mt-1 text-sm font-medium leading-relaxed text-red-800">
+      {copy.validation[name]}
+    </p>
+  );
+
+  const handleInvalid = ({ target }: FormEvent<HTMLFormElement>) => {
+    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+      setInvalidFields((current) => ({ ...current, [target.name]: true }));
+    }
     if (hasTrackedValidationError.current) return;
     hasTrackedValidationError.current = true;
     trackEvent("contact_form_error", {
@@ -663,7 +671,7 @@ export default function StartProject() {
             ) : (
               <>
                 {/* Sits above the form so the alternatives are seen before any field. */}
-                <DirectContactPanel placement="start_project" showIntro={!isIntroRequest} onSwitchRequest={switchRequest} />
+                <DirectContactPanel placement="start_project" selectedNeed={form.need} showIntro={!isIntroRequest} onSwitchRequest={switchRequest} />
                 <h2 ref={formHeading} tabIndex={-1} id="project-form-title" className="section-title scroll-mt-32">
                   {isIntroRequest ? introCopy.formTitle : isMentorship
                     ? copy.mentorshipFormTitle
@@ -674,17 +682,42 @@ export default function StartProject() {
                 </p>
 
                 <form
+                  method="post"
                   className="mt-8 space-y-6"
                   aria-labelledby="project-form-title"
                   aria-busy={status === "submitting"}
-                  onChangeCapture={trackFormStart}
+                  onChangeCapture={handleChange}
                   onInvalidCapture={handleInvalid}
                   onSubmit={handleSubmit}
                 >
+                  <label className="block text-sm font-medium text-gray-800">
+                    {copy.achievement} <span className="text-gray-500">({copy.optional})</span>
+                    <select
+                      name="need"
+                      value={form.need}
+                      onChange={(event) => updateField("need", event.target.value)}
+                      className={fieldClassName}
+                    >
+                      <option value="">
+                        {copy.selectNeed}
+                      </option>
+                      {projectNeedGroups.map((group) => (
+                        <optgroup key={group.label} label={copy.needGroups[group.label]}>
+                          {group.options.map((option) => (
+                            <option key={option.value} value={option.value}>
+                              {copy.needs[option.value]}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </label>
+
                   <div className="grid gap-6 sm:grid-cols-2">
-                    <label className="text-sm font-medium text-gray-800">
-                      {copy.name} <span aria-hidden="true">*</span>
+                    <div className="text-sm font-medium text-gray-800">
+                      <label htmlFor="project-name">{copy.name} <span aria-hidden="true">*</span></label>
                       <input
+                        id="project-name"
                         name="name"
                         type="text"
                         autoComplete="name"
@@ -693,13 +726,16 @@ export default function StartProject() {
                         maxLength={200}
                         value={form.name}
                         onChange={(event) => updateField("name", event.target.value)}
+                        aria-invalid={invalidFields.name}
+                        aria-describedby={invalidFields.name ? "error-name" : undefined}
                         className={fieldClassName}
                       />
-                    </label>
-                    <label className="text-sm font-medium text-gray-800">
-                      {isMentorship ? copy.email : copy.workEmail}{" "}
-                      <span aria-hidden="true">*</span>
+                      {fieldError("name")}
+                    </div>
+                    <div className="text-sm font-medium text-gray-800">
+                      <label htmlFor="project-email">{copy.email} <span aria-hidden="true">*</span></label>
                       <input
+                        id="project-email"
                         name="email"
                         type="email"
                         autoComplete="email"
@@ -708,33 +744,37 @@ export default function StartProject() {
                         maxLength={254}
                         value={form.email}
                         onChange={(event) => updateField("email", event.target.value)}
+                        aria-invalid={invalidFields.email}
+                        aria-describedby={invalidFields.email ? "error-email" : undefined}
                         className={fieldClassName}
                       />
-                    </label>
+                      {fieldError("email")}
+                    </div>
                   </div>
 
-                  <label className="block text-sm font-medium text-gray-800">
-                    {isIntroRequest ? introCopy.topic : isMentorship ? copy.careerDescription : copy.projectDescription}{" "}
-                    <span aria-hidden="true">*</span>
+                  <div className="text-sm font-medium text-gray-800">
+                    <label htmlFor="project-description">
+                      {isIntroRequest ? introCopy.topic : isMentorship ? copy.careerDescription : copy.projectDescription}{" "}
+                      <span aria-hidden="true">*</span>
+                    </label>
+                    <p id="project-prompt" aria-live="polite" className="mt-1 font-normal leading-relaxed text-gray-600">
+                      {brief?.prompt ?? copy.projectPlaceholder}
+                    </p>
                     <textarea
+                      id="project-description"
                       name="description"
                       required
                       rows={4}
                       maxLength={3000}
                       value={form.description}
-                      onChange={(event) => {
-                        const field = event.currentTarget;
-                        field.setCustomValidity(field.value && !field.value.trim() ? field.placeholder : "");
-                        updateField("description", field.value);
-                      }}
-                      placeholder={
-                        isMentorship
-                          ? copy.careerPlaceholder
-                          : topicPrompts[form.need]?.[locale] ?? copy.projectPlaceholder
-                      }
+                      onChange={(event) => updateField("description", event.target.value)}
+                      placeholder={brief ? `${copy.example} “${brief.example}”` : undefined}
+                      aria-invalid={invalidFields.description}
+                      aria-describedby={invalidFields.description ? "project-prompt error-description" : "project-prompt"}
                       className={`${fieldClassName} min-h-28 resize-y py-3 leading-relaxed`}
                     />
-                  </label>
+                    {fieldError("description")}
+                  </div>
 
                   <details className="rounded-2xl border border-gray-200 px-4">
                     <summary className="cursor-pointer py-3.5 text-sm font-semibold text-gray-900">
@@ -761,29 +801,6 @@ export default function StartProject() {
                           }
                           className={fieldClassName}
                         />
-                      </label>
-
-                      <label className="block text-sm font-medium text-gray-800">
-                        {copy.achievement} <span className="text-gray-500">({copy.optional})</span>
-                        <select
-                          name="need"
-                          value={form.need}
-                          onChange={(event) => updateField("need", event.target.value)}
-                          className={fieldClassName}
-                        >
-                          <option value="">
-                            {copy.selectNeed}
-                          </option>
-                          {projectNeedGroups.map((group) => (
-                            <optgroup key={group.label} label={copy.needGroups[group.label]}>
-                              {group.options.map((option) => (
-                                <option key={option.value} value={option.value}>
-                                  {copy.needs[option.value]}
-                                </option>
-                              ))}
-                            </optgroup>
-                          ))}
-                        </select>
                       </label>
 
                       <div
@@ -861,6 +878,8 @@ export default function StartProject() {
                       name="consent"
                       type="checkbox"
                       required
+                      aria-invalid={invalidFields.consent}
+                      aria-describedby={invalidFields.consent ? "error-consent" : undefined}
                       checked={form.consent}
                       onChange={(event) =>
                         updateField("consent", event.target.checked)
@@ -876,10 +895,10 @@ export default function StartProject() {
                         className="font-medium text-black underline decoration-black/20 underline-offset-4 hover:decoration-black"
                       >
                         {copy.privacy}
-                      </a>
-                      .
+                      </a>. <span aria-hidden="true">*</span>
                     </span>
                   </label>
+                  {fieldError("consent")}
 
                   {status === "error" ? (
                     <div
@@ -891,7 +910,7 @@ export default function StartProject() {
                       {copy.error}{" "}
                       <a
                         href={`mailto:${CONTACT_EMAIL}`}
-                        onClick={() => trackDirectContact("email", "submission_error")}
+                        onClick={() => trackDirectContact("email", "submission_error", form.need)}
                         className="break-all font-medium underline underline-offset-4"
                       >
                         {CONTACT_EMAIL}
@@ -901,8 +920,8 @@ export default function StartProject() {
 
                   <Button
                     type="submit"
-                    disabled={status === "submitting"}
-                    className="h-12 w-full rounded-full text-base sm:w-auto sm:px-7"
+                    disabled={!formReady || status === "submitting"}
+                    className="h-auto min-h-12 w-full whitespace-normal rounded-full py-3 text-center text-base sm:w-auto sm:px-7"
                   >
                     {status === "submitting"
                       ? copy.sending
