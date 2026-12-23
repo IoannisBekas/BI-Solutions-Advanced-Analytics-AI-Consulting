@@ -7,6 +7,7 @@ import ts from "typescript";
 const analyticsSource = readFileSync(new URL("../apps/client/src/lib/analytics.ts", import.meta.url), "utf8");
 const referralSource = readFileSync(new URL("../apps/client/src/lib/referralTracking.ts", import.meta.url), "utf8");
 const leadAttribution = readFileSync(new URL("../apps/client/src/lib/leadAttribution.ts", import.meta.url), "utf8");
+const localeConfig = readFileSync(new URL("../apps/client/src/i18n/config.ts", import.meta.url), "utf8");
 const quantusHtml = readFileSync(new URL("../apps/quantus/index.html", import.meta.url), "utf8");
 const quantusBootstrap = [...quantusHtml.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
   .map((match) => match[1]).find((source) => source.includes("G-M1276CBX6M"));
@@ -44,6 +45,7 @@ function loadModule(source, env, buildEnv = {}) {
     exports, window: env.window, document: env.document, URL, URLSearchParams,
     require: (name) => {
       if (name === "./referralTracking") return loadModule(referralSource, env, buildEnv);
+      if (name === "../i18n/config") return loadModule(localeConfig, env, buildEnv);
       if (name === "./leadAttribution") return loadModule(leadAttribution, env, buildEnv);
       assert.equal(name, "react");
       return { useEffect: (effect) => effect() };
@@ -90,7 +92,7 @@ test("first opt-in records one AI arrival and attributes only analytics contact 
   assert.deepEqual(normalize(env.calls.map((call) => call[1])), ["ai_search_referral", "contact_form_submit"]);
   const fields = {
     referral_channel: "ai_search", referral_source: "ChatGPT", ai_source: "ChatGPT",
-    landing_path: "/el/services", send_to: "G-M1276CBX6M",
+    landing_path: "/el/services", locale: "el", send_to: "G-M1276CBX6M",
   };
   assert.deepEqual(normalize(env.calls[0][2]), fields);
   assert.deepEqual(normalize(env.calls[1][2]), { ...fields, service_family: "unspecified" });
@@ -111,6 +113,96 @@ test("first opt-in records one AI arrival and attributes only analytics contact 
   next.trackEvent("contact_form_submit");
   assert.equal(env.session.size, 0);
   assert.equal(env.calls.length, 3);
+});
+
+test("one consented landing view and referral use the original service and locale even after SPA navigation", () => {
+  for (const [slug, family] of [
+    ["power-bi-consulting", "business-intelligence"], ["ai-automation", "ai-automation"],
+    ["data-strategy-cloud", "data-strategy"], ["web-development-seo", "web-app"],
+    ["content-operations-digital-products", "content-operations"], ["training-mentorship", "team-enablement"],
+  ]) {
+    const env = environment("www.bisolutions.group", null);
+    const origin = env.window.location.origin;
+    const path = "/de/services/" + slug;
+    env.window.performance = { getEntriesByType: () => [{
+      name: origin + path + "?utm_source=perplexity.ai&email=private@example.com", type: "navigate",
+    }] };
+    env.window.location.href = origin + "/el/start-a-project";
+    const analytics = loadModule(analyticsSource, env);
+    analytics.syncSearchAttribution();
+    assert.equal(env.window.dataLayer, undefined);
+    analytics.saveMeasurementConsent({ analytics: true, ads: false });
+    analytics.initializeMeasurement();
+    analytics.syncSearchAttribution();
+    analytics.syncSearchAttribution();
+    analytics.trackEvent("contact_click", { method: "intro_request", selected_need: "career-mentorship" });
+    analytics.trackConfirmedEnquiry("reference", {
+      form_name: "project", locale: "el", selected_need: "not-sure", next_step: "project_brief", entry_point: "service-detail",
+    });
+    const events = env.window.dataLayer.filter(args => args[0] === "event");
+    for (const name of ["page_view", "ai_search_referral"]) {
+      const matches = events.filter(([, event]) => name === event);
+      assert.equal(matches.length, 1);
+      assert.equal(matches[0][2].service_family, family);
+      assert.equal(matches[0][2].locale, "de");
+    }
+    const contact = events.find(([, event]) => event === "contact_click")[2];
+    assert.equal(contact.locale, "el");
+    assert.equal(contact.landing_path, path);
+    assert.equal(contact.referral_source, "Perplexity");
+    assert.equal(contact.service_family, "team-enablement");
+    assert.equal(events.find(([, event]) => event === "generate_lead")[2].service_family, "unspecified");
+    assert.doesNotMatch(JSON.stringify(events), /private|example.com/);
+  }
+});
+
+test("consented campaign attribution agrees with the first view without relabeling paid campaigns", () => {
+  for (const [query, expectedMedium, expectedProvider] of [
+    ["utm_source=chatgpt.com", "referral", "ChatGPT"],
+    ["utm_source=google", "organic", "Google Search"],
+    ["utm_source=google&utm_medium=+cpc+", "cpc", undefined],
+    ["utm_source=google&gclid=private", undefined, undefined],
+    ["utm_source=unrecognized", undefined, undefined],
+  ]) {
+    const env = environment("www.bisolutions.group", { analytics: true, ads: false });
+    env.window.location.href = env.window.location.origin + "/services/ai-automation?" + query;
+    const analytics = loadModule(analyticsSource, env);
+    analytics.initializeMeasurement();
+    analytics.syncSearchAttribution();
+    const landing = env.window.dataLayer.find(([, event]) => event === "page_view")[2].page_location;
+    assert.equal(new URL(landing).searchParams.get("utm_medium"), expectedMedium ?? null);
+    const attribution = analytics.inquiryAttribution();
+    assert.equal(attribution.utm_medium, expectedMedium);
+    assert.equal(attribution.referral_source, expectedProvider);
+    assert.doesNotMatch(JSON.stringify([landing, attribution, ...env.session.values()]), /private/);
+  }
+});
+
+test("navigation and service examples retain referral context while tracking the current service", () => {
+  const env = environment("www.bisolutions.group", undefined, true);
+  const analytics = loadModule(analyticsSource, env);
+  env.document.referrer = "https://www.google.gr/";
+  env.window.location.href = env.window.location.origin + "/el/services/power-bi-consulting";
+  analytics.syncSearchAttribution();
+  analytics.trackNavClick("Data", "/el/services/data-strategy-cloud#questions", "header");
+  env.window.location.href = env.window.location.origin + "/el/services/data-strategy-cloud";
+  for (const event of ["service_example_click", "service_brief_download"]) {
+    analytics.trackEvent(event, {
+      service: "data-strategy-cloud", selected_need: "data-strategy", locale: "el", target: "/projects#private",
+    });
+    assert.equal(env.calls.at(-1)[2].selected_need, "data-strategy");
+    assert.equal(env.calls.at(-1)[2].service, "data-strategy-cloud");
+  }
+  analytics.trackNavClick("Brief", "/el/start-a-project", "header");
+  assert.equal(env.calls[0][1], "search_referral");
+  assert.equal(env.calls[0][2].service_family, "business-intelligence");
+  for (const [, , fields] of env.calls.slice(1)) {
+    assert.equal(fields.service_family, "data-strategy");
+    assert.equal(fields.landing_path, "/el/services/power-bi-consulting");
+    assert.equal(fields.locale, "el");
+    assert.equal(fields.referral_source, "Google Search");
+  }
+  assert.doesNotMatch(JSON.stringify(env.calls), /private|generate_lead/);
 });
 
 test("web search is separate from AI referrals, paid or unrelated arrivals clear stale attribution", () => {
@@ -245,7 +337,7 @@ test("internal navigation, proof and direct labels cannot become GA4 acquisition
       target: "/start-a-project?source=homepage&context=hero",
     });
     assert.deepEqual(normalize(env.calls.at(-1)[2]), {
-      placement: "header", target: "/start-a-project", send_to: "G-M1276CBX6M",
+      placement: "header", target: "/start-a-project", locale: "en", send_to: "G-M1276CBX6M",
     });
   }
   analytics.trackEvent("proof_source_click", { proof_source: "github" });
@@ -344,6 +436,7 @@ test("advanced mode starts with denied storage and sends no inquiry reference be
   const buildEnv = { VITE_GOOGLE_CONSENT_MODE_ADVANCED: "true" };
   for (const hostname of [...productionHosts, ...otherHosts]) {
     const env = environment(hostname, null);
+    env.window.location.href = env.window.location.origin + "/el/services/data-strategy-cloud";
     const analytics = loadModule(analyticsSource, env, buildEnv);
     analytics.initializeMeasurement();
     analytics.trackLeadConversion("internal-reference");
@@ -357,10 +450,31 @@ test("advanced mode starts with denied storage and sends no inquiry reference be
     assert.deepEqual(queue[0], ["consent", "default", {
       analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", wait_for_update: 500,
     }]);
+    const pageView = queue.find((entry) => entry[1] === "page_view");
+    assert.equal("service_family" in pageView[2], false);
+    assert.equal("locale" in pageView[2], false);
     const conversion = queue.find((entry) => entry[1] === "conversion");
     assert.ok(conversion);
     assert.equal("transaction_id" in conversion[2], false);
   }
+});
+
+test("a broken tag cannot prevent cookie and referral removal on withdrawal", () => {
+  const env = environment("www.bisolutions.group", undefined, true);
+  env.document.referrer = "https://chatgpt.com/";
+  env.document.cookie = "_ga=mock";
+  const analytics = loadModule(analyticsSource, env);
+  analytics.syncSearchAttribution();
+  assert.equal(analytics.inquiryAttribution().referral_source, "ChatGPT");
+  env.window.gtag = () => { throw new Error("Tag blocked"); };
+  const denied = { analytics: false, ads: false };
+  analytics.saveMeasurementConsent(denied);
+  analytics.applyMeasurementConsent(denied);
+  analytics.syncSearchAttribution();
+  assert.deepEqual(normalize(analytics.inquiryAttribution()), {});
+  assert.equal(env.session.size, 0);
+  assert.match(env.document.cookie, /Max-Age=0/);
+  assert.deepEqual(env.calls.at(-1), ["reload"]);
 });
 
 test("production withdrawal still sends denied consent, removes cookies and reloads", () => {

@@ -1,5 +1,6 @@
 import { CalendarClock, ClipboardPenLine, Mail } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { resolveProjectNeed } from "@/lib/projectIntent";
 import { BOOKING_URL, CONTACT_EMAIL, START_PROJECT_PATH, introCallRequestHref } from "@/lib/contact";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import type { Locale } from "@/i18n/config";
@@ -52,18 +53,25 @@ export type DirectContactPlacement =
   | "ca-consulting";
 
 /** Only counted for visitors who allowed analytics; it never includes what they write. */
-export function trackDirectContact(method: "email" | "booking" | "intro_request" | "brief", placement: DirectContactPlacement) {
-  trackEvent("contact_click", { method, placement });
+export function trackDirectContact(
+  method: "email" | "booking" | "intro_request" | "brief",
+  placement: DirectContactPlacement,
+  selectedNeed?: string,
+) {
+  const need = resolveProjectNeed(selectedNeed);
+  trackEvent("contact_click", { method, placement, ...(need && { selected_need: need.value }) });
 }
 
 export function IntroCallLink({
   placement,
   projectHref,
+  selectedNeed,
   className,
   showIcon = true,
 }: {
   placement: DirectContactPlacement;
   projectHref?: string;
+  selectedNeed?: string;
   className?: string;
   showIcon?: boolean;
 }) {
@@ -78,7 +86,7 @@ export function IntroCallLink({
       target={BOOKING_URL ? "_blank" : undefined}
       rel={BOOKING_URL ? "noopener noreferrer" : undefined}
       className={className}
-      onClick={() => trackDirectContact(BOOKING_URL ? "booking" : "intro_request", placement)}
+      onClick={() => trackDirectContact(BOOKING_URL ? "booking" : "intro_request", placement, selectedNeed)}
     >
       {showIcon && <CalendarClock aria-hidden="true" className="h-4 w-4 shrink-0" />}
       {BOOKING_URL ? copy.booking : copy.request}
@@ -90,11 +98,13 @@ export function IntroCallLink({
 export function DirectContactPanel({
   placement,
   projectHref,
+  selectedNeed,
   showIntro = true,
   onSwitchRequest,
 }: {
   placement: DirectContactPlacement;
   projectHref?: string;
+  selectedNeed?: string;
   showIntro?: boolean;
   onSwitchRequest?: () => void;
 }) {
@@ -116,7 +126,7 @@ export function DirectContactPanel({
             href={`mailto:${CONTACT_EMAIL}`}
             className={linkClass}
             aria-label={`${copy.emailLabel}: ${CONTACT_EMAIL}`}
-            onClick={() => trackDirectContact("email", placement)}
+            onClick={() => trackDirectContact("email", placement, selectedNeed)}
           >
             <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span className="break-all" translate="no">{CONTACT_EMAIL}</span>
@@ -128,19 +138,19 @@ export function DirectContactPanel({
             className={linkClass}
             aria-controls="project-form-title"
             onClick={() => {
-              trackDirectContact(showIntro ? "intro_request" : "brief", placement);
+              trackDirectContact(showIntro ? "intro_request" : "brief", placement, selectedNeed);
               onSwitchRequest();
             }}
           >
             {showIntro ? <CalendarClock aria-hidden="true" className="h-4 w-4 shrink-0" /> : <ClipboardPenLine aria-hidden="true" className="h-4 w-4 shrink-0" />}
             {showIntro ? copy.request : copy.brief}
           </button>
-        ) : showIntro && <IntroCallLink placement={placement} projectHref={projectHref} className={linkClass} />}
+        ) : showIntro && <IntroCallLink placement={placement} projectHref={projectHref} selectedNeed={selectedNeed} className={linkClass} />}
         {projectHref && (
           <a
             href={projectHref}
             className={linkClass}
-            onClick={() => trackDirectContact("brief", placement)}
+            onClick={() => trackDirectContact("brief", placement, selectedNeed)}
           >
             <ClipboardPenLine aria-hidden="true" className="h-4 w-4 shrink-0" />
             {copy.brief}

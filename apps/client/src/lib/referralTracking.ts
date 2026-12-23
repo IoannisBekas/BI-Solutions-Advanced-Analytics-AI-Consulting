@@ -39,10 +39,21 @@ function detectProvider(domain: string, params: URLSearchParams) {
   // Exclude paid campaigns, including search ads. Campaign names and product
   // keywords such as "copilot" are not evidence of where someone came from.
   if (clickKeys.some((key) => params.has(key)) ||
-      /^(?:cpc|ppc|cpm|display|paid.*|social|email)$/i.test(params.get("utm_medium") || "")) return;
+      /^(?:cpc|ppc|cpm|display|paid.*|social|email)$/i.test(params.get("utm_medium")?.trim() || "")) return;
   const tag = params.get("utm_source")?.trim().toLowerCase().replace(/^www\./, "");
   if (tag) return providerForDomain(tag) ?? providers.find((entry) => entry.tags.includes(tag));
   return providerForDomain(domain);
+}
+
+// Keep the initial tag and consented enquiry metadata in agreement. Only
+// fill a missing medium for a recognized source with no paid click signals.
+function landingCampaign(url: URL) {
+  const campaign = campaignAttribution(url.search);
+  if (campaign.utm_source && !campaign.utm_medium) {
+    const provider = detectProvider("", url.searchParams);
+    if (provider) campaign.utm_medium = provider.channel === "web_search" ? "organic" : "referral";
+  }
+  return campaign;
 }
 
 function publicPath(path: unknown): path is string {
@@ -65,15 +76,9 @@ export function measurementLanding(consent: { analytics: boolean; ads: boolean }
   const clean = new URL(landing.origin);
   clean.pathname = publicPath(landing.pathname) ? landing.pathname : "/";
   if (consent.analytics || consent.ads) {
-    const campaign = campaignAttribution(landing.search);
+    const campaign = landingCampaign(landing);
     for (const [key, value] of Object.entries(campaign)) {
       if (key.startsWith("utm_")) clean.searchParams.set(key, value);
-    }
-    // Some assistants append only utm_source. Use the provider's actual
-    // referral context when recognizable, never manufacture a paid campaign.
-    if (campaign.utm_source && !campaign.utm_medium) {
-      const provider = detectProvider("", landing.searchParams);
-      if (provider) clean.searchParams.set("utm_medium", provider.channel === "web_search" ? "organic" : "referral");
     }
   }
   if (consent.ads) {
@@ -167,7 +172,7 @@ export function captureSearchReferral(allowAds: boolean): Visit | null {
     const previous = storedSearchReferral();
     if (navigation?.type === "reload" || navigation?.type === "back_forward") return null;
     const domain = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
-    const campaign = campaignAttribution(url.search);
+    const campaign = landingCampaign(url);
     const clickType = clickKeys.find((key) => url.searchParams.has(key));
     const sameTab = !domain && marker?.path === url.pathname && marker.expiresAt > Date.now();
     const internal = domain === "bisolutions.group" || sameTab;

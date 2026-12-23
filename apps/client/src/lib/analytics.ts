@@ -3,6 +3,7 @@ import {
   rememberInternalDestination, storedSearchReferral,
 } from "./referralTracking";
 import { serviceFamilyFor } from "./leadAttribution";
+import { splitLocaleFromPath } from "../i18n/config";
 
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
@@ -53,6 +54,13 @@ function consentSignals(consent: MeasurementConsent) {
   };
 }
 
+// A visitor can reach the form before opting in. Use the original document
+// for arrival metrics and the visitor's actual selection for subsequent leads.
+function landingDimensions(path: string) {
+  const family = serviceFamilyFor(path);
+  return { locale: splitLocaleFromPath(path).locale, ...(family && { service_family: family }) };
+}
+
 export function initializeMeasurement() {
   if (!isProductionMeasurementHost()) return;
   const savedConsent = readMeasurementConsent();
@@ -83,7 +91,11 @@ export function initializeMeasurement() {
       allow_ad_personalization_signals: false,
       send_page_view: false,
     });
-    gtag("event", "page_view", { page_location: landing, send_to: GA_ID });
+    gtag("event", "page_view", {
+      page_location: landing,
+      ...(consent.analytics && landingDimensions(new URL(landing).pathname)),
+      send_to: GA_ID,
+    });
   }
   if (consent.ads || ADVANCED_MEASUREMENT) {
     gtag("config", ADS_ID, {
@@ -101,7 +113,11 @@ export function initializeMeasurement() {
 export function applyMeasurementConsent(consent: MeasurementConsent) {
   if (!isProductionMeasurementHost()) return;
   const analyticsWindow = window as AnalyticsWindow;
-  analyticsWindow.gtag?.("consent", "update", consentSignals(consent));
+  try {
+    analyticsWindow.gtag?.("consent", "update", consentSignals(consent));
+  } catch {
+    // A blocked tag must not prevent local cleanup when permission is withdrawn.
+  }
   for (const cookie of document.cookie.split(";")) {
     const name = cookie.split("=")[0].trim();
     if ((!consent.analytics && /^(?:_ga(?:_|$)|_gid$|_gat)/.test(name)) || (!consent.ads && /^_gcl_/.test(name))) {
@@ -147,7 +163,7 @@ export function syncSearchAttribution() {
   }
   const referral = captureSearchReferral(readMeasurementConsent()?.ads === true);
   if (referral) {
-    const fields = referralFields(referral);
+    const fields = { ...referralFields(referral), ...landingDimensions(referral.landingPath) };
     trackEvent(fields.referral_channel === "ai_search" ? "ai_search_referral" : "search_referral", fields);
   }
 }
@@ -181,7 +197,8 @@ const attributedEvents = new Set([
   "contact_form_start", "contact_form_attempt", "contact_form_error", "contact_form_submit",
   "restaurant_cta_click", "restaurant_form_start", "restaurant_form_step",
   "restaurant_form_error", "restaurant_form_submit", "generate_lead",
-  "homepage_service_click", "service_card_click", "article_to_service",
+  "homepage_service_click", "service_card_click", "article_to_service", "nav_click",
+  "service_example_click", "service_brief_download",
 ]);
 
 type ConfirmedEnquiry =
@@ -208,13 +225,18 @@ function eventFields(eventName: string, params: AnalyticsParams): AnalyticsParam
   for (const [key, value] of Object.entries(params)) {
     if (acquisitionParameter.test(key)) continue;
     fields[key] = (key === "target" || key === "destination") && typeof value === "string"
-      ? value.split("?")[0] : value;
+      ? value.split(/[?#]/)[0] : value;
   }
+  if (attributedEvents.has(eventName) && !fields.locale) {
+    fields.locale = splitLocaleFromPath(window.location.pathname).locale;
+  }
+  const projectLink = eventName === "nav_click" && typeof fields.destination === "string" &&
+    splitLocaleFromPath(fields.destination).path === "/start-a-project";
   const family = serviceFamilyFor(
     params.selected_need, params.need, params.service, params.target, params.destination,
     eventName === "case_study_cta_click" && "business-intelligence",
     (eventName.startsWith("restaurant_") || params.form_name === "restaurant") && "web-app",
-    eventName === "contact_click" && window.location.pathname,
+    (eventName === "contact_click" || projectLink) && window.location.pathname,
   );
   if (family || eventName === "generate_lead" || eventName.startsWith("contact_form_")) {
     fields.service_family = family ?? "unspecified";

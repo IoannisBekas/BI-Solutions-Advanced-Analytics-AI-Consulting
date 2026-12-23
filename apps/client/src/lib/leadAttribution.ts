@@ -27,7 +27,9 @@ const familyBySlug = new Map(Object.entries(serviceFamilies).flatMap(([family, a
 export function serviceFamilyFor(...values: unknown[]) {
   for (const value of values) {
     if (typeof value !== "string") continue;
-    const slug = value.split("?")[0].replace(/^\/(?:(?:el|de)\/)?(?:(?:services[\/#]|us\/|ca\/))?/, "").replace(/\/$/, "");
+    const slug = value.split("?")[0]
+      .replace(/^\/(?:(?:el|de)\/)?(?:(?:services[\/#]|us\/|ca\/))?/, "")
+      .split("#")[0].replace(/\/$/, "");
     const family = familyBySlug.get(slug);
     if (family) return family;
   }
