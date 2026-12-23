@@ -432,6 +432,32 @@ test("no-referrer same-tab navigation preserves consented attribution until expi
   assert.deepEqual(normalize(github.inquiryAttribution()), {});
 });
 
+test("a static service CTA can carry a fresh matching click across a page that never hydrated", () => {
+  const form = "/de/start-a-project?source=service-detail&service=training-mentorship&need=team-enablement";
+  for (const [markerPath, destination, expected, expired] of [
+    ["/de/services/training-mentorship", form, "chatgpt.com"],
+    ["/de/services/ai-automation", form, undefined],
+    ["/services/training-mentorship", form, undefined],
+    ["/de/services/training-mentorship", form.replace("service-detail", "homepage"), undefined],
+    ["/de/services/training-mentorship", form + "&utm_source=other", "other"],
+    ["/de/services/training-mentorship", form, undefined, true],
+    [null, form, undefined],
+  ]) {
+    const env = environment("www.bisolutions.group", undefined, true);
+    const origin = env.window.location.origin;
+    env.window.location.href = origin + "/de/?utm_source=chatgpt.com";
+    const home = loadModule(analyticsSource, env);
+    home.syncSearchAttribution();
+    if (markerPath) home.rememberContactNavigation(origin + markerPath);
+    if (expired) env.session.set("bi-lead-navigation", JSON.stringify({ path: markerPath, expiresAt: 1 }));
+    env.window.location.href = origin + destination;
+    const project = loadModule(analyticsSource, env);
+    project.syncSearchAttribution();
+    assert.equal(project.inquiryAttribution().utm_source, expected, markerPath + " -> " + destination);
+    assert.equal(env.session.has("bi-lead-navigation"), false);
+  }
+});
+
 test("advanced mode starts with denied storage and sends no inquiry reference before ad consent", () => {
   const buildEnv = { VITE_GOOGLE_CONSENT_MODE_ADVANCED: "true" };
   for (const hostname of [...productionHosts, ...otherHosts]) {

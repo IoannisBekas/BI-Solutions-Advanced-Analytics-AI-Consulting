@@ -147,6 +147,18 @@ export function rememberInternalDestination(href: string) {
   }
 }
 
+// A fast visitor may follow the static service CTA before the service page
+// consumes the previous click marker. Only accept that one extra hop when
+// the marked service, language and form source all match.
+function matchesInternalClick(url: URL, marker: { path: string; expiresAt: number } | null) {
+  if (!marker || !Number.isFinite(marker.expiresAt) || marker.expiresAt <= Date.now()) return false;
+  if (marker.path === url.pathname) return true;
+  const form = url.pathname.match(/^(\/(?:el|de))?\/start-a-project$/);
+  const slug = url.searchParams.get("service");
+  return Boolean(form && url.searchParams.get("source") === "service-detail" &&
+    slug && /^[a-z0-9-]+$/.test(slug) && marker.path === (form[1] ?? "") + "/services/" + slug);
+}
+
 // Called only after analytics consent. Storage is tab-scoped. The original
 // navigation URL survives SPA navigation while a visitor considers consent.
 export function captureSearchReferral(allowAds: boolean): Visit | null {
@@ -174,7 +186,7 @@ export function captureSearchReferral(allowAds: boolean): Visit | null {
     const domain = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
     const campaign = landingCampaign(url);
     const clickType = clickKeys.find((key) => url.searchParams.has(key));
-    const sameTab = !domain && marker?.path === url.pathname && marker.expiresAt > Date.now();
+    const sameTab = !domain && matchesInternalClick(url, marker);
     const internal = domain === "bisolutions.group" || sameTab;
     const newCampaign = Boolean(clickType || Object.entries(campaign).some(([key, value]) => previous?.campaign[key] !== value));
     if (previous && internal && !newCampaign) {

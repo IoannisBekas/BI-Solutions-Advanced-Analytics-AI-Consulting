@@ -98,6 +98,9 @@ async function check(locale, slug, need, width) {
   const errors = [];
   const submissions = [];
   const retry = locale === "en" && slug === "content-operations-digital-products";
+  // Follow the static enquiry link before any application code runs on this service.
+  const staticHop = slug === "training-mentorship";
+  let firstServiceVisit = true;
   await context.addInitScript(() => {
     // The SEO component replaces the static script when the lazy route becomes interactive.
     document.addEventListener("bi:hydrate", () => {
@@ -116,6 +119,8 @@ async function check(locale, slug, need, width) {
       return route.fulfill({ status: 200, json: { success: true, inquiryId: body.inquiryId } });
     }
     if (req.method() !== "GET") return route.abort();
+    if (staticHop && firstServiceVisit && req.resourceType() === "script" &&
+        req.frame().url().startsWith(live + prefix + "/services/" + slug)) return route.abort();
     // Exercise a fast click on a prerendered CTA before its lazy route hydrates.
     if (/\/ServiceDetail-[^/]+\.js$/.test(url.pathname)) {
       await new Promise(resolve => setTimeout(resolve, 600));
@@ -148,6 +153,7 @@ async function check(locale, slug, need, width) {
     assert.equal(new URL(projectHref, live).searchParams.get("service"), slug);
     await detail.click();
     await page.waitForURL(live + prefix + "/start-a-project?**");
+    firstServiceVisit = false;
     await page.waitForFunction(value => document.querySelector("select[name=need]")?.value === value, need);
     assert.ok(await page.locator("select[name=need]").isVisible());
     const brief = projectBriefFor(need, locale);
@@ -196,7 +202,8 @@ async function check(locale, slug, need, width) {
     assert.equal(lead.referral_channel, "ai_search");
 
     // Keep the original fast CTA journey above, then exercise the interactive service page.
-    await page.goBack({ waitUntil: "domcontentloaded" });
+    if (staticHop) await page.goto(live + path, { waitUntil: "domcontentloaded" });
+    else await page.goBack({ waitUntil: "domcontentloaded" });
     await page.waitForURL(live + path);
     await checkService(page, locale, slug, need, prefix, live + path, projectHref);
     assert.deepEqual(errors, []);
