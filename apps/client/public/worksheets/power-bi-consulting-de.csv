@@ -1,0 +1,6 @@
+﻿"Prüfpunkt","Testdaten","Erwartete Anzeige","Ihre Stunden"
+"Arbeitszeit","Planen Sie 40 Wochenstunden und 8 Stunden Urlaub ein.","Für die Arbeit bleiben 32 Stunden.",""
+"Laufende Projekte","Planen Sie 12 Stunden für ein Projekt und 14 für ein anderes ein.","Der Bericht zeigt 26 belegte und 6 freie Stunden.",""
+"Neue Anfrage","Ergänzen Sie für diese Woche eine Aufgabe mit 8 Stunden.","Der Bericht weist auf 2 fehlende Stunden hin.",""
+"Team gesamt","Geben Sie einer zweiten Person 5 freie Stunden.","Im Team bleiben insgesamt 3 Stunden frei. Die erste Person ist weiterhin überlastet.",""
+"Aktualisierung","Übertragen Sie 2 Stunden auf die zweite Person und aktualisieren Sie den Bericht.","Die erste Person hat 0 freie Stunden, die zweite hat 3.",""

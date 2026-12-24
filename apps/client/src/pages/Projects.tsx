@@ -8,7 +8,9 @@ import { PublicPageHero } from "@/components/sections/PublicPageHero";
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { CaseStudyCard } from "@/components/projects/CaseStudyCard";
+import { FieldCaseCard } from "@/components/projects/FieldCaseCard";
 import { caseStudies, getCaseStudyBySlug } from "@/data/caseStudies";
+import { fieldCases } from "@/data/fieldCases";
 import { projectEnquiry, projectTopic } from "@/data/projectTopics";
 import { servicesForLocale } from "@/data/serviceNavigation";
 import { useLocale } from "@/i18n/LocaleProvider";
@@ -21,6 +23,7 @@ import {
   projectImage,
   portfolioCanonicalUrl,
   caseStudyLocale,
+  caseStudySource,
 } from "@/data/portfolio";
 import { LOCALES } from "@/i18n/config";
 import NotFound from "@/pages/NotFound";
@@ -50,16 +53,21 @@ export default function Projects({
     ? category.description[locale]
     : copy.description[locale];
   const url = portfolioCanonicalUrl(path, locale);
-  const visibleCaseStudies = category ? [] : caseStudies.map((study) =>
-    getCaseStudyBySlug(study.slug, locale) ?? study,
-  );
-  const serviceNames = new Map(servicesForLocale(locale).map(({ href, name }) => [href, name]));
+  const serviceNames = new Map<string, string>(servicesForLocale(locale).map(({ href, name }) => [href, name]));
+  const reports = category ? [] : caseStudies.map((study) => getCaseStudyBySlug(study.slug, locale) ?? study);
+  const visibleCaseStudies = category ? [] : [
+    ...reports.filter((study) => study.client),
+    ...fieldCases,
+    ...reports.filter((study) => !study.client),
+  ];
   const entries = [
     ...visibleCaseStudies.map((caseStudy) => ({
-      name: translatePageCopy(caseStudy.cardTitle, locale),
+      name: "copy" in caseStudy
+        ? caseStudy.copy[locale].shortTitle
+        : translatePageCopy(caseStudy.cardTitle, locale),
       url: portfolioCanonicalUrl(
         `/case-studies/${caseStudy.slug}`,
-        caseStudyLocale(caseStudy, locale),
+        "copy" in caseStudy ? locale : caseStudyLocale(caseStudy, locale),
       ),
     })),
     ...projects.map((project) => ({
@@ -78,18 +86,35 @@ export default function Projects({
       portfolioCategories.find((item) => item.slug === project.category)?.name[locale],
     ].join(" ")), search),
   );
-  const filteredCaseStudies = visibleCaseStudies.filter((caseStudy) =>
-    !search.length || matchesSearch(searchTerms([
+  const filteredCaseStudies = visibleCaseStudies.filter((caseStudy) => {
+    if (!search.length) return true;
+    if ("copy" in caseStudy) {
+      const study = caseStudy.copy[locale];
+      return matchesSearch(searchTerms([
+        study.title,
+        study.shortTitle,
+        study.summary,
+        study.question,
+        caseStudy.copy.en.shortTitle,
+        caseStudySource[caseStudy.kind][locale],
+        serviceNames.get(`/services/${caseStudy.service}`),
+      ].join(" ")), search);
+    }
+    const serviceName = serviceNames.get(caseStudy.relatedService.href) ?? caseStudy.relatedService.label;
+    return matchesSearch(searchTerms([
       caseStudy.title,
       caseStudy.cardTitle,
       caseStudy.summary,
+      serviceName,
+      translatePageCopy(serviceName, locale),
+      caseStudy.relatedService.label,
       translatePageCopy(caseStudy.title, locale),
       translatePageCopy(caseStudy.cardTitle, locale),
       translatePageCopy(caseStudy.summary, locale),
       translatePageCopy(caseStudy.relationship, locale),
       ...caseStudy.snapshot.map(({ value }) => translatePageCopy(value, locale)),
-    ].join(" ")), search),
-  );
+    ].join(" ")), search);
+  });
   const visibleCount = filteredProjects.length + filteredCaseStudies.length;
   const scrollToResultsIfNeeded = () => {
     if (!resultsRef.current) return;
@@ -271,12 +296,14 @@ export default function Projects({
                   <p className="mt-4 leading-relaxed text-gray-600">
                     {copy.caseStudiesDescription[locale]}
                   </p>
-                  <Link href="/services/power-bi-consulting" className="mt-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
-                    {serviceNames.get("/services/power-bi-consulting")}
+                  <Link href="/services" className="mt-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+                    {serviceNames.get("/services")}
                   </Link>
                 </div>
                 <div className="grid gap-[var(--space-grid)] md:grid-cols-2">
-                  {filteredCaseStudies.map((caseStudy) => (
+                  {filteredCaseStudies.map((caseStudy) => "copy" in caseStudy ? (
+                    <FieldCaseCard key={caseStudy.slug} study={caseStudy} compact={view === "compact"} />
+                  ) : (
                     <CaseStudyCard key={caseStudy.slug} caseStudy={caseStudy} compact={view === "compact"} />
                   ))}
                 </div>

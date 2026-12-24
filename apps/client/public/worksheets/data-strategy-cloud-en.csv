@@ -1,0 +1,6 @@
+﻿"Stage","Test data","Expected result","Your count"
+"Import","Load 10 rows, including one repeated submission ID.","The raw file has 10 rows and 9 distinct IDs.",""
+"Duplicates","Keep the latest row per ID using the submission time.","The clean table has 9 rows. The log shows 1 exclusion.",""
+"Category lookup","Leave one of the 9 rows without a matching category.","All 9 rows remain. One is marked as unclassified.",""
+"Missing answer","Leave one optional yes/no question blank on one row.","The question has 8 answers and 1 blank.",""
+"Percentage","Count 6 yes and 2 no answers.","The report shows 75% yes, based on 8 answers.",""

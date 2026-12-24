@@ -11,10 +11,16 @@ const manifest = JSON.parse(
 );
 const inventory = JSON.parse(read("shared/search-routes.json"));
 const caseStudySlugs = [
-  ...read("apps/client/src/data/caseStudies.ts").matchAll(
-    /^\s*slug:\s*"([^"]+)"/gm,
-  ),
-].map((match) => match[1]);
+  "risenfire-workforce-reporting",
+  "accounting-firm-automation",
+  "survey-data-reporting",
+  "multilingual-enquiry-journey",
+  "ai-learning-products",
+  "data-analysis-mentoring",
+  "unicef-audit-compliance",
+  "iaea-scientific-analysis",
+  "ifc-talent-strategy",
+];
 const canonicalOrigin = "https://www.bisolutions.group";
 const moduleScript = read("dist/public/index.html").match(
   /<script\b[^>]*\btype="module"[^>]*\bsrc="([^"]+)"/,
@@ -117,13 +123,9 @@ test("all eight websites formerly featured on the homepage remain in the project
   for (const href of featuredUrls) assert.ok(urls.has(normalise(href)), href);
 });
 
-test("the homepage omits both portfolio sections while every case study is preserved in Projects", () => {
-  assert.deepEqual(caseStudySlugs, [
-    "risenfire-workforce-reporting",
-    "unicef-audit-compliance",
-    "iaea-scientific-analysis",
-    "ifc-talent-strategy",
-  ]);
+test("Projects shows all six service examples before the independent demos", () => {
+  const routes = inventory.routes.filter((item) => item.path.startsWith("/case-studies/"));
+  assert.deepEqual(routes.map((item) => item.path).sort(), caseStudySlugs.map((slug) => `/case-studies/${slug}`).sort());
   for (const locale of ["en", "el", "de"]) {
     const home = htmlFor(locale, "");
     assert.ok(!home.includes('id="case-studies"'));
@@ -132,17 +134,19 @@ test("the homepage omits both portfolio sections while every case study is prese
     const list = schemas(directory).find(
       (item) => item["@type"] === "ItemList",
     );
+    const section = directory.match(/<section id="case-studies"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section?.includes(`href="${buildBase}${localPath(locale, "/services")}"`), locale);
+    const expected = caseStudySlugs.map((slug) => caseStudyPath(locale, slug));
+    assert.deepEqual(
+      [...section.matchAll(/<article\b[^>]*>\s*<a href="([^"]+)"/g)].map((match) => match[1]),
+      expected.map((route) => buildBase + route),
+    );
+    assert.deepEqual(
+      list.itemListElement.slice(0, expected.length).map((item) => item.url),
+      expected.map((route) => canonicalOrigin + route),
+    );
     for (const slug of caseStudySlugs) {
       const route = caseStudyPath(locale, slug);
-      assert.ok(
-        directory.includes(`href="${buildBase}${route}"`),
-        `missing case card: ${locale}/${slug}`,
-      );
-      assert.ok(
-        list.itemListElement.some(
-          (item) => item.url === `${canonicalOrigin}${route}`,
-        ),
-      );
       const detail = read(`dist/public${route}/index.html`);
       assert.ok(
         detail.includes(`href="${buildBase}${localPath(locale, "/projects#case-studies")}"`),

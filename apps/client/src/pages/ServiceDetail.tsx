@@ -6,6 +6,8 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Seo } from "@/components/seo/Seo";
 import { Button } from "@/components/ui/button";
+import { caseLinks } from "@/data/caseLinks";
+import { fieldCases } from "@/data/fieldCases";
 import { getServiceDetailBySlug } from "@/data/serviceDetails";
 import { exampleLabels, serviceExamples, serviceWorksheet } from "@/data/serviceExamples";
 import { greekServiceDetailLabels } from "@/data/serviceDetails.el";
@@ -19,14 +21,11 @@ import { germanServiceDetailLabels } from "@/data/serviceDetails.de";
 import { consultancy, serviceAreas } from "@/components/seo/consultancy";
 import NotFound from "@/pages/NotFound";
 
-const pageSections = [
-  { id: "fit", label: "When to bring us in" },
-  { id: "deliverables", label: "Deliverables" },
-  { id: "process", label: "How we work" },
-  { id: "scope", label: "Fees & support" },
-  { id: "client-case-study", label: "Client case study" },
-  { id: "questions", label: "Questions" },
-] as const;
+const studyLabels = {
+  en: { review: "Based on a public review", internal: "Our own work", worksheet: "Open the worksheet" },
+  el: { review: "Με βάση δημόσια αξιολόγηση", internal: "Δικό μας έργο", worksheet: "Ανοίξτε το φύλλο εργασίας" },
+  de: { review: "Aus einer öffentlichen Bewertung", internal: "Eigenes Projekt", worksheet: "Arbeitsblatt öffnen" },
+};
 
 export default function ServiceDetail({ slug: providedSlug }: { slug?: string }) {
   const params = useParams<{ slug: string }>();
@@ -48,6 +47,27 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
   const example = serviceExamples[service.slug];
   const featured = example && service.questions[0];
   const copy = exampleLabels[locale];
+  const study = caseLinks.find((item) => item.service === service.slug);
+  const fieldCase = study && fieldCases.find((item) => item.slug === study.slug);
+  const caseStudy = fieldCase ? {
+    title: fieldCase.copy[locale].title,
+    description: fieldCase.copy[locale].summary,
+    href: `/case-studies/${fieldCase.slug}`,
+  } : service.caseStudy;
+  const studySection = {
+    id: fieldCase ? "case-study" : "client-case-study",
+    label: fieldCase ? studyLabels[locale][fieldCase.kind] : label("Client case study"),
+  };
+  const pageSections = [
+    { id: "fit", label: label("When to bring us in") },
+    { id: "deliverables", label: label("Deliverables") },
+    { id: "process", label: label("How we work") },
+    { id: "scope", label: label("Fees & support") },
+    ...(caseStudy ? [studySection] : []),
+    { id: "questions", label: label("Questions") },
+  ];
+  const trackStudy = (action: "service" | "service_worksheet") =>
+    study && trackEvent("case_study_open", { case_study: study.slug, service: study.service, locale, action });
   const serviceContext = { locale, service: service.slug, selected_need: service.need };
   function downloadBrief() {
     if (!service) return;
@@ -169,9 +189,9 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
           </div>
 
           <nav aria-label={label("On this page")} className="mt-14 flex flex-wrap gap-x-7 gap-y-1 border-y border-gray-950/20 py-3">
-            {pageSections.filter(({ id }) => id !== "client-case-study" || service.caseStudy).map((section) => (
+            {pageSections.map((section) => (
               <a key={section.id} href={`#${section.id}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-gray-700 underline-offset-4 hover:underline">
-                {label(section.label)}<ArrowDown aria-hidden="true" className="h-3.5 w-3.5" />
+                {section.label}<ArrowDown aria-hidden="true" className="h-3.5 w-3.5" />
               </a>
             ))}
           </nav>
@@ -271,14 +291,19 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
             </div>
           </section>
 
-          {service.caseStudy && (
-            <section id="client-case-study" className="content-panel mb-8 scroll-mt-28">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">{label("Client case study")}</p>
-              <h2 className="section-title mt-4">{service.caseStudy.title}</h2>
-              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-gray-700">{service.caseStudy.description}</p>
-              <Link href={service.caseStudy.href} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
-                {label("Read the case study")} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-              </Link>
+          {caseStudy && (
+            <section id={studySection.id} className="content-panel mb-8 scroll-mt-28 [overflow-wrap:anywhere]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">{studySection.label}</p>
+              <h2 className="section-title mt-4">{caseStudy.title}</h2>
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-gray-700">{caseStudy.description}</p>
+              <div className="mt-5 flex flex-wrap gap-x-7 gap-y-1 text-sm font-semibold">
+                <Link href={caseStudy.href} onClick={() => trackStudy("service")} className="inline-flex min-h-11 items-center gap-2 underline decoration-gray-400 underline-offset-4">
+                  {label("Read the case study")} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                </Link>
+                <Link href={`${caseStudy.href}#worksheet`} onClick={() => trackStudy("service_worksheet")} className="inline-flex min-h-11 items-center gap-2 underline decoration-gray-400 underline-offset-4">
+                  {studyLabels[locale].worksheet} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                </Link>
+              </div>
             </section>
           )}
 

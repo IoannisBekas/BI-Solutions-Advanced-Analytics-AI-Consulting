@@ -199,6 +199,7 @@ const attributedEvents = new Set([
   "restaurant_form_error", "restaurant_form_submit", "generate_lead",
   "homepage_service_click", "service_card_click", "article_to_service", "nav_click",
   "service_example_click", "service_brief_download",
+  "case_study_open", "case_worksheet_download", "case_reference_copy",
 ]);
 
 type ConfirmedEnquiry =
@@ -234,7 +235,7 @@ function eventFields(eventName: string, params: AnalyticsParams): AnalyticsParam
     splitLocaleFromPath(fields.destination).path === "/start-a-project";
   const family = serviceFamilyFor(
     params.selected_need, params.need, params.service, params.target, params.destination,
-    eventName === "case_study_cta_click" && "business-intelligence",
+    params.case_study,
     (eventName.startsWith("restaurant_") || params.form_name === "restaurant") && "web-app",
     (eventName === "contact_click" || projectLink) && window.location.pathname,
   );

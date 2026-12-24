@@ -7,6 +7,8 @@ import { tsImport } from "tsx/esm/api";
 const { getServiceDetailBySlug } = await tsImport("../apps/client/src/data/serviceDetails.ts", import.meta.url);
 const { serviceExamples, exampleLabels } = await tsImport("../apps/client/src/data/serviceExamples.ts", import.meta.url);
 const { projectBriefFor } = await tsImport("../apps/client/src/lib/projectBrief.ts", import.meta.url);
+const { caseLinks } = await tsImport("../apps/client/src/data/caseLinks.ts", import.meta.url);
+const checkCases = process.argv.includes("--cases");
 
 const live = "https://www.bisolutions.group";
 const preview = new URL(process.env.SMOKE_BASE_URL || "http://127.0.0.1:5126");
@@ -88,10 +90,63 @@ async function checkService(page, locale, slug, need, prefix, url, projectHref) 
   assert.equal(await leadCount(), before, "Proof and worksheet clicks must not count as leads");
 }
 
+async function checkWorksheet(page, entry, locale, family, path) {
+  const section = page.locator("main #worksheet");
+  await section.waitFor();
+  await page.waitForFunction(() => document.querySelector("#seo-structured-data:not([data-smoke-prerender])"));
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await section.locator("li").count(), 5);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Case page overflows");
+  if (process.env.SERVICE_SCREENSHOTS === "1") {
+    await page.screenshot({ path: "output/playwright/" + locale + "-" + entry.slug + ".png" });
+    await section.screenshot({ path: "output/playwright/" + locale + "-" + entry.slug + "-sheet.png" });
+  }
+  const filename = entry.service + "-" + locale + ".csv";
+  const link = section.locator("[data-worksheet-download]");
+  assert.equal(await link.getAttribute("href"), "/worksheets/" + filename);
+  // Chrome bypasses request interception for native downloads. In a preview,
+  // check the event on the simulated domain and the file on the real local host.
+  let downloadPage = page;
+  if (preview.origin !== live) {
+    await link.evaluate(a => a.addEventListener("click", event => event.preventDefault(), { once: true }));
+    await link.click();
+    downloadPage = await page.context().newPage();
+    await downloadPage.route("**/*", route => {
+      const request = route.request();
+      return new URL(request.url()).origin === preview.origin && request.method() === "GET"
+        ? route.continue() : route.abort();
+    });
+    await downloadPage.goto(preview.origin + path + "#worksheet", { waitUntil: "domcontentloaded" });
+  }
+  const [download] = await Promise.all([
+    downloadPage.waitForEvent("download"), downloadPage.locator("[data-worksheet-download]").click(),
+  ]);
+  assert.equal(download.suggestedFilename(), filename);
+  const clean = text => text.replaceAll("\r\n", "\n");
+  const file = await readFile(await download.path(), "utf8");
+  assert.equal(clean(file), clean(await readFile("apps/client/public/worksheets/" + filename, "utf8")));
+  if (downloadPage !== page) await downloadPage.close();
+  const event = await checkEvents(page, "case_worksheet_download", locale, family);
+  assert.equal(event.case_study, entry.slug);
+  await section.locator("[data-worksheet-copy]").click();
+  if (locale === "el") {
+    const citation = await section.locator("textarea[readonly]").inputValue();
+    assert.ok(citation.endsWith(live + path + "#worksheet"));
+    await checkEvents(page, "case_reference_copy", locale, family, 0);
+  } else {
+    await page.waitForFunction(() => window.testCitation);
+    assert.ok((await page.evaluate(() => window.testCitation)).endsWith(live + path + "#worksheet"));
+    await checkEvents(page, "case_reference_copy", locale, family);
+  }
+  await checkEvents(page, "generate_lead", locale, family, 0);
+}
+
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const pages = [];
-async function check(locale, slug, need, width) {
+async function check(locale, slug, family, width) {
   const prefix = locale === "en" ? "" : "/" + locale;
+  const study = checkCases && caseLinks.find(item => item.service === slug);
+  const need = study ? study.need : family;
   const context = await browser.newContext({
     viewport: { width, height: 900 }, reducedMotion: "reduce", serviceWorkers: "block",
   });
@@ -99,8 +154,17 @@ async function check(locale, slug, need, width) {
   const submissions = [];
   const retry = locale === "en" && slug === "content-operations-digital-products";
   // Follow the static enquiry link before any application code runs on this service.
-  const staticHop = slug === "training-mentorship";
+  const staticHop = !checkCases && slug === "training-mentorship";
   let firstServiceVisit = true;
+  if (checkCases) {
+    // Never overwrite the system clipboard. Test the manual path when permission is denied.
+    await context.addInitScript(block => {
+      Object.defineProperty(navigator, "clipboard", { value: { async writeText(text) {
+        if (block) throw new Error("Permission denied");
+        window.testCitation = text;
+      } } });
+    }, locale === "el");
+  }
   await context.addInitScript(() => {
     // The SEO component replaces the static script when the lazy route becomes interactive.
     document.addEventListener("bi:hydrate", () => {
@@ -138,16 +202,33 @@ async function check(locale, slug, need, width) {
     const page = await context.newPage();
     page.on("pageerror", e => errors.push(e.message));
     page.setDefaultTimeout(12500);
-    const landing = prefix + "/";
-    await page.goto(live + landing + "?utm_source=chatgpt.com&utm_medium=referral&utm_campaign=service_check", {waitUntil:"domcontentloaded",timeout:35000});
-    await page.waitForFunction(() => window.dataLayer?.some(row => row[1] === "ai_search_referral"));
-    const path = prefix + "/services/" + slug;
-    await page.locator('section[aria-labelledby="home-services-title"] a[href="' + path + '"]').click();
-    await page.waitForURL(live + path);
+    const path = study ? prefix + "/case-studies/" + study.slug : prefix + "/services/" + slug;
+    const landing = study ? path : prefix + "/";
+    const github = Boolean(study && locale === "en");
+    if (github) {
+      await page.goto(live + landing + "#worksheet", {
+        referer: "https://github.com/", waitUntil: "domcontentloaded", timeout: 35000,
+      });
+      await page.waitForFunction(() => {
+        const top = document.getElementById("worksheet")?.getBoundingClientRect().top;
+        return top > 0 && top < innerHeight / 2 && window.dataLayer;
+      });
+    } else {
+      await page.goto(live + landing + "?utm_source=chatgpt.com&utm_medium=referral&utm_campaign=service_check", {waitUntil:"domcontentloaded",timeout:35000});
+      await page.waitForFunction(() => window.dataLayer?.some(row => row[1] === "ai_search_referral"));
+    }
+    if (study) {
+      await checkWorksheet(page, study, locale, family, path);
+    } else {
+      await page.locator('section[aria-labelledby="home-services-title"] a[href="' + path + '"]').click();
+      await page.waitForURL(live + path);
+    }
     await page.locator("main h1").waitFor();
     await page.evaluate(() => document.fonts.ready);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Horizontal overflow on " + path);
-    const detail = page.locator('main a[href*="source=service-detail"][href*="need=' + need + '"]').first();
+    const source = study ? "case-study" : "service-detail";
+    const links = page.locator('main a[href*="source=' + source + '"][href*="need=' + need + '"]');
+    const detail = study ? links.last() : links.first();
     const projectHref = await detail.getAttribute("href");
     assert.doesNotMatch(projectHref, /utm_|gclid/);
     assert.equal(new URL(projectHref, live).searchParams.get("service"), slug);
@@ -178,7 +259,7 @@ async function check(locale, slug, need, width) {
     if (retry) {
       await page.getByRole("alert").waitFor();
       assert.equal(submissions.length, 1);
-      const failure = await checkEvents(page, "contact_form_error", locale, need);
+      const failure = await checkEvents(page, "contact_form_error", locale, family);
       assert.equal(failure.reason, "submission");
       for (const event of ["contact_form_submit", "generate_lead", "conversion"]) {
         await checkEvents(page, event, locale, need, 0);
@@ -190,16 +271,21 @@ async function check(locale, slug, need, width) {
     assert.equal(submissions.length, retry ? 2 : 1);
     assert.ok(submissions[0].inquiryId);
     assert.equal(submissions.at(-1).inquiryId, submissions[0].inquiryId);
-    assert.ok(submissions.at(-1).message.includes("utm_campaign: service_check"));
+    assert.ok(submissions.at(-1).message.includes(github ? "referral_source: GitHub" : "utm_campaign: service_check"));
     assert.ok(submissions.at(-1).message.includes(message));
-    await checkEvents(page, "contact_form_start", locale, need);
-    await checkEvents(page, "contact_form_attempt", locale, need, submissions.length);
-    await checkEvents(page, "contact_form_submit", locale, need);
-    const lead = await checkEvents(page, "generate_lead", locale, need);
-    assert.equal(lead.entry_point, "service-detail");
+    await checkEvents(page, "contact_form_start", locale, family);
+    await checkEvents(page, "contact_form_attempt", locale, family, submissions.length);
+    await checkEvents(page, "contact_form_submit", locale, family);
+    const lead = await checkEvents(page, "generate_lead", locale, family);
+    assert.equal(lead.entry_point, source);
     assert.equal(lead.landing_path, landing);
-    assert.equal(lead.referral_source, "ChatGPT");
-    assert.equal(lead.referral_channel, "ai_search");
+    assert.equal(lead.referral_source, github ? "GitHub" : "ChatGPT");
+    assert.equal(lead.referral_channel, github ? "referral" : "ai_search");
+    if (study) {
+      assert.deepEqual(errors, []);
+      console.log("PASS", path, width, need);
+      return;
+    }
 
     // Keep the original fast CTA journey above, then exercise the interactive service page.
     if (staticHop) await page.goto(live + path, { waitUntil: "domcontentloaded" });

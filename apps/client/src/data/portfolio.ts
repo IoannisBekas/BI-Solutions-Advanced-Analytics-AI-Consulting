@@ -74,6 +74,11 @@ export const portfolioCategories = [
   },
 ];
 
+export const caseStudySource = {
+  review: { en: "Public review", el: "Δημόσια αξιολόγηση", de: "Öffentliche Bewertung" },
+  internal: { en: "In-house project", el: "Εσωτερικό έργο", de: "Eigenes Projekt" },
+} satisfies Record<string, PortfolioCopy>;
+
 export const portfolioCopy = {
   title: {
     en: "Projects & case studies",
@@ -81,19 +86,19 @@ export const portfolioCopy = {
     de: "Projekte & Fallstudien",
   },
   heading: {
-    en: "Work across data, applications and the web.",
-    el: "Έργα σε δεδομένα, εφαρμογές και ιστοσελίδες.",
-    de: "Projekte für Daten, Anwendungen und Websites.",
+    en: "Our six services in practice",
+    el: "Οι έξι υπηρεσίες μας στην πράξη",
+    de: "Unsere sechs Leistungen in der Praxis",
   },
   description: {
-    en: "Explore Power BI case studies, websites, ecommerce concepts and interactive applications by BI Solutions Group, with project context, interface previews and delivery details.",
-    el: "Εξερευνήστε μελέτες περίπτωσης Power BI, ιστοσελίδες, σχεδιαστικές προτάσεις ηλεκτρονικού εμπορίου και διαδραστικές εφαρμογές της BI Solutions Group, με περιγραφή έργου, προεπισκοπήσεις και στοιχεία υλοποίησης.",
-    de: "Entdecken Sie Power-BI-Fallstudien, Websites, E-Commerce-Konzepte und interaktive Anwendungen der BI Solutions Group mit Projektkontext, Vorschauen und Umsetzungsdetails.",
+    en: "Explore work in Power BI, automation, data strategy, web development, digital products and mentoring. Search by service or browse projects by industry.",
+    el: "Δείτε έργα Power BI, αυτοματοποίησης, στρατηγικής δεδομένων, ιστοσελίδων, ψηφιακών προϊόντων και mentoring. Αναζητήστε ανά υπηρεσία ή κλάδο.",
+    de: "Entdecken Sie Projekte zu Power BI, Automatisierung, Datenstrategie, Webentwicklung, digitalen Produkten und Mentoring. Suchen Sie nach Leistung oder Branche.",
   },
   caseStudiesDescription: {
-    en: "Client delivery and independent Power BI demonstrations, with the reporting challenge, approach and delivered capabilities.",
-    el: "Έργο πελάτη και ανεξάρτητα δείγματα Power BI, με την ανάγκη αναφορών, την προσέγγιση και τις λειτουργίες που υλοποιήθηκαν.",
-    de: "Kundenprojekte und unabhängige Power-BI-Beispiele mit Aufgabenstellung, Vorgehen und umgesetzten Funktionen.",
+    en: "Start with one example from each service. See what the team did, what the sources confirm and which questions to ask about your own project. Independent Power BI demos follow.",
+    el: "Ξεκινήστε με ένα παράδειγμα από κάθε υπηρεσία. Δείτε τι έκανε η ομάδα, τι επιβεβαιώνουν οι πηγές και ποιες ερωτήσεις αξίζει να κάνετε για το δικό σας έργο. Ακολουθούν ανεξάρτητα δείγματα Power BI.",
+    de: "Zu jeder Leistung finden Sie ein Beispiel. Lesen Sie, was das Team umgesetzt hat, was die Quellen belegen und welche Fragen für Ihr Projekt wichtig sind. Danach folgen unabhängige Power-BI-Demos.",
   },
   caseStudyDetails: {
     en: "Read the case study",

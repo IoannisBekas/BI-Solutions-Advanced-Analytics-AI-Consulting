@@ -7,6 +7,7 @@ import ts from "typescript";
 const analyticsSource = readFileSync(new URL("../apps/client/src/lib/analytics.ts", import.meta.url), "utf8");
 const referralSource = readFileSync(new URL("../apps/client/src/lib/referralTracking.ts", import.meta.url), "utf8");
 const leadAttribution = readFileSync(new URL("../apps/client/src/lib/leadAttribution.ts", import.meta.url), "utf8");
+const caseLinks = readFileSync(new URL("../apps/client/src/data/caseLinks.ts", import.meta.url), "utf8");
 const localeConfig = readFileSync(new URL("../apps/client/src/i18n/config.ts", import.meta.url), "utf8");
 const quantusHtml = readFileSync(new URL("../apps/quantus/index.html", import.meta.url), "utf8");
 const quantusBootstrap = [...quantusHtml.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
@@ -47,6 +48,7 @@ function loadModule(source, env, buildEnv = {}) {
       if (name === "./referralTracking") return loadModule(referralSource, env, buildEnv);
       if (name === "../i18n/config") return loadModule(localeConfig, env, buildEnv);
       if (name === "./leadAttribution") return loadModule(leadAttribution, env, buildEnv);
+      if (name === "../data/caseLinks") return loadModule(caseLinks, env, buildEnv);
       assert.equal(name, "react");
       return { useEffect: (effect) => effect() };
     },

@@ -1,0 +1,6 @@
+﻿"Prüffall","Testbeleg","Erwartete Reaktion","Zuständig"
+"Unleserliches Feld","Verwischen Sie die Rechnungsnummer auf einer Kopie.","Das Feld bleibt im Entwurf leer und ist zur Prüfung markiert.",""
+"Abweichender Betrag","Ordnen Sie einer Bestellung über 1.200 € eine Rechnung über 1.250 € zu.","Beide Beträge und die Differenz von 50 € sind sichtbar.",""
+"Duplikat","Laden Sie dieselbe Rechnung unter einem anderen Dateinamen hoch.","Das System markiert die zweite Kopie und verlinkt den ersten Beleg.",""
+"Neue Bankverbindung","Verwenden Sie ein anderes Konto als in den Lieferantenstammdaten.","Der Ablauf pausiert bis zur unabhängigen Prüfung.",""
+"Übereinstimmung","Lieferant, Bestellnummer und Summe stimmen überein.","Die zuständige Person erhält den Entwurf zur Freigabe. Es erfolgt keine Zahlung.",""

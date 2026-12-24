@@ -1,0 +1,6 @@
+﻿"Prüfpunkt","Unterlagen","Was Sie zeigen sollten","Ihre Notizen"
+"Entscheidung","Eine kurze Frage und die verfügbaren Optionen.","Welche Entscheidung sich durch die Analyse ändern könnte.",""
+"DEA-Vergleich","Liste der Einheiten und betrachteter Zeitraum.","Warum die Einheiten im selben Zeitraum vergleichbare Aufgaben erfüllen.",""
+"DEA-Messgrößen","Inputs, Outputs und Maßeinheiten je Vergleichseinheit.","Ob Sie Inputs senken oder Outputs steigern wollen und was dabei konstant bleibt.",""
+"AHP-Paarvergleich","Matrix der paarweisen Vergleiche mit Begründungen.","Auf der Diagonale steht jeweils 1. Zum Wert 3 gehört in Gegenrichtung 1/3.",""
+"AHP-Sensitivität","Rangfolge und eine zweite plausible Gewichtung.","Ob eine andere Gewichtung die erste Wahl verändert.",""

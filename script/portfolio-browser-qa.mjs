@@ -11,11 +11,8 @@ const origin = process.env.PORTFOLIO_QA_ORIGIN || "http://127.0.0.1:5177";
 const projects = JSON.parse(
   await fs.readFile("shared/portfolio-projects.json", "utf8"),
 );
-const caseStudyCount = [
-  ...(
-    await fs.readFile("apps/client/src/data/caseStudies.ts", "utf8")
-  ).matchAll(/^\s*slug:\s*"([^"]+)"/gm),
-].length;
+const inventory = JSON.parse(await fs.readFile("shared/search-routes.json", "utf8"));
+const caseStudyCount = inventory.routes.filter((item) => item.path.startsWith("/case-studies/")).length;
 const directoryCount = projects.length + caseStudyCount;
 const directory = "output/portfolio/qa";
 await fs.mkdir(directory, { recursive: true });
@@ -60,6 +57,7 @@ try {
       });
       if (await rejectCookies.isVisible()) await rejectCookies.click();
       assert.equal(await page.locator("main article").count(), directoryCount);
+      assert.equal(await page.locator("#case-studies .case-study-card--compact").count(), caseStudyCount);
       const fit = await overflow();
       assert.ok(fit.scroll <= width + 1, JSON.stringify({ locale, ...fit }));
       assert.equal(fit.offenders.length, 0, JSON.stringify({ locale, ...fit }));
@@ -72,6 +70,20 @@ try {
         await page.screenshot({
           path: `${directory}/${locale}-cards-${width}.png`,
         });
+        const cards = page.locator("#case-studies article");
+        const names = await cards.locator("h3").allTextContents();
+        const search = page.locator("#project-search");
+        for (const name of names) {
+          await search.fill(name);
+          await cards.locator("h3").filter({ hasText: name }).first().waitFor();
+        }
+        await search.clear();
+        await page.locator('button[aria-controls="project-results"]').last().click();
+        assert.equal(await cards.count(), caseStudyCount);
+        assert.equal(await page.locator("#case-studies .case-study-card--compact").count(), 0);
+        const expanded = await overflow();
+        assert.ok(expanded.scroll <= width + 1, JSON.stringify({ locale, ...expanded }));
+        report.checks.push({ locale, width, type: "case-study-search-and-views", cases: caseStudyCount });
       }
       report.checks.push({
         locale,

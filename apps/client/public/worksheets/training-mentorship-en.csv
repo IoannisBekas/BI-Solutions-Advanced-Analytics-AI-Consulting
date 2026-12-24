@@ -1,0 +1,6 @@
+﻿"Review point","Bring to the session","Be ready to show","Your notes"
+"Decision","A short question and the options under review.","Which decision could change after the analysis.",""
+"DEA peers","A list of units and the period covered.","Why the units perform comparable work over the same period.",""
+"DEA measures","Inputs, outputs and units of measure for each peer.","Whether you aim to reduce inputs or increase outputs, and what stays fixed.",""
+"AHP comparisons","A matrix of pairwise judgments and their rationale.","Each diagonal value is 1. A preference of 3 has a reverse value of 1/3.",""
+"AHP sensitivity","A ranking and a second set of plausible weights.","Whether the top choice changes when you vary the weights.",""

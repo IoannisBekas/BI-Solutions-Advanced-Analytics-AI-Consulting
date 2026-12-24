@@ -1,0 +1,6 @@
+﻿"Capacity check","Test input","Expected report","Your figures"
+"Working hours","Set a 40-hour week and 8 hours of leave.","The person has 32 hours available for work.",""
+"Existing work","Assign 12 hours to one project and 14 to another.","The report shows 26 hours assigned and 6 free.",""
+"New request","Add an 8-hour task in the same week.","The report flags a 2-hour shortfall.",""
+"Team total","Give a colleague 5 free hours.","The team has 3 hours left overall. The first person is still overbooked.",""
+"Refresh","Move 2 hours to the colleague and refresh.","The first person has 0 hours free and the colleague has 3.",""

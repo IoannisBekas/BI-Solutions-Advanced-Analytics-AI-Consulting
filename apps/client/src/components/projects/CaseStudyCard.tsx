@@ -23,6 +23,9 @@ export function CaseStudyCard({ caseStudy, compact = false }: { caseStudy: CaseS
         onClick={() =>
           trackEvent("case_study_open", {
             case_study: caseStudy.slug,
+            service: caseStudy.relatedService.href.replace(/^\/services\//, ""),
+            locale,
+            action: "projects",
             placement: "projects",
             target: href,
           })

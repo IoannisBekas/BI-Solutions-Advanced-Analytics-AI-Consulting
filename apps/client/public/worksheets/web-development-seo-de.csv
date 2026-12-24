@@ -1,0 +1,6 @@
+﻿"Prüfpunkt","Aktion","Erfolgskriterium","URL und Ergebnis"
+"Direktaufruf","Öffnen Sie die Leistungsseite direkt mit deaktiviertem JavaScript.","Überschrift, Angebot und Kontaktlink erscheinen in der gewünschten Sprache.",""
+"Sprachwechsel","Aktivieren Sie JavaScript und wechseln Sie auf der Seite die Sprache.","Dieselbe Leistung hat eine eigene URL und eine übersetzte Überschrift.",""
+"Formular","Öffnen Sie das Formular und geben Sie eine ungültige E-Mail-Adresse ein.","Die Leistung bleibt ausgewählt. Die Fehlermeldung erscheint in der gewählten Sprache.",""
+"Einwilligung","Lehnen Sie die Analyse ab und senden Sie eine gültige Testanfrage.","Eine Nachricht erreicht das Testpostfach. GA4 zählt keinen Lead.",""
+"Conversion","Erlauben Sie in einer neuen Sitzung die Analyse, senden Sie einmal und laden Sie die Seite neu.","GA4 zählt ein generate_lead mit passender Leistung und Sprache.",""

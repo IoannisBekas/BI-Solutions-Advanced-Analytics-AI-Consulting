@@ -54,6 +54,8 @@ test("the release adds the approved service, restaurant, client case and portfol
     "/case-studies/risenfire-workforce-reporting",
     "/el/case-studies/risenfire-workforce-reporting",
     "/de/case-studies/risenfire-workforce-reporting",
+    ...["accounting-firm-automation", "survey-data-reporting", "multilingual-enquiry-journey", "ai-learning-products", "data-analysis-mentoring"]
+      .flatMap(slug => ["", "/el", "/de"].map(prefix => `${prefix}/case-studies/${slug}`)),
     "/el/online-paraggelies",
     "/services/ai-automation",
     "/el/services/ai-automation",

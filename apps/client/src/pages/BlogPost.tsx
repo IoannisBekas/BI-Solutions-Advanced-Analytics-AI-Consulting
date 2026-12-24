@@ -25,6 +25,7 @@ import {
   getRelatedPosts,
   isBlogPostIndexable,
 } from "@/data/blogData";
+import { caseLinks } from "@/data/caseLinks";
 import { CANONICAL_SITE_ORIGIN, getPublicSiteOrigin, withSiteBase } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import { useLocale } from "@/i18n/LocaleProvider";
@@ -35,6 +36,7 @@ const articleLabels = {
   en: {
     faq: "Frequently asked questions",
     read: "Read the guide",
+    worksheet: "Open the project worksheet",
     related: "What to read next",
     contact: "What would you like to change?",
     brief: "Tell us how the process works today, where it breaks down and how you would check that a fix works. A short description is enough. Leave out confidential data.",
@@ -42,6 +44,7 @@ const articleLabels = {
   el: {
     faq: "Συχνές ερωτήσεις",
     read: "Διαβάστε τον οδηγό",
+    worksheet: "Ανοίξτε το φύλλο εργασίας για το έργο σας",
     related: "Συνεχίστε με αυτά τα άρθρα",
     contact: "Τι θα θέλατε να αλλάξετε;",
     brief: "Περιγράψτε πώς λειτουργεί σήμερα η διαδικασία, πού δυσκολεύεστε και πώς θα ελέγξετε αν η λύση λειτουργεί. Αρκεί μια σύντομη περιγραφή χωρίς εμπιστευτικά δεδομένα.",
@@ -49,9 +52,43 @@ const articleLabels = {
   de: {
     faq: "Häufig gestellte Fragen",
     read: "Ratgeber lesen",
+    worksheet: "Arbeitsblatt für Ihr Projekt öffnen",
     related: "Weitere Empfehlungen",
     contact: "Was möchten Sie ändern?",
     brief: "Wie läuft der Prozess heute ab, wo hakt es und woran würden Sie eine Verbesserung erkennen? Eine kurze Beschreibung ohne vertrauliche Daten genügt.",
+  },
+};
+
+const studyTitles: Record<string, Record<Locale, string>> = {
+  "risenfire-workforce-reporting": {
+    en: "See how Risenfire uses Power BI to plan staff capacity",
+    el: "Δείτε πώς η Risenfire σχεδιάζει την κατανομή εργασίας με το Power BI",
+    de: "So plant Risenfire die Personalkapazität mit Power BI",
+  },
+  "accounting-firm-automation": {
+    en: "Read what an accounting firm says about automating its work",
+    el: "Διαβάστε πώς αξιολογεί ένα λογιστικό γραφείο την αυτοματοποίηση των εργασιών του",
+    de: "Wie ein Buchhaltungsbüro die Automatisierung seiner Abläufe bewertet",
+  },
+  "survey-data-reporting": {
+    en: "Read an institute director’s account of survey design and reporting",
+    el: "Διαβάστε πώς περιγράφει ο διευθυντής ενός ινστιτούτου τη δουλειά μας σε έρευνες και αναφορές",
+    de: "Wie ein Institutsleiter die Arbeit an Umfragen und Berichten beschreibt",
+  },
+  "multilingual-enquiry-journey": {
+    en: "See how we tested the enquiry form on our own site in three languages",
+    el: "Δείτε πώς ελέγξαμε τη φόρμα επικοινωνίας του ιστοτόπου μας σε τρεις γλώσσες",
+    de: "So haben wir unser eigenes Anfrageformular in drei Sprachen getestet",
+  },
+  "ai-learning-products": {
+    en: "See how we organised 16 AI learning packs in English and Greek",
+    el: "Δείτε πώς οργανώσαμε τις ασκήσεις AI σε 16 πακέτα εξάσκησης σε δύο γλώσσες",
+    de: "Wie wir aus KI-Übungen 16 Lernpakete in zwei Sprachen entwickelt haben",
+  },
+  "data-analysis-mentoring": {
+    en: "Read a learner’s account of mentoring in data analysis",
+    el: "Διαβάστε την εμπειρία ενός εκπαιδευόμενου από το mentoring στην ανάλυση δεδομένων",
+    de: "Wie ein Teilnehmer das Mentoring zur Datenanalyse erlebt hat",
   },
 };
 
@@ -291,10 +328,17 @@ export default function BlogPost() {
   const guide = isBlogPostIndexable(slug) ? articleGuides[slug] : undefined;
   const relatedPosts = guide ? getPostsForSlugs(guide.related) : getRelatedPosts(slug, 2);
   const relatedService = guide && articleServices[guide.service];
+  // The practical application can cover a different service from the article's main topic.
+  const applicationPath = guide?.application?.href.split("#")[0];
+  const study = caseLinks.find((item) => applicationPath === `/services/${item.service}`);
   const resources = [
     ...(guide?.example ? [{ href: guide.example.href, label: guide.example[locale], event: "article_to_example" }] : []),
     ...(guide?.application ? [{ href: guide.application.href, label: guide.application[locale], event: "article_to_service" }] : []),
     ...(locale === "en" && guide?.specialist ? [{ ...guide.specialist, event: "article_to_service" }] : []),
+    ...(study && studyTitles[study.slug] ? [
+      { href: `/case-studies/${study.slug}`, label: studyTitles[study.slug][locale], event: "case_study_open", action: "guide" },
+      { href: `/case-studies/${study.slug}#worksheet`, label: labels.worksheet, event: "case_study_open", action: "guide_worksheet" },
+    ] : []),
   ];
   const projectParams = new URLSearchParams({ source: "insight", article: slug });
   if (guide) projectParams.set("service", guide.service);
@@ -434,7 +478,13 @@ export default function BlogPost() {
                   <Link
                     key={resource.href}
                     href={resource.href}
-                    onClick={() => trackEvent(resource.event, { article: slug, target: resource.href })}
+                    onClick={() => trackEvent(resource.event, {
+                      article: slug,
+                      target: resource.href,
+                      ...(study && "action" in resource && {
+                        case_study: study.slug, service: study.service, locale, action: resource.action,
+                      }),
+                    })}
                     className="mt-4 flex min-h-11 items-center gap-3 font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4 hover:text-gray-600"
                   >
                     {resource.label}

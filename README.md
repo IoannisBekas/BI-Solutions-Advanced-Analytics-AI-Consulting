@@ -2,6 +2,23 @@
 
 Monorepo for the BI Solutions Group website and its hosted product experiences.
 
+## Project worksheets
+
+These six short tests use example data. Each page explains the evidence behind the project and offers an editable CSV in English, Greek and German.
+
+| What you want to check | Worked example and CSV |
+| --- | --- |
+| Power BI | [Check remaining staff capacity after leave and assignments](https://www.bisolutions.group/case-studies/risenfire-workforce-reporting#worksheet) |
+| Process automation | [Test invoice exceptions before approving payment](https://www.bisolutions.group/case-studies/accounting-firm-automation#worksheet) |
+| Data quality | [Reconcile survey responses with a published total](https://www.bisolutions.group/case-studies/survey-data-reporting#worksheet) |
+| Website testing | [Test language and service selection on an enquiry form](https://www.bisolutions.group/case-studies/multilingual-enquiry-journey#worksheet) |
+| Digital products | [Review a learning product before release](https://www.bisolutions.group/case-studies/ai-learning-products#worksheet) |
+| Analyst mentoring | [Prepare for a DEA or AHP model review](https://www.bisolutions.group/case-studies/data-analysis-mentoring#worksheet) |
+
+Try the [worked SQL example](docs/survey-reconciliation/) to see how six yes answers in a ten-row export can give a 75% result.
+
+Run `npm run generate:worksheets` after editing [the examples](apps/client/src/data/decisionSheets.ts). The [download files](apps/client/public/worksheets/) include a blank fourth column for your own figures or notes.
+
 ## Repository structure
 
 | Path | Purpose |

@@ -1,3 +1,5 @@
+import { caseLinks } from "../data/caseLinks";
+
 const campaignKeys = [
   "utm_source", "utm_medium", "utm_campaign", "utm_id", "utm_content", "utm_term",
   "utm_source_platform", "utm_creative_format", "utm_marketing_tactic", "adgroup_id", "matchtype",
@@ -22,13 +24,17 @@ const serviceFamilies = {
 const familyBySlug = new Map(Object.entries(serviceFamilies).flatMap(([family, aliases]) =>
   [family, ...aliases].map((slug) => [slug, family] as const),
 ));
+for (const { slug, service } of caseLinks) {
+  const family = familyBySlug.get(service);
+  if (family) familyBySlug.set(slug, family);
+}
 
 /** Match only known intent values, service slugs or their localized routes. */
 export function serviceFamilyFor(...values: unknown[]) {
   for (const value of values) {
     if (typeof value !== "string") continue;
     const slug = value.split("?")[0]
-      .replace(/^\/(?:(?:el|de)\/)?(?:(?:services[\/#]|us\/|ca\/))?/, "")
+      .replace(/^\/(?:(?:el|de)\/)?(?:(?:services[\/#]|case-studies\/|us\/|ca\/))?/, "")
       .split("#")[0].replace(/\/$/, "");
     const family = familyBySlug.get(slug);
     if (family) return family;

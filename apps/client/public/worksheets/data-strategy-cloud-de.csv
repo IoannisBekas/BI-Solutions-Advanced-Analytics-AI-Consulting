@@ -1,0 +1,6 @@
+﻿"Schritt","Testdaten","Erwartetes Ergebnis","Ihre Anzahl"
+"Import","Laden Sie 10 Zeilen mit einer doppelt vergebenen Antwort-ID.","Die Rohdatei enthält 10 Zeilen und 9 verschiedene IDs.",""
+"Duplikate","Behalten Sie je ID den Eintrag mit dem neuesten Zeitstempel.","Die bereinigte Tabelle hat 9 Zeilen. Das Protokoll zeigt 1 Ausschluss.",""
+"Kategorien","Lassen Sie eine der 9 Zeilen ohne passende Kategorie.","Alle 9 Zeilen bleiben erhalten. Eine ist als nicht zugeordnet markiert.",""
+"Fehlende Antwort","Lassen Sie in einer Zeile eine freiwillige Ja-Nein-Frage offen.","Zur Frage liegen 8 Antworten vor. Ein Feld ist leer.",""
+"Prozentwert","Zählen Sie 6 Ja- und 2 Nein-Stimmen.","Der Bericht zeigt 75 % Ja-Stimmen bei 8 Antworten.",""

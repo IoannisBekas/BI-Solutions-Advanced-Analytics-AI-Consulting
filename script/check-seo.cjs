@@ -224,6 +224,10 @@ for (const canonicalUrl of sitemapUrls) {
     const pathname = buildBase && target.pathname.startsWith(buildBase + "/")
       ? target.pathname.slice(buildBase.length) : target.pathname;
     if (otherDestinations.has(pathname)) continue;
+    if (/^\/worksheets\/[a-z0-9-]+-(en|el|de)\.csv$/.test(pathname) && /\sdownload(?:=|\s|>)/.test(anchor)) {
+      if (!read(path.join(builtPublic, pathname.slice(1))).trim()) fail("Empty worksheet: " + pathname);
+      continue;
+    }
     if (!canonicalPaths.has(pathname)) fail(routePath + " links to a noncanonical page: " + pathname);
     internalAnchors++;
     if (target.hash) fragments.push([routePath, pathname, decodeURIComponent(target.hash.slice(1))]);

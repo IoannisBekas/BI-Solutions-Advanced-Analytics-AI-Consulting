@@ -1,0 +1,6 @@
+﻿"Checkpoint","Action","Pass condition","URL and result"
+"Search link","Open the service URL directly with scripts disabled.","The heading, offer and enquiry link appear in the chosen language.",""
+"Language switch","Enable scripts and change language on the service page.","The same service opens with a distinct URL and a translated heading.",""
+"Form","Follow the enquiry link and enter an invalid email.","The service stays selected. The error appears in the current language.",""
+"Consent","Decline analytics and send a valid test enquiry.","The test inbox gets one message. Analytics records no lead.",""
+"Conversion","In a fresh session, allow analytics, submit once and reload.","GA4 counts one generate_lead with the correct service and language.",""

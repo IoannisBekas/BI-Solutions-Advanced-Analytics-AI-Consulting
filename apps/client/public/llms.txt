@@ -65,6 +65,13 @@
 - [Founder’s public project post](https://www.linkedin.com/posts/ioannisbekas_heres-what-we-managed-to-do-with-dave-parfitt-activity-7482097945606062080-MgQz)
 - [Η μελέτη της Risenfire στα ελληνικά](https://www.bisolutions.group/el/case-studies/risenfire-workforce-reporting)
 - [Fallstudie Risenfire auf Deutsch](https://www.bisolutions.group/de/case-studies/risenfire-workforce-reporting)
+- [Accounting firm automation and analytics](https://www.bisolutions.group/case-studies/accounting-firm-automation) draws on a published review. The invoice exercise is illustrative. The reviewer did not identify a particular AI system.
+- [Survey reporting](https://www.bisolutions.group/case-studies/survey-data-reporting) covers a published account of preparing survey data and Excel reports.
+- [Multilingual enquiry testing](https://www.bisolutions.group/case-studies/multilingual-enquiry-journey) documents 18 simulated journeys on BI Solutions Group’s own website.
+- [Digital learning products](https://www.bisolutions.group/case-studies/ai-learning-products) documents BI Solutions Group’s own AI learning materials.
+- [Data analysis mentoring](https://www.bisolutions.group/case-studies/data-analysis-mentoring) is based on a published review of individual support with DEA and AHP.
+
+Each study has a reusable worksheet at #worksheet in English, Greek and German. Example inputs are for practice and do not measure client performance.
 
 ## Independent demonstrations and portfolio
 

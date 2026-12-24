@@ -1,0 +1,6 @@
+﻿"Test case","Sample document","Required response","Reviewer"
+"Unreadable field","Blur the invoice number on a copy.","The draft flags the missing number for review and leaves it blank.",""
+"Amount mismatch","Pair a €1,250 invoice with a €1,200 order.","The reviewer sees both amounts and the €50 difference.",""
+"Duplicate","Upload the same invoice under another filename.","The system flags the second copy and links to the first.",""
+"Changed bank details","Use a different account from the supplier record.","The workflow pauses for independent verification.",""
+"Exact match","Match the supplier, order number and total.","The draft goes to the named approver. No payment is triggered.",""

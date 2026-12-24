@@ -3,10 +3,13 @@ import { Link, useParams } from "wouter";
 
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { FieldCaseDetail } from "@/components/projects/FieldCaseDetail";
+import { DecisionSheet } from "@/components/projects/DecisionSheet";
 import { Seo } from "@/components/seo/Seo";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { getCaseStudyBySlug } from "@/data/caseStudies";
+import { fieldCases } from "@/data/fieldCases";
 import { caseStudyGuides } from "@/data/projectTopics";
 import { LOCALE_TAGS, pathForLocale } from "@/i18n/config";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
@@ -78,6 +81,8 @@ export default function CaseStudyDetail() {
   const copy = labels[locale];
   const localizedHref = useLocalizedHref();
   const caseStudy = slug ? getCaseStudyBySlug(slug, locale) : undefined;
+  const field = fieldCases.find(study => study.slug === slug);
+  if (field) return <FieldCaseDetail study={field} />;
 
   if (!caseStudy) {
     return <NotFound />;
@@ -182,6 +187,12 @@ export default function CaseStudyDetail() {
                 <p className="body-lead reading-width mt-6 text-gray-600">
                   {caseStudy.introduction ?? caseStudy.summary}
                 </p>
+                {caseStudy.client && (
+                  <a href="#worksheet" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+                    {{ en: "Test a capacity report", el: "Ελέγξτε μια αναφορά διαθεσιμότητας", de: "Kapazitätsbericht prüfen" }[locale]}
+                    <ArrowRight className="h-4 w-4 rotate-90" />
+                  </a>
+                )}
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
@@ -460,6 +471,12 @@ export default function CaseStudyDetail() {
             </div>
           </ScrollReveal>
         </section>
+
+        {caseStudy.client && (
+          <div className="site-container section-gap" translate="no">
+            <DecisionSheet service="power-bi-consulting" slug={caseStudy.slug} />
+          </div>
+        )}
 
         <section className="site-container section-gap">
           <ScrollReveal width="100%">
