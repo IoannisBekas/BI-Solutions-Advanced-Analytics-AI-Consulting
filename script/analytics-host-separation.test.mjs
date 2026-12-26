@@ -164,6 +164,8 @@ test("consented campaign attribution agrees with the first view without relabeli
     ["utm_source=clutch", "referral", "Clutch"],
     ["utm_source=sortlist", "referral", "Sortlist"],
     ["utm_source=TechBehemoths", "referral", "TechBehemoths"],
+    ["utm_source=Tech-Behemoths&utm_medium=Profile&utm_campaign=viewprofile&utm_content=%2Fcompany%2Fbi-solutions-group", "Profile", "TechBehemoths"],
+    ["utm_source=Tech-Behemoths&utm_medium=paid_listing", "paid_listing", undefined],
     ["utm_source=www.sortlist.com", "referral", "Sortlist"],
     ["utm_source=clutch&utm_medium=paid_listing", "paid_listing", undefined],
     ["utm_source=sortlist&gclid=private", undefined, undefined],

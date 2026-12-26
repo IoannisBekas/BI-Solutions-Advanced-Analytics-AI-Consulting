@@ -151,7 +151,13 @@ async function checkWorksheet(page, entry, locale, family, path) {
 async function checkReference(page, locale, slug, family, landing) {
   const url = live + landing + "#" + slug;
   const [provider, referer] = directories[locale];
-  await page.goto(url, { referer, waitUntil: "domcontentloaded", timeout: 35000 });
+  // The profile button uses a hyphenated campaign source. Shared links must
+  // remain canonical and must never carry a visitor's acquisition parameters.
+  const entry = new URL(url);
+  if (provider === "TechBehemoths") {
+    entry.search = "utm_source=Tech-Behemoths&utm_medium=Profile&utm_campaign=viewprofile";
+  }
+  await page.goto(entry.href, { referer, waitUntil: "domcontentloaded", timeout: 35000 });
   await page.waitForFunction(() => window.dataLayer && document.querySelector("#seo-structured-data:not([data-smoke-prerender])"));
   const card = page.locator("article#" + slug);
   assert.equal(await page.locator("main article").count(), 6);
