@@ -224,7 +224,9 @@ const workspaceRoutes = [
   {
     path: "/power-bi-solutions/workspace/",
     title: "Power BI Solutions Workspace",
-    clientShell: true,
+    canonical: "https://www.bisolutions.group/power-bi-solutions/workspace/",
+    robots: "index,follow",
+    body: ["TMDL", "/services/power-bi-consulting", "/services/ai-automation"],
   },
   {
     path: "/bonusaki/demo/",

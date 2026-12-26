@@ -87,6 +87,7 @@ for (const { service, slug, need } of caseLinks) {
     const guide = Object.entries(articleGuides).find(([, item]) => item.application?.href === "/services/" + service + "#buyer-question");
     assert.ok(guide);
     assert.ok(resolveProjectNeed(need));
+    assert.ok(readme.includes("](https://www.bisolutions.group/services/" + service + ")"));
     assert.ok(readme.includes("https://www.bisolutions.group/case-studies/" + slug + "#worksheet"));
     for (const locale of LOCALES) {
       const local = (path: string) => pathForLocale(path, locale);

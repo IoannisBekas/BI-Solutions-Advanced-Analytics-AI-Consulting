@@ -8,16 +8,18 @@ These six short tests use example data. Each page explains the evidence behind t
 
 The [project references](https://www.bisolutions.group/reviews) distinguish client projects, individual reviews and in-house products. For a live website example, follow the [e-synergo programme and contact journey](https://www.bisolutions.group/projects/e-synergo).
 
-| What you want to check | Worked example and CSV |
+| Service | Worked example and CSV |
 | --- | --- |
-| Power BI | [Check remaining staff capacity after leave and assignments](https://www.bisolutions.group/case-studies/risenfire-workforce-reporting#worksheet) |
-| Process automation | [Test invoice exceptions before approving payment](https://www.bisolutions.group/case-studies/accounting-firm-automation#worksheet) |
-| Data quality | [Reconcile survey responses with a published total](https://www.bisolutions.group/case-studies/survey-data-reporting#worksheet) |
-| Website testing | [Test language and service selection on an enquiry form](https://www.bisolutions.group/case-studies/multilingual-enquiry-journey#worksheet) |
-| Digital products | [Review a learning product before release](https://www.bisolutions.group/case-studies/ai-learning-products#worksheet) |
-| Analyst mentoring | [Prepare for a DEA or AHP model review](https://www.bisolutions.group/case-studies/data-analysis-mentoring#worksheet) |
+| [Business Intelligence & Power BI](https://www.bisolutions.group/services/power-bi-consulting) | [Check remaining staff capacity after leave and assignments](https://www.bisolutions.group/case-studies/risenfire-workforce-reporting#worksheet) |
+| [AI Consulting & Automation](https://www.bisolutions.group/services/ai-automation) | [Test invoice exceptions before approving payment](https://www.bisolutions.group/case-studies/accounting-firm-automation#worksheet) |
+| [Data Strategy & Cloud](https://www.bisolutions.group/services/data-strategy-cloud) | [Reconcile survey responses with a published total](https://www.bisolutions.group/case-studies/survey-data-reporting#worksheet) |
+| [Web & Search Visibility](https://www.bisolutions.group/services/web-development-seo) | [Test language and service selection on an enquiry form](https://www.bisolutions.group/case-studies/multilingual-enquiry-journey#worksheet) |
+| [Content Operations & Digital Products](https://www.bisolutions.group/services/content-operations-digital-products) | [Review a learning product before release](https://www.bisolutions.group/case-studies/ai-learning-products#worksheet) |
+| [Training & Mentorship](https://www.bisolutions.group/services/training-mentorship) | [Prepare for a DEA or AHP model review](https://www.bisolutions.group/case-studies/data-analysis-mentoring#worksheet) |
 
 Try the [worked SQL example](docs/survey-reconciliation/) to see how six yes answers in a ten-row export can give a 75% result.
+
+For a model review, open the sample in the [Power BI workspace](https://www.bisolutions.group/power-bi-solutions/workspace/) and trace a measure back to its source. For a data pipeline example, compare the [BNB dashboard](https://www.bisolutions.group/bnb-companies/) with the [Opendoor dashboard and research brief](https://www.bisolutions.group/projects/opendoor-telemetry).
 
 Run `npm run generate:worksheets` after editing [the examples](apps/client/src/data/decisionSheets.ts). The [download files](apps/client/public/worksheets/) include a blank fourth column for your own figures or notes.
 

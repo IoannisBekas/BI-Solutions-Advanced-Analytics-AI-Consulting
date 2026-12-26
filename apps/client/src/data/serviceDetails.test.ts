@@ -1,27 +1,31 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { LOCALES, pathForLocale } from "../i18n/config";
+import { LOCALES, pathForLocale, type Locale } from "../i18n/config";
 import { resolveProjectNeed } from "../lib/projectIntent";
 import { aiCapabilityPages, servicePillarPages } from "../lib/servicePages";
 import { getServiceDetailBySlug, serviceDetails } from "./serviceDetails";
+import { fieldCases } from "./fieldCases";
 import { serviceGuides } from "./serviceGuides";
 import { servicesForLocale } from "./serviceNavigation";
 
 const xml = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
 const indexed = new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname));
 
-test("each service detail uses a valid enquiry category and links to indexed pages in its own language", () => {
+test("each service detail uses a valid enquiry category and links to listed pages in the intended language", () => {
   for (const service of serviceDetails) {
     assert.ok(resolveProjectNeed(service.need), service.slug);
     for (const locale of service.translatedLocales ?? LOCALES) {
       const detail = getServiceDetailBySlug(service.slug, locale);
       assert.ok(detail);
       assert.ok(indexed.has(pathForLocale(detail.path, locale)), detail.path);
-      const links = [...detail.resources, detail.relatedService, detail.caseStudy, detail.demonstration, detail.decision];
+      const links: ({ href: string; language?: Locale } | undefined)[] = [
+        ...detail.resources, detail.relatedService, detail.caseStudy, detail.demonstration, detail.decision,
+        ...detail.deliverables.map((item) => item.example),
+      ];
       for (const link of links) {
         if (!link) continue;
-        const path = pathForLocale(link.href.split("#")[0], locale);
+        const path = pathForLocale(link.href.split("#")[0], link.language ?? locale);
         assert.ok(indexed.has(path), `${service.slug} links to an unlisted page: ${path}`);
       }
       if (locale !== "en") {
@@ -29,6 +33,33 @@ test("each service detail uses a valid enquiry category and links to indexed pag
         assert.notEqual(detail.enquiry.action, service.enquiry.action);
         assert.notEqual(detail.fitHeading, service.fitHeading);
       }
+    }
+  }
+});
+
+test("each service points to relevant live examples without adding locale prefixes to standalone tools", () => {
+  for (const locale of LOCALES) {
+    const local = (path: string) => pathForLocale(path, locale);
+    const expected = {
+      "power-bi-consulting": ["/power-bi-solutions/workspace/"],
+      "ai-automation": ["/power-bi-solutions/workspace/"],
+      "data-strategy-cloud": ["/bnb-companies/", local("/projects/opendoor-telemetry")],
+      "web-development-seo": [local("/projects/stavros-flamouridis"), local("/case-studies/multilingual-enquiry-journey")],
+      "content-operations-digital-products": [locale === "de" ? "/resources/ai-prompt-packs" : local("/resources/ai-prompt-packs")],
+      "training-mentorship": [local("/case-studies/data-analysis-mentoring")],
+    };
+    for (const [slug, targets] of Object.entries(expected)) {
+      const detail = getServiceDetailBySlug(slug, locale);
+      assert.ok(detail);
+      const paths = new Set<string>();
+      for (const example of [detail.decision, ...detail.deliverables.map((item) => item.example)]) {
+        if (!example) continue;
+        assert.ok(example.label.trim());
+        paths.add(pathForLocale(example.href, example.language ?? locale));
+      }
+      const study = fieldCases.find((item) => item.service === slug);
+      if (study) paths.add(local("/case-studies/" + study.slug));
+      for (const target of targets) assert.ok(paths.has(target), `${locale}/${slug} needs ${target}`);
     }
   }
 });

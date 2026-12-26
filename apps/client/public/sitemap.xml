@@ -988,8 +988,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.bisolutions.group/power-bi-solutions/workspace/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.bisolutions.group/bnb-companies/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1010,7 +1016,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bisolutions.group/resources/ai-prompt-packs" />
     <xhtml:link rel="alternate" hreflang="el-GR" href="https://www.bisolutions.group/el/resources/ai-prompt-packs" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bisolutions.group/resources/ai-prompt-packs" />
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1019,7 +1025,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bisolutions.group/resources/ai-prompt-packs" />
     <xhtml:link rel="alternate" hreflang="el-GR" href="https://www.bisolutions.group/el/resources/ai-prompt-packs" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bisolutions.group/resources/ai-prompt-packs" />
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1215,7 +1221,7 @@
     <xhtml:link rel="alternate" hreflang="el-GR" href="https://www.bisolutions.group/el/case-studies/risenfire-workforce-reporting" />
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.bisolutions.group/de/case-studies/risenfire-workforce-reporting" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bisolutions.group/case-studies/risenfire-workforce-reporting" />
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1225,7 +1231,7 @@
     <xhtml:link rel="alternate" hreflang="el-GR" href="https://www.bisolutions.group/el/case-studies/risenfire-workforce-reporting" />
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.bisolutions.group/de/case-studies/risenfire-workforce-reporting" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bisolutions.group/case-studies/risenfire-workforce-reporting" />
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1235,7 +1241,7 @@
     <xhtml:link rel="alternate" hreflang="el-GR" href="https://www.bisolutions.group/el/case-studies/risenfire-workforce-reporting" />
     <xhtml:link rel="alternate" hreflang="de-DE" href="https://www.bisolutions.group/de/case-studies/risenfire-workforce-reporting" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bisolutions.group/case-studies/risenfire-workforce-reporting" />
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

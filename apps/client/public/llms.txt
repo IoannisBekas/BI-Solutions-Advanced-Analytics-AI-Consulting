@@ -87,7 +87,12 @@ The following three Power BI analyses use illustrative data. The organizations r
 
 The [project directory](https://www.bisolutions.group/projects) also covers websites, interactive dashboards and independent concepts. Each entry describes its context.
 
+- [Opendoor Telemetry](https://www.bisolutions.group/projects/opendoor-telemetry) is an independent example of preparing data for a dashboard and a research brief.
+- [BNB treasury dashboard](https://www.bisolutions.group/bnb-companies/) shows how the public tracker calculates treasury exposure for common shareholders.
+
 ## Self-service tools
+
+- [Power BI model review workspace](https://www.bisolutions.group/power-bi-solutions/workspace/) lets analysts inspect measures and relationships in a sample model or their own TMDL export.
 
 - [Tools and workspaces](https://www.bisolutions.group/tools) include Power BI model diagnostics, investment research and a loyalty programme demo.
 - [AI prompt packs](https://www.bisolutions.group/resources/ai-prompt-packs) and [Greek learning resources](https://www.bisolutions.group/el/resources/ai-prompt-packs).

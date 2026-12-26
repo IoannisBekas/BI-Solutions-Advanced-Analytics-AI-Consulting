@@ -111,6 +111,7 @@ const copy = {
       "Choose a familiar subject and learn through tasks you can put into practice.",
     choose: "Explore this pack",
     catalog: "The collection",
+    createPack: "Turn your workshop materials into a digital learning pack",
     footnote:
       "These products help you practice using AI for professional tasks. Each prompt includes inputs, an instruction, and a check for reviewing the result.",
   },
@@ -196,6 +197,7 @@ const copy = {
       "Διάλεξε ένα γνώριμο αντικείμενο και μάθε μέσα από εργασίες που μπορείς να εφαρμόσεις.",
     choose: "Δες αυτό το πακέτο",
     catalog: "Η συλλογή",
+    createPack: "Μετέτρεψε το υλικό του σεμιναρίου σου σε ψηφιακό πακέτο εκμάθησης",
     footnote:
       "Τα προϊόντα σε βοηθούν να εξασκηθείς στη χρήση AI για επαγγελματικές εργασίες. Κάθε prompt περιλαμβάνει στοιχεία εισόδου, οδηγίες και έναν έλεγχο του αποτελέσματος.",
   },
@@ -859,10 +861,19 @@ export default function AiLearningProducts() {
                   </article>
                 ))}
               </div>
-          </details>
+            </details>
             <p className="mx-auto mt-6 max-w-3xl text-center text-xs leading-relaxed text-gray-400">
               {c.footnote}
             </p>
+            <div className="mt-4 text-center">
+              <Link
+                href="/services/content-operations-digital-products"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+              >
+                {c.createPack}
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
       </main>

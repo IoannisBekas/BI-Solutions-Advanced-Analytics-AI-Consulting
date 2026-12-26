@@ -48,9 +48,9 @@ const features = [
 ];
 
 const workflowSteps = [
-  'Bring exported TMDL into one intake surface.',
-  'Run parsing, diagnostics, and recommendation layers in sequence.',
-  'Move into targeted chat and dashboard review once the structure is clear.',
+  'Choose Load sample to try the sales model, or upload your own TMDL file.',
+  'Select Analyze model to inspect measures and see how the tables connect.',
+  'Ask the AI assistant about a measure and check its suggestion against the model.',
 ];
 
 export function HeroSection({ onScrollToInput }: HeroSectionProps) {
@@ -86,15 +86,15 @@ export function HeroSection({ onScrollToInput }: HeroSectionProps) {
                 className={`scroll-hidden stagger-1 ${titleVisible ? 'scroll-visible' : ''}`}
               >
                 <h1 className="max-w-4xl font-heading text-[2.65rem] font-bold leading-[1.02] tracking-tight text-black sm:text-5xl sm:leading-[0.98] md:text-6xl lg:text-7xl">
-                  Audit Power BI models
+                  Audit Power BI models{' '}
                   <span className="mt-2 block text-gray-400">
-                    with a cleaner first-pass workflow.
+                    with the TMDL analyzer
                   </span>
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-gray-600 md:text-xl">
-                  Power BI Solutions brings TMDL intake, semantic model diagnostics,
-                  recommendation layers, and follow-up chat into one BI Solutions
-                  product shell instead of scattering them across separate tools.
+                  Review the tables, DAX measures and relationships in a Power BI semantic model
+                  before you change a report. Start with the sample model or paste a Tabular Model
+                  Definition Language (TMDL) export from Power BI Desktop.
                 </p>
               </div>
 
@@ -114,10 +114,10 @@ export function HeroSection({ onScrollToInput }: HeroSectionProps) {
 
             <div className="powerbi-panel p-6 md:p-7">
               <div className="inline-flex rounded-full bg-black px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white">
-                Workflow handoff
+                Model review
               </div>
               <h2 className="mt-5 font-heading text-3xl font-bold tracking-tight text-black">
-                From exported TMDL to targeted optimization advice.
+                How to check a model
               </h2>
               <div className="mt-6 space-y-3">
                 {workflowSteps.map((step, index) => (

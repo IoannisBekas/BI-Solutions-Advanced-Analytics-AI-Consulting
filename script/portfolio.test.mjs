@@ -168,6 +168,48 @@ test("Power BI consulting and the Risenfire case study link to one another in ea
     const study = schemas(caseHtml).find((item) => item["@type"] === "CreativeWork");
     assert.equal(service["@id"], `${canonicalOrigin}${servicePath}#service`);
     assert.ok(study.about.some((item) => item["@id"] === service["@id"]), casePath);
+    // Cite the external post without representing this case study as a discussion forum.
+    assert.match(study.isBasedOn, /^https:\/\/www\.linkedin\.com\/posts\//);
+    assert.ok(caseHtml.includes('href="' + study.isBasedOn + '"'), casePath);
+    assert.doesNotMatch(caseHtml, /"@type":"(?:SocialMediaPosting|DiscussionForumPosting)"/);
+  }
+});
+
+test("service pages and their public examples link to each other in the delivered HTML", () => {
+  function linksFrom(route) {
+    const file = route.replace(/\/$/, "");
+    const html = read('dist/public' + file + '/index.html');
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+    assert.ok(main, route);
+    const links = new Set();
+    for (const [, href] of main.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
+      const url = new URL(href, canonicalOrigin + buildBase + route);
+      if (url.origin !== canonicalOrigin) continue;
+      const path = buildBase && url.pathname.startsWith(buildBase + "/")
+        ? url.pathname.slice(buildBase.length) : url.pathname;
+      links.add(path);
+    }
+    return links;
+  }
+
+  for (const locale of ["en", "el", "de"]) {
+    const local = path => localPath(locale, path);
+    for (const [service, example, exampleLocale = locale] of [
+      ["power-bi-consulting", "/power-bi-solutions/workspace/", "en"],
+      ["ai-automation", "/power-bi-solutions/workspace/", "en"],
+      ["data-strategy-cloud", "/bnb-companies/", "en"],
+      ["data-strategy-cloud", "/projects/opendoor-telemetry"],
+      ["web-development-seo", "/projects/stavros-flamouridis"],
+      ["web-development-seo", "/case-studies/multilingual-enquiry-journey"],
+      ["content-operations-digital-products", "/resources/ai-prompt-packs", locale === "de" ? "en" : locale],
+      ["training-mentorship", "/case-studies/data-analysis-mentoring"],
+    ]) {
+      const servicePath = local("/services/" + service);
+      const projectPath = localPath(exampleLocale, example);
+      const returnPath = localPath(exampleLocale, "/services/" + service);
+      assert.ok(linksFrom(servicePath).has(projectPath), servicePath + " needs " + projectPath);
+      assert.ok(linksFrom(projectPath).has(returnPath), projectPath + " needs " + returnPath);
+    }
   }
 });
 

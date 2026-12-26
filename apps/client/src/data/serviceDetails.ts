@@ -3,6 +3,13 @@ import { germanServiceDetails } from "./serviceDetails.de";
 import { greekServiceDetails } from "./serviceDetails.el";
 import { specialistServiceDetails } from "./specialistServiceDetails";
 
+export interface ServiceExampleLink {
+  label: string;
+  href: string;
+  // Set this only when the example uses a fixed language outside the current route.
+  language?: Locale;
+}
+
 export interface ServiceDetail {
   slug: string;
   path: string;
@@ -15,8 +22,8 @@ export interface ServiceDetail {
   startingPoint: string;
   fitHeading: string;
   fit: string[];
-  decision?: { question: string; answer: string; href: string; label: string };
-  deliverables: { title: string; description: string }[];
+  decision?: { question: string; answer: string } & ServiceExampleLink;
+  deliverables: { title: string; description: string; example?: ServiceExampleLink }[];
   stages: { title: string; description: string }[];
   prerequisites: string[];
   fees: { question: string; answer: string };
@@ -50,8 +57,9 @@ export const serviceDetails: ServiceDetail[] = [
     decision: {
       question: "Repair one report or rebuild the model?",
       answer: "If one visual is wrong, check its filters and measure first. If several reports disagree on the same KPI, trace the shared definitions and relationships. Our Power BI Solutions workspace can help you identify model issues to investigate before deciding on a rebuild.",
-      href: "/tools",
-      label: "Explore the Power BI model diagnostic tool",
+      href: "/power-bi-solutions/workspace/",
+      language: "en",
+      label: "Inspect a sample Power BI model",
     },
     fit: [
       "Finance and operations teams need consistent KPIs across reports, spreadsheets, and business systems.",
@@ -233,6 +241,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
       {
         title: "Integration and human review",
+        example: { href: "/power-bi-solutions/workspace/", language: "en", label: "Try an AI-assisted Power BI model review" },
         description:
           "Connect agreed systems through available APIs or workflow tools. Implement permissions, validation, approval queues, failure handling, and an auditable handoff where required.",
       },
@@ -370,6 +379,7 @@ export const serviceDetails: ServiceDetail[] = [
     deliverables: [
       {
         title: "Source and ownership map",
+        example: { href: "/projects/opendoor-telemetry", label: "Explore the data behind the Opendoor dashboard" },
         description: "Trace the route from the original transaction to the metric. Assign an owner to each source, calculation and correction.",
       },
       {
@@ -378,6 +388,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
       {
         title: "Data pipelines and quality checks",
+        example: { href: "/bnb-companies/", language: "en", label: "Compare company holdings on the BNB dashboard" },
         description: "Import and transform records, flag duplicate keys and missing batches, and give the team a way to rerun a failed load.",
       },
       {
@@ -488,6 +499,7 @@ export const serviceDetails: ServiceDetail[] = [
     deliverables: [
       {
         title: "Customer journeys and content",
+        example: { href: "/projects/stavros-flamouridis", label: "See how visitors request a first appointment" },
         description: "Map each service to a page that answers customer questions, shows relevant work and offers a clear next step.",
       },
       {

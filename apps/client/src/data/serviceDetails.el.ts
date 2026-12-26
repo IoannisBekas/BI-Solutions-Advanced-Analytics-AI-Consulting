@@ -45,8 +45,9 @@ export const greekServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "p
     decision: {
       question: "Διόρθωση αναφοράς ή ανασχεδιασμός του μοντέλου;",
       answer: "Αν το πρόβλημα αφορά ένα γράφημα, ελέγξτε πρώτα τα φίλτρα και τον υπολογισμό του. Αν διαφωνούν πολλές αναφορές για τον ίδιο δείκτη, εξετάστε τους κοινούς ορισμούς και τις σχέσεις. Το εργαλείο Power BI Solutions βοηθά να εντοπίσετε σημεία του μοντέλου για έλεγχο.",
-      href: "/tools",
-      label: "Δείτε το εργαλείο διάγνωσης μοντέλων Power BI",
+      href: "/power-bi-solutions/workspace/",
+      language: "en",
+      label: "Ελέγξτε ένα δείγμα μοντέλου Power BI (στα αγγλικά)",
     },
     fit: [
       "Η διοίκηση και οι οικονομικές ή λειτουργικές ομάδες χρειάζονται κοινούς ορισμούς KPI για να συμφωνούν τα στοιχεία μεταξύ Excel, ERP και αναφορών.",
@@ -224,6 +225,7 @@ export const greekServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "p
       },
       {
         title: "Διασύνδεση συστημάτων και ανθρώπινη έγκριση",
+        example: { href: "/power-bi-solutions/workspace/", language: "en", label: "Δοκιμάστε τον έλεγχο μοντέλου Power BI με AI (στα αγγλικά)" },
         description:
           "Συνδέουμε τα συμφωνημένα συστήματα μέσω διαθέσιμων API. Προσθέτουμε δικαιώματα, ελέγχους εγκυρότητας, βήματα έγκρισης και χειρισμό αποτυχιών όπου χρειάζονται.",
       },
@@ -357,6 +359,7 @@ export const greekServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "p
     deliverables: [
       {
         title: "Χάρτης πηγών και αρμοδιοτήτων",
+        example: { href: "/projects/opendoor-telemetry", label: "Δείτε τα δεδομένα πίσω από το dashboard για την Opendoor" },
         description: "Καταγράφουμε τη διαδρομή από τη συναλλαγή μέχρι τον τελικό δείκτη. Ορίζουμε ποιος ελέγχει κάθε πηγή και ποιος εγκρίνει διορθώσεις.",
       },
       {
@@ -365,6 +368,7 @@ export const greekServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "p
       },
       {
         title: "Αυτοματισμοί και έλεγχοι",
+        example: { href: "/bnb-companies/", language: "en", label: "Δείτε πόσα BNB κατέχει κάθε εταιρεία (στα αγγλικά)" },
         description: "Ρυθμίζουμε την εισαγωγή και επεξεργασία δεδομένων, τον εντοπισμό διπλοεγγραφών και την επανάληψη μιας αποτυχημένης εισαγωγής.",
       },
       {
@@ -472,6 +476,7 @@ export const greekServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "p
     deliverables: [
       {
         title: "Δομή και περιεχόμενο",
+        example: { href: "/projects/stavros-flamouridis", label: "Δείτε πώς ζητούν οι επισκέπτες ένα πρώτο ραντεβού" },
         description: "Αντιστοιχίζουμε κάθε υπηρεσία σε σελίδα με απαντήσεις, παραδείγματα έργων και σαφή τρόπο επικοινωνίας.",
       },
       {

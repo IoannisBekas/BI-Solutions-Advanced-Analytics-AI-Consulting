@@ -46,8 +46,9 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     decision: {
       question: "Einen Bericht reparieren oder das Modell neu aufbauen?",
       answer: "Ist eine einzelne Grafik falsch, prüfen Sie zuerst deren Filter und Berechnung. Weichen mehrere Berichte bei derselben Kennzahl voneinander ab, untersuchen Sie die gemeinsamen Definitionen und Beziehungen. Unser Werkzeug Power BI Solutions zeigt mögliche Ansatzpunkte im Datenmodell.",
-      href: "/tools",
-      label: "Das Diagnosewerkzeug für Power BI ansehen",
+      href: "/power-bi-solutions/workspace/",
+      language: "en",
+      label: "Ein Power BI-Beispielmodell prüfen (Englisch)",
     },
     fit: [
       "Controlling und Vertrieb erhalten für denselben Zeitraum unterschiedliche Umsatzzahlen.",
@@ -225,6 +226,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
       },
       {
         title: "Integration und Freigabe",
+        example: { href: "/power-bi-solutions/workspace/", language: "en", label: "Ein Power BI-Modell mit KI prüfen (Englisch)" },
         description:
           "Wir verbinden die vereinbarten Systeme über verfügbare Schnittstellen. Bei fehlenden Angaben oder Abweichungen kann der Vorgang zur Prüfung an eine zuständige Person gehen. Berechtigungen und Freigaben richten wir nach Ihren Vorgaben ein.",
       },
@@ -358,6 +360,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     deliverables: [
       {
         title: "Datenquellen und Zuständigkeiten",
+        example: { href: "/projects/opendoor-telemetry", label: "Die Daten hinter dem Opendoor-Dashboard ansehen" },
         description: "Wir dokumentieren den Weg vom Geschäftsvorfall bis zur Kennzahl und klären, wer für die Quelle, die Berechnung und Korrekturen zuständig ist.",
       },
       {
@@ -366,6 +369,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
       },
       {
         title: "Datenflüsse und Prüfungen",
+        example: { href: "/bnb-companies/", language: "en", label: "BNB-Bestände der Unternehmen vergleichen (Englisch)" },
         description: "Wir richten Importe und Umwandlungen ein, erkennen doppelte Schlüssel und fehlende Lieferungen und ermöglichen die Wiederholung fehlgeschlagener Ladevorgänge.",
       },
       {
@@ -473,6 +477,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     deliverables: [
       {
         title: "Seitenstruktur und Inhalte",
+        example: { href: "/projects/stavros-flamouridis", label: "So fragen Besucher einen ersten Termin an" },
         description: "Für jede Leistung planen wir eine Seite mit Antworten auf Kundenfragen, passenden Beispielen und einem klaren Kontaktweg.",
       },
       {
@@ -604,6 +609,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
       },
       {
         title: "Produktauslieferung",
+        example: { href: "/resources/ai-prompt-packs", language: "en", label: "Ein KI-Übungspaket auswählen (Englisch)" },
         description: "Wir erstellen einen Katalog oder eine Auswahlhilfe, regeln den Zugang und prüfen, ob Nutzer die richtige Fassung erhalten.",
       },
     ],

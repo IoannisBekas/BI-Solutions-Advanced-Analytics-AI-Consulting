@@ -120,18 +120,7 @@ export default function CaseStudyDetail() {
               name: "BI Solutions Group",
               url: `${origin}/`,
             },
-            isBasedOn: caseStudy.evidenceSource === "linkedin"
-              ? {
-                  "@type": "SocialMediaPosting",
-                  url: caseStudy.evidenceHref,
-                  author: {
-                    "@type": "Person",
-                    "@id": `${origin}/about#ioannis-bekas`,
-                    name: "Ioannis Bekas",
-                    url: `${origin}${pathForLocale("/about", locale)}`,
-                  },
-                }
-              : caseStudy.evidenceHref,
+            isBasedOn: caseStudy.evidenceHref,
             about: [
               { "@type": "Thing", name: "Power BI" },
               ...(caseStudy.client ? [

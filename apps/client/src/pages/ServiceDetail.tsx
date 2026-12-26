@@ -8,7 +8,7 @@ import { Seo } from "@/components/seo/Seo";
 import { Button } from "@/components/ui/button";
 import { caseLinks } from "@/data/caseLinks";
 import { fieldCases } from "@/data/fieldCases";
-import { getServiceDetailBySlug } from "@/data/serviceDetails";
+import { getServiceDetailBySlug, type ServiceExampleLink } from "@/data/serviceDetails";
 import { exampleLabels, serviceExamples, serviceWorksheet } from "@/data/serviceExamples";
 import { greekServiceDetailLabels } from "@/data/serviceDetails.el";
 import { specialistServiceDetails } from "@/data/specialistServiceDetails";
@@ -16,7 +16,7 @@ import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import { LOCALE_TAGS, pathForLocale } from "@/i18n/config";
 import { translatePageCopy } from "@/i18n/localizeDocument";
 import { trackEvent } from "@/lib/analytics";
-import { CANONICAL_SITE_ORIGIN as origin } from "@/lib/site";
+import { CANONICAL_SITE_ORIGIN as origin, withSiteBase } from "@/lib/site";
 import { germanServiceDetailLabels } from "@/data/serviceDetails.de";
 import { consultancy, serviceAreas } from "@/components/seo/consultancy";
 import NotFound from "@/pages/NotFound";
@@ -69,6 +69,17 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
   const trackStudy = (action: "service" | "service_worksheet") =>
     study && trackEvent("case_study_open", { case_study: study.slug, service: study.service, locale, action });
   const serviceContext = { locale, service: service.slug, selected_need: service.need };
+  const exampleLink = ({ href, language, label }: ServiceExampleLink) => {
+    const props = {
+      className: "mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4",
+      onClick: () => trackEvent("service_example_click", { ...serviceContext, target: href }),
+    };
+    const content = <>{label} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></>;
+    // Standalone tools need a full page load outside the localized React router.
+    return language
+      ? <a {...props} href={withSiteBase(pathForLocale(href, language))} hrefLang={language}>{content}</a>
+      : <Link {...props} href={href}>{content}</Link>;
+  };
   function downloadBrief() {
     if (!service) return;
     const link = document.createElement("a");
@@ -216,9 +227,7 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
                 <h3 className="card-title">{service.decision.question}</h3>
                 <div>
                   <p className="text-base leading-relaxed text-gray-700">{service.decision.answer}</p>
-                  <Link href={service.decision.href} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
-                    {service.decision.label} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-                  </Link>
+                  {exampleLink(service.decision)}
                 </div>
               </div>
             )}
@@ -234,6 +243,7 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
                   <p className="font-mono text-xs text-gray-600">{String(index + 1).padStart(2, "0")}</p>
                   <h3 className="card-title mt-4">{item.title}</h3>
                   <p className="mt-3 max-w-xl text-base leading-relaxed text-gray-700">{item.description}</p>
+                  {item.example && exampleLink(item.example)}
                 </article>
               ))}
             </div>

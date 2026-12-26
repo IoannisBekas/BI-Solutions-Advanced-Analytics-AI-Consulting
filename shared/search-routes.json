@@ -444,12 +444,22 @@
       "priority": "0.8"
     },
     {
+      "path": "/power-bi-solutions/workspace/",
+      "locales": [
+        "en"
+      ],
+      "render": "static",
+      "lastmod": "2026-12-26",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
       "path": "/bnb-companies/",
       "locales": [
         "en"
       ],
       "render": "static",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-26",
       "changefreq": "daily",
       "priority": "0.7"
     },
@@ -480,7 +490,7 @@
         "el"
       ],
       "render": "react",
-      "lastmod": "2026-10-20",
+      "lastmod": "2026-12-26",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -574,7 +584,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-26",
       "changefreq": "monthly",
       "priority": "0.7"
     },

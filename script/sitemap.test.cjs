@@ -9,7 +9,7 @@ const { inventory, canonicalRoutes, buildSitemap, assertSitemapCoverage, publicR
 test("public migration aliases target existing pages and never replace the hidden URLs", () => {
   const canonical = new Set(canonicalRoutes().map((route) => route.path));
   const hidden = new Set(["/bnb-companies/", "/btc-companies/", "/sol-companies/", "/us/ai-automation", "/us/power-bi-consulting"]);
-  const productWorkspaces = new Set(["/quantus/workspace/", "/power-bi-solutions/workspace/", "/bonusaki/demo/"]);
+  const productWorkspaces = new Set(["/quantus/workspace/", "/bonusaki/demo/"]);
   assert.equal(new Set(publicRedirects.map(({ from }) => from)).size, publicRedirects.length);
   for (const { from, to } of publicRedirects) {
     assert.ok(canonical.has(to) || productWorkspaces.has(to), to);
@@ -51,6 +51,7 @@ test("the release adds the approved service, restaurant, client case and portfol
   const projectPaths = ["/projects", ...categories.map((category) => `/projects/category/${category}`), ...projects.map((project) => `/projects/${project.slug}`)];
   const portfolioAdditions = projectPaths.flatMap((projectPath) => [projectPath, `/el${projectPath}`, `/de${projectPath}`]);
   assert.deepEqual(additions.sort(), [
+    "/power-bi-solutions/workspace/",
     "/reviews", "/el/reviews", "/de/reviews",
     "/case-studies/risenfire-workforce-reporting",
     "/el/case-studies/risenfire-workforce-reporting",

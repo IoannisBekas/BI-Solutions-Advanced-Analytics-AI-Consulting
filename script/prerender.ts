@@ -46,7 +46,7 @@ const PUBLIC_OUT_DIR = path.resolve("dist", "public");
 const SITEMAP_PATH = path.resolve("apps", "client", "public", "sitemap.xml");
 const ROOT_DIV = '<div id="root"></div>';
 
-/** Prerender sitemap marketing routes; static treasury dashboards are copied by build.ts. */
+/** Prerender sitemap marketing routes; build.ts separately publishes standalone apps. */
 async function readRoutesFromSitemap() {
   const xml = await readFile(SITEMAP_PATH, "utf-8");
   const routes = assertSitemapCoverage(xml) as Array<{ path: string; render: string }>;

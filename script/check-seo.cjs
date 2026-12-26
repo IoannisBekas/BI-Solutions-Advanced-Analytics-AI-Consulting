@@ -119,7 +119,9 @@ const sitemapUrls = sitemapEntries.map((entry) => entry.loc).filter(Boolean);
 
 if (sitemapUrls.length === 0) fail("The sitemap contains no URLs.");
 
-const standaloneDashboards = new Set(["/bnb-companies", "/sol-companies", "/btc-companies"]);
+const standalonePages = new Set(inventory.routes
+  .filter((route) => route.render === "static")
+  .map((route) => route.path.replace(/\/$/, "")));
 const availableLocalesByPath = new Map(inventory.routes
   .filter((route) => route.render === "react")
   .map((route) => [route.path, route.locales]));
@@ -134,12 +136,12 @@ for (const entry of sitemapEntries) {
   group.add(locale);
   localeGroups.set(basePath, group);
 
-  if (standaloneDashboards.has(basePath)) {
+  if (standalonePages.has(basePath)) {
     if (locale !== "en" || url.pathname !== `${basePath}/`) {
-      fail(`${entry.loc} must use the standalone dashboard's trailing-slash URL.`);
+      fail(`${entry.loc} must use the standalone page's trailing-slash URL.`);
     }
     if (entry.block.includes("<xhtml:link")) {
-      fail(`${entry.loc} must not advertise unavailable localized dashboards.`);
+      fail(`${entry.loc} must not advertise unavailable translations.`);
     }
     continue;
   }
@@ -169,7 +171,7 @@ for (const entry of sitemapEntries) {
 }
 
 for (const [basePath, locales] of localeGroups) {
-  if (standaloneDashboards.has(basePath)) continue;
+  if (standalonePages.has(basePath)) continue;
   const expectedLocales = availableLocalesByPath.get(basePath) || [];
   if (!expectedLocales.every((locale) => locales.has(locale))) {
     fail(`${basePath} is missing an English, Greek, or German sitemap URL.`);
@@ -190,7 +192,7 @@ const descriptions = new Map();
 const canonicalPaths = new Set(sitemapUrls.map(url => new URL(url).pathname));
 const otherDestinations = new Set([
   "/pay", "/el/pay", "/de/pay",
-  "/quantus/workspace/", "/power-bi-solutions/workspace/", "/bonusaki/demo/",
+  "/quantus/workspace/", "/bonusaki/demo/",
 ]);
 const fragments = [];
 const identifiers = new Map();
@@ -262,7 +264,7 @@ for (const canonicalUrl of sitemapUrls) {
     fail(`${routePath} has an incorrect canonical URL.`);
   }
   const { locale, path: basePath } = splitLocalizedPath(routePath);
-  if (!standaloneDashboards.has(basePath)) {
+  if (!standalonePages.has(basePath)) {
     // Check early hints in the head. React can repeat a matching image hint in the root.
     const head = html.split(/<\/head>/i, 1)[0];
     const links = head.match(/<link\b[^>]*>/gi) ?? [];

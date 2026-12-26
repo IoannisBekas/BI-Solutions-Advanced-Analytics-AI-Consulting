@@ -49,9 +49,15 @@ export function FooterSection() {
                 </div>
               </div>
               <p className="mt-5 max-w-sm text-sm leading-relaxed text-gray-600">
-                Power BI Solutions keeps TMDL review, model diagnostics, and
-                AI-assisted follow-up inside the broader BI Solutions product
-                family instead of looking like a separate brand.
+                Need a second opinion on DAX and relationships? Explore{' '}
+                <a className="underline underline-offset-4 hover:text-black" href="https://www.bisolutions.group/services/power-bi-consulting">
+                  Power BI consulting
+                </a>
+                . For recurring model checks, see how{' '}
+                <a className="underline underline-offset-4 hover:text-black" href="https://www.bisolutions.group/services/ai-automation">
+                  AI consulting and automation
+                </a>{' '}
+                can help.
               </p>
             </div>
 
