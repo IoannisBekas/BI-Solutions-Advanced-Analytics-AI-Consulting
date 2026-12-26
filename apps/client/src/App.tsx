@@ -22,6 +22,7 @@ const ProjectDetail = lazy(() => import("@/pages/ProjectDetail"));
 const Blog = lazy(() => import("@/pages/Blog"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const About = lazy(() => import("@/pages/About"));
+const Reviews = lazy(() => import("@/pages/Reviews"));
 const StartProject = lazy(() => import("@/pages/StartProject"));
 const DirectPayment = lazy(() => import("@/pages/DirectPayment"));
 const ProjectDeposit = lazy(() => import("@/pages/ProjectDeposit"));
@@ -153,6 +154,7 @@ function Router({ ssrPath, locale, isPaymentPage }: { ssrPath?: string; locale: 
             <Route path="/blog" component={Blog} />
             <Route path="/blog/:slug" component={BlogPost} />
             <Route path="/about" component={About} />
+            <Route path="/reviews" component={Reviews} />
             <Route path="/start-a-project" component={StartProject} />
             <Route path="/pay" component={DirectPayment} />
             <Route path="/pay-deposit" component={ProjectDeposit} />

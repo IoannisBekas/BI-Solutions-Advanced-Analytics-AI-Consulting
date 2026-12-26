@@ -303,6 +303,12 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
                 <Link href={`${caseStudy.href}#worksheet`} onClick={() => trackStudy("service_worksheet")} className="inline-flex min-h-11 items-center gap-2 underline decoration-gray-400 underline-offset-4">
                   {studyLabels[locale].worksheet} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
                 </Link>
+                {study && (
+                  <a href={localizedHref("/reviews#" + study.service)} className="inline-flex min-h-11 items-center gap-2 underline decoration-gray-400 underline-offset-4">
+                    {{ en: "See references or leave a review", el: "Δείτε έργα ή γράψτε αξιολόγηση", de: "Referenzen ansehen oder eine Bewertung schreiben" }[locale]}
+                    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  </a>
+                )}
               </div>
             </section>
           )}

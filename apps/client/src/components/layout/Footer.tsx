@@ -81,6 +81,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <a href={localizedHref("/reviews")} className="text-gray-400 transition-colors hover:text-white"
+                  onClick={() => trackNavClick("Reviews", "/reviews", "footer")}>
+                  {locale === "el" ? "Αξιολογήσεις & έργα" : locale === "de" ? "Bewertungen & Referenzen" : "Reviews & references"}
+                </a>
+              </li>
+              <li>
                 <Link
                   href={START_PROJECT_PATH}
                   className="text-gray-400 transition-colors hover:text-white"

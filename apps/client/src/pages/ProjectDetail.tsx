@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Seo } from "@/components/seo/Seo";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { SynergoCaseStudy, synergoTitles } from "@/components/projects/SynergoCaseStudy";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { LOCALES } from "@/i18n/config";
 import {
@@ -30,11 +31,12 @@ export default function ProjectDetail() {
   const related = relatedProjects(project);
   const topic = projectTopic(project, locale) ?? category.name[locale];
   const enquiry = projectEnquiry(project);
+  const isSynergo = project.slug === "e-synergo";
   const service = servicesForLocale(locale).find((item) => item.href === enquiry.service);
   return (
     <div className="min-h-screen bg-[var(--surface-paper)] font-sans text-foreground [overflow-wrap:anywhere]">
       <Seo
-        title={`${project.title} — ${topic}`}
+        title={isSynergo ? synergoTitles[locale] : `${project.title} — ${topic}`}
         description={project.summary[locale]}
         path={path}
         image={projectImage(project, "social")}
@@ -52,6 +54,10 @@ export default function ProjectDetail() {
             genre: category.name[locale],
             creator: { "@id": "https://www.bisolutions.group/#organization" },
             mainEntityOfPage: { "@id": url + "#webpage" },
+            ...(isSynergo && {
+              citation: [project.url, project.url + "services/", project.url + "contact/"],
+              about: { "@type": "Service", "@id": portfolioCanonicalUrl(enquiry.service, locale) + "#service" },
+            }),
             workExample: {
               "@type": "WebSite",
               url: project.url,
@@ -166,17 +172,21 @@ export default function ProjectDetail() {
             </figcaption>
           </figure>
           <div className="mt-16 grid gap-10 lg:grid-cols-2">
-            <section className="content-panel">
-              <h2 className="article-heading">
-                {copy.overview[locale]}
-              </h2>
-              <p className="mt-5 leading-relaxed text-gray-600">
-                {category.description[locale]}
-              </p>
-              <p className="mt-5 text-sm leading-relaxed text-gray-500">
-                {copy.note[locale]}
-              </p>
-            </section>
+            {isSynergo ? (
+              <SynergoCaseStudy locale={locale} site={project.url} />
+            ) : (
+              <section className="content-panel">
+                <h2 className="article-heading">
+                  {copy.overview[locale]}
+                </h2>
+                <p className="mt-5 leading-relaxed text-gray-600">
+                  {category.description[locale]}
+                </p>
+                <p className="mt-5 text-sm leading-relaxed text-gray-500">
+                  {copy.note[locale]}
+                </p>
+              </section>
+            )}
             <section className="content-panel">
               <h2 className="article-heading">
                 {copy.features[locale]}

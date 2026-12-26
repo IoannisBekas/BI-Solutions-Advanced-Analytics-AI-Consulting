@@ -108,7 +108,7 @@ const en: TranslationCatalogue = {
           "AI-assisted systems for content repurposing, editorial workflows, coordinated distribution, and specialized digital products.",
       },
       "data-career-enablement-mentorship": {
-        title: "Enablement & mentorship",
+        title: "Training & Mentorship",
         description:
           "Role-based team workshops, practical training, adoption support, and personalized career mentorship.",
       },

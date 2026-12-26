@@ -9,7 +9,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-26",
       "changefreq": "weekly",
       "priority": "1.0"
     },
@@ -21,7 +21,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-26",
       "changefreq": "monthly",
       "priority": "0.9"
     },
@@ -121,7 +121,19 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-16",
+      "lastmod": "2026-12-26",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "path": "/reviews",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-26",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -480,7 +492,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-26",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -492,7 +504,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-26",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -504,7 +516,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-26",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -516,7 +528,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-26",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -528,7 +540,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-26",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -540,7 +552,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-26",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -634,7 +646,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-26",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -646,7 +658,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-26",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -706,7 +718,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-26",
       "changefreq": "monthly",
       "priority": "0.6"
     },

@@ -51,6 +51,7 @@ test("the release adds the approved service, restaurant, client case and portfol
   const projectPaths = ["/projects", ...categories.map((category) => `/projects/category/${category}`), ...projects.map((project) => `/projects/${project.slug}`)];
   const portfolioAdditions = projectPaths.flatMap((projectPath) => [projectPath, `/el${projectPath}`, `/de${projectPath}`]);
   assert.deepEqual(additions.sort(), [
+    "/reviews", "/el/reviews", "/de/reviews",
     "/case-studies/risenfire-workforce-reporting",
     "/el/case-studies/risenfire-workforce-reporting",
     "/de/case-studies/risenfire-workforce-reporting",

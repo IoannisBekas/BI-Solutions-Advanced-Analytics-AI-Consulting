@@ -666,7 +666,7 @@ export const pageTranslationOverrides: PageTranslationOverrides = {
     "el": "Παραλαβή εγγράφων, εξαγωγή στοιχείων, ταξινόμηση, επικύρωση και δρομολόγηση",
     "de": "Dokumenteneingang, Datenextraktion, Klassifizierung, Validierung und Weiterleitung"
   },
-  "Enablement & Mentorship": {
+  "Training & Mentorship": {
     "el": "Εκπαίδευση και επαγγελματική καθοδήγηση",
     "de": "Weiterbildung und Mentoring"
   },

@@ -9,6 +9,13 @@ const { serviceExamples, exampleLabels } = await tsImport("../apps/client/src/da
 const { projectBriefFor } = await tsImport("../apps/client/src/lib/projectBrief.ts", import.meta.url);
 const { caseLinks } = await tsImport("../apps/client/src/data/caseLinks.ts", import.meta.url);
 const checkCases = process.argv.includes("--cases");
+const checkReferences = process.argv.includes("--references");
+assert.ok(!(checkCases && checkReferences), "Choose one landing page per run");
+const directories = {
+  en: ["Clutch", "https://clutch.co/"],
+  el: ["Sortlist", "https://www.sortlist.com/"],
+  de: ["TechBehemoths", "https://techbehemoths.com/"],
+};
 
 const live = "https://www.bisolutions.group";
 const preview = new URL(process.env.SMOKE_BASE_URL || "http://127.0.0.1:5126");
@@ -141,6 +148,36 @@ async function checkWorksheet(page, entry, locale, family, path) {
   await checkEvents(page, "generate_lead", locale, family, 0);
 }
 
+async function checkReference(page, locale, slug, family, landing) {
+  const url = live + landing + "#" + slug;
+  const [provider, referer] = directories[locale];
+  await page.goto(url, { referer, waitUntil: "domcontentloaded", timeout: 35000 });
+  await page.waitForFunction(() => window.dataLayer && document.querySelector("#seo-structured-data:not([data-smoke-prerender])"));
+  const card = page.locator("article#" + slug);
+  assert.equal(await page.locator("main article").count(), 6);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await card.locator("summary").click();
+  for (const [name] of Object.values(directories)) {
+    const link = card.locator('[data-review-directory="' + name + '"]');
+    await link.evaluate(a => a.addEventListener("click", event => event.preventDefault(), { once: true }));
+    await link.click();
+  }
+  await checkEvents(page, "review_directory_click", locale, family, 3);
+  const clicks = await page.evaluate(() => window.dataLayer.filter(row => row[1] === "review_directory_click")
+    .map(row => [row[2].directory, row[2].referral_source]));
+  assert.deepEqual(clicks, Object.values(directories).map(([name]) => [name, provider]));
+  await card.locator("[data-copy-reference]").click();
+  if (locale === "el") {
+    assert.equal(await card.locator("input[readonly]").inputValue(), url);
+    await checkEvents(page, "reference_link_copy", locale, family, 0);
+  } else {
+    await page.waitForFunction(() => window.testCitation);
+    assert.equal(await page.evaluate(() => window.testCitation), url);
+    await checkEvents(page, "reference_link_copy", locale, family);
+  }
+  await checkEvents(page, "generate_lead", locale, family, 0);
+}
+
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const pages = [];
 async function check(locale, slug, family, width) {
@@ -154,9 +191,9 @@ async function check(locale, slug, family, width) {
   const submissions = [];
   const retry = locale === "en" && slug === "content-operations-digital-products";
   // Follow the static enquiry link before any application code runs on this service.
-  const staticHop = !checkCases && slug === "training-mentorship";
+  const staticHop = !checkCases && !checkReferences && slug === "training-mentorship";
   let firstServiceVisit = true;
-  if (checkCases) {
+  if (checkCases || checkReferences) {
     // Never overwrite the system clipboard. Test the manual path when permission is denied.
     await context.addInitScript(block => {
       Object.defineProperty(navigator, "clipboard", { value: { async writeText(text) {
@@ -203,9 +240,12 @@ async function check(locale, slug, family, width) {
     page.on("pageerror", e => errors.push(e.message));
     page.setDefaultTimeout(12500);
     const path = study ? prefix + "/case-studies/" + study.slug : prefix + "/services/" + slug;
-    const landing = study ? path : prefix + "/";
+    const landing = study ? path : checkReferences ? prefix + "/reviews" : prefix + "/";
     const github = Boolean(study && locale === "en");
-    if (github) {
+    const referral = checkReferences ? directories[locale][0] : github ? "GitHub" : null;
+    if (checkReferences) {
+      await checkReference(page, locale, slug, family, landing);
+    } else if (github) {
       await page.goto(live + landing + "#worksheet", {
         referer: "https://github.com/", waitUntil: "domcontentloaded", timeout: 35000,
       });
@@ -220,7 +260,8 @@ async function check(locale, slug, family, width) {
     if (study) {
       await checkWorksheet(page, study, locale, family, path);
     } else {
-      await page.locator('section[aria-labelledby="home-services-title"] a[href="' + path + '"]').click();
+      const section = checkReferences ? "article#" + slug : 'section[aria-labelledby="home-services-title"]';
+      await page.locator(section + ' a[href="' + path + '"]').click();
       await page.waitForURL(live + path);
     }
     await page.locator("main h1").waitFor();
@@ -271,7 +312,7 @@ async function check(locale, slug, family, width) {
     assert.equal(submissions.length, retry ? 2 : 1);
     assert.ok(submissions[0].inquiryId);
     assert.equal(submissions.at(-1).inquiryId, submissions[0].inquiryId);
-    assert.ok(submissions.at(-1).message.includes(github ? "referral_source: GitHub" : "utm_campaign: service_check"));
+    assert.ok(submissions.at(-1).message.includes(referral ? "referral_source: " + referral : "utm_campaign: service_check"));
     assert.ok(submissions.at(-1).message.includes(message));
     await checkEvents(page, "contact_form_start", locale, family);
     await checkEvents(page, "contact_form_attempt", locale, family, submissions.length);
@@ -279,8 +320,8 @@ async function check(locale, slug, family, width) {
     const lead = await checkEvents(page, "generate_lead", locale, family);
     assert.equal(lead.entry_point, source);
     assert.equal(lead.landing_path, landing);
-    assert.equal(lead.referral_source, github ? "GitHub" : "ChatGPT");
-    assert.equal(lead.referral_channel, github ? "referral" : "ai_search");
+    assert.equal(lead.referral_source, referral ?? "ChatGPT");
+    assert.equal(lead.referral_channel, referral ? "referral" : "ai_search");
     if (study) {
       assert.deepEqual(errors, []);
       console.log("PASS", path, width, need);

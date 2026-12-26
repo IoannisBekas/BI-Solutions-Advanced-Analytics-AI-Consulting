@@ -79,6 +79,7 @@ function readStructuredData(html) {
 function expectedSchemaType(routePath) {
   if (routePath === "/") return "ProfessionalService";
   if (routePath === "/about") return "Person";
+  if (routePath === "/reviews") return "CollectionPage";
   if (routePath === "/services") return "Service";
   if (/^\/(?:services|us|ca)\//.test(routePath)) return "Service";
   if (routePath.startsWith("/blog/")) return "BlogPosting";

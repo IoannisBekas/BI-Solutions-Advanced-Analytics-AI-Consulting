@@ -20,6 +20,7 @@
     "generate:sitemap": "node script/generate-sitemap.mjs",
     "generate:worksheets": "node --import tsx script/generate-worksheets.ts",
     "smoke:cases": "node script/service-journey-smoke.mjs --cases",
+    "smoke:references": "node script/service-journey-smoke.mjs --references",
     "test:search": "node --test script/sitemap.test.cjs && node --import tsx --test apps/server/canonicalHost.test.ts apps/server/publicRedirects.test.ts apps/server/static.test.ts apps/client/src/data/serviceDetails.test.ts apps/client/src/lib/projectBrief.test.ts apps/client/src/data/projectTopics.test.ts apps/client/src/components/blog/articleGuides.test.ts",
     "check:seo": "npm run test:search && npm run generate:worksheets -- --check && node --import tsx --test script/field-cases.test.ts && node script/check-seo.cjs && node script/check-translations.mjs && node --test script/translation-quality.test.mjs script/portfolio.test.mjs",
     "scan:env": "node script/scan-env-secrets.cjs",

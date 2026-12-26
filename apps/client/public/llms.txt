@@ -10,6 +10,8 @@
 - [Company on LinkedIn](https://www.linkedin.com/company/bi-solutions-group-bekas/)
 - [Company on Clutch](https://clutch.co/profile/bi-solutions-group)
 - [Company on Sortlist](https://www.sortlist.com/agency/bi-solutions-group)
+- [Company on TechBehemoths](https://techbehemoths.com/company/bi-solutions-group)
+- [Reviews and project references](https://www.bisolutions.group/reviews) covers all six services with sources for client work, individual reviews and in-house products.
 - [Founder on GitHub](https://github.com/IoannisBekas)
 
 ## Consulting by business need
@@ -60,6 +62,8 @@
 - [Projektanfrage](https://www.bisolutions.group/de/start-a-project)
 
 ## Public project evidence
+
+- [e-synergo therapy centre website in Greece](https://www.bisolutions.group/projects/e-synergo) documents how visitors find a programme and contact the centre. The [centre's website](https://e-synergo.gr/) credits BI Solutions Group for design and development.
 
 - [Risenfire, Orangeville, Ontario, Canada](https://www.bisolutions.group/case-studies/risenfire-workforce-reporting): first-party account of a client project connecting Microsoft Dataverse with Power BI for availability, assigned hours and remaining workload. No quantified business results are reported.
 - [Founder’s public project post](https://www.linkedin.com/posts/ioannisbekas_heres-what-we-managed-to-do-with-dave-parfitt-activity-7482097945606062080-MgQz)

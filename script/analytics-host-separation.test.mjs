@@ -161,6 +161,13 @@ test("one consented landing view and referral use the original service and local
 test("consented campaign attribution agrees with the first view without relabeling paid campaigns", () => {
   for (const [query, expectedMedium, expectedProvider] of [
     ["utm_source=chatgpt.com", "referral", "ChatGPT"],
+    ["utm_source=clutch", "referral", "Clutch"],
+    ["utm_source=sortlist", "referral", "Sortlist"],
+    ["utm_source=TechBehemoths", "referral", "TechBehemoths"],
+    ["utm_source=www.sortlist.com", "referral", "Sortlist"],
+    ["utm_source=clutch&utm_medium=paid_listing", "paid_listing", undefined],
+    ["utm_source=sortlist&gclid=private", undefined, undefined],
+    ["utm_source=techbehemoths.com.example.org", undefined, undefined],
     ["utm_source=google", "organic", "Google Search"],
     ["utm_source=google&utm_medium=+cpc+", "cpc", undefined],
     ["utm_source=google&gclid=private", undefined, undefined],
@@ -177,6 +184,68 @@ test("consented campaign attribution agrees with the first view without relabeli
     assert.equal(attribution.utm_medium, expectedMedium);
     assert.equal(attribution.referral_source, expectedProvider);
     assert.doesNotMatch(JSON.stringify([landing, attribution, ...env.session.values()]), /private/);
+  }
+});
+
+test("a directory or client referral survives the form handoff without exposing the referrer or firing a search event", () => {
+  for (const [domain, provider, slug, need, family = need] of [
+    ["clutch.co", "Clutch", "power-bi-consulting", "business-intelligence"],
+    ["r.clutch.co", "Clutch", "ai-automation", "ai-automation"],
+    ["www.clutch.co", "Clutch", "data-strategy-cloud", "data-strategy"],
+    ["sortlist.com", "Sortlist", "web-development-seo", "web-app"],
+    ["www.sortlist.com", "Sortlist", "content-operations-digital-products", "content-operations"],
+    ["app.sortlist.com", "Sortlist", "training-mentorship", "career-mentorship", "team-enablement"],
+    ["techbehemoths.com", "TechBehemoths", "web-development-seo", "web-app"],
+    ["www.techbehemoths.com", "TechBehemoths", "ai-automation", "ai-automation"],
+    ["e-synergo.gr", "e-synergo", "web-development-seo", "web-app"],
+    ["www.e-synergo.gr", "e-synergo", "web-development-seo", "web-app"],
+  ]) {
+    const env = environment("www.bisolutions.group", { analytics: true, ads: false }, true);
+    const path = "/el/services/" + slug;
+    env.document.referrer = "https://" + domain + "/private?email=user@example.com";
+    env.window.location.href = env.window.location.origin + path + "?email=user@example.com";
+    const landing = loadModule(analyticsSource, env);
+    landing.syncSearchAttribution();
+    const form = "/el/start-a-project?source=service-detail&service=" + slug + "&need=" + need;
+    landing.rememberContactNavigation(form);
+    env.document.referrer = "";
+    env.window.location.href = env.window.location.origin + form;
+    const enquiry = loadModule(analyticsSource, env);
+    enquiry.syncSearchAttribution();
+    const attributes = enquiry.inquiryAttribution();
+    assert.deepEqual(normalize(attributes), { landing_path: path, referral_source: provider }, domain);
+    enquiry.trackConfirmedEnquiry("private-reference", {
+      locale: "el", form_name: "project", selected_need: need, entry_point: "service-detail", next_step: "project_brief",
+    });
+    assert.deepEqual(env.calls.map(([, event]) => event), ["contact_form_submit", "generate_lead"], domain);
+    for (const [, , fields] of env.calls) {
+      assert.equal(fields.service_family, family);
+      assert.equal(fields.referral_source, provider);
+      assert.equal(fields.referral_channel, "referral");
+      assert.equal(fields.landing_path, path);
+      assert.equal(fields.ai_source, undefined);
+    }
+    assert.doesNotMatch(JSON.stringify([env.calls, attributes, ...env.session.values()]), /https?:|@|private|example\.com/);
+  }
+});
+
+test("untrusted hosts, paid visits and declined consent cannot produce directory referrals", () => {
+  for (const [domain, query = "", allowed = true] of [
+    ["r.clutch.co.example.org"], ["fakeclutch.co"], ["app.sortlist.com.example.org"],
+    ["fake.techbehemoths.com"], ["e-synergo.gr.example.org"],
+    ["clutch.co", "?utm_medium=cpc"], ["sortlist.com", "?msclkid=private"],
+    ["techbehemoths.com", "?utm_source=techbehemoths", false],
+  ]) {
+    const env = environment("www.bisolutions.group", { analytics: allowed, ads: false }, true);
+    env.document.referrer = "https://" + domain + "/";
+    env.window.location.href = env.window.location.origin + "/services" + query;
+    const analytics = loadModule(analyticsSource, env);
+    analytics.syncSearchAttribution();
+    analytics.trackEvent("contact_form_submit");
+    assert.equal(analytics.inquiryAttribution().referral_source, undefined, domain);
+    assert.equal(env.calls.length, Number(allowed), domain);
+    assert.equal(env.calls[0]?.[2].referral_channel, undefined, domain);
+    if (!allowed) assert.equal(env.session.size, 0);
   }
 });
 

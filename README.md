@@ -6,6 +6,8 @@ Monorepo for the BI Solutions Group website and its hosted product experiences.
 
 These six short tests use example data. Each page explains the evidence behind the project and offers an editable CSV in English, Greek and German.
 
+The [project references](https://www.bisolutions.group/reviews) distinguish client projects, individual reviews and in-house products. For a live website example, follow the [e-synergo programme and contact journey](https://www.bisolutions.group/projects/e-synergo).
+
 | What you want to check | Worked example and CSV |
 | --- | --- |
 | Power BI | [Check remaining staff capacity after leave and assignments](https://www.bisolutions.group/case-studies/risenfire-workforce-reporting#worksheet) |

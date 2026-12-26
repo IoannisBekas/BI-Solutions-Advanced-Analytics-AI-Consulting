@@ -200,6 +200,7 @@ const attributedEvents = new Set([
   "homepage_service_click", "service_card_click", "article_to_service", "nav_click",
   "service_example_click", "service_brief_download",
   "case_study_open", "case_worksheet_download", "case_reference_copy",
+  "review_directory_click", "reference_open", "reference_link_copy",
 ]);
 
 type ConfirmedEnquiry =

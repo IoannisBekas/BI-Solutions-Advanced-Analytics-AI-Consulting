@@ -15,6 +15,7 @@ export const serviceAreas = [
 export const directories = {
   Clutch: "https://clutch.co/profile/bi-solutions-group",
   Sortlist: "https://www.sortlist.com/agency/bi-solutions-group",
+  TechBehemoths: "https://techbehemoths.com/company/bi-solutions-group",
 };
 
 export function consultancy(locale: Locale) {

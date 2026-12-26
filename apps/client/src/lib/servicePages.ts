@@ -747,7 +747,7 @@ export const servicePages: ServicePage[] = [
     path: "/services/training-mentorship",
     icon: GraduationCap,
     title: "Data and AI enablement and mentorship",
-    shortTitle: "Enablement & mentorship",
+    shortTitle: "Training & Mentorship",
     navLabel: "Team enablement & career mentorship",
     description:
       "Develop individual and team capability through role-based workshops, practical training, one-to-one mentorship, project guidance, and adoption support.",

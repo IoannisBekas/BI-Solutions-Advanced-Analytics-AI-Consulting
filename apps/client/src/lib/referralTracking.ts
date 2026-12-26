@@ -13,6 +13,10 @@ const providers = [
   { name: "Ecosia", channel: "web_search", domains: ["ecosia.org"], tags: ["ecosia"] },
   { name: "Brave Search", channel: "web_search", domains: ["search.brave.com"], tags: ["brave"] },
   { name: "GitHub", channel: "referral", domains: ["github.com"], tags: ["github"] },
+  { name: "Clutch", channel: "referral", domains: ["clutch.co", "r.clutch.co"], tags: ["clutch"] },
+  { name: "Sortlist", channel: "referral", domains: ["sortlist.com", "app.sortlist.com"], tags: ["sortlist"] },
+  { name: "TechBehemoths", channel: "referral", domains: ["techbehemoths.com"], tags: ["techbehemoths"] },
+  { name: "e-synergo", channel: "referral", domains: ["e-synergo.gr"], tags: ["e-synergo"] },
 ];
 
 const clickKeys = ["gclid", "gbraid", "wbraid", "dclid", "msclkid", "fbclid"] as const;

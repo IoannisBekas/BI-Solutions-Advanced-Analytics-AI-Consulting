@@ -10,7 +10,7 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
-import { useLocale } from "@/i18n/LocaleProvider";
+import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import type { Locale } from "@/i18n/config";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
@@ -124,7 +124,7 @@ interface ReviewCopy {
 const reviewCopy: Record<Locale, ReviewCopy> = {
   en: {
     title: "Client Reviews",
-    subtitle: "See what our clients say about our data and AI consultancy services.",
+    subtitle: "Read feedback in our clients’ own words, then explore the work behind each service.",
     mentorship: "Mentorship feedback",
     open: (source) => `View on ${source}`,
     position: (index, total) => `Review ${index} of ${total}`,
@@ -137,7 +137,7 @@ const reviewCopy: Record<Locale, ReviewCopy> = {
   },
   el: {
     title: "Αξιολογήσεις πελατών",
-    subtitle: "Δείτε τι λένε οι πελάτες μας για τις συμβουλευτικές μας υπηρεσίες σε δεδομένα και AI.",
+    subtitle: "Διαβάστε τις εμπειρίες των πελατών μας και δείτε παραδείγματα έργων για κάθε υπηρεσία.",
     mentorship: "Σχόλια για την καθοδήγηση",
     open: (source) => `Δείτε στο ${source}`,
     position: (index, total) => `Αξιολόγηση ${index} από ${total}`,
@@ -150,7 +150,7 @@ const reviewCopy: Record<Locale, ReviewCopy> = {
   },
   de: {
     title: "Kundenbewertungen",
-    subtitle: "Erfahren Sie, was unsere Kunden über unsere Daten- und KI-Beratung sagen.",
+    subtitle: "Lesen Sie die Erfahrungen unserer Kunden und entdecken Sie ein Praxisbeispiel zu jeder Leistung.",
     mentorship: "Stimmen zum Mentoring",
     open: (source) => `Auf ${source} ansehen`,
     position: (index, total) => `Bewertung ${index} von ${total}`,
@@ -210,6 +210,7 @@ function ReviewCard({ review }: { review: Review }) {
 
 export function ReviewsSection() {
   const { locale } = useLocale();
+  const href = useLocalizedHref();
   const copy = reviewCopy[locale];
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -241,6 +242,10 @@ export function ReviewsSection() {
         <ScrollReveal width="100%" className="mb-10">
           <h2 id="homepage-reviews" className="section-title mb-4 break-words">{copy.title}</h2>
           <p className="max-w-2xl text-lg text-muted-foreground">{copy.subtitle}</p>
+          <a href={href("/reviews")} className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+            {{ en: "Explore all six services or leave a review", el: "Δείτε τις έξι υπηρεσίες ή γράψτε αξιολόγηση", de: "Alle sechs Leistungen ansehen oder eine Bewertung schreiben" }[locale]}
+            <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+          </a>
         </ScrollReveal>
         <Carousel opts={{ align: "start", loop: true }} setApi={setCarouselApi} className="w-full">
           <CarouselContent

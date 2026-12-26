@@ -39,7 +39,7 @@ const serviceLinks = [
     icon: Files,
   },
   {
-    name: "Enablement & Mentorship",
+    name: "Training & Mentorship",
     href: "/services/training-mentorship",
     description: "Learn new skills through team workshops or one-to-one coaching.",
     icon: GraduationCap,

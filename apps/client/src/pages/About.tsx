@@ -354,6 +354,9 @@ export default function About() {
                       {copy.businessIdentity}
                     </p>
                     <div className="mb-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium underline-offset-4">
+                      <a className="underline" href={localizedHref("/reviews")}>
+                        {{ en: "References for all six services", el: "Έργα για τις έξι υπηρεσίες", de: "Referenzen für alle sechs Leistungen" }[locale]}
+                      </a>
                       <a className="underline" href={localizedHref("/case-studies/risenfire-workforce-reporting")}>
                         {locale === "el" ? "Το έργο της Risenfire" : locale === "de" ? "Fallstudie Risenfire" : "Risenfire case study"}
                       </a>

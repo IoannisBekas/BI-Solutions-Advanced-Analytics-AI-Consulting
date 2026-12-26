@@ -5,25 +5,25 @@
     "category": "health-wellness",
     "url": "https://e-synergo.gr/",
     "summary": {
-      "en": "A welcoming website for a children's special therapy centre in Acharnes, with detailed therapy programmes and a direct contact form.",
-      "el": "Ιστοσελίδα για κέντρο ειδικών θεραπειών παιδιών στις Αχαρνές, με ζεστή αισθητική, αναλυτική παρουσίαση θεραπευτικών προγραμμάτων και άμεση φόρμα επικοινωνίας.",
-      "de": "Eine einladende Website für ein Kindertherapiezentrum in Acharnes mit ausführlichen Therapieprogrammen und direktem Kontaktformular."
+      "en": "A website for a children’s therapy centre in Acharnes, Greece. Parents can explore seven programmes and contact the centre by phone or email.",
+      "el": "Ιστοσελίδα για το κέντρο ειδικών θεραπειών ΣυνΕργώ στις Αχαρνές. Οι γονείς γνωρίζουν επτά προγράμματα και επικοινωνούν με το κέντρο τηλεφωνικά ή με email.",
+      "de": "Website für ein Kindertherapiezentrum in Acharnes, Griechenland. Eltern finden sieben Angebote und können telefonisch oder per E-Mail anfragen."
     },
     "features": {
       "en": [
-        "Therapy programme presentation",
-        "Warm, approachable visual identity",
-        "Direct contact form"
+        "Seven programme summaries on the homepage",
+        "A direct link to request an appointment in each programme section",
+        "Opening hours, phone, email and directions on one page"
       ],
       "el": [
-        "Παρουσίαση θεραπευτικών προγραμμάτων",
-        "Ζεστή και προσιτή οπτική ταυτότητα",
-        "Άμεση φόρμα επικοινωνίας"
+        "Σύντομη παρουσίαση επτά προγραμμάτων στην αρχική σελίδα",
+        "Σύνδεσμος για αίτημα ραντεβού σε κάθε ενότητα προγράμματος",
+        "Ωράριο, τηλέφωνο, email και οδηγίες πρόσβασης στην ίδια σελίδα"
       ],
       "de": [
-        "Darstellung der Therapieprogramme",
-        "Warme, zugängliche Gestaltung",
-        "Direktes Kontaktformular"
+        "Sieben Angebote im Überblick auf der Startseite",
+        "Ein Link zur Terminanfrage unter jedem Angebot",
+        "Öffnungszeiten, Telefon, E-Mail und Anfahrt auf einer Seite"
       ]
     }
   },
