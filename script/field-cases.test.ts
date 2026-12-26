@@ -46,7 +46,7 @@ test("each service has a distinct, sourced reference and the same three independ
       assert.deepEqual(links.map(match => match[1]), ["Clutch", "Sortlist", "TechBehemoths"]);
       for (const target of [
         "https://review.clutch.co/review/?provider_id=2757779",
-        "https://www.sortlist.com/agency/bi-solutions-group",
+        "https://www.sortlist.com/agency/bi-solutions-group/review",
         "https://techbehemoths.com/company/review/submit/bi-solutions-group",
       ]) assert.ok(body.includes(`href="${target}"`));
       if (proof.evidenceHref.startsWith("https://")) assert.ok(body.includes(`href="${proof.evidenceHref}"`));

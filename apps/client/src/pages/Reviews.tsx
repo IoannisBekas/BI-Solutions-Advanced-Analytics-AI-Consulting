@@ -22,7 +22,7 @@ const labels = {
     study: "Read the case study", worksheet: "Try the worksheet", service: "Explore the service",
     share: "Copy reference link", copied: "Link copied", manual: "Copy this link", leave: "Leave a review",
     guidance: "If you worked with us, choose one platform and share your own experience, including anything we could improve. Please leave out private details.",
-    sortlist: "On Sortlist, open Reviews and choose “Write a review”. Each platform handles its own sign-in and checks.",
+    verified: "Verified on TechBehemoths",
   },
   el: {
     title: "Αξιολογήσεις πελατών και έργα",
@@ -33,7 +33,7 @@ const labels = {
     study: "Διαβάστε τη μελέτη περίπτωσης", worksheet: "Δοκιμάστε το φύλλο εργασίας", service: "Δείτε την υπηρεσία",
     share: "Αντιγραφή συνδέσμου", copied: "Ο σύνδεσμος αντιγράφηκε", manual: "Αντιγράψτε τον σύνδεσμο", leave: "Γράψτε αξιολόγηση",
     guidance: "Αν συνεργαστήκαμε, επιλέξτε μία πλατφόρμα και περιγράψτε την εμπειρία σας, μαζί με όσα μπορούμε να βελτιώσουμε. Αποφύγετε προσωπικά ή εμπιστευτικά στοιχεία.",
-    sortlist: "Στο Sortlist επιλέξτε Reviews και μετά «Write a review». Κάθε πλατφόρμα έχει τη δική της διαδικασία σύνδεσης και ελέγχου.",
+    verified: "Επαληθευμένο προφίλ στο TechBehemoths",
   },
   de: {
     title: "Bewertungen und Referenzen",
@@ -44,7 +44,7 @@ const labels = {
     study: "Fallstudie lesen", worksheet: "Arbeitsblatt nutzen", service: "Leistung ansehen",
     share: "Link zur Referenz kopieren", copied: "Link kopiert", manual: "Link kopieren", leave: "Bewertung schreiben",
     guidance: "Wenn wir zusammengearbeitet haben, wählen Sie eine Plattform und schildern Sie Ihre Erfahrung. Was könnten wir verbessern? Lassen Sie persönliche und vertrauliche Angaben weg.",
-    sortlist: "Wählen Sie auf Sortlist unter Reviews „Write a review“. Jede Plattform regelt die Anmeldung und Prüfung selbst.",
+    verified: "Bei TechBehemoths verifiziert",
   },
 };
 
@@ -52,7 +52,7 @@ const labels = {
 // whether somebody submitted a review or how they rated the work.
 const reviewDestinations = {
   Clutch: "https://review.clutch.co/review/?provider_id=2757779",
-  Sortlist: directories.Sortlist,
+  Sortlist: directories.Sortlist + "/review",
   TechBehemoths: "https://techbehemoths.com/company/review/submit/bi-solutions-group",
 };
 const textLink = "inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-300 underline-offset-4 hover:decoration-current";
@@ -146,7 +146,7 @@ export default function Reviews() {
               <a key={name} href={link} className={textLink} rel="noopener noreferrer" target="_blank"
                 data-techbehemoths-verification={name === "TechBehemoths" ? "" : undefined}
                 onClick={() => trackEvent("reference_open", { directory: name, action: "profile", locale })}>
-                {name}<ArrowUpRight className="size-4" />
+                {name === "TechBehemoths" ? t.verified : name}<ArrowUpRight className="size-4 shrink-0" />
               </a>
             ))}
           </div>
@@ -190,7 +190,6 @@ export default function Reviews() {
                         </a>
                       ))}
                     </div>
-                    <p>{t.sortlist}</p>
                   </div>
                 </details>
                 <CopyReference key={locale} service={service} />
