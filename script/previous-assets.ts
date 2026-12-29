@@ -63,9 +63,9 @@ export async function previousProductionAssets(request = fetch): Promise<Release
   });
   const assets: ReleaseAssets = new Map();
   if (!page.includes(`src="/assets/${production.entry}"`)) return assets;
-  const files = Object.entries(production.sha256);
+  const files = production.assets.slice();
   while (files.length) {
-    await Promise.all(files.splice(0, 4).map(async ([name, digest]) => {
+    await Promise.all(files.splice(0, 4).map(async ({ file: name, sha256: digest }) => {
       if (!/^[\w.-]+-[\w-]{8}\.(?:js|css)$/.test(name)) throw new Error("Invalid release path");
       const response = await get("/assets/" + name);
       const bytes = Buffer.from(await response.arrayBuffer());
