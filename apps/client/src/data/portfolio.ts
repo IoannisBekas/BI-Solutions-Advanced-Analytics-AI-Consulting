@@ -85,15 +85,10 @@ export const portfolioCopy = {
     el: "Έργα & μελέτες περίπτωσης",
     de: "Projekte & Fallstudien",
   },
-  heading: {
-    en: "Our six services in practice",
-    el: "Οι έξι υπηρεσίες μας στην πράξη",
-    de: "Unsere sechs Leistungen in der Praxis",
-  },
   description: {
-    en: "Explore work in Power BI, automation, data strategy, web development, digital products and mentoring. Search by service or browse projects by industry.",
-    el: "Δείτε έργα Power BI, αυτοματοποίησης, στρατηγικής δεδομένων, ιστοσελίδων, ψηφιακών προϊόντων και mentoring. Αναζητήστε ανά υπηρεσία ή κλάδο.",
-    de: "Entdecken Sie Projekte zu Power BI, Automatisierung, Datenstrategie, Webentwicklung, digitalen Produkten und Mentoring. Suchen Sie nach Leistung oder Branche.",
+    en: "Explore AI engineering, data platforms and business intelligence projects by Ioannis Bekas and BI Solutions Group.",
+    el: "Δείτε έργα τεχνητής νοημοσύνης, πλατφόρμες δεδομένων και εφαρμογές επιχειρηματικής ευφυΐας του Ιωάννη Μπέκα και της BI Solutions Group.",
+    de: "Entdecken Sie KI-Projekte, Datenplattformen und Business-Intelligence-Lösungen von Ioannis Bekas und der BI Solutions Group.",
   },
   caseStudiesDescription: {
     en: "Start with one example from each service. See what the team did, what the sources confirm and which questions to ask about your own project. Independent Power BI demos follow.",

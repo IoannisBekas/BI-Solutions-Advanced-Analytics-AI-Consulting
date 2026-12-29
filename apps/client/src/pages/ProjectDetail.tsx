@@ -4,6 +4,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Seo } from "@/components/seo/Seo";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { findStudy } from "@/data/engineering";
+import { EngineeringStudy } from "@/components/projects/EngineeringStudy";
 import { SynergoCaseStudy, synergoTitles } from "@/components/projects/SynergoCaseStudy";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { LOCALES } from "@/i18n/config";
@@ -23,6 +25,8 @@ import NotFound from "@/pages/NotFound";
 export default function ProjectDetail() {
   const [, params] = useRoute("/projects/:slug");
   const { locale } = useLocale();
+  const study = findStudy(params?.slug);
+  if (study?.path === `/projects/${params?.slug}`) return <EngineeringStudy study={study} />;
   const project = portfolioProjects.find((item) => item.slug === params?.slug);
   if (!project) return <NotFound />;
   const category = projectCategory(project);

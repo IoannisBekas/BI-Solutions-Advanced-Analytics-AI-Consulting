@@ -5,6 +5,8 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { FieldCaseDetail } from "@/components/projects/FieldCaseDetail";
 import { DecisionSheet } from "@/components/projects/DecisionSheet";
+import { findStudy } from "@/data/engineering";
+import { EngineeringStudy } from "@/components/projects/EngineeringStudy";
 import { Seo } from "@/components/seo/Seo";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -80,6 +82,8 @@ export default function CaseStudyDetail() {
   const { locale, t } = useLocale();
   const copy = labels[locale];
   const localizedHref = useLocalizedHref();
+  const engineering = findStudy(slug);
+  if (engineering?.path === `/case-studies/${slug}`) return <EngineeringStudy study={engineering} />;
   const caseStudy = slug ? getCaseStudyBySlug(slug, locale) : undefined;
   const field = fieldCases.find(study => study.slug === slug);
   if (field) return <FieldCaseDetail study={field} />;

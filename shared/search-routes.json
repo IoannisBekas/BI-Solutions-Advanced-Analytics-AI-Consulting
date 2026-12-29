@@ -502,7 +502,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -514,7 +514,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -526,7 +526,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -584,7 +584,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -656,9 +656,45 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.8"
+    },
+    {
+      "path": "/projects/category/ai-engineering",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-29",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/category/forward-deployed-engineering",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-29",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/category/data-engineering",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-29",
+      "changefreq": "monthly",
+      "priority": "0.6"
     },
     {
       "path": "/projects/category/health-wellness",
@@ -716,7 +752,91 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-29",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/climate-evidence-engine",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-29",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/quantus-ai-research",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-29",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/mathimatikos",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-29",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/betterprompt",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-29",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/ai-early-warning-systems",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-29",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/humanitarian-intelligence",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-29",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/power-bi-ai-assistant",
+      "locales": [
+        "en",
+        "el",
+        "de"
+      ],
+      "render": "react",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -992,7 +1112,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -1004,7 +1124,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.6"
     },

@@ -21,6 +21,26 @@ const caseStudySlugs = [
   "iaea-scientific-analysis",
   "ifc-talent-strategy",
 ];
+const engineeringCategories = {
+  "ai-engineering": [
+    "/projects/climate-evidence-engine",
+    "/projects/quantus-ai-research",
+    "/projects/mathimatikos",
+    "/projects/betterprompt",
+    "/projects/ai-early-warning-systems",
+  ],
+  "forward-deployed-engineering": [
+    "/projects/humanitarian-intelligence",
+    "/projects/power-bi-ai-assistant",
+    "/case-studies/risenfire-workforce-reporting",
+  ],
+  "data-engineering": [
+    "/projects/opendoor-telemetry",
+    "/projects/subscription-bizops-dashboard",
+  ],
+};
+const engineeringStudies = Object.values(engineeringCategories).flat();
+const engineeringProjects = engineeringStudies.filter((route) => route.startsWith("/projects/"));
 const canonicalOrigin = "https://www.bisolutions.group";
 const moduleScript = read("dist/public/index.html").match(
   /<script\b[^>]*\btype="module"[^>]*\bsrc="([^"]+)"/,
@@ -67,6 +87,11 @@ const caseStudyPath = (locale, slug) => {
 };
 const htmlFor = (locale, route) =>
   read(`dist/public${localPath(locale, route)}/index.html`);
+function mainContent(html, route) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+  assert.ok(main, route);
+  return main;
+}
 const schemas = (html) =>
   [
     ...html.matchAll(
@@ -123,7 +148,7 @@ test("all eight websites formerly featured on the homepage remain in the project
   for (const href of featuredUrls) assert.ok(urls.has(normalise(href)), href);
 });
 
-test("Projects shows all six service examples before the independent demos", () => {
+test("Projects leads with engineering work, then Risenfire and all existing case studies", () => {
   const routes = inventory.routes.filter((item) => item.path.startsWith("/case-studies/"));
   assert.deepEqual(routes.map((item) => item.path).sort(), caseStudySlugs.map((slug) => `/case-studies/${slug}`).sort());
   for (const locale of ["en", "el", "de"]) {
@@ -141,8 +166,14 @@ test("Projects shows all six service examples before the independent demos", () 
       [...section.matchAll(/<article\b[^>]*>\s*<a href="([^"]+)"/g)].map((match) => match[1]),
       expected.map((route) => buildBase + route),
     );
+    const urls = list.itemListElement.map((item) => item.url);
+    const caseStart = engineeringProjects.length;
     assert.deepEqual(
-      list.itemListElement.slice(0, expected.length).map((item) => item.url),
+      new Set(urls.slice(0, caseStart)),
+      new Set(engineeringProjects.map((route) => canonicalOrigin + localPath(locale, route))),
+    );
+    assert.deepEqual(
+      urls.slice(caseStart, caseStart + expected.length),
       expected.map((route) => canonicalOrigin + route),
     );
     for (const slug of caseStudySlugs) {
@@ -179,8 +210,7 @@ test("service pages and their public examples link to each other in the delivere
   function linksFrom(route) {
     const file = route.replace(/\/$/, "");
     const html = read('dist/public' + file + '/index.html');
-    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
-    assert.ok(main, route);
+    const main = mainContent(html, route);
     const links = new Set();
     for (const [, href] of main.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
       const url = new URL(href, canonicalOrigin + buildBase + route);
@@ -243,24 +273,23 @@ test("the complete directory is crawlable without JavaScript in each language", 
   for (const locale of ["en", "el", "de"]) {
     const html = htmlFor(locale, "/projects");
     const list = schemas(html).find((schema) => schema["@type"] === "ItemList");
-    assert.equal(list.numberOfItems, projects.length + caseStudySlugs.length);
-    assert.equal(
-      list.itemListElement.length,
-      projects.length + caseStudySlugs.length,
-    );
-    for (const project of projects) {
-      const route = localPath(locale, `/projects/${project.slug}`);
-      assert.ok(
-        html.includes(`href="${buildBase}${route}"`),
-        `${locale}: missing visible ${project.slug} link`,
-      );
-      assert.ok(
-        list.itemListElement.some(
-          (item) => item.url === `${canonicalOrigin}${route}`,
-        ),
-      );
+    const paths = new Set([
+      ...engineeringProjects,
+      ...caseStudySlugs.map((slug) => `/case-studies/${slug}`),
+      ...projects.map((project) => `/projects/${project.slug}`),
+    ]);
+    assert.equal(paths.size, 41);
+    assert.equal(list.numberOfItems, paths.size);
+    assert.equal(list.itemListElement.length, paths.size);
+    const urls = new Set(list.itemListElement.map((item) => item.url));
+    const main = mainContent(html, localPath(locale, "/projects"));
+    for (const entry of paths) {
+      const route = localPath(locale, entry);
+      assert.ok(main.includes(`href="${buildBase}${route}"`), `missing directory link: ${route}`);
+      assert.ok(urls.has(canonicalOrigin + route), `missing ItemList entry: ${route}`);
     }
     const categoryLinks = [
+      ...Object.keys(engineeringCategories),
       ...new Set(projects.map((project) => project.category)),
     ];
     for (const category of categoryLinks)
@@ -269,6 +298,57 @@ test("the complete directory is crawlable without JavaScript in each language", 
           `href="${buildBase}${localPath(locale, `/projects/category/${category}`)}"`,
         ),
       );
+  }
+});
+
+test("engineering categories link to all ten studies once per language", () => {
+  assert.equal(new Set(engineeringStudies).size, 10);
+  for (const locale of ["en", "el", "de"]) {
+    for (const [category, studies] of Object.entries(engineeringCategories)) {
+      const route = `/projects/category/${category}`;
+      const html = htmlFor(locale, route);
+      const main = mainContent(html, localPath(locale, route));
+      const list = schemas(html).find((item) => item["@type"] === "ItemList");
+      assert.equal(list?.numberOfItems, studies.length, localPath(locale, route));
+      assert.equal(list.itemListElement.length, studies.length);
+      const urls = new Set(list.itemListElement.map((item) => item.url));
+      for (const study of studies) {
+        const entry = localPath(locale, study);
+        assert.ok(urls.has(canonicalOrigin + entry), `missing in ${category}: ${entry}`);
+        assert.ok(main.includes(`href="${buildBase}${entry}"`), entry);
+      }
+    }
+  }
+});
+
+test("each engineering page delivers a localized article, project and breadcrumb in the initial HTML", () => {
+  for (const route of engineeringStudies) {
+    const descriptions = new Set();
+    for (const locale of ["en", "el", "de"]) {
+      const html = htmlFor(locale, route);
+      const url = canonicalOrigin + localPath(locale, route);
+      const directory = localPath(locale, "/projects");
+      const data = schemas(html);
+      const article = data.find((item) => item["@type"] === "Article");
+      const work = data.find((item) => item["@type"] === "CreativeWork");
+      for (const schema of [article, work]) {
+        assert.equal(schema?.url, url, url);
+        assert.equal(schema.inLanguage?.split("-")[0], locale, url);
+        assert.ok(schema.description?.trim().length > 70, url);
+      }
+      assert.equal(article.author?.name, "Ioannis Bekas", url);
+      descriptions.add(article.description);
+      const crumbs = data.find((item) => item["@type"] === "BreadcrumbList")?.itemListElement;
+      assert.ok(crumbs?.some((crumb) => crumb.item === canonicalOrigin + directory), url);
+      assert.equal(crumbs.at(-1).item, url);
+      const main = mainContent(html, url);
+      assert.equal((html.match(/<h1\b/g) || []).length, 1, url);
+      assert.doesNotMatch(html, /content="noindex/, url);
+      assert.ok(main.includes(`href="${buildBase}${directory}"`), `missing link to Projects: ${url}`);
+      const words = main.replace(/<[^>]*>/g, " ").trim().split(/\s+/);
+      assert.ok(words.length >= 200, `short article: ${url} (${words.length} words)`);
+    }
+    assert.equal(descriptions.size, 3, `missing translation: ${route}`);
   }
 });
 

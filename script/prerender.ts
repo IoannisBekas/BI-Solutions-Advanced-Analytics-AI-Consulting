@@ -270,17 +270,20 @@ export async function prerenderClient() {
         "</head>", '<link rel="modulepreload" href="' + base + catalogue.file + '" />\n</head>',
       );
     }
-    if (route === "/el/online-paraggelies") {
-      // Campaign content is prerendered: its styles must arrive before the first paint,
-      // rather than waiting for the lazy page's JavaScript to load.
-      const entry = "src/pages/RestaurantOrdering.tsx";
+    // Include lazy route CSS in the HTML so the first paint and no-JS layout agree.
+    const entry = route === "/el/online-paraggelies" ? "src/pages/RestaurantOrdering.tsx"
+      : pagePath === "/projects" || pagePath.startsWith("/projects/category/") ? "src/pages/Projects.tsx"
+      : pagePath.startsWith("/projects/") ? "src/pages/ProjectDetail.tsx"
+      : pagePath.startsWith("/case-studies/") ? "src/pages/CaseStudyDetail.tsx"
+      : undefined;
+    if (entry) {
       const styles = new Set<string>();
       const visited = new Set<string>();
       const collectStyles = (key: string) => {
         if (visited.has(key)) return;
         visited.add(key);
         const chunk = manifest[key];
-        if (!chunk) throw new Error(`Missing campaign build entry: ${key}`);
+        if (!chunk) throw new Error(`Missing page build entry: ${key}`);
         for (const css of chunk.css ?? []) styles.add(css);
         for (const dependency of chunk.imports ?? []) collectStyles(dependency);
       };

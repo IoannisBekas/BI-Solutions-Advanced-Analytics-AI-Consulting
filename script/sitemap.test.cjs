@@ -5,6 +5,18 @@ const test = require("node:test");
 const vm = require("node:vm");
 const liveBaseline = require("./fixtures/search-routes-live-2026-10-22.json");
 const { inventory, canonicalRoutes, buildSitemap, assertSitemapCoverage, publicRedirects, redirectDocument } = require("./sitemap.cjs");
+const engineeringAdditions = [
+  "/projects/category/ai-engineering",
+  "/projects/category/forward-deployed-engineering",
+  "/projects/category/data-engineering",
+  "/projects/climate-evidence-engine",
+  "/projects/quantus-ai-research",
+  "/projects/mathimatikos",
+  "/projects/betterprompt",
+  "/projects/ai-early-warning-systems",
+  "/projects/humanitarian-intelligence",
+  "/projects/power-bi-ai-assistant",
+];
 
 test("public migration aliases target existing pages and never replace the hidden URLs", () => {
   const canonical = new Set(canonicalRoutes().map((route) => route.path));
@@ -48,7 +60,12 @@ test("the release adds the approved service, restaurant, client case and portfol
   const additions = canonicalRoutes().map((route) => route.path).filter((route) => !baseline.has(route));
   const projects = require("../shared/portfolio-projects.json");
   const categories = [...new Set(projects.map((project) => project.category))];
-  const projectPaths = ["/projects", ...categories.map((category) => `/projects/category/${category}`), ...projects.map((project) => `/projects/${project.slug}`)];
+  const projectPaths = [
+    "/projects",
+    ...engineeringAdditions,
+    ...categories.map((category) => `/projects/category/${category}`),
+    ...projects.map((project) => `/projects/${project.slug}`),
+  ];
   const portfolioAdditions = projectPaths.flatMap((projectPath) => [projectPath, `/el${projectPath}`, `/de${projectPath}`]);
   assert.deepEqual(additions.sort(), [
     "/power-bi-solutions/workspace/",
@@ -100,12 +117,24 @@ test("duplicate sitemap URLs and duplicate inventory routes fail", () => {
   assert.throws(() => assertSitemapCoverage(buildSitemap(changed), changed), /Duplicate routes/);
 });
 
-test("focused services and Risenfire have reciprocal English, Greek and German alternates", () => {
+test("engineering studies, categories and related services have reciprocal, prerendered translations", () => {
   const routes = canonicalRoutes();
-  for (const path of ["/services/power-bi-consulting", "/services/ai-automation", "/case-studies/risenfire-workforce-reporting"]) {
+  for (const path of [
+    ...engineeringAdditions,
+    "/projects",
+    "/projects/category/web-apps-dashboards",
+    "/projects/opendoor-telemetry",
+    "/projects/subscription-bizops-dashboard",
+    "/case-studies/risenfire-workforce-reporting",
+    "/services/power-bi-consulting",
+    "/services/ai-automation",
+    "/services/data-strategy-cloud",
+  ]) {
     const focused = routes.filter((route) => route.path.endsWith(path));
     assert.deepEqual(focused.map((route) => route.path), [path, `/el${path}`, `/de${path}`]);
     for (const route of focused) {
+      assert.equal(route.render, "react", route.path);
+      assert.ok(route.lastmod >= "2026-12-29", route.path);
       assert.deepEqual(route.alternates, [
         { hreflang: "en", href: `${inventory.origin}${path}` },
         { hreflang: "el-GR", href: `${inventory.origin}/el${path}` },

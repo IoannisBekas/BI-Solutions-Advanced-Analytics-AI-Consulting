@@ -4,7 +4,8 @@ import { ChevronDown, LayoutGrid, List, Search, X } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Seo } from "@/components/seo/Seo";
-import { PublicPageHero } from "@/components/sections/PublicPageHero";
+import { EngineeringCard } from "@/components/projects/EngineeringCard";
+import { disciplines, findStudy, risenfire, studies, text } from "@/data/engineering";
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { CaseStudyCard } from "@/components/projects/CaseStudyCard";
@@ -13,7 +14,7 @@ import { caseStudies, getCaseStudyBySlug } from "@/data/caseStudies";
 import { fieldCases } from "@/data/fieldCases";
 import { projectEnquiry, projectTopic } from "@/data/projectTopics";
 import { servicesForLocale } from "@/data/serviceNavigation";
-import { useLocale } from "@/i18n/LocaleProvider";
+import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import { translatePageCopy } from "@/i18n/localizeDocument";
 import { matchesSearch, searchTerms } from "@/lib/search";
 import {
@@ -35,17 +36,18 @@ export default function Projects({
 }) {
   const { locale, t } = useLocale();
   const [, navigate] = useLocation();
-  const [view, setView] = useState<"compact" | "cards">("compact");
+  const [view, setView] = useState<"compact" | "cards">("cards");
+  const local = useLocalizedHref();
+  const more = useRef<HTMLDetailsElement>(null);
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
-  const category = portfolioCategories.find(
-    (item) => item.slug === categorySlug,
-  );
+  const discipline = disciplines.find(item => item.slug === categorySlug);
+  const category = discipline ?? portfolioCategories.find(item => item.slug === categorySlug);
   if (categorySlug && !category) return <NotFound />;
-  const projects = category
-    ? portfolioProjects.filter((project) => project.category === category.slug)
-    : portfolioProjects;
+  // Give existing studies a single slot in the directory while keeping their original category pages.
+  const engineering = studies.filter(item => category ? item.group === discipline : item.slug !== risenfire);
+  const projects = portfolioProjects.filter(item => category ? item.category === category.slug : !findStudy(item.slug));
   const categories = category ? [category] : portfolioCategories;
   const path = category ? `/projects/category/${category.slug}` : "/projects";
   const title = category ? category.name[locale] : copy.title[locale];
@@ -61,6 +63,7 @@ export default function Projects({
     ...reports.filter((study) => !study.client),
   ];
   const entries = [
+    ...engineering.map(item => ({ name: item.copy[locale].title, url: portfolioCanonicalUrl(item.path, locale) })),
     ...visibleCaseStudies.map((caseStudy) => ({
       name: "copy" in caseStudy
         ? caseStudy.copy[locale].shortTitle
@@ -76,6 +79,15 @@ export default function Projects({
     })),
   ];
   const search = searchTerms(query);
+  const matchesStudy = (study: (typeof studies)[number]) => {
+    const article = study.copy[locale];
+    return !search.length || matchesSearch(searchTerms([
+      article.title, study.copy.en.title, article.role, article.summary, article.problem,
+      study.group.name[locale], study.group.name.en, study.group === disciplines[1] ? "FDE" : "",
+      serviceNames.get("/services/" + study.service), ...study.stack,
+    ].join(" ")), search);
+  };
+  const filteredEngineering = engineering.filter(matchesStudy);
   const filteredProjects = projects.filter((project) =>
     !search.length || matchesSearch(searchTerms([
       project.title,
@@ -88,6 +100,8 @@ export default function Projects({
   );
   const filteredCaseStudies = visibleCaseStudies.filter((caseStudy) => {
     if (!search.length) return true;
+    const engineeringStudy = findStudy(caseStudy.slug);
+    if (engineeringStudy && matchesStudy(engineeringStudy)) return true;
     if ("copy" in caseStudy) {
       const study = caseStudy.copy[locale];
       return matchesSearch(searchTerms([
@@ -115,7 +129,7 @@ export default function Projects({
       ...caseStudy.snapshot.map(({ value }) => translatePageCopy(value, locale)),
     ].join(" ")), search);
   });
-  const visibleCount = filteredProjects.length + filteredCaseStudies.length;
+  const visibleCount = filteredEngineering.length + filteredProjects.length + filteredCaseStudies.length;
   const scrollToResultsIfNeeded = () => {
     if (!resultsRef.current) return;
     const top = resultsRef.current.getBoundingClientRect().top + window.scrollY;
@@ -130,12 +144,13 @@ export default function Projects({
     searchRef.current?.focus();
   };
   return (
-    <div className="projects-page min-h-screen bg-[var(--surface-paper)] font-sans text-foreground [overflow-wrap:anywhere]" data-view={view}>
+    <div className="projects-page work-directory min-h-screen bg-white font-sans text-foreground [overflow-wrap:anywhere]" data-view={view}>
       <Seo
-        title={title}
+        title={discipline ? text(title + " projects", "Έργα | " + title, title + " – Projekte")[locale]
+          : category ? title : text("AI Engineering, Data & BI Projects", "Έργα AI, δεδομένων και Business Intelligence", "KI-, Daten- und Business-Intelligence-Projekte")[locale]}
         description={description}
         path={path}
-        image={projectImage(projects[0], "social")}
+        image={engineering[0]?.social ?? projectImage(projects[0], "social")}
         translatedLocales={LOCALES}
         structuredData={[
           {
@@ -186,100 +201,88 @@ export default function Projects({
       />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="page-main">
-        <PublicPageHero
-          className="projects-hero"
-          titleClassName="projects-hero__title"
-          descriptionClassName="projects-hero__description"
-          eyebrow={`${entries.length} · ${copy.title[locale]}`}
-          title={category ? title : copy.heading[locale]}
-          description={description}
-        />
         <div className="site-container">
-          <div className="relative my-5 md:hidden">
-            <label htmlFor="project-category" className="sr-only">{copy.browseCategory[locale]}</label>
-            <select
-              id="project-category"
-              className="form-control appearance-none pr-11"
-              value={category?.slug ?? ""}
-              onChange={(event) => {
+          <header className="work-intro">
+            <div>
+              <h1>{title}</h1>
+              <p>{description}</p>
+            </div>
+            <div className="work-search">
+              <Search size={19} aria-hidden />
+              <input ref={searchRef} type="search" id="project-search"
+                aria-label={copy.search[locale]} placeholder={copy.search[locale] + "…"}
+                aria-controls="project-results" value={query} onChange={event => updateSearch(event.target.value)} />
+              {query && <button type="button" onClick={clearSearch} aria-label={copy.clearSearch[locale]}><X size={17} aria-hidden /></button>}
+            </div>
+          </header>
+          <div className="work-toolbar">
+            <nav aria-label={copy.title[locale]} className="work-filters">
+              <Link href="/projects" aria-current={!category ? "page" : undefined} onClick={() => setQuery("")}>
+                {copy.all[locale]}
+              </Link>
+              {disciplines.map(item => (
+                <Link key={item.slug} href={"/projects/category/" + item.slug}
+                  aria-current={category === item ? "page" : undefined} onClick={() => setQuery("")}>
+                  {item === disciplines[2] ? text("Data Engineering", "Μηχανική δεδομένων", "Datenengineering")[locale] : item.name[locale]}
+                </Link>
+              ))}
+              <details ref={more}
+                onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }}
+                onKeyDown={e => {
+                  if (e.key === "Escape") {
+                    e.currentTarget.open = false;
+                    e.currentTarget.querySelector("summary")?.focus();
+                  }
+                }}>
+                <summary className={category && !discipline ? "selected" : ""}>
+                  {text("More", "Περισσότερα", "Weitere")[locale]} <ChevronDown size={16} aria-hidden />
+                </summary>
+                <div onClick={() => {setQuery(""); if (more.current) more.current.open = false;}}>
+                  <a href={local("/projects#case-studies")}>{t.nav.caseStudies}</a>
+                  {portfolioCategories.map(item => (
+                    <Link key={item.slug} href={"/projects/category/" + item.slug} aria-current={category === item ? "page" : undefined}>
+                      {item.name[locale]}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            </nav>
+            <select className="work-select" value={category?.slug ?? ""} aria-label={copy.browseCategory[locale]}
+              onChange={event => {
                 setQuery("");
                 const value = event.target.value;
-                navigate(value === "case-studies" ? "/projects#case-studies" : value ? `/projects/category/${value}` : "/projects");
-              }}
-            >
+                if (value === "case-studies") window.location.assign(local("/projects#case-studies"));
+                else navigate(value ? "/projects/category/" + value : "/projects");
+              }}>
               <option value="">{copy.all[locale]}</option>
+              {disciplines.map(item => <option key={item.slug} value={item.slug}>{item.name[locale]}</option>)}
               <option value="case-studies">{t.nav.caseStudies}</option>
-              {portfolioCategories.map((item) => <option key={item.slug} value={item.slug}>{item.name[locale]}</option>)}
+              {portfolioCategories.map(item => <option key={item.slug} value={item.slug}>{item.name[locale]}</option>)}
             </select>
-            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-600" aria-hidden="true" />
-          </div>
-          <nav
-            aria-label={copy.title[locale]}
-            className="my-6 hidden flex-wrap gap-3 md:flex"
-          >
-            {[{ slug: "", name: copy.all }, ...portfolioCategories].map(
-              (item) => (
-                <Link
-                  key={item.slug}
-                  onClick={() => setQuery("")}
-                  href={
-                    item.slug ? `/projects/category/${item.slug}` : "/projects"
-                  }
-                  aria-current={
-                    (category?.slug ?? "") === item.slug ? "page" : undefined
-                  }
-                  className={`flex min-h-11 items-center rounded-full border px-5 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 ${(category?.slug ?? "") === item.slug ? "border-black bg-black text-white" : "border-gray-300 bg-white text-gray-700 hover:border-black"}`}
-                >
-                  {item.name[locale]}
-                </Link>
-              ),
-            )}
-            <Link
-              href="/projects#case-studies"
-              onClick={() => setQuery("")}
-              className="flex min-h-11 items-center rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-700 hover:border-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
-            >
-              {t.nav.caseStudies}
-            </Link>
-          </nav>
-          <div className="projects-toolbar">
-            <div className="relative min-w-0">
-              <label htmlFor="project-search" className="sr-only">{copy.search[locale]}</label>
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" aria-hidden="true" />
-              <input
-                ref={searchRef}
-                id="project-search"
-                type="search"
-                value={query}
-                onChange={(event) => updateSearch(event.target.value)}
-                placeholder={copy.searchPlaceholder[locale]}
-                aria-controls="project-results"
-                className="form-control pl-11 pr-14"
-              />
-              {query && (
-                <button type="button" onClick={clearSearch} aria-label={copy.clearSearch[locale]} className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-gray-600 hover:text-black">
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              )}
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex gap-2" role="group" aria-label={copy.view[locale]}>
+            <div className="work-controls">
+              <span role="status" aria-live="polite" aria-atomic="true">
+                {query ? visibleCount + " / " : ""}{entries.length} {locale === "de" ? copy.nav.de : copy.nav[locale].toLocaleLowerCase(locale)}
+              </span>
+              <div role="group" aria-label={copy.view[locale]}>
                 {([
-                  { value: "compact", label: copy.compact[locale], icon: List },
                   { value: "cards", label: copy.cards[locale], icon: LayoutGrid },
-                ] as const).map(({ value, label, icon: Icon }) => (
-                  <Button key={value} type="button" variant={view === value ? "default" : "outline"} aria-pressed={view === value} aria-controls="project-results" className="px-3" onClick={() => { setView(value); scrollToResultsIfNeeded(); }}>
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                    {label}
-                  </Button>
+                  { value: "compact", label: copy.compact[locale], icon: List },
+                ] as const).map(({value, label, icon: Icon}) => (
+                  <button type="button" aria-label={label} title={label} key={value} aria-pressed={view === value}
+                    aria-controls="project-results" onClick={() => { setView(value); scrollToResultsIfNeeded(); }}>
+                    <Icon size={18} aria-hidden />
+                  </button>
                 ))}
               </div>
-              <p className="whitespace-nowrap text-xs text-gray-600" role="status" aria-live="polite" aria-atomic="true">
-                {visibleCount} / {entries.length} · {copy.nav[locale]}
-              </p>
             </div>
           </div>
           <div ref={resultsRef} id="project-results">
+            {filteredEngineering.length > 0 && (
+              <section aria-label={title} className="work-gallery">
+                <h2 className="sr-only">{discipline ? title : text("Engineering case studies", "Τεχνικές μελέτες", "Technische Fallstudien")[locale]}</h2>
+                {filteredEngineering.map((study, index) => <EngineeringCard key={study.slug} study={study} eager={index < 3} />)}
+              </section>
+            )}
             {!category && filteredCaseStudies.length > 0 && (
               <section
                 id="case-studies"
@@ -347,7 +350,7 @@ export default function Projects({
               {copy.note[locale]}
             </p>
             <Link
-              href={category && category.slug !== "web-apps-dashboards"
+              href={category && !discipline && category.slug !== "web-apps-dashboards"
                 ? `/start-a-project?need=web-app&source=projects&context=${category.slug}`
                 : "/start-a-project?source=projects"}
               className="mt-6 inline-flex min-h-11 items-center rounded-full bg-black px-6 py-3 font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-4"

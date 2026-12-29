@@ -77,6 +77,14 @@
 
 Each study has a reusable worksheet at #worksheet in English, Greek and German. Example inputs are for practice and do not measure client performance.
 
+## Engineering case studies
+
+The [project directory](https://www.bisolutions.group/projects) distinguishes client assignments, research, products and independent demonstrations. Each engineering study includes a worked example, results, limitations and links to the evidence.
+
+- [AI engineering](https://www.bisolutions.group/projects/category/ai-engineering) covers [climate evidence extraction](https://www.bisolutions.group/projects/climate-evidence-engine), [early warning models](https://www.bisolutions.group/projects/ai-early-warning-systems), [Quantus](https://www.bisolutions.group/projects/quantus-ai-research), [Mathimatikos](https://www.bisolutions.group/projects/mathimatikos) and [BetterPrompt](https://www.bisolutions.group/projects/betterprompt).
+- [Forward deployed engineering](https://www.bisolutions.group/projects/category/forward-deployed-engineering) covers the Risenfire engagement above, [humanitarian data analysis](https://www.bisolutions.group/projects/humanitarian-intelligence) and the [Power BI AI assistant](https://www.bisolutions.group/projects/power-bi-ai-assistant).
+- [Data engineering and AI economics](https://www.bisolutions.group/projects/category/data-engineering) covers [Opendoor Telemetry](https://www.bisolutions.group/projects/opendoor-telemetry) and a [subscription and GPU cost simulation](https://www.bisolutions.group/projects/subscription-bizops-dashboard) using synthetic data.
+
 ## Independent demonstrations and portfolio
 
 The following three Power BI analyses use illustrative data. The organizations referenced did not commission or endorse them.
@@ -85,9 +93,6 @@ The following three Power BI analyses use illustrative data. The organizations r
 - [Scientific monitoring](https://www.bisolutions.group/case-studies/iaea-scientific-analysis)
 - [Talent analytics](https://www.bisolutions.group/case-studies/ifc-talent-strategy)
 
-The [project directory](https://www.bisolutions.group/projects) also covers websites, interactive dashboards and independent concepts. Each entry describes its context.
-
-- [Opendoor Telemetry](https://www.bisolutions.group/projects/opendoor-telemetry) is an independent example of preparing data for a dashboard and a research brief.
 - [BNB treasury dashboard](https://www.bisolutions.group/bnb-companies/) shows how the public tracker calculates treasury exposure for common shareholders.
 
 ## Self-service tools

@@ -8,6 +8,7 @@ import { Seo } from "@/components/seo/Seo";
 import { Button } from "@/components/ui/button";
 import { caseLinks } from "@/data/caseLinks";
 import { fieldCases } from "@/data/fieldCases";
+import { studies, text } from "@/data/engineering";
 import { getServiceDetailBySlug, type ServiceExampleLink } from "@/data/serviceDetails";
 import { exampleLabels, serviceExamples, serviceWorksheet } from "@/data/serviceExamples";
 import { greekServiceDetailLabels } from "@/data/serviceDetails.el";
@@ -46,6 +47,7 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
   const contactHref = localizedHref(projectHref);
   const example = serviceExamples[service.slug];
   const featured = example && service.questions[0];
+  const engineering = studies.filter(item => item.service === service.slug && item.path !== example?.href);
   const copy = exampleLabels[locale];
   const study = caseLinks.find((item) => item.service === service.slug);
   const fieldCase = study && fieldCases.find((item) => item.slug === study.slug);
@@ -329,6 +331,22 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
               <h2 className="section-title mt-4">{service.demonstration.title}</h2>
               <p className="mt-4 max-w-3xl text-sm leading-relaxed text-gray-700">{service.demonstration.description}</p>
               <Link href={service.demonstration.href} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">{label("Explore the demonstration")} <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+            </section>
+          )}
+
+          {!!engineering.length && (
+            <section translate="no" className="border-t border-gray-950/20 py-14 md:py-16">
+              <h2 className="section-title">{text("Engineering case studies", "Τεχνικές μελέτες", "Technische Fallstudien")[locale]}</h2>
+              <div className="mt-7 grid gap-x-8 md:grid-cols-2">
+                {engineering.map(item => (
+                  <Link key={item.slug} href={item.path} className="group border-t border-gray-950/20 py-5">
+                    <h3 className="flex items-start justify-between gap-4 text-lg group-hover:underline">
+                      {item.copy[locale].title}<ArrowRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" />
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-700">{item.copy[locale].summary}</p>
+                  </Link>
+                ))}
+              </div>
             </section>
           )}
 
