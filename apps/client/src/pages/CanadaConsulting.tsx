@@ -12,7 +12,7 @@ import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
 import NotFound from "@/pages/NotFound";
 
 const path = "/ca/power-bi-consulting";
-const title = "Power BI Consulting for Canadian Teams";
+const title = "Power BI Capacity Planning for Canadian Teams";
 const description = "Plan crew capacity and project workloads in Power BI. See an Ontario Dataverse project, test a scheduling example and discuss remote consulting with Ioannis Bekas.";
 const casePath = "/case-studies/risenfire-workforce-reporting";
 const linkClass = "inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-current/40 underline-offset-4";
@@ -90,15 +90,15 @@ export default function CanadaConsulting() {
         <section className="site-container grid items-center gap-10 pb-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-gray-600">Canada · Remote consulting</p>
-            <h1 className="page-title mt-5">Power BI consulting for Canadian teams</h1>
-            <p className="body-lead mt-6 text-gray-700">
-              See which crews can take on work, which projects are overbooked and when the data last refreshed.
-              Ioannis Bekas builds Power BI reports from Dataverse, spreadsheets and SQL for operations teams.
+            <h1 className="page-title mt-5">Plan crew capacity with Dataverse and Power BI</h1>
+            <p className="body-lead mt-6 text-gray-700 max-[430px]:min-h-[5lh]">
+              Can you accept another job when one crew is already overbooked? Try the example with sample data,
+              then see how Risenfire in Ontario connected workforce records to Power BI.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Button asChild className="min-h-12 rounded-full px-6">
+            <div className="mt-7 grid items-center justify-items-start gap-x-5 gap-y-3 sm:grid-cols-[auto_1fr] lg:grid-cols-1 xl:grid-cols-[auto_1fr]">
+              <Button asChild className="h-auto min-h-12 w-full whitespace-normal rounded-full px-6 py-3 sm:w-auto">
                 <Link href={inquiry} onClick={() => trackDirectContact("brief", "ca-consulting")}>
-                  Discuss your report <ArrowRight aria-hidden="true" />
+                  Discuss my capacity report <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
               <Link href={casePath} className={linkClass}>See the Ontario project</Link>
@@ -137,7 +137,8 @@ export default function CanadaConsulting() {
             <p className="mt-5 max-w-xl leading-relaxed text-gray-700">
               Work directly with <Link href="/about" className="underline underline-offset-4">Ioannis Bekas</Link> in Greece.
               Share your time zone, data source and one decision your team needs to make.
-              You can give a planning budget in Canadian dollars. We agree on meeting times, access, fees and handover before work starts.
+              You can give a planning budget in Canadian dollars. Start with a description or a redacted example.
+              We agree on the first reporting period to check, access, meeting times, fees and handover before work starts.
             </p>
             <Link href="/services/power-bi-consulting" className={linkClass + " mt-4"}>All Power BI consulting services</Link>
           </div>

@@ -34,12 +34,13 @@ export const germanServiceDetailLabels: Record<keyof typeof greekServiceDetailLa
 export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "path" | "need">> = {
   "power-bi-consulting": {
     title: "Power BI-Beratung",
-    seoTitle: "Power BI-Beratung aus Griechenland | Dashboards und DAX",
+    heading: "Power BI-Berichte prüfen und Ladezeiten verkürzen",
+    seoTitle: "Power BI-Beratung für Controlling und Vertrieb | DAX",
     description:
       "Lädt Ihr Power BI-Bericht langsam oder weichen die Umsätze von Excel ab? Ioannis Bekas prüft das Datenmodell und testet die Lösung mit Ihrem Team.",
     eyebrow: "Business Intelligence · Berichte und Datenmodelle",
     introduction:
-      "BI Solutions Group erstellt und optimiert Power BI-Berichte für Finanz- und Betriebsteams. Von Griechenland aus hilft Ioannis Bekas Ihrem Team, Abweichungen zu erklären, Ladezeiten zu verkürzen und die Zahlen mit den Quelldaten abzugleichen.",
+      "Zeigen Excel und Power BI unterschiedliche Umsätze? Ioannis Bekas prüft mit Ihrem Team die Datenquellen, Filter und DAX-Berechnungen. Bei langsamen Berichten messen wir, welcher Schritt Zeit kostet. Wir arbeiten von Griechenland aus mit Ihnen zusammen.",
     startingPoint:
       "Bei einem langsamen Bericht messen Sie, wie lange derselbe Filterwechsel auf zwei Seiten dauert. Braucht eine Seite deutlich länger, prüfen Sie dort zuerst die Diagramme und Berechnungen. Halten Sie die Schritte für einen zweiten Test fest.",
     fitHeading: "Wann lohnt sich eine Power BI-Beratung?",
@@ -111,7 +112,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
     enquiry: {
       heading: "Welchen Bericht möchten Sie verbessern?",
       brief: "Wer nutzt den Bericht, aus welchen Quellen stammen die Daten und wo tritt das Problem auf? Eine kurze Beschreibung ohne vertrauliche Daten oder Dateien genügt.",
-      action: "Power BI-Projekt besprechen",
+      action: "Berichtsprüfung anfragen",
     },
     scopeDrivers: [
       "Anzahl, Qualität und Zugänglichkeit der Datenquellen",
@@ -193,12 +194,13 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
   },
   "ai-automation": {
     title: "Abläufe mit KI automatisieren",
+    heading: "Prüfungen automatisieren, Freigaben im Team behalten",
     seoTitle: "KI-Beratung und Automatisierung von Geschäftsprozessen",
     description:
       "Dokumente prüfen, Anfragen zuordnen und interne Informationen finden. Testen Sie mit BI Solutions Group einen Ablauf und schätzen Sie die laufenden Kosten ab.",
     eyebrow: "Angewandte KI · Prozessautomatisierung",
     introduction:
-      "BI Solutions Group verbindet KI mit den Werkzeugen, die Ihr Team bereits nutzt. Mit Ioannis Bekas wählen Sie eine Aufgabe aus, testen den Ablauf an freigegebenen Beispielen und legen fest, wer welche Schritte genehmigt.",
+      "Eine Rechnung liegt 50 € über dem Bestellwert. Wer prüft die Abweichung? Ioannis Bekas arbeitet von Griechenland aus mit Ihrem Team zusammen. Gemeinsam legen Sie die Sprachen für Belege und Prüfung fest und testen die Abgleichregeln.",
     startingPoint:
       "Nehmen Sie die Supportanfragen einer Woche. Lassen Sie die KI für jede Anfrage ein zuständiges Team vorschlagen. Vergleichen Sie die Vorschläge mit den tatsächlichen Zuweisungen und prüfen Sie, wo Informationen fehlen.",
     fitHeading: "Welche Abläufe eignen sich für die Automatisierung?",
@@ -340,10 +342,12 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
   },
   "data-strategy-cloud": {
     title: "Datenstrategie und Cloud-Beratung",
+    heading: "CRM- und ERP-Umsätze vor dem Import in Power BI abgleichen",
     seoTitle: "Datenstrategie und Cloud-Beratung | CRM und ERP verbinden",
     description: "Verbinden Sie CRM, ERP und Excel, ohne Umsätze doppelt zu zählen. BI Solutions Group automatisiert Datenflüsse und gleicht Berichte mit den Quelldaten ab.",
     eyebrow: "Datenintegration · Datenqualität",
-    introduction: "BI Solutions Group hilft Vertrieb und Buchhaltung, mit denselben Zahlen zu arbeiten. Ioannis Bekas verfolgt den Weg einer Bestellung vom CRM ins ERP und plant die Schnittstellen und Prüfungen, die manuelle Exporte ersetzen.",
+    introduction:
+      "Wählen Sie einen Auftrag, der doppelt auftaucht. Wir verfolgen ihn durch beide Systeme, legen die maßgebliche Datenquelle fest und planen Kontrollen für die nächste Aktualisierung.",
     startingPoint: "Wählen Sie einen Bericht, der nach einer Änderung an einer Excel-Datei ausfällt. Verfolgen Sie jede Spalte bis zur Quelle und klären Sie, wer dort Fehler korrigieren kann.",
     fitHeading: "Wo stockt die Datenverarbeitung?",
     fit: [
@@ -457,10 +461,12 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
   },
   "web-development-seo": {
     title: "Webentwicklung und SEO",
+    heading: "Websites und Onlinebuchung für Dienstleister",
     seoTitle: "Webentwicklung und technische SEO aus Griechenland",
     description: "Planen Sie mit BI Solutions Group eine Website oder Webanwendung. Verbessern Sie die technische SEO und messen Sie, welche Seiten Anfragen bringen.",
     eyebrow: "Websites · Anwendungen · Organische Suche",
-    introduction: "BI Solutions Group entwickelt Websites und Webanwendungen für Unternehmen in Griechenland und im Ausland. Ioannis Bekas gestaltet die Seiten so, dass Ihre Kunden passende Leistungen und Referenzen finden und mobil eine Anfrage stellen oder einen Termin buchen können.",
+    introduction:
+      "In einem Therapiezentrum in Acharnes finden Eltern über die Website ein passendes Angebot und fragen direkt an. Wir entwickeln mobile Seiten, Buchungsfunktionen und Anwendungen entlang der Schritte, die Ihre Kunden gehen.",
     startingPoint: "Suchen Sie wie ein Kunde nach Ihrer Leistung. Öffnen Sie die Seite am Smartphone, suchen Sie ein passendes Beispiel und testen Sie das Formular. Erreicht die Anfrage die richtige Person?",
     fitHeading: "Was sollen Besucher erledigen können?",
     fit: [
@@ -482,6 +488,7 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
       },
       {
         title: "Website oder Webanwendung",
+        example: { href: "/projects/paroli-direct-ordering", label: "Die PAROLI-Bestelldemo ausprobieren" },
         description: "Wir entwickeln responsive Seiten, zugängliche Formulare und vereinbarte Anbindungen an Buchungssysteme, CRM oder APIs. Wir testen Fehlermeldungen und Bestätigungen.",
       },
       {
@@ -577,10 +584,12 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
   },
   "content-operations-digital-products": {
     title: "Redaktionsprozesse und digitale Produkte",
+    heading: "Vom aufgezeichneten Workshop zum Kurs mit Praxisleitfaden",
     seoTitle: "Redaktionsprozesse | Onlinekurse und digitale Produkte",
     description: "Machen Sie aus Webinaren und Interviews Kurse, Leitfäden und Newsletter. BI Solutions Group organisiert Redaktion, Veröffentlichung und Auslieferung.",
     eyebrow: "Redaktion · Digitale Produkte",
-    introduction: "BI Solutions Group unterstützt Fachleute und Marketingteams dabei, freigegebene Aufnahmen mehrfach zu nutzen. Wir planen Lektionen, prüfen die Leitfäden mit den Vortragenden und sorgen dafür, dass Leser die passende Version erhalten.",
+    introduction:
+      "Welche Aufgabe sollen Teilnehmende selbstständig lösen können? Wir erstellen aus der Aufnahme eine Lektion, eine Übung und eine Anleitung. Anschließend prüfen wir die Inhalte mit der vortragenden Person.",
     startingPoint: "Wählen Sie eine Aufnahme und eine Frage aus dem Publikum. Entwerfen Sie eine kurze Antwort für den Newsletter und eine Checkliste. Lassen Sie beides anhand der Aufnahme fachlich prüfen.",
     fitHeading: "Wo verzögert sich die Veröffentlichung?",
     fit: [
@@ -693,10 +702,12 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
   },
   "training-mentorship": {
     title: "Teamschulungen und Mentoring",
+    heading: "Power BI-Workshops, KI-Schulungen und Einzelmentoring",
     seoTitle: "Power BI-Mentoring und Workshops für Datenanalyse und KI",
     description: "Wählen Sie einen Power BI-Workshop, eine KI-Schulung oder Einzelmentoring mit Ioannis Bekas. Üben Sie an einem Bericht und erhalten Sie gezieltes Feedback.",
     eyebrow: "Praxisworkshops · Persönliches Mentoring",
-    introduction: "Ioannis Bekas zeigt Analysten, wie sie Power BI-Berichte prüfen, KI-Ergebnisse bewerten und ihre Erkenntnisse erklären. Im Workshop bearbeitet das Team eine gemeinsame Aufgabe. Im Einzelmentoring besprechen Sie die Entscheidungen hinter Ihrem eigenen Portfolioprojekt.",
+    introduction:
+      "Im Team prüfen Sie eine Berichtssumme oder vergleichen eine KI-Antwort mit der Quelle. Im Einzelmentoring arbeiten Sie an Ihrem Modell oder Portfolio und üben, eine Entscheidung anhand Ihrer Analyse zu erklären.",
     startingPoint: "Geben Sie zwei Personen dieselbe Frage zum Umsatz. Lassen Sie beide erklären, wie sie auf ihre Antwort gekommen sind. Unterschiede bei Filtern, Formeln oder der Auslegung ergeben eine praktische Übung.",
     fitHeading: "Was möchten Sie selbstständig beherrschen?",
     fit: [

@@ -5,6 +5,7 @@ import path from "path";
 import { spawn } from "child_process";
 import { getDeployBasePath, joinBasePath } from "./deployBase";
 import { prerenderClient } from "./prerender";
+import { previousAssets, previousProductionAssets, retainAssets } from "./previous-assets";
 
 // server deps to bundle to reduce openat(2) syscalls
 // which helps cold start times
@@ -21,6 +22,12 @@ const allowlist = [
 // esbuild cannot bundle native C++ bindings — they must be loaded from node_modules at runtime.
 
 async function buildAll() {
+  const publicDir = path.resolve("dist", "public");
+  const previous = process.env.BI_PREVIOUS_PUBLIC_DIR;
+  let snapshot = await previousAssets(previous || publicDir, Boolean(previous));
+  if (!snapshot.size && process.env.RAILWAY_ENVIRONMENT_NAME === "production") {
+    snapshot = await previousProductionAssets();
+  }
   await rm("dist", { recursive: true, force: true });
 
   console.log("building client...");
@@ -29,6 +36,7 @@ async function buildAll() {
 
   console.log("prerendering marketing pages...");
   await prerenderClient();
+  console.log(`Retained ${await retainAssets(publicDir, snapshot)} previous hashed client assets.`);
 
   await buildNestedApp("Quantus", path.resolve("apps", "quantus"), path.join("quantus", "workspace"));
   await buildNestedApp(

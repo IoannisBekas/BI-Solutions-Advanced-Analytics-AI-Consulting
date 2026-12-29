@@ -86,9 +86,9 @@ export const portfolioCopy = {
     de: "Projekte & Fallstudien",
   },
   description: {
-    en: "Explore AI engineering, data platforms and business intelligence projects by Ioannis Bekas and BI Solutions Group.",
-    el: "Δείτε έργα τεχνητής νοημοσύνης, πλατφόρμες δεδομένων και εφαρμογές επιχειρηματικής ευφυΐας του Ιωάννη Μπέκα και της BI Solutions Group.",
-    de: "Entdecken Sie KI-Projekte, Datenplattformen und Business-Intelligence-Lösungen von Ioannis Bekas und der BI Solutions Group.",
+    en: "See how Risenfire uses Dataverse and Power BI for workforce planning, explore our model review assistant and browse AI engineering and data projects.",
+    el: "Δείτε πώς η Risenfire οργανώνει την εργασία με Dataverse και Power BI. Εξερευνήστε τον βοηθό ελέγχου μοντέλων και άλλα έργα AI και δεδομένων.",
+    de: "Entdecken Sie die Einsatzplanung bei Risenfire mit Dataverse und Power BI, unseren Assistenten zur Modellprüfung und weitere KI- und Datenprojekte.",
   },
   caseStudiesDescription: {
     en: "Start with one example from each service. See what the team did, what the sources confirm and which questions to ask about your own project. Independent Power BI demos follow.",

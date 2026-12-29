@@ -3,6 +3,55 @@ type PageTranslationOverrides = Record<string, { el: string; de: string }>;
 // Curated corrections for phrases where literal machine translation changes the
 // business meaning. These are applied after the generated translation catalogue.
 export const pageTranslationOverrides: PageTranslationOverrides = {
+  "Why Excel and Power BI Show Different Totals": {
+    el: "Γιατί διαφέρουν τα σύνολα σε Excel και Power BI",
+    de: "Warum Excel und Power BI andere Summen zeigen",
+  },
+  "Why does Excel show 36 free hours and Power BI show 44?": {
+    el: "Γιατί το Excel δείχνει 36 διαθέσιμες ώρες και το Power BI 44;",
+    de: "Warum zeigt Excel 36 freie Stunden und Power BI 44?",
+  },
+  "Can a 40-hour job fit next week? In this fictional example, compare refresh times and booking IDs before changing relationships or DAX.": {
+    el: "Χωράει μια εργασία 40 ωρών την επόμενη εβδομάδα; Σε αυτό το υποθετικό παράδειγμα ελέγξτε πρώτα χρόνους ανανέωσης και κωδικούς κρατήσεων και μετά τις σχέσεις ή το DAX.",
+    de: "Passt nächste Woche ein Auftrag mit 40 Stunden in den Plan? Vergleichen Sie im fiktiven Beispiel zuerst Datenstand und Buchungsnummern, dann Beziehungen und DAX.",
+  },
+  "Power BI Double-Counting Sales? A Worked DAX Example": {
+    el: "Διπλή μέτρηση πωλήσεων στο Power BI | Παράδειγμα DAX",
+    de: "Power BI zählt Umsatz doppelt? DAX-Beispiel mit Test",
+  },
+  "How to stop Power BI from counting the same sale twice": {
+    el: "Πώς να μη μετράτε την ίδια πώληση δύο φορές στο Power BI",
+    de: "So vermeiden Sie doppelte Umsätze im Power BI-Modell",
+  },
+  "Two orders worth €150 can show up as €250 if each item repeats the order total. Test a product filter and check which rows your DAX measure adds up.": {
+    el: "Δύο παραγγελίες αξίας 150 € γίνονται 250 € αν το σύνολο επαναλαμβάνεται σε κάθε είδος. Δοκιμάστε ένα φίλτρο προϊόντος και ελέγξτε ποιες γραμμές αθροίζει το μέτρο DAX.",
+    de: "Zwei Aufträge über 150 € ergeben 250 €, wenn die Auftragssumme je Position wiederholt wird. Prüfen Sie mit einem Produktfilter, welche Zeilen das DAX-Measure summiert.",
+  },
+  "Power BI Dashboard Requirements Checklist": {
+    el: "Λίστα απαιτήσεων για dashboard στο Power BI",
+    de: "Power BI-Dashboard planen | Checkliste für Anforderungen",
+  },
+  "What to agree before building a Power BI dashboard": {
+    el: "Τι να συμφωνήσετε πριν φτιάξετε ένα dashboard στο Power BI",
+    de: "Welche Anforderungen vor dem Bau eines Power BI-Dashboards feststehen sollten",
+  },
+  "Pick one decision and its owner. Write down the source, calculation, filters and expected result for one KPI. Try the capacity worksheet to test next week’s schedule.": {
+    el: "Επιλέξτε μία απόφαση και έναν υπεύθυνο. Καταγράψτε την πηγή, τον υπολογισμό, τα φίλτρα και το αναμενόμενο αποτέλεσμα για έναν δείκτη. Δοκιμάστε το φύλλο υπολογισμού φόρτου.",
+    de: "Legen Sie Entscheidung und Zuständigkeit fest. Dokumentieren Sie Quelle, Berechnung, Filter und Sollwert für eine Kennzahl. Testen Sie den Wochenplan im Arbeitsblatt.",
+  },
+  "AI Document Workflows | Invoice Review Checklist": {
+    el: "Ροές εγγράφων με AI | Λίστα ελέγχου τιμολογίων",
+    de: "KI für Dokumente | Checkliste zur Rechnungsprüfung",
+  },
+  "How to review an invoice mismatch in an AI document workflow": {
+    el: "Πώς ελέγχετε αποκλίσεις τιμολογίων σε μια ροή εγγράφων με AI",
+    de: "So prüfen Sie Rechnungsabweichungen im KI-Workflow",
+  },
+  "An invoice exceeds the order by €50. Follow the exception through a review log and compare off-the-shelf software with a custom document workflow.": {
+    el: "Ένα τιμολόγιο υπερβαίνει την παραγγελία κατά 50 €. Δείτε το αρχείο ελέγχου και συγκρίνετε έτοιμο λογισμικό με μια προσαρμοσμένη ροή εγγράφων.",
+    de: "Eine Rechnung liegt 50 € über der Bestellung. Verfolgen Sie den Vorgang im Prüfprotokoll und vergleichen Sie Standardsoftware mit einem eigenen Ablauf.",
+  },
+  "December 29, 2026": { el: "29 Δεκεμβρίου 2026", de: "29. Dezember 2026" },
   "December 19, 2026": {
     el: "19 Δεκεμβρίου 2026",
     de: "19. Dezember 2026",

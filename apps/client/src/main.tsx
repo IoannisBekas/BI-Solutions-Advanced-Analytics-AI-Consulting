@@ -6,6 +6,7 @@ import "./index.css";
 import { SITE_BASE_PATH } from "./lib/site";
 import { DEFAULT_LOCALE, splitLocaleFromPath } from "./i18n/config";
 import { setPageTranslations } from "./i18n/localizeDocument";
+import { recoverRoute } from "./lib/routeRecovery";
 
 const routeWasRestored = restoreGitHubPagesRoute();
 
@@ -45,10 +46,18 @@ async function renderApp() {
       : pathname,
   );
   if (locale !== DEFAULT_LOCALE) {
-    const { default: translations } = locale === "el"
-      ? await import("virtual:catalogue-el")
-      : await import("virtual:catalogue-de");
-    setPageTranslations(translations);
+    const target = window.location.href;
+    try {
+      const { default: translations } = locale === "el"
+        ? await import("virtual:catalogue-el")
+        : await import("virtual:catalogue-de");
+      setPageTranslations(translations);
+    } catch (error) {
+      if (recoverRoute(error, target)) return;
+      // The form and navigation have their own localized copy. Keep them
+      // functional even if a translation catalogue remains unavailable.
+      console.warn("Unable to load additional page translations.", error);
+    }
   }
 
   // Hydrate prerendered HTML only when it belongs to the requested route.

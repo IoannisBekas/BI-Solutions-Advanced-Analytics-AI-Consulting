@@ -14,6 +14,7 @@ app.get("/assets/app.css", (_req, res) => res.type("css").set("Cache-Control", "
 app.get("/assets/raw.js", (_req, res) => res.type("js").set("Cache-Control", "no-transform").send(content));
 app.get("/el/meiosi-kostous-delivery", (_req, res) => res.type("html").send(content));
 app.get("/el/online-paraggelies/", (_req, res) => res.type("html").send(content));
+app.get(["/", "/el", "/de/projects", "/case-studies/risenfire-workforce-reporting", "/pay", "/private"], (_req, res) => res.type("html").send(content));
 app.get("/api/example", (_req, res) => res.json({ content }));
 app.get("/api/stream", (_req, res) => res.type("text/event-stream").send(content));
 const server = app.listen(0, "127.0.0.1");
@@ -46,8 +47,8 @@ test("public build assets negotiate gzip, preserve cache headers and retain thei
   assert.ok(result.body.length < Buffer.byteLength(content) / 2);
 });
 
-test("both campaign documents support Brotli and uncompressed clients", async () => {
-  for (const path of ["/el/meiosi-kostous-delivery", "/el/online-paraggelies/"]) {
+test("marketing and campaign documents support Brotli and uncompressed clients", async () => {
+  for (const path of ["/", "/el", "/de/projects", "/case-studies/risenfire-workforce-reporting", "/el/meiosi-kostous-delivery", "/el/online-paraggelies/"]) {
     const compressed = await probe(path, "br");
     assert.equal(compressed.headers["content-encoding"], "br");
     assert.equal(brotliDecompressSync(compressed.body).toString(), content);
@@ -58,7 +59,7 @@ test("both campaign documents support Brotli and uncompressed clients", async ()
 });
 
 test("API, streaming and no-transform responses remain uncompressed", async () => {
-  for (const path of ["/api/example", "/api/stream", "/assets/raw.js"]) {
+  for (const path of ["/pay", "/private", "/api/example", "/api/stream", "/assets/raw.js"]) {
     const result = await probe(path, "br, gzip");
     assert.equal(result.headers["content-encoding"], undefined, path);
     assert.ok(result.body.toString().includes(content), path);

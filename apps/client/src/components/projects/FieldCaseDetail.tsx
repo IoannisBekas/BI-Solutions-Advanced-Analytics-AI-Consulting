@@ -132,7 +132,19 @@ export function FieldCaseDetail({ study }: { study: FieldCase }) {
                 <Check className="mb-3 size-5 text-[var(--brand-accent)]" />{check}
               </li>)}
             </ul>
-            <a href={href(study.guide)} className={linkStyle}>{text.guideLabel}<ArrowRight className="size-4 shrink-0" /></a>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a href={href(study.guide)} className={linkStyle}>{text.guideLabel}<ArrowRight className="size-4 shrink-0" /></a>
+              {study.slug === "accounting-firm-automation" && (locale === "en" ? (
+                <>
+                  <a className={linkStyle} href={href("/services/ai-document-processing")}>Try AI document processing<ArrowRight className="size-4 shrink-0" /></a>
+                  <a className={linkStyle} href={href("/us/ai-automation")}>Plan a US invoice pilot<ArrowRight className="size-4 shrink-0" /></a>
+                </>
+              ) : (
+                <a className={linkStyle} href={href("/services/ai-automation#invoice-check")}>
+                  {locale === "el" ? "Δοκιμάστε τον έλεγχο τιμολογίων" : "Rechnungsprüfung ausprobieren"}<ArrowRight className="size-4 shrink-0" />
+                </a>
+              ))}
+            </div>
           </section>
           <div className="section-gap"><DecisionSheet service={study.service} slug={study.slug} /></div>
           {study.slug === "survey-data-reporting" && (

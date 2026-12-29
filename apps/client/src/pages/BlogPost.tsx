@@ -14,6 +14,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Seo } from "@/components/seo/Seo";
 import { founder, organizationId } from "@/components/seo/consultancy";
+import { GuideCheck, guideAction } from "@/components/blog/GuideCheck";
 import { ArticleVisual } from "@/components/blog/ArticleVisual";
 import { articleGuides, articleServices } from "@/components/blog/articleGuides";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -332,6 +333,10 @@ export default function BlogPost() {
   const applicationPath = guide?.application?.href.split("#")[0];
   const study = caseLinks.find((item) => applicationPath === `/services/${item.service}`);
   const resources = [
+    ...(locale === "en" && slug === "semantic-modeling-power-bi-clean-models"
+      ? [{ href: "/us/power-bi-consulting", label: "Get a remote model review for a US finance team", event: "article_to_service" }] : []),
+    ...(locale === "en" && slug === "ai-document-workflows-professional-services"
+      ? [{ href: "/us/ai-automation", label: "Plan an invoice review pilot for a US team", event: "article_to_service" }] : []),
     ...(guide?.example ? [{ href: guide.example.href, label: guide.example[locale], event: "article_to_example" }] : []),
     ...(guide?.application ? [{ href: guide.application.href, label: guide.application[locale], event: "article_to_service" }] : []),
     ...(locale === "en" && guide?.specialist ? [{ ...guide.specialist, event: "article_to_service" }] : []),
@@ -472,6 +477,7 @@ export default function BlogPost() {
         <section className="site-container mt-12">
           <ScrollReveal width="100%">
             <article id="article" className="content-panel reading-panel scroll-mt-28 [overflow-wrap:anywhere]">
+              <GuideCheck slug={slug} locale={locale} key={slug} />
               <div className="prose prose-gray mx-auto max-w-[74ch]">
                 {renderContent(localizedContent, locale)}
                 {resources.map((resource) => (
@@ -610,7 +616,7 @@ export default function BlogPost() {
                       href={`/start-a-project?${projectParams}`}
                       onClick={() => trackEvent("article_to_contact", { article: slug, service: guide?.service })}
                     >
-                      Start a project
+                      {guideAction(slug, locale) ?? t.nav.startProject}
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>

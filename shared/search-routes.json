@@ -9,7 +9,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-29",
       "changefreq": "weekly",
       "priority": "1.0"
     },
@@ -21,7 +21,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.9"
     },
@@ -35,7 +35,7 @@
       "render": "react",
       "changefreq": "monthly",
       "priority": "0.6",
-      "lastmod": "2026-12-19"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/services/power-bi-performance-audit",
@@ -45,7 +45,7 @@
       "render": "react",
       "changefreq": "monthly",
       "priority": "0.8",
-      "lastmod": "2026-12-19"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/services/dataverse-power-bi-reporting",
@@ -55,7 +55,7 @@
       "render": "react",
       "changefreq": "monthly",
       "priority": "0.8",
-      "lastmod": "2026-12-19"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/services/microsoft-fabric-migration",
@@ -65,7 +65,7 @@
       "render": "react",
       "changefreq": "monthly",
       "priority": "0.8",
-      "lastmod": "2026-12-19"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/services/ai-document-processing",
@@ -75,7 +75,7 @@
       "render": "react",
       "changefreq": "monthly",
       "priority": "0.8",
-      "lastmod": "2026-12-19"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/case-studies/unicef-audit-compliance",
@@ -121,7 +121,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -133,7 +133,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -145,7 +145,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -157,7 +157,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.5"
     },
@@ -181,7 +181,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -193,7 +193,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -217,7 +217,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.5"
     },
@@ -313,7 +313,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.6"
     },
@@ -419,7 +419,7 @@
         "en"
       ],
       "render": "react",
-      "lastmod": "2026-12-16",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -429,7 +429,7 @@
         "en"
       ],
       "render": "react",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -439,7 +439,7 @@
         "en"
       ],
       "render": "react",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -490,7 +490,7 @@
         "el"
       ],
       "render": "react",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -538,7 +538,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -550,7 +550,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -562,7 +562,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.8"
     },
@@ -596,7 +596,7 @@
         "de"
       ],
       "render": "react",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-29",
       "changefreq": "monthly",
       "priority": "0.7"
     },

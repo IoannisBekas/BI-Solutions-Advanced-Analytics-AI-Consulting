@@ -43,7 +43,7 @@ const repo = "https://github.com/IoannisBekas/";
 const source = repo + "BI-Solutions-Advanced-Analytics-AI-Consulting/tree/main/apps/";
 const writeup = (slug: string) => "https://ioannisbekas.github.io/ioannis-Bekas-mascot/projects/" + slug + ".html";
 export const sourceNames = {
-  account: text("Project account", "Παρουσίαση του έργου", "Projektbericht"),
+  account: text("Founder’s project account", "Η περιγραφή του ιδρυτή", "Projektbericht des Gründers"),
   paper: text("Technical notes", "Τεχνική ανάλυση", "Technische Details"),
   product: text("Open workspace", "Άνοιγμα εφαρμογής", "Anwendung öffnen"),
   demo: text("Open dashboard", "Άνοιγμα αναφοράς", "Dashboard öffnen"),

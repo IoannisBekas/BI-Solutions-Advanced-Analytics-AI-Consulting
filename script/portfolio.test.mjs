@@ -206,6 +206,45 @@ test("Power BI consulting and the Risenfire case study link to one another in ea
   }
 });
 
+test("commercial links connect sourced examples to relevant regional and specialist offers", () => {
+  const capacity = "/case-studies/risenfire-workforce-reporting";
+  const accounting = "/case-studies/accounting-firm-automation";
+  const assistant = "/projects/power-bi-ai-assistant";
+  const usBi = "/us/power-bi-consulting";
+  const usAi = "/us/ai-automation";
+  const dataverse = "/services/dataverse-power-bi-reporting";
+  const audit = "/services/power-bi-performance-audit";
+  const invoice = "/services/ai-document-processing";
+  const expectLinks = (locale, route, targets) => {
+    const main = mainContent(htmlFor(locale, route), route);
+    for (const target of targets) {
+      const href = buildBase + localPath(locale, target);
+      assert.ok(main.includes('href="' + href + '"'), localPath(locale, route) + " needs " + href);
+      const [path, anchor] = target.split("#");
+      if (anchor) assert.ok(htmlFor(locale, path).includes('id="' + anchor + '"'), href);
+    }
+  };
+
+  for (const locale of ["en", "el", "de"]) {
+    const regional = locale === "en" ? [usBi, usAi] : [];
+    expectLinks(locale, "/projects", [capacity, assistant, ...regional]);
+    expectLinks(locale, "/about", [capacity, "/services/power-bi-consulting", ...regional]);
+    expectLinks(locale, "/reviews", [accounting, capacity, ...regional]);
+    if (locale !== "en") {
+      expectLinks(locale, accounting, ["/services/ai-automation#invoice-check"]);
+      for (const project of [capacity, assistant]) {
+        expectLinks(locale, project, ["/services/power-bi-consulting#first-dashboard"]);
+      }
+    }
+  }
+  expectLinks("en", capacity, [dataverse, usBi]);
+  expectLinks("en", assistant, [audit, usBi]);
+  expectLinks("en", accounting, [invoice, usAi]);
+  expectLinks("en", usBi, [capacity, dataverse, audit + "#sample-review"]);
+  expectLinks("en", usAi, [accounting, invoice + "#invoice-check"]);
+  expectLinks("en", "/ca/power-bi-consulting", [capacity, dataverse]);
+});
+
 test("service pages and their public examples link to each other in the delivered HTML", () => {
   function linksFrom(route) {
     const file = route.replace(/\/$/, "");
@@ -380,4 +419,51 @@ test("every project detail is prerendered, uses the submitted live URL and has d
       assert.ok(!html.includes('content="noindex'));
       assert.ok(html.includes("srcSet=") || html.includes("srcset="));
     }
+});
+
+test("portfolio cards prioritize one cover and reference available thumbnails", () => {
+  for (const locale of ["en", "el", "de"]) {
+    const html = read("dist/public" + localPath(locale, "/projects") + "/index.html");
+    const images = [...html.matchAll(/<div class="work-tile__art">(?:<picture\b[^>]*><source\b[^>]*>)?(<img\b[^>]+>)/g)].map(match => match[1]);
+    assert.equal(images.length, engineeringProjects.length, locale);
+    assert.equal(images.filter(img => /fetchpriority="high"/i.test(img)).length, 1, locale);
+    assert.ok(images.slice(1).every(img => img.includes('loading="lazy"')), locale);
+    for (const img of images) {
+      const file = img.match(/src="[^"]*?(\/assets\/engineering\/[^"]+\.webp)"/)?.[1];
+      if (!file) continue;
+      assert.match(file, /-512\.webp$/);
+      assert.ok(fs.statSync(path.join(root, "dist/public", file)).size > 0, file);
+    }
+  }
+});
+
+test("portfolio preloads match the first visible cover in each language", () => {
+  for (const locale of ["en", "el", "de"]) {
+    for (const route of ["/projects", "/case-studies/risenfire-workforce-reporting"]) {
+      const html = htmlFor(locale, route);
+      const head = html.split("</head>")[0];
+      const preloads = head.match(/<link\b[^>]*\bas="image"[^>]+>/gi) ?? [];
+      assert.equal(preloads.length, 1, localPath(locale, route));
+      const [hint] = preloads;
+      assert.match(hint, /rel="preload"/i);
+      assert.match(hint, /fetchpriority="high"/i);
+      assert.ok(head.indexOf(hint) < head.indexOf('rel="stylesheet"'));
+      const href = hint.match(/href="([^"]+)"/)[1];
+      assert.ok(href.startsWith(buildBase + "/assets/engineering/"), href);
+      const file = path.join(root, "dist/public", href.slice(buildBase.length));
+      assert.ok(fs.statSync(file).size < 32 * 1024, href + " exceeds the mobile cover budget");
+      if (route === "/projects") {
+        const first = html.match(/<div class="work-tile__art">(<img\b[^>]+>)/)?.[1];
+        assert.ok(first?.includes('src="' + href + '"'), href);
+      } else {
+        const source = html.match(/<picture><source\b[^>]+>/)?.[0];
+        assert.ok(source?.toLowerCase().includes('srcset="' + href + '"'), href);
+        assert.match(hint, /type="image\/avif"/);
+        assert.match(source, /type="image\/avif"/);
+        const media = hint.match(/media="([^"]+)"/)[1];
+        assert.ok(source.includes('media="' + media + '"'));
+        assert.doesNotMatch(html, /\bsrc="\/[^"]*data:image/);
+      }
+    }
+  }
 });

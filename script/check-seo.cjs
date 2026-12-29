@@ -227,7 +227,7 @@ for (const canonicalUrl of sitemapUrls) {
     const pathname = buildBase && target.pathname.startsWith(buildBase + "/")
       ? target.pathname.slice(buildBase.length) : target.pathname;
     if (otherDestinations.has(pathname)) continue;
-    if (/^\/worksheets\/[a-z0-9-]+-(en|el|de)\.csv$/.test(pathname) && /\sdownload(?:=|\s|>)/.test(anchor)) {
+    if (/^\/worksheets\/(?:[a-z0-9-]+|reconciliation\/sales)-(en|el|de)\.csv$/.test(pathname) && /\sdownload(?:=|\s|>)/.test(anchor)) {
       if (!read(path.join(builtPublic, pathname.slice(1))).trim()) fail("Empty worksheet: " + pathname);
       continue;
     }

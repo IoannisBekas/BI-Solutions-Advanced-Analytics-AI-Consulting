@@ -14,6 +14,7 @@ export interface ServiceDetail {
   slug: string;
   path: string;
   title: string;
+  heading: string;
   seoTitle: string;
   description: string;
   eyebrow: string;
@@ -44,12 +45,13 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "power-bi-consulting",
     path: "/services/power-bi-consulting",
     title: "Power BI consulting",
-    seoTitle: "Power BI Consulting in Greece | Dashboards, DAX & Reporting",
+    heading: "Power BI consulting for finance and operations teams",
+    seoTitle: "Power BI Consulting & Report Repair | BI Solutions Group",
     description:
-      "Get help with slow Power BI dashboards, failed refreshes or sales totals that differ from Excel. Ioannis Bekas reviews your model and tests the fix with you.",
-    eyebrow: "Business intelligence · Senior-led delivery",
+      "Build a first Power BI dashboard, trace a disputed total to its source or diagnose slow DAX. Work remotely with Ioannis Bekas in Greece.",
+    eyebrow: "Power BI · Ioannis Bekas · Based in Greece",
     introduction:
-      "BI Solutions Group builds and repairs Power BI reports for finance and operations teams. Based in Greece, Ioannis Bekas works remotely with your team to trace discrepancies, speed up dashboards and check each figure against its source.",
+      "We build and repair Power BI reports. When Excel and Power BI disagree, we trace one figure back to its source. For a new dashboard, we start with a decision your team makes every week.",
     need: "business-intelligence",
     startingPoint:
       "When a dashboard feels slow, time the same filter change on two pages. If one takes much longer, start with the visuals and measures on that page. Record the steps so someone else can reproduce the delay.",
@@ -131,7 +133,7 @@ export const serviceDetails: ServiceDetail[] = [
     enquiry: {
       heading: "Which report needs attention?",
       brief: "Tell us who uses it, where the data comes from and what goes wrong. A short description is enough. Please leave out confidential data and files.",
-      action: "Discuss a Power BI project",
+      action: "Describe my Power BI issue",
     },
     questions: [
       {
@@ -207,12 +209,13 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "ai-automation",
     path: "/services/ai-automation",
     title: "AI workflow automation",
-    seoTitle: "AI Automation Consulting in Greece | Business Workflows",
+    heading: "Automate routine checks and keep approvals with your team",
+    seoTitle: "AI Consulting in Greece | Invoice & Workflow Automation",
     description:
-      "Automate document checks, request routing and internal search with BI Solutions Group. Test one workflow, review exceptions and estimate running costs.",
-    eyebrow: "Applied AI · Controlled business workflows",
+      "Test invoice checks with Ioannis Bekas in Greece. Measure errors and review time, route exceptions and keep payment approval with your team.",
+    eyebrow: "AI consulting · Based in Greece",
     introduction:
-      "BI Solutions Group connects AI to the tools your team already uses. Based in Greece, Ioannis Bekas works remotely with your team to test one task on approved examples and identify which decisions need human approval.",
+      "An invoice is €50 above the purchase order. Who should see it? Ioannis Bekas works remotely with your team to test matching rules and route exceptions. We agree on the document and review languages before testing.",
     need: "ai-automation",
     startingPoint:
       "Take a week of support requests. Ask the system to suggest a destination for each one. Compare its choices with the team’s decisions and flag cases that need more information.",
@@ -294,7 +297,7 @@ export const serviceDetails: ServiceDetail[] = [
     enquiry: {
       heading: "Which task would you automate first?",
       brief: "Tell us how often it happens, which tools you use and who checks the result. Describe one common exception without sharing personal data or confidential documents.",
-      action: "Discuss an AI workflow",
+      action: "Discuss my workflow",
     },
     questions: [
       {
@@ -359,10 +362,12 @@ export const serviceDetails: ServiceDetail[] = [
     path: "/services/data-strategy-cloud",
     need: "data-strategy",
     title: "Data strategy and cloud consulting",
-    seoTitle: "Data Strategy & Cloud Consulting | CRM and ERP Integration",
+    heading: "Reconcile CRM and ERP totals before they reach Power BI",
+    seoTitle: "CRM & ERP Data Integration for Power BI Reporting",
     description: "Connect CRM, ERP and spreadsheet data without counting sales twice. BI Solutions Group maps your sources, builds cloud pipelines and checks report totals.",
     eyebrow: "Data engineering · Integration and governance",
-    introduction: "BI Solutions Group helps finance and sales teams in Greece and abroad agree on one set of figures. Ioannis Bekas maps how orders move from your CRM to your ERP, then designs the connections and checks you need to replace manual exports.",
+    introduction:
+      "Pick one order that appears twice. We trace it across systems, agree which record owns the total and design checks for the next refresh. If you are assessing Microsoft Fabric, start with the same report.",
     startingPoint: "Pick one report that breaks when somebody changes a spreadsheet. Trace each column back to its source and identify who can correct the data.",
     fitHeading: "Where does your data process break down?",
     fit: [
@@ -432,7 +437,7 @@ export const serviceDetails: ServiceDetail[] = [
     enquiry: {
       heading: "Which data sources need to work together?",
       brief: "Name the systems, the report they feed and where the numbers stop agreeing.",
-      action: "Discuss your data sources",
+      action: "Discuss a data integration problem",
     },
     questions: [
       {
@@ -479,10 +484,12 @@ export const serviceDetails: ServiceDetail[] = [
     path: "/services/web-development-seo",
     need: "web-app",
     title: "Web development and SEO",
-    seoTitle: "Website Development & Technical SEO in Greece | Web Apps",
+    heading: "Websites and booking journeys for service businesses",
+    seoTitle: "Web Development and Technical SEO for Greek Businesses",
     description: "Build a mobile-friendly website or web app with BI Solutions Group. Improve technical SEO, connect bookings and track which pages bring in enquiries.",
     eyebrow: "Websites · Applications · Organic search",
-    introduction: "BI Solutions Group builds websites and web applications for businesses in Greece and abroad. Ioannis Bekas helps customers find the right service, see relevant work and send an enquiry or book an appointment from their phone.",
+    introduction:
+      "See how a therapy centre in Acharnes helps parents find a programme and make an enquiry. We build mobile service pages, booking features and web applications around the steps your customers take.",
     startingPoint: "Search for the service as a customer would. Open the landing page on a phone, find a relevant example and try the contact form. Check that the request reaches the right person.",
     fitHeading: "What should visitors be able to do?",
     fit: [
@@ -504,6 +511,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
       {
         title: "Website or web application",
+        example: { href: "/projects/paroli-direct-ordering", label: "Try the PAROLI ordering demo" },
         description: "Build responsive pages, accessible forms and the agreed booking, CRM or API connections. Test error and confirmation states.",
       },
       {
@@ -551,7 +559,7 @@ export const serviceDetails: ServiceDetail[] = [
     enquiry: {
       heading: "What should a customer do on your site?",
       brief: "Share your public URL, the service or product you want people to find and the step that is difficult today.",
-      action: "Discuss your website",
+      action: "Plan my website",
     },
     questions: [
       {
@@ -602,10 +610,12 @@ export const serviceDetails: ServiceDetail[] = [
     path: "/services/content-operations-digital-products",
     need: "content-operations",
     title: "Content operations and digital products",
-    seoTitle: "Content Operations | Repurposing & Digital Products",
+    heading: "Turn a recorded workshop into a course and practical guides",
+    seoTitle: "Webinar Repurposing and Online Course Development",
     description: "Turn webinars and interviews into courses, guides and newsletters. Set up editorial review, publication and digital product delivery with BI Solutions Group.",
     eyebrow: "Editorial workflows · Digital products",
-    introduction: "From Greece, BI Solutions Group helps experts and marketing teams turn approved recordings into online courses and guides. We plan lessons with the speaker, review each draft and set up delivery so readers receive the right version.",
+    introduction:
+      "Choose one task your audience wants to practise. We turn the recording into a lesson, exercise and guide, then review the material with the speaker. See how we publish our own AI learning packs.",
     startingPoint: "Choose a recording and one question the audience asked. Draft a short answer for a newsletter and a checklist readers can use. Ask the speaker to verify both against the recording.",
     fitHeading: "Where does publication slow down?",
     fit: [
@@ -673,7 +683,7 @@ export const serviceDetails: ServiceDetail[] = [
     enquiry: {
       heading: "What material would you like to reuse?",
       brief: "Describe one recording, guide or template, its audience and how you want people to receive it.",
-      action: "Plan a content project",
+      action: "Plan a course from my recording",
     },
     questions: [
       {
@@ -720,10 +730,12 @@ export const serviceDetails: ServiceDetail[] = [
     path: "/services/training-mentorship",
     need: "team-enablement",
     title: "Team training and mentoring",
-    seoTitle: "Power BI Mentoring & Team Training in Greece | Data and AI",
+    heading: "Power BI workshops, AI training and individual mentoring",
+    seoTitle: "Power BI & AI Training for Teams and Analysts | BI Solutions",
     description: "Choose a Power BI workshop, hands-on AI training or one-to-one mentoring with Ioannis Bekas. Practise on a report and get feedback on your analysis.",
     eyebrow: "Practical workshops · Individual mentoring",
-    introduction: "Ioannis Bekas teaches analysts to check Power BI reports, evaluate AI outputs and explain their findings. Teams practise a shared task. In individual mentoring, you can bring a portfolio project and work through the decisions behind it.",
+    introduction:
+      "In a team workshop, practise checking a report total or verifying an AI answer against a source. For individual feedback, bring a model or portfolio project and one decision you want to explain better.",
     startingPoint: "Give two people the same sales question and ask them to explain their answers. A difference in filters, calculation or interpretation makes a useful workshop exercise.",
     fitHeading: "What do you want to do independently?",
     fit: [
@@ -791,7 +803,7 @@ export const serviceDetails: ServiceDetail[] = [
     enquiry: {
       heading: "What would you like to learn?",
       brief: "Tell us whether you are enquiring for yourself or a team. Include one task, your current experience and the result you want to demonstrate.",
-      action: "Plan team training",
+      action: "Plan a team workshop",
     },
     mentorshipAction: "Ask about mentoring",
     questions: [

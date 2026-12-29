@@ -1,12 +1,13 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, Plus } from "lucide-react";
 import { Link } from "wouter";
-import portrait from "@/assets/founder-photo-2.jpg";
+import portrait from "@/assets/founder-96.webp";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Seo } from "@/components/seo/Seo";
 import { founder, organizationId } from "@/components/seo/consultancy";
 import { findStudy, risenfire, sourceNames, text, type Study } from "@/data/engineering";
 import { workflows } from "@/data/engineering/workflows";
+import { risenfireMobileCover } from "@/data/portfolioCovers";
 import { portfolioCanonicalUrl, portfolioCopy, portfolioProjects } from "@/data/portfolio";
 import { caseStudyGuides, projectEnquiry } from "@/data/projectTopics";
 import { servicesForLocale } from "@/data/serviceNavigation";
@@ -76,6 +77,10 @@ export function EngineeringStudy({ study }: { study: Study }) {
   const copy = study.copy[locale];
   const l = (key: keyof typeof labels) => labels[key][locale];
   const planning = slug === risenfire;
+  const assistant = slug === "power-bi-ai-assistant";
+  const cta = planning
+    ? text("Plan a similar report", "Σχεδιάστε μια παρόμοια αναφορά", "Ähnlichen Bericht planen")[locale]
+    : portfolioCopy.start[locale];
   const servicePath = "/services/" + service;
   const serviceName = servicesForLocale(locale).find(item => item.href === servicePath)?.name;
   const need = service === "power-bi-consulting" ? "business-intelligence" : service === "data-strategy-cloud" ? "data-strategy" : "ai-automation";
@@ -109,11 +114,24 @@ export function EngineeringStudy({ study }: { study: Study }) {
               <h1>{copy.title}</h1>
               <p>{copy.summary}</p>
               <div className="study-byline">
-                <Link href="/about"><img src={withAssetBase(portrait)} width={38} height={38} alt="" />Ioannis Bekas</Link>
+                <Link href="/about"><img src={portrait} width={38} height={38} alt="" />Ioannis Bekas</Link>
                 {source(links[0])}
               </div>
+              {planning && (
+                <a href="#worksheet" className="mt-4 inline-block text-sm font-medium leading-relaxed underline underline-offset-4">
+                  {text("Try the sample worksheet. How can one person be overbooked when the team still has time?",
+                    "Δοκιμάστε το φύλλο εργασίας. Πώς γίνεται να λείπουν ώρες από έναν εργαζόμενο ενώ η ομάδα έχει ακόμη χρόνο;",
+                    "Testen Sie das Arbeitsblatt. Wie kann eine Person überbucht sein, obwohl das Team noch Zeit hat?")[locale]}
+                </a>
+              )}
             </div>
-            <Cover study={study} eager />
+            {planning ? (
+              <picture>
+                <source media={risenfireMobileCover.media} type={risenfireMobileCover.type}
+                  srcSet={withAssetBase(risenfireMobileCover.path)} />
+                <Cover study={study} eager />
+              </picture>
+            ) : <Cover study={study} eager />}
           </header>
           <div className="study-body">
             <aside>
@@ -154,7 +172,31 @@ export function EngineeringStudy({ study }: { study: Study }) {
                 <span className="study-eyebrow">{l("example")}</span>
                 <h2>{copy.example[0]}</h2><p>{copy.example[1]}</p>
               </section>
-              <section id="outcome"><h2>{l("outcome")}</h2><p>{copy.outcome}</p></section>
+              <section id="outcome">
+                <h2>{l("outcome")}</h2><p>{copy.outcome}</p>
+                {(planning || assistant) && (
+                  <div className="mt-5 flex flex-wrap items-center gap-x-6 text-sm font-semibold underline-offset-4">
+                    {locale === "en" && (planning ? (
+                      <Link href="/services/dataverse-power-bi-reporting" className="inline-flex min-h-11 items-center underline">
+                        Plan Dataverse reporting in Power BI
+                      </Link>
+                    ) : (
+                      <Link href="/services/power-bi-performance-audit" className="inline-flex min-h-11 items-center underline">
+                        Explore a Power BI performance audit
+                      </Link>
+                    ))}
+                    {locale === "en" ? (
+                      <Link href="/us/power-bi-consulting" className="inline-flex min-h-11 items-center underline">
+                        Power BI consulting for US teams
+                      </Link>
+                    ) : (
+                      <Link href="/services/power-bi-consulting#first-dashboard" className="inline-flex min-h-11 items-center underline">
+                        {locale === "el" ? "Σχεδιάστε την πρώτη σας αναφορά Power BI" : "Den ersten Power-BI-Bericht planen"}
+                      </Link>
+                    )}
+                  </div>
+                )}
+              </section>
               <section id="tools">
                 <h2>{l("tools")}</h2>
                 <ul className="work-tile__tools">{stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
@@ -177,7 +219,7 @@ export function EngineeringStudy({ study }: { study: Study }) {
               <div className="study-contact">
                 <Link href={servicePath}>{serviceName}<ArrowUpRight size={18} aria-hidden /></Link>
                 <Link href={enquiry} onClick={() => trackEvent("case_study_cta", {case_study:slug, service, locale})}>
-                  {portfolioCopy.start[locale]} <ArrowUpRight size={18} aria-hidden />
+                  {cta} <ArrowUpRight size={18} aria-hidden />
                 </Link>
               </div>
             </div>

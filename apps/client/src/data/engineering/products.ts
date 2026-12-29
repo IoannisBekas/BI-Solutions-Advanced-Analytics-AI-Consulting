@@ -128,7 +128,7 @@ export const products = {
       title: 'Power BI AI Assistant',
       seoTitle: 'Power BI AI Assistant | TMDL review and DAX guidance',
       summary: 'I built a Power BI assistant that flags issues in semantic models and gives Claude a compact view of the schema for follow-up questions.',
-      role: 'BI Solutions Group · AI product',
+      role: 'Our own product · BI Solutions Group',
       problem: 'When I review a Power BI model, a question about a measure often leads straight to a relationship between two tables. Moving the discussion into a separate chat means explaining the schema again. I wanted the analyst to start with reproducible checks and ask a specific question while the model was still in view.',
       steps: [
         [
@@ -168,7 +168,7 @@ export const products = {
       title: 'Βοηθός AI για Power BI',
       seoTitle: 'Βοηθός Power BI | Έλεγχος TMDL και ερωτήσεις DAX',
       summary: 'Έφτιαξα έναν βοηθό που ελέγχει τα μοντέλα του Power BI και δίνει στο Claude επιλεγμένα στοιχεία του σχήματος για ερωτήσεις DAX.',
-      role: 'BI Solutions Group · Εφαρμογή AI',
+      role: 'Δικό μας προϊόν · BI Solutions Group',
       problem: 'Όταν εξετάζω ένα μέτρο DAX, συχνά χρειάζεται να δω πώς συνδέονται δύο πίνακες. Ήθελα να ρωτάω για τα ευρήματα χωρίς να περιγράφω ξανά το μοντέλο.',
       steps: [
         [
@@ -208,7 +208,7 @@ export const products = {
       title: 'KI-Assistent für Power BI',
       seoTitle: 'Power BI | TMDL prüfen und DAX mit KI besprechen',
       summary: 'Mein Assistent prüft Power-BI-Modelle im Browser und übermittelt Claude für Rückfragen zu DAX einen kompakten Auszug aus dem Schema.',
-      role: 'BI Solutions Group · KI-Produkt',
+      role: 'Eigenes Produkt · BI Solutions Group',
       problem: 'Bei der Prüfung einer DAX-Kennzahl muss ich oft die Beziehung zwischen zwei Tabellen nachvollziehen. Ich wollte direkt neben dem Befund nachfragen können, ohne das Modell in einem separaten Chat erneut zu beschreiben.',
       steps: [
         [

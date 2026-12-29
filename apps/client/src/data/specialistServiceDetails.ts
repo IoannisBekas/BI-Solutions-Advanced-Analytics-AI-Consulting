@@ -5,12 +5,13 @@ export const specialistServiceDetails: ServiceDetail[] = [
     slug: "power-bi-performance-audit",
     path: "/services/power-bi-performance-audit",
     title: "Power BI performance audit",
-    seoTitle: "Power BI Performance Audit · Semantic Models and DAX",
+    heading: "Find out what slows down your Power BI report",
+    seoTitle: "Power BI Performance Audit for Slow Reports & DAX",
     description:
-      "Find what slows an existing Power BI report. Get a timed baseline, a review of the semantic model and DAX, and a prioritized remediation plan.",
+      "Choose one slow Power BI interaction. Get baseline timings, a DAX and model review, ranked fixes and a retest plan. Implementation is quoted separately.",
     eyebrow: "Power BI · Fixed-scope diagnostic",
     introduction:
-      "A Power BI performance audit measures where a report slows down and which fixes to try first. We time the actions that stall, review the DAX and semantic model, and give your team a prioritized plan for repairs and retesting.",
+      "Choose one page and one slow action. We record a baseline, review the visuals, DAX and model, and give you an ordered repair plan with retest steps. We quote implementation separately.",
     need: "business-intelligence",
     startingPoint:
       "Choose one report and the actions users complain about most. We agree the diagnostic scope, access, and fee before work begins.",
@@ -51,7 +52,7 @@ export const specialistServiceDetails: ServiceDetail[] = [
     enquiry: {
       heading: "Where does your Power BI report slow down?",
       brief: "Name the report page, the action that stalls and how long it usually takes. A short description is enough to start. Keep report files and access details private.",
-      action: "Discuss a Power BI audit",
+      action: "Scope a performance audit",
     },
     scopeDrivers: [
       "Number of report pages, measures, models, and slow interactions in scope",
@@ -89,12 +90,13 @@ export const specialistServiceDetails: ServiceDetail[] = [
     slug: "dataverse-power-bi-reporting",
     path: "/services/dataverse-power-bi-reporting",
     title: "Dataverse to Power BI reporting",
-    seoTitle: "Dataverse to Power BI Reporting Consulting",
+    heading: "Turn Dataverse records into Power BI operations reports",
+    seoTitle: "Dataverse to Power BI Reporting | BI Solutions Group",
     description:
       "Build Power BI reporting from Microsoft Dataverse with reconciled measures, agreed access and refresh settings, and a documented semantic model.",
     eyebrow: "Microsoft Dataverse · Power BI",
     introduction:
-      "We build Power BI reports from the Dataverse records behind Power Apps and Dynamics 365. Your team can track project capacity, work orders or case backlogs with agreed measures, audience permissions and a documented refresh schedule.",
+      "Can the team take another job next week? For Risenfire in Ontario, we connected assignments and available hours in one Power BI report. Try the worksheet with your own capacity figures.",
     need: "business-intelligence",
     startingPoint:
       "Pick the first reporting workflow, such as capacity, service backlog, or project delivery, and identify who uses the numbers today.",
@@ -136,7 +138,7 @@ export const specialistServiceDetails: ServiceDetail[] = [
     enquiry: {
       heading: "What do you need to see in Power BI?",
       brief: "Tell us which app holds the records, what your team exports today and how often the numbers need to change. Leave out credentials and customer records.",
-      action: "Discuss Dataverse reporting",
+      action: "Plan my Dataverse report",
     },
     scopeDrivers: [
       "Number of entities, relationships, source environments, and data volumes",
@@ -184,15 +186,16 @@ export const specialistServiceDetails: ServiceDetail[] = [
     slug: "microsoft-fabric-migration",
     path: "/services/microsoft-fabric-migration",
     title: "Microsoft Fabric migration assessment",
-    seoTitle: "Microsoft Fabric Migration Consulting",
+    heading: "Which workloads should you move to Microsoft Fabric?",
+    seoTitle: "Microsoft Fabric Migration Assessment | BI Solutions Group",
     description:
-      "Assess a move from SQL Server or Azure Synapse to Microsoft Fabric. Map reporting dependencies and define a pilot, validation checks, and cutover plan.",
+      "Assess one Power BI workload for Microsoft Fabric. Map dependencies, compare migration risks and get a pilot plan. Execution is scoped separately.",
     eyebrow: "Data engineering · Migration assessment",
     introduction:
-      "A Microsoft Fabric migration assessment helps you decide which workloads to move, redesign or leave in place. We map the dependencies behind one critical report and define a pilot with checks for compatibility, access, refreshes and totals.",
+      "Choose one critical Power BI report. We map its dependencies, flag risks and define what a pilot must prove about totals, access and refresh. You decide whether to run the pilot after reviewing the plan.",
     need: "data-strategy",
     startingPoint:
-      "Bring one critical report and the pipelines, tables, and Power BI semantic model behind it. We agree the assessment scope and fee before work starts.",
+      "We agree a fee for the assessment and pilot plan. Running the pilot, moving data and switching over reports each need your approval and a separate scope.",
     fitHeading: "When should you assess a move to Microsoft Fabric?",
     fit: [
       "Your team is evaluating Fabric for workloads in SQL Server, Azure Synapse, or an existing Power BI estate.",
@@ -231,7 +234,7 @@ export const specialistServiceDetails: ServiceDetail[] = [
     enquiry: {
       heading: "Which workload should you assess first?",
       brief: "Describe one business-critical report, its current platform and any deadlines for moving it. Mention which totals and access rules must stay consistent.",
-      action: "Discuss a Fabric assessment",
+      action: "Scope a Fabric assessment",
     },
     scopeDrivers: [
       "Number of data sources, pipelines, models, and downstream reporting dependencies",
@@ -269,12 +272,13 @@ export const specialistServiceDetails: ServiceDetail[] = [
     slug: "ai-document-processing",
     path: "/services/ai-document-processing",
     title: "AI document processing",
-    seoTitle: "AI Document Processing Consulting and Automation",
+    heading: "Test AI extraction on one document type",
+    seoTitle: "AI Document Processing Pilot | BI Solutions Group",
     description:
-      "Pilot AI document intake, field extraction, and exception routing with representative examples, accuracy checks, and clear human review.",
+      "Test invoice or form extraction on approved examples. Measure missed fields, reviewer workload and handling time before committing to a wider rollout.",
     eyebrow: "Applied AI · Document workflows",
     introduction:
-      "AI document processing turns PDFs, scans and forms into fields your team can check and use. We pilot one document type, test extraction against verified examples and route uncertain or conflicting values to a reviewer.",
+      "Pick one invoice or intake form. We test approved examples against verified values, track missed fields and count how often a reviewer must step in. Describe the format in your enquiry and keep the documents private.",
     need: "ai-automation",
     startingPoint:
       "Pick one document family with a known owner and a repeatable next action. Agree the fields, examples, and conditions that require manual review.",
@@ -316,7 +320,7 @@ export const specialistServiceDetails: ServiceDetail[] = [
     enquiry: {
       heading: "Which documents take the most time?",
       brief: "Describe one document type, the approximate monthly volume, the fields you need and who checks them. Please keep actual files and personal data out of the first enquiry.",
-      action: "Discuss a document pilot",
+      action: "Plan a document pilot",
     },
     scopeDrivers: [
       "Document variation, language, quality, and volume",

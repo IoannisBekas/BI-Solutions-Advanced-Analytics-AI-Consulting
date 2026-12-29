@@ -1,4 +1,5 @@
 import { Globe } from "lucide-react";
+import { createContext, useContext } from "react";
 import { useLocation } from "wouter";
 
 import { useLocale } from "@/i18n/LocaleProvider";
@@ -6,6 +7,9 @@ import { LOCALES, LOCALE_NAMES, pathForLocale, splitLocaleFromPath, type Locale 
 import { trackEvent } from "@/lib/analytics";
 import { SITE_BASE_PATH } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+// Both desktop and mobile links must reflect the current form selections.
+export const ProjectLanguageSearch = createContext("");
 
 /**
  * Real anchors rather than in-app navigation: a language change should reload
@@ -15,6 +19,7 @@ import { cn } from "@/lib/utils";
 export function LanguageSwitcher({ className, untranslatedPath }: { className?: string; untranslatedPath?: string }) {
   const { locale, t } = useLocale();
   const [currentPath] = useLocation();
+  const projectSearch = useContext(ProjectLanguageSearch);
 
   const hrefFor = (target: Locale) => {
     const withoutBase =
@@ -32,7 +37,8 @@ export function LanguageSwitcher({ className, untranslatedPath }: { className?: 
     }
     const targetPath = untranslatedPath && target !== locale ? untranslatedPath : path;
 
-    return `${SITE_BASE_PATH}${pathForLocale(targetPath, target)}`;
+    const search = targetPath === "/start-a-project" ? projectSearch : "";
+    return `${SITE_BASE_PATH}${pathForLocale(targetPath, target)}${search}`;
   };
 
   return (

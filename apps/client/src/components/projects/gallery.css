@@ -1,0 +1,22 @@
+/* On phones this is a single column of 40+ cards. Let the browser skip
+   offscreen card layout while keeping the full catalogue in the HTML.
+   The estimates include a 16:9 image and the text below it. Once measured,
+   each card keeps its own height. Keep anchor targets and focus rings free
+   of containment, and leave the compact list and first cover untouched. */
+@media (max-width: 620px) {
+  .work-directory[data-view="cards"] #project-results {
+    & .work-gallery > .work-tile:not(:first-of-type, :focus-within) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto calc(56.25vw + 11rem);
+    }
+
+    & .projects-section article:not(:focus-within) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto calc(56.25vw + 17rem);
+    }
+
+    & #case-studies article:not(:focus-within) {
+      contain-intrinsic-block-size: auto calc(56.25vw + 20rem);
+    }
+  }
+}

@@ -56,9 +56,9 @@ export interface TranslationCatalogue {
 
 const en: TranslationCatalogue = {
   home: {
-    seoTitle: "Technology Consulting & Digital Services",
+    seoTitle: "Power BI Consulting & AI Automation",
     seoDescription:
-      "Ioannis Bekas helps teams in Europe, the US and Canada with business intelligence, AI, cloud data, web development, content and training.",
+      "Fix a slow Power BI report, reconcile sales figures or test an invoice workflow with Ioannis Bekas. Based in Greece, working remotely with teams in Europe and the US.",
   },
   nav: {
     services: "Services",
@@ -70,13 +70,13 @@ const en: TranslationCatalogue = {
     language: "Language",
   },
   hero: {
-    eyebrow: "Consulting, development & training",
-    title: "Technology that fits how you work.",
+    eyebrow: "Greece · Remote across Europe & the US",
+    title: "Power BI reports you can trust. Fewer manual checks.",
     subtitle:
-      "We build data platforms, AI workflows, websites and digital products, then train your team to run them.",
+      "Work directly with Ioannis Bekas to trace differences between Excel and Power BI or flag invoices that need a closer look.",
     needLabel: "I want to",
     timingLabel: "Timeline",
-    submit: "Start a project",
+    submit: "Describe the problem",
     scroll: "Scroll",
     needs: {
       "business-intelligence": "See and understand my data",
@@ -132,9 +132,9 @@ const en: TranslationCatalogue = {
 
 const el: TranslationCatalogue = {
   home: {
-    seoTitle: "Συμβουλευτική τεχνολογίας και ψηφιακές υπηρεσίες",
+    seoTitle: "Συμβουλευτική Power BI και αυτοματισμοί AI",
     seoDescription:
-      "Ο Ιωάννης Μπέκας βοηθά ομάδες στην Ελλάδα και το εξωτερικό με ανάλυση δεδομένων, AI, υποδομές cloud, ιστοσελίδες, ψηφιακό περιεχόμενο και εκπαίδευση.",
+      "Ελέγξτε με τον Ιωάννη Μπέκα γιατί διαφέρουν τα ποσά στο Power BI και στο Excel ή δοκιμάστε μια ροή ελέγχου τιμολογίων με AI.",
   },
   nav: {
     services: "Υπηρεσίες",
@@ -146,13 +146,13 @@ const el: TranslationCatalogue = {
     language: "Γλώσσα",
   },
   hero: {
-    eyebrow: "Συμβουλευτική και ανάπτυξη",
-    title: "Τεχνολογία στα μέτρα της ομάδας σας",
+    eyebrow: "Ελλάδα · Εξ αποστάσεως σε Ευρώπη και ΗΠΑ",
+    title: "Αξιόπιστες αναφορές Power BI. Λιγότεροι έλεγχοι με το χέρι.",
     subtitle:
-      "Δημιουργούμε υποδομές δεδομένων, αυτοματισμούς AI, ιστοσελίδες και ψηφιακά προϊόντα και σας εκπαιδεύουμε στη χρήση τους.",
+      "Με τον Ιωάννη Μπέκα βρίσκετε γιατί διαφέρουν τα ποσά στο Excel και στο Power BI ή εντοπίζετε τα τιμολόγια που χρειάζονται έλεγχο.",
     needLabel: "Θέλω να",
     timingLabel: "Χρονοδιάγραμμα",
-    submit: "Ξεκινήστε ένα έργο",
+    submit: "Περιγράψτε το πρόβλημα",
     scroll: "Κύλιση",
     needs: {
       "business-intelligence": "Αναλύσω τα δεδομένα μου",
@@ -228,9 +228,9 @@ const el: TranslationCatalogue = {
 
 const de: TranslationCatalogue = {
   home: {
-    seoTitle: "Technologieberatung und digitale Services",
+    seoTitle: "Power BI-Beratung und KI-Automatisierung",
     seoDescription:
-      "Ioannis Bekas unterstützt Teams in Europa, den USA und Kanada mit Datenanalyse, KI, Cloud, Webentwicklung, digitalen Inhalten und Schulungen.",
+      "Klären Sie mit Ioannis Bekas abweichende Summen in Excel und Power BI oder testen Sie die Rechnungsprüfung mit KI. Remote aus Griechenland für Europa und die USA.",
   },
   nav: {
     services: "Leistungen",
@@ -242,13 +242,13 @@ const de: TranslationCatalogue = {
     language: "Sprache",
   },
   hero: {
-    eyebrow: "Beratung und Entwicklung",
-    title: "Technik, die zu Ihrer Arbeit passt",
+    eyebrow: "Griechenland · Remote für Europa und die USA",
+    title: "Verlässliche Power BI-Berichte. Weniger manuelle Prüfungen.",
     subtitle:
-      "Wir entwickeln Datenplattformen, KI-Workflows, Websites und digitale Produkte und schulen Ihr Team im Umgang damit.",
+      "Klären Sie mit Ioannis Bekas, warum Summen in Excel und Power BI abweichen oder welche Rechnungen Ihr Team prüfen muss.",
     needLabel: "Ich möchte",
     timingLabel: "Zeitrahmen",
-    submit: "Projekt starten",
+    submit: "Problem beschreiben",
     scroll: "Scrollen",
     needs: {
       "business-intelligence": "Meine Daten besser verstehen",

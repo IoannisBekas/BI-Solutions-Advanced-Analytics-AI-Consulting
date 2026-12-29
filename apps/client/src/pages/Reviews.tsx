@@ -14,9 +14,12 @@ import { CANONICAL_SITE_ORIGIN as origin, withSiteBase } from "@/lib/site";
 
 const labels = {
   en: {
-    title: "Client reviews & project references",
+    title: "Client Reviews & Project References",
     description: "Explore six examples of BI Solutions Group’s work in Greece and abroad, check the original sources or leave an honest review of your project.",
-    intro: "Choose a service to see what we delivered and where you can check it. Worked with us? Open the review options under your service.",
+    headline: "Read client feedback and check the project details",
+    intro: "Start with the accounting firm’s review or the founder’s account of the Risenfire reporting project. Each entry identifies the source and what it confirms. If you have worked with us, you can also share feedback.",
+    accounting: "Read the accounting firm’s review",
+    risenfire: "See the Risenfire project",
     clients: "Read original client reviews", examples: "Explore by service", profiles: "Our company profiles",
     client: "Client project", review: "Published review", internal: "Our own product",
     study: "Read the case study", worksheet: "Try the worksheet", service: "Explore the service",
@@ -27,7 +30,10 @@ const labels = {
   el: {
     title: "Αξιολογήσεις πελατών και έργα",
     description: "Δείτε έξι παραδείγματα έργων της BI Solutions Group στην Ελλάδα και στο εξωτερικό, διαβάστε τις αρχικές πηγές ή γράψτε τη δική σας αξιολόγηση.",
-    intro: "Επιλέξτε υπηρεσία για να δείτε τι παραδώσαμε και από πού προέρχονται οι πληροφορίες. Αν συνεργαστήκαμε, ανοίξτε τις επιλογές αξιολόγησης στην αντίστοιχη υπηρεσία.",
+    headline: "Διαβάστε τις αξιολογήσεις και δείτε τα έργα",
+    intro: "Ξεκινήστε με την αξιολόγηση του λογιστικού γραφείου ή με την περιγραφή του έργου στη Risenfire από τον ιδρυτή μας. Για κάθε έργο αναφέρουμε την πηγή και τι επιβεβαιώνει. Αν συνεργαστήκαμε, μπορείτε να αφήσετε τη δική σας αξιολόγηση.",
+    accounting: "Αξιολόγηση λογιστικού γραφείου",
+    risenfire: "Το έργο της Risenfire",
     clients: "Διαβάστε τις αρχικές αξιολογήσεις", examples: "Ανά υπηρεσία", profiles: "Εταιρικά προφίλ",
     client: "Έργο πελάτη", review: "Δημοσιευμένη αξιολόγηση", internal: "Δικό μας προϊόν",
     study: "Διαβάστε τη μελέτη περίπτωσης", worksheet: "Δοκιμάστε το φύλλο εργασίας", service: "Δείτε την υπηρεσία",
@@ -38,7 +44,10 @@ const labels = {
   de: {
     title: "Bewertungen und Referenzen",
     description: "Sehen Sie sechs Beispiele der BI Solutions Group aus Griechenland und dem Ausland, prüfen Sie die Quellen oder bewerten Sie Ihr eigenes Projekt.",
-    intro: "Wählen Sie eine Leistung, um die Arbeit und ihre Quellen zu sehen. Wenn Sie mit uns gearbeitet haben, finden Sie unter jedem Beispiel die Möglichkeit zur Bewertung.",
+    headline: "Kundenstimmen und Projekte im Detail",
+    intro: "Lesen Sie die Bewertung des Buchhaltungsbüros oder den Bericht unseres Gründers zum Projekt bei Risenfire. Zu jedem Beispiel erfahren Sie, was die jeweilige Quelle belegt. Wenn Sie mit uns gearbeitet haben, können Sie uns auch bewerten.",
+    accounting: "Bewertung des Buchhaltungsbüros lesen",
+    risenfire: "Zum Projekt bei Risenfire",
     clients: "Kundenbewertungen im Original lesen", examples: "Nach Leistung", profiles: "Unsere Firmenprofile",
     client: "Kundenprojekt", review: "Veröffentlichte Bewertung", internal: "Eigenes Produkt",
     study: "Fallstudie lesen", worksheet: "Arbeitsblatt nutzen", service: "Leistung ansehen",
@@ -122,9 +131,18 @@ export default function Reviews() {
         <header className="site-container grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-[var(--brand-accent)]">BI Solutions Group</p>
-            <h1 className="page-title mt-5 text-balance max-sm:text-[clamp(2rem,9vw,2.5rem)]">{t.title}</h1>
+            <h1 className="page-title mt-5 text-balance max-sm:text-[clamp(2rem,9vw,2.5rem)]">{t.headline}</h1>
             <p className="body-lead mt-5 max-w-2xl text-gray-600">{t.intro}</p>
-            <a className={textLink + " mt-3"} href={href("/#homepage-reviews")}>{t.clients}<ArrowRight className="size-4 shrink-0" /></a>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+              <a className={textLink} href={href("/case-studies/accounting-firm-automation")}
+                onClick={() => trackEvent("reference_open", { service: "ai-automation", action: "case", locale })}>
+                {t.accounting}<ArrowRight className="size-4 shrink-0" />
+              </a>
+              <a className={textLink} href={href("/case-studies/risenfire-workforce-reporting")}
+                onClick={() => trackEvent("reference_open", { service: "power-bi-consulting", action: "case", locale })}>
+                {t.risenfire}<ArrowRight className="size-4 shrink-0" />
+              </a>
+            </div>
           </div>
           <nav aria-label={t.examples} className="rounded-3xl bg-[#141416] px-5 py-5 text-white sm:px-8">
             <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-gray-300">{t.examples}</p>
@@ -142,6 +160,7 @@ export default function Reviews() {
         <div className="mt-10 border-y border-black/10 bg-[var(--surface-paper)]">
           <div className="site-container flex flex-wrap items-center gap-x-7 gap-y-1 py-4">
             <h2 className="mr-auto w-full text-sm font-medium text-gray-600 md:w-auto">{t.profiles}</h2>
+            <a className={textLink} href={href("/#homepage-reviews")}>{t.clients}<ArrowRight className="size-4 shrink-0" /></a>
             {Object.entries(directories).map(([name, link]) => (
               <a key={name} href={link} className={textLink} rel="noopener noreferrer" target="_blank"
                 data-techbehemoths-verification={name === "TechBehemoths" ? "" : undefined}
@@ -174,6 +193,12 @@ export default function Reviews() {
                   <a className={textLink} href={href(nav.href)} onClick={() => record("service")}>{t.service}</a>
                   <a className={textLink} href={href(worksheet)} onClick={() => record("worksheet")}>{t.worksheet}</a>
                 </div>
+                {locale === "en" && (service === "power-bi-consulting" || service === "ai-automation") && (
+                  <a className={textLink} href={href("/us/" + service)} onClick={() => record("service")}>
+                    {service === "power-bi-consulting" ? "Power BI consulting for US teams" : "Invoice automation for US finance teams"}
+                    <ArrowRight className="size-4 shrink-0" />
+                  </a>
+                )}
                 <details className="group mt-5 rounded-2xl bg-[var(--surface-paper)] px-5">
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-2 py-3 text-sm font-semibold">
                     {t.leave}<ChevronDown className="size-4 shrink-0 group-open:rotate-180" />

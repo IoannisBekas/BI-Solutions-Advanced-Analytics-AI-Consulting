@@ -3,7 +3,7 @@ import { Link } from "wouter";
 
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { CinematicHero } from "@/components/sections/CinematicHero";
+import { CinematicHero, ProjectIntentForm } from "@/components/sections/CinematicHero";
 import { HomeServices } from "@/components/sections/HomeServices";
 import { servicesForLocale } from "@/data/serviceNavigation";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
@@ -17,9 +17,9 @@ import { consultancy, founder, organizationId } from "@/components/seo/consultan
 import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
 
 const nextSteps = {
-  en: { founder: "Meet Ioannis Bekas", projects: "Browse projects" },
-  el: { founder: "Γνωρίστε τον Ιωάννη Μπέκα", projects: "Δείτε τα έργα μας" },
-  de: { founder: "Ioannis Bekas kennenlernen", projects: "Projekte ansehen" },
+  en: { heading: "Bring one example", note: "Tell us which report, decision or task keeps slowing you down. Leave out confidential records. We’ll suggest a first step by email.", founder: "Meet Ioannis Bekas", projects: "Browse projects" },
+  el: { heading: "Δώστε μας ένα παράδειγμα", note: "Πείτε μας ποια αναφορά ή εργασία σας καθυστερεί, χωρίς εμπιστευτικά στοιχεία. Θα σας προτείνουμε ένα πρώτο βήμα με email.", founder: "Γνωρίστε τον Ιωάννη Μπέκα", projects: "Δείτε τα έργα μας" },
+  de: { heading: "Schildern Sie uns ein Beispiel", note: "Welcher Bericht oder Arbeitsschritt kostet Sie Zeit? Lassen Sie vertrauliche Daten weg. Wir schlagen Ihnen per E-Mail einen ersten Schritt vor.", founder: "Ioannis Bekas kennenlernen", projects: "Projekte ansehen" },
 };
 
 export default function Home() {
@@ -76,15 +76,15 @@ export default function Home() {
           <div className="site-container">
             <ScrollReveal width="100%">
               <div className="content-panel border-black bg-black text-white">
-                <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+                <div className="flex flex-col items-center text-center">
                   <div className="max-w-3xl">
                     <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-300">
                       {t.nav.startProject}
                     </p>
                     <h2 className="section-title mt-4">
-                      What are you trying to improve?
+                      {links.heading}
                     </h2>
-                    <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-base text-gray-300">
+                    <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-base text-gray-300">
                       {[
                         [t.services.seeAll, "/services"],
                         [links.projects, "/projects"],
@@ -94,23 +94,8 @@ export default function Home() {
                       ))}
                     </div>
                   </div>
-                  <Button
-                    asChild
-                    className="h-12 rounded-full bg-white px-7 text-base text-black hover:bg-gray-200"
-                  >
-                    <Link
-                      href="/start-a-project?source=homepage&context=final"
-                      onClick={() =>
-                        trackEvent("contact_cta_click", {
-                          placement: "homepage_final",
-                          target: "/start-a-project",
-                        })
-                      }
-                    >
-                      {t.nav.startProject}
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Button>
+                  <p className="mt-5 max-w-xl leading-relaxed text-gray-300">{links.note}</p>
+                  <ProjectIntentForm />
                 </div>
               </div>
             </ScrollReveal>

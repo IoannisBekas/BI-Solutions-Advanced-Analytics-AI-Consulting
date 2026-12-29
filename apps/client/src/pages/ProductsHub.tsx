@@ -7,44 +7,52 @@ import { useLocale } from "@/i18n/LocaleProvider";
 import { CANONICAL_SITE_ORIGIN, withSiteBase } from "@/lib/site";
 
 const products = [
-  { name: "Quantus Investing", href: "/quantus/workspace/" },
   { name: "Power BI Solutions", href: "/power-bi-solutions/workspace/" },
+  { name: "Quantus Investing", href: "/quantus/workspace/" },
   { name: "Bonusaki", href: "/bonusaki/demo/" },
 ] as const;
 
 const copy: Record<Locale, {
   title: string;
+  heading: string;
+  review: string;
   description: string;
   open: readonly [string, string, string];
   descriptions: readonly [string, string, string];
 }> = {
   en: {
-    title: "Products & tools",
-    description: "Explore our workspaces for investment research, Power BI model diagnostics, and customer loyalty.",
-    open: ["Open Quantus", "Open Power BI Solutions", "Try the Bonusaki demo"],
+    title: "Power BI Model Diagnostics & Other Tools",
+    heading: "Explore the Power BI model workspace and other tools",
+    review: "See a sample Power BI performance review",
+    description: "Inspect a Power BI model for performance or maintenance issues. For a slow report, see how we time the problem and plan a repair.",
+    open: ["Inspect a Power BI model", "Open Quantus", "Try the Bonusaki demo"],
     descriptions: [
-      "Research companies and explore market data in a dedicated investment research workspace.",
       "Inspect Power BI semantic models and identify areas to investigate for performance and maintainability.",
+      "Research companies and explore market data in a dedicated investment research workspace.",
       "Explore how a small business can offer digital loyalty rewards to returning customers.",
     ],
   },
   el: {
-    title: "Προϊόντα και εργαλεία",
+    title: "Διάγνωση μοντέλων Power BI και άλλα εργαλεία",
+    heading: "Εργαλεία ελέγχου μοντέλων Power BI και άλλες εφαρμογές",
+    review: "Δείτε πώς ελέγχουμε την απόδοση μιας αναφοράς",
     description: "Εξερευνήστε τα εργαλεία μας για επενδυτική έρευνα, διάγνωση μοντέλων Power BI και επιβράβευση πελατών.",
-    open: ["Ανοίξτε το Quantus", "Ανοίξτε το Power BI Solutions", "Δοκιμάστε το Bonusaki"],
+    open: ["Ανοίξτε το Power BI Solutions", "Ανοίξτε το Quantus", "Δοκιμάστε το Bonusaki"],
     descriptions: [
-      "Μελετήστε εταιρείες και εξερευνήστε δεδομένα αγορών σε έναν χώρο επενδυτικής έρευνας.",
       "Εξετάστε σημασιολογικά μοντέλα Power BI και εντοπίστε σημεία προς διερεύνηση για την απόδοση και τη συντήρησή τους.",
+      "Μελετήστε εταιρείες και εξερευνήστε δεδομένα αγορών σε έναν χώρο επενδυτικής έρευνας.",
       "Δείτε πώς μια μικρή επιχείρηση μπορεί να προσφέρει ψηφιακή επιβράβευση στους πελάτες που επιστρέφουν.",
     ],
   },
   de: {
-    title: "Produkte und Tools",
+    title: "Power BI-Modelldiagnose und weitere Tools",
+    heading: "Power BI-Modelle prüfen und weitere Tools entdecken",
+    review: "So prüfen wir die Leistung Ihres Berichts",
     description: "Entdecken Sie unsere Tools für Investmentrecherche, Power-BI-Modelldiagnose und Kundenbindung.",
-    open: ["Quantus öffnen", "Power BI Solutions öffnen", "Bonusaki-Demo ausprobieren"],
+    open: ["Power BI Solutions öffnen", "Quantus öffnen", "Bonusaki-Demo ausprobieren"],
     descriptions: [
-      "Recherchieren Sie Unternehmen und analysieren Sie Marktdaten in einer eigenen Umgebung für Investmentrecherche.",
       "Prüfen Sie semantische Power-BI-Modelle auf mögliche Verbesserungen bei Leistung und Wartbarkeit.",
+      "Recherchieren Sie Unternehmen und analysieren Sie Marktdaten in einer eigenen Umgebung für Investmentrecherche.",
       "Sehen Sie, wie kleine Unternehmen wiederkehrende Kunden mit einem digitalen Treueprogramm belohnen können.",
     ],
   },
@@ -83,8 +91,12 @@ export default function ProductsHub() {
       <Navbar />
       <main className="page-main">
         <div className="site-container py-16 sm:py-24">
-          <h1 className="page-title max-w-3xl">{page.title}</h1>
+          <h1 className="page-title max-w-3xl">{page.heading}</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-gray-600">{page.description}</p>
+          <a href={withSiteBase(locale === "en" ? "/services/power-bi-performance-audit#sample-review" : pathForLocale("/services/power-bi-consulting", locale))}
+            className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+            {page.review} <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+          </a>
           <ul className="mt-12 grid gap-5 md:grid-cols-3">
             {products.map(({ name, href }, index) => (
               <li key={href} className="flex flex-col rounded-3xl border border-gray-200 bg-gray-50 p-6 sm:p-8">
@@ -100,6 +112,19 @@ export default function ProductsHub() {
               </li>
             ))}
           </ul>
+          {locale === "en" && (
+            <section className="mt-12 border-t border-gray-200 pt-8">
+              <h2 className="text-xl font-semibold">Corporate treasury research</h2>
+              <p className="mt-2 text-gray-600">Explore company holdings by asset in the investment trackers.</p>
+              <ul className="mt-3 flex flex-wrap gap-x-6 text-sm font-semibold">
+                {[["Bitcoin", "btc"], ["Solana", "sol"], ["BNB", "bnb"]].map(([label, slug]) => (
+                  <li key={slug}><a className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4" href={withSiteBase("/" + slug + "-companies/")}>
+                    {label} <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a></li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </main>
       <Footer />

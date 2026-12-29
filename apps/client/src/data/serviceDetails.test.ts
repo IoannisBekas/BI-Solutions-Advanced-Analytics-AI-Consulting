@@ -6,6 +6,7 @@ import { resolveProjectNeed } from "../lib/projectIntent";
 import { aiCapabilityPages, servicePillarPages } from "../lib/servicePages";
 import { getServiceDetailBySlug, serviceDetails } from "./serviceDetails";
 import { fieldCases } from "./fieldCases";
+import { serviceExamples, serviceShortcuts } from "./serviceExamples";
 import { serviceGuides } from "./serviceGuides";
 import { servicesForLocale } from "./serviceNavigation";
 
@@ -35,6 +36,33 @@ test("each service detail uses a valid enquiry category and links to listed page
       }
     }
   }
+});
+
+test("buyer headings and shortcuts are localized and lead to published services or examples", () => {
+  const headings = new Set<string>();
+  const specialists = serviceDetails.filter(item => item.translatedLocales?.length === 1);
+  for (const service of serviceDetails) {
+    for (const locale of service.translatedLocales ?? LOCALES) {
+      const detail = getServiceDetailBySlug(service.slug, locale);
+      assert.ok(detail?.heading.trim(), service.slug);
+      assert.ok(!headings.has(detail.heading), detail.heading);
+      headings.add(detail.heading);
+      const shortcuts = serviceShortcuts(locale)[service.slug];
+      assert.ok(shortcuts?.length, service.slug);
+      for (const { href, label } of shortcuts) {
+        assert.ok(label.trim(), href);
+        if (href.startsWith("#")) continue;
+        const path = pathForLocale(href.split("#")[0], locale);
+        assert.ok(indexed.has(path), path);
+      }
+      if (locale === "en") {
+        for (const item of specialists.filter(item => item.relatedService.href === service.path)) {
+          assert.ok(shortcuts.some(link => link.href === item.path), item.path);
+        }
+      }
+    }
+  }
+  assert.equal(serviceExamples["web-development-seo"].href, "/projects/e-synergo");
 });
 
 test("each service points to relevant live examples without adding locale prefixes to standalone tools", () => {

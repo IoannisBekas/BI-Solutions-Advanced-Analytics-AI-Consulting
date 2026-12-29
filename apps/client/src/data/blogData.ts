@@ -138,10 +138,10 @@ Selected delivery examples and case-study material are the proof layer for this 
   },
   {
     slug: "power-bi-consulting-dashboards-business-infrastructure",
-    seoTitle: "Power BI Consulting for Dashboard Audits and Repairs",
-    title: "What a Power BI consultant checks before a dashboard rebuild",
+    seoTitle: "Why Excel and Power BI Show Different Totals",
+    title: "Why does Excel show 36 free hours and Power BI show 44?",
     excerpt:
-      "Before you rebuild a dashboard, trace a reporting discrepancy through source data, refresh timing and DAX. See what to request from a Power BI consultant.",
+      "Can a 40-hour job fit next week? In this fictional example, compare refresh times and booking IDs before changing relationships or DAX.",
     content: `A Power BI consultant can help when a dashboard disagrees with Excel, takes too long to open or stops updating. Start with one decision that depends on the report. Ask for a reproducible explanation of the problem, a proposed fix and a way to verify it.
 
 ## Why Excel shows 36 free hours and Power BI shows 44
@@ -169,7 +169,7 @@ In a separate client project, BI Solutions Group connected Microsoft Dataverse t
 For a <a href="/services/power-bi-consulting">Power BI consulting engagement</a> with Ioannis Bekas, start with the decision, the expected result and the discrepancy. A short description is enough for the first conversation.`,
     author: "BI Solutions",
     date: "April 21, 2026",
-    updatedDate: "December 19, 2026",
+    updatedDate: "December 29, 2026",
     readTime: "3 min read",
     category: "BI & Analytics",
     tags: [
@@ -183,10 +183,10 @@ For a <a href="/services/power-bi-consulting">Power BI consulting engagement</a>
   },
   {
     slug: "semantic-modeling-power-bi-clean-models",
-    seoTitle: "Power BI Semantic Modeling with a DAX Example",
-    title: "How to model orders in Power BI without counting sales twice",
+    seoTitle: "Power BI Double-Counting Sales? A Worked DAX Example",
+    title: "How to stop Power BI from counting the same sale twice",
     excerpt:
-      "Build a Power BI semantic model from three order lines. Check sales and order counts with two DAX measures, then test what changes when you filter by product.",
+      "Two orders worth €150 can show up as €250 if each item repeats the order total. Test a product filter and check which rows your DAX measure adds up.",
     content: `A Power BI semantic model defines what each row represents, how tables connect and how measures calculate a result. When a sales total looks too high, the first question to ask is whether each row represents an entire order or one item in it.
 
 ## How €150 in sales turns into €250
@@ -218,7 +218,7 @@ Keep one row per item in OrderLines. Give each row an order ID, a product ID and
 If several reports share the same discrepancy, bring one example with the expected total, the actual total and the filters used. A <a href="/services/power-bi-consulting">Power BI consulting review</a> can trace the difference from the source through Power Query, relationships and DAX to the final visual.`,
     author: "BI Solutions",
     date: "April 20, 2026",
-    updatedDate: "December 19, 2026",
+    updatedDate: "December 29, 2026",
     readTime: "3 min read",
     category: "BI & Analytics",
     tags: [
@@ -745,10 +745,10 @@ This also helps search engines and AI assistants understand the page. Specific t
   },
   {
     slug: "dashboard-requirements-before-power-bi-build",
-    seoTitle: "Dashboard Requirements Before You Build",
-    title: "Dashboard Requirements: What to Define Before a Power BI Build",
+    seoTitle: "Power BI Dashboard Requirements Checklist",
+    title: "What to agree before building a Power BI dashboard",
     excerpt:
-      "Strong dashboards start before design. Define decisions, users, KPIs, sources, refresh needs, and ownership before building visuals.",
+      "Pick one decision and its owner. Write down the source, calculation, filters and expected result for one KPI. Try the capacity worksheet to test next week’s schedule.",
     content: `A Power BI project should not begin with chart selection. It should begin with requirements that explain what decisions the dashboard supports and who is responsible for the numbers.
 
 ## Define the operating question
@@ -782,7 +782,7 @@ For Power BI projects, this also connects to semantic modeling. If a requirement
 **Should requirements include design examples?** Yes, but examples should support the business question. Visual references are useful only after the team agrees what the dashboard needs to decide or monitor.`,
     author: "BI Solutions",
     date: "April 2, 2026",
-    updatedDate: "December 19, 2026",
+    updatedDate: "December 29, 2026",
     readTime: "6 min read",
     category: "BI & Analytics",
     tags: ["Power BI", "Dashboard Requirements", "KPI Design", "Business Intelligence", "Reporting"],
@@ -964,10 +964,10 @@ Good ownership does not mean bureaucracy. It means that someone can answer pract
   },
   {
     slug: "ai-document-workflows-professional-services",
-    seoTitle: "AI Document Workflows",
-    title: "AI Document Workflows for Professional Services",
+    seoTitle: "AI Document Workflows | Invoice Review Checklist",
+    title: "How to review an invoice mismatch in an AI document workflow",
     excerpt:
-      "Professional-service teams can use AI to summarize, classify, draft, and review documents when the workflow includes human control and privacy rules.",
+      "An invoice exceeds the order by €50. Follow the exception through a review log and compare off-the-shelf software with a custom document workflow.",
     content: `Professional-service work often includes document-heavy tasks: reading, summarizing, comparing, extracting, drafting, and reviewing. AI can help, but only if the workflow is designed carefully.
 
 ## AI should support expert review
@@ -1001,7 +1001,7 @@ For professional services, this is often the difference between useful assistanc
 **What should an AI document workflow define?** It should define source access, prompt instructions, output format, privacy rules, review ownership, and escalation paths.`,
     author: "BI Solutions",
     date: "March 28, 2026",
-    updatedDate: "December 19, 2026",
+    updatedDate: "December 29, 2026",
     readTime: "5 min read",
     category: "AI & Technology",
     tags: ["AI Workflows", "Professional Services", "Documents", "Automation", "Responsible AI"],

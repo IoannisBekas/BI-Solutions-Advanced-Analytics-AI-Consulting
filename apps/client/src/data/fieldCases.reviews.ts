@@ -11,11 +11,11 @@ export const reviewCases: FieldCase[] = [
     guide: "/blog/ai-document-workflows-professional-services",
     copy: {
       en: {
-        title: "Automation and analytics at an accounting firm",
+        title: "What an accounting firm valued in its automation project",
         shortTitle: "Accounting firm automation",
-        seoTitle: "Accounting Firm Automation and Analytics | Case Study",
-        description: "An accounting firm describes working with Ioannis Bekas on automation and analytics. See how to test a proposed workflow before committing to it.",
-        summary: "Vasilis Antonakakis credits Ioannis Bekas with understanding how his accounting firm worked day to day. His review connects automation with the data behind the firm’s reports.",
+        seoTitle: "Accounting Automation Review & Invoice Check Exercise",
+        description: "Read Vasilis Antonakakis’s review of his accounting firm’s automation project, then try a separate invoice exercise using fictional documents.",
+        summary: "Vasilis Antonakakis describes how Ioannis Bekas understood his firm’s daily work. Read his review, then try a separate exercise with three fictional invoices to see which exceptions a reviewer should catch.",
         problem: "The firm wanted to modernise its processes. Antonakakis describes a project that called for both automation and a better understanding of the data the firm used.",
         steps: [
           "Ioannis worked with the firm on process automation.",
@@ -35,11 +35,11 @@ export const reviewCases: FieldCase[] = [
         cta: "Discuss an accounting workflow",
       },
       el: {
-        title: "Αυτοματοποίηση και ανάλυση δεδομένων σε λογιστικό γραφείο",
+        title: "Τι εκτίμησε ένα λογιστικό γραφείο στο έργο αυτοματοποίησης",
         shortTitle: "Αυτοματοποίηση σε λογιστικό γραφείο",
         seoTitle: "Λογιστικό γραφείο | Αυτοματοποίηση και ανάλυση δεδομένων",
         description: "Η εμπειρία ενός λογιστικού γραφείου από τη συνεργασία με τον Ιωάννη Μπέκα και ένας πρακτικός τρόπος να δοκιμάσετε μια ροή πριν την αυτοματοποιήσετε.",
-        summary: "Ο Vasilis Antonakakis ξεχωρίζει τη γνώση που απέκτησε ο Ιωάννης Μπέκας για την καθημερινή λειτουργία του λογιστικού του γραφείου. Στην αξιολόγησή του συνδέει την αυτοματοποίηση με την ανάλυση δεδομένων.",
+        summary: "Ο Vasilis Antonakakis περιγράφει πώς ο Ιωάννης Μπέκας κατανόησε την καθημερινή λειτουργία του γραφείου του. Διαβάστε την αξιολόγηση και δοκιμάστε τη χωριστή άσκηση με τρία υποθετικά τιμολόγια.",
         problem: "Το γραφείο ήθελε να εκσυγχρονίσει τις διαδικασίες του. Σύμφωνα με τον Antonakakis, το έργο συνδύαζε την αυτοματοποίηση εργασιών με την καλύτερη αξιοποίηση των δεδομένων του γραφείου.",
         steps: [
           "Ο Ιωάννης συνεργάστηκε με το γραφείο για την αυτοματοποίηση διαδικασιών.",
@@ -59,11 +59,11 @@ export const reviewCases: FieldCase[] = [
         cta: "Συζητήστε μια λογιστική διαδικασία",
       },
       de: {
-        title: "Automatisierung und Datenanalyse in einem Buchhaltungsbüro",
+        title: "Was ein Buchhaltungsbüro am Automatisierungsprojekt schätzte",
         shortTitle: "Automatisierung in der Buchhaltung",
         seoTitle: "Automatisierung im Buchhaltungsbüro | Fallstudie",
         description: "Ein Buchhaltungsbüro berichtet über die Zusammenarbeit mit Ioannis Bekas. So testen Sie einen Ablauf, bevor Sie ihn automatisieren.",
-        summary: "Vasilis Antonakakis hebt hervor, wie gut Ioannis Bekas den Alltag seines Buchhaltungsbüros verstand. Seine Bewertung verbindet die Automatisierung von Abläufen mit der Auswertung von Daten.",
+        summary: "Vasilis Antonakakis beschreibt, wie gut Ioannis Bekas den Alltag seines Buchhaltungsbüros verstand. Lesen Sie die Bewertung und testen Sie anschließend in einer separaten Übung drei fiktive Rechnungen.",
         problem: "Das Büro wollte seine Arbeitsabläufe modernisieren. Laut Antonakakis ging es dabei sowohl um die Automatisierung als auch um die Frage, wie das Büro seine Daten besser nutzen kann.",
         steps: [
           "Ioannis arbeitete mit dem Büro an der Automatisierung seiner Geschäftsprozesse.",

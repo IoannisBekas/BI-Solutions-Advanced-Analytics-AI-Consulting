@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/config";
-import type { ServiceDetail } from "./serviceDetails";
+import type { ServiceDetail, ServiceExampleLink } from "./serviceDetails";
 import { projectBriefFor } from "@/lib/projectBrief";
 
 type Copy = Record<Locale, string>;
@@ -26,10 +26,10 @@ export const serviceExamples: Record<string, Copy & { href: string }> = {
     de: "Datenqualität vor und nach einem Join prüfen",
   },
   "web-development-seo": {
-    href: "/projects/paroli-direct-ordering",
-    en: "Try the PAROLI ordering demo",
-    el: "Δείτε πώς γίνεται μια παραγγελία στο demo του PAROLI",
-    de: "Die PAROLI-Bestelldemo ausprobieren",
+    href: "/projects/e-synergo",
+    en: "Follow a parent’s enquiry on e-synergo",
+    el: "Δείτε πώς επικοινωνούν οι γονείς μέσω του e-synergo",
+    de: "So stellen Eltern eine Anfrage über e-synergo",
   },
   "content-operations-digital-products": {
     href: "/blog/prompt-workflow-design-business-teams",
@@ -44,6 +44,56 @@ export const serviceExamples: Record<string, Copy & { href: string }> = {
     de: "Erfahrungsbericht zum Mentoring in der Datenanalyse lesen",
   },
 };
+
+// Specialist routes are only published in English. Other languages lead to
+// the relevant scope or worked example on a localized page.
+export function serviceShortcuts(locale: Locale): Record<string, ServiceExampleLink[]> {
+  const local = (href: string, en: string, el: string, de: string) => ({ href, label: { en, el, de }[locale] });
+  const risenfire = "/case-studies/risenfire-workforce-reporting";
+  const invoice = local("#invoice-check", "Try the invoice check", "Δοκιμάστε τον έλεγχο τιμολογίου", "Rechnungsprüfung testen");
+  return {
+    "power-bi-consulting": [
+      ...(locale === "en" ? [
+        { href: "/services/power-bi-performance-audit", label: "Performance audit" },
+        { href: "/services/dataverse-power-bi-reporting", label: "Dataverse reports" },
+      ] : [
+        local("#report-review", "Review a report", "Έλεγχος αναφοράς", "Berichtsprüfung"),
+        local("/blog/semantic-modeling-power-bi-clean-models", "Model guide", "Οδηγός μοντελοποίησης", "Leitfaden zum Datenmodell"),
+      ]),
+      local("#first-dashboard", "First dashboard", "Πρώτο dashboard", "Erstes Dashboard"),
+    ],
+    "ai-automation": [
+      invoice,
+      ...(locale === "en" ? [{ href: "/services/ai-document-processing", label: "Document pilot" }] : []),
+      local("/case-studies/accounting-firm-automation", "Accounting case", "Έργο σε λογιστικό γραφείο", "Fallbeispiel Buchhaltung"),
+    ],
+    "data-strategy-cloud": locale === "en"
+      ? [{ href: "/services/microsoft-fabric-migration", label: "Microsoft Fabric assessment" }]
+      : [local("/case-studies/survey-data-reporting", "Survey reporting", "Ανάλυση ερευνών", "Umfragedaten auswerten")],
+    "web-development-seo": [
+      local("/projects/stavros-flamouridis", "See a first appointment request", "Δείτε το αίτημα για πρώτο ραντεβού", "So funktioniert die erste Terminanfrage"),
+    ],
+    "training-mentorship": [
+      local("/case-studies/data-analysis-mentoring", "See an analyst’s mentoring project", "Παράδειγμα ατομικής καθοδήγησης", "Ein Mentoring-Projekt ansehen"),
+    ],
+    "content-operations-digital-products": [
+      local("/case-studies/ai-learning-products", "How we publish our own learning packs", "Πώς εκδίδουμε το εκπαιδευτικό υλικό μας", "So erstellen wir eigene Lernpakete"),
+    ],
+    "power-bi-performance-audit": [{ href: "/blog/semantic-modeling-power-bi-clean-models", label: "Semantic model guide" }],
+    "dataverse-power-bi-reporting": [
+      { href: risenfire, label: "Read the Risenfire case" },
+      { href: risenfire + "#worksheet", label: "Try the capacity worksheet" },
+    ],
+    "microsoft-fabric-migration": [
+      { href: "/services/data-strategy-cloud", label: "CRM and ERP integration" },
+      { href: "/services/power-bi-performance-audit", label: "Audit a slow report" },
+    ],
+    "ai-document-processing": [
+      invoice,
+      { href: "/blog/ai-document-workflows-professional-services", label: "Document workflow guide" },
+    ],
+  };
+}
 
 export const exampleLabels = {
   en: {

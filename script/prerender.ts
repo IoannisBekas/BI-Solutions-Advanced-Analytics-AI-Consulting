@@ -13,6 +13,7 @@ import {
   setPageTranslations,
   translatePageCopy,
 } from "../apps/client/src/i18n/localizeDocument";
+import { risenfireMobileCover } from "../apps/client/src/data/portfolioCovers";
 import { pageCatalogue } from "../apps/client/src/i18n/pageCatalogue";
 
 setPageTranslations(pageCatalogue);
@@ -199,6 +200,56 @@ function renderTemplate(template: string, page: PrerenderedPage) {
   return html;
 }
 
+// Promote the actual first cover, never an unrelated fallback. React emits a
+// preload for an eager img but cannot infer which picture source will match.
+function portfolioPreload(pagePath: string, appHtml: string, base: string) {
+  if (pagePath === "/case-studies/risenfire-workforce-reporting") {
+    const { path, media, type } = risenfireMobileCover;
+    const href = escapeHtmlAttribute(base + path.slice(1));
+    return `<link rel="preload" as="image" href="${href}" media="${media}" type="${type}" fetchpriority="high" />`;
+  }
+  if (pagePath === "/projects") {
+    return appHtml.match(/<link\b(?=[^>]*\brel="preload")(?=[^>]*\bas="image")(?=[^>]*\bfetchPriority="high")[^>]*>/i)?.[0];
+  }
+}
+
+// Both portfolio pages already contain all the links and article text.
+// Give the browser a paint opportunity before the app competes with the
+// mobile cover. Input starts the download immediately, as do background
+// tabs where animation frames can be suspended.
+function schedulePortfolioEntry(template: string) {
+  const script = /<script type="module"[^>]*\bsrc="([^"]+)"><\/script>/;
+  const entry = template.match(script)?.[1];
+  if (!entry) throw new Error("Missing portfolio entry module");
+  const url = JSON.stringify(entry).replace(/</g, "\\u003c");
+  return template.replace(script, () => `<script type="module">
+    const events = ["pointerdown", "keydown", "focusin", "visibilitychange"];
+    let started = false, paint, fallback;
+    function start() {
+      if (started) return;
+      started = true;
+      clearTimeout(fallback);
+      paint?.disconnect();
+      for (const event of events) document.removeEventListener(event, start, true);
+      import(${url});
+    }
+    if (document.hidden || !matchMedia("(max-width: 640px)").matches) start();
+    else {
+      for (const event of events) document.addEventListener(event, start, true);
+      // Two animation frames can still precede the first presented frame
+      // on a cold browser. Use actual paint notification where supported.
+      if (window.PerformanceObserver?.supportedEntryTypes?.includes("paint")) {
+        paint = new PerformanceObserver(start);
+        paint.observe({ type: "paint", buffered: true });
+        // Keep the controls usable even in a frame with no paint events.
+        fallback = setTimeout(start, 1500);
+      } else {
+        requestAnimationFrame(() => requestAnimationFrame(start));
+      }
+    }
+  </script>`);
+}
+
 export async function prerenderClient() {
   console.log("building SSR bundle for prerendering...");
   await viteBuild({
@@ -242,23 +293,28 @@ export async function prerenderClient() {
     };
     const { locale, path: pagePath } = splitLocaleFromPath(route);
     const isHome = pagePath === "/";
+    const cover = portfolioPreload(pagePath, localizedPage.appHtml, base);
     // The cinematic hero only appears on localized homepages.
     let routeTemplate = isHome ? template : template.replace(
       /<link\b(?=[^>]*\brel="preload")(?=[^>]*\bhref="[^"]*scroll-world-v4\/posters\/clip-01\.webp")[^>]*>\s*/i, "",
     );
 
-    // Prioritize the heading before the poster. Preloading the body font at
-    // the same time competes with the largest visible text on mobile.
+    // Keep the homepage focused on its heading. In the portfolio the text
+    // above the image needs both faces to avoid moving the cover mid-load.
     const heading = locale === "el" ? "inter-greek" : "plus-jakarta-sans-latin";
-    const font = Object.values(manifest).find(chunk => chunk.file.startsWith("assets/" + heading + "-wght-normal-"))?.file;
-    if (!font) throw new Error("Missing heading font for " + heading);
-    const preload = '<link rel="preload" href="' + base + font + '" as="font" type="font/woff2" crossorigin />';
+    const preload = (cover ? [heading, "inter-latin"] : [heading]).map(face => {
+      const font = Object.values(manifest).find(chunk => chunk.file.startsWith("assets/" + face + "-wght-normal-"))?.file;
+      if (!font) throw new Error("Missing font for " + face);
+      return '<link rel="preload" href="' + base + font + '" as="font" type="font/woff2" crossorigin />';
+    }).join("\n  ");
     const stylesheet = routeTemplate.match(/<link\b(?=[^>]*\brel="stylesheet")[^>]*>/i)?.[0];
     if (!stylesheet) throw new Error("Missing client stylesheet");
     routeTemplate = routeTemplate.replace(stylesheet, "").replace(
-      /<meta\b[^>]*name="viewport"[^>]*>/i, viewport => [viewport, stylesheet, preload].join("\n  "),
+      /<meta\b[^>]*name="viewport"[^>]*>/i, viewport => [viewport, cover, stylesheet, preload].filter(Boolean).join("\n  "),
     );
-    if (isHome) {
+    if (cover) {
+      routeTemplate = schedulePortfolioEntry(routeTemplate);
+    } else if (isHome) {
       routeTemplate = routeTemplate.replace('<script type="module"', '<script type="module" fetchpriority="low"');
     }
 
@@ -291,8 +347,9 @@ export async function prerenderClient() {
       const links = Array.from(styles)
         .filter((css) => !template.includes(`href="${base}${css}"`))
         .map((css) => `<link rel="stylesheet" href="${base}${css}" />`).join("\n");
-      routeTemplate = routeTemplate
-        .replace("</head>", `${links}\n</head>`);
+      routeTemplate = cover
+        ? routeTemplate.replace(stylesheet, () => stylesheet + "\n  " + links)
+        : routeTemplate.replace("</head>", `${links}\n</head>`);
     }
     await writeFile(outFile, renderTemplate(routeTemplate, localizedPage), "utf-8");
     console.log(

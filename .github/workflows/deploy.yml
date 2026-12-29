@@ -68,7 +68,7 @@ jobs:
         run: npm run test:validation
 
       - name: Lead acquisition tests
-        run: node --import tsx --test script/lead-acquisition.test.ts
+        run: node --import tsx --test script/lead-acquisition.test.ts script/enquiry-routing.test.ts script/previous-assets.test.ts
 
       - name: Lint and test Quantus
         run: |
@@ -83,16 +83,39 @@ jobs:
           npm run lint
           npm test
 
+      - name: Restore prior Pages client assets
+        id: previous
+        uses: actions/cache/restore@v6
+        with:
+          path: output/vite-release
+          key: pages-vite-v1-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            pages-vite-v1-${{ github.ref }}-
+
       - name: Build
-        run: npm run build
+        run: |
+          if [ -d output/vite-release ]; then
+            mv output/vite-release output/prior-vite-release
+            export BI_PREVIOUS_PUBLIC_DIR=output/prior-vite-release
+          fi
+          npm run build
 
       - name: Prerendered SEO checks
         run: npm run check:seo
+
+      - name: Stage only the current Vite manifest and its hashed JS and CSS
+        run: node --import tsx script/previous-assets.ts
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist/public
+
+      - name: Save current Pages client assets for the next build
+        uses: actions/cache/save@v6
+        with:
+          path: output/vite-release
+          key: ${{ steps.previous.outputs.cache-primary-key }}
 
   deploy:
     environment:

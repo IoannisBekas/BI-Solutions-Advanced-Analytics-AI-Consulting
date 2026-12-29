@@ -71,7 +71,7 @@ async function submit(page, status) {
   await page.locator('textarea[name="description"]').fill("Mocked local test. No message should be delivered.");
   await page.locator('select[name="timing"]').selectOption({ label: "Within 1–3 months" });
   await page.locator('input[name="consent"]').check();
-  await page.getByRole("button", { name: "Send project brief", exact: true }).click();
+  await page.getByRole("button", { name: "Send my project brief", exact: true }).click();
   if (status === 200) await page.getByRole("heading", { name: "We received your brief." }).waitFor();
   else await page.getByRole("alert").waitFor();
   return inquiryId;

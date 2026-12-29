@@ -2,7 +2,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { DirectContactPanel } from "@/components/contact/DirectContact";
 import { Seo } from "@/components/seo/Seo";
-import founderPhoto from "@/assets/founder-photo-2.jpg";
+import founderPhoto from "@/assets/founder-960.webp";
+import founderSmall from "@/assets/founder-480.webp";
 import { Button } from "@/components/ui/button";
 import { Linkedin, MapPin, Download, Github } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
@@ -29,6 +30,7 @@ const aboutCopy: Record<Locale, {
   sectionLabels: string[];
   connect: string;
   founderProfile: string;
+  headline: string;
   role: string;
   introduction: string;
   businessIdentity: string;
@@ -50,18 +52,19 @@ const aboutCopy: Record<Locale, {
   companyLinkedIn: string;
 }> = {
   en: {
-    seoTitle: "Ioannis Bekas | Power BI & AI Consultant in Greece",
-    seoDescription: "Meet Ioannis Bekas, founder of BI Solutions Group. See his experience in Power BI, data engineering and AI automation for European and North American teams.",
+    seoTitle: "Ioannis Bekas, Power BI Consultant",
+    seoDescription: "Meet Ioannis Bekas, a Power BI consultant based in Greece. See his Dataverse reporting work in Ontario and discuss a dashboard or AI workflow with him.",
     schemaJobTitle: "Data Scientist & AI Developer",
     schemaDescription: "Founder of BI Solutions Group, working across business intelligence, applied AI, data strategy, and analytics engineering.",
     schemaTopics: ["Business intelligence", "Power BI", "Semantic modeling", "Applied AI", "Data strategy", "Analytics engineering"],
     sectionLabels: ["Introduction", "Experience", "Education", "Certifications", "Get in Touch"],
     connect: "Connect",
     founderProfile: "Founder profile",
-    role: "Data Scientist & AI Developer",
-    introduction: "Data Scientist & AI Developer with 9+ years of experience delivering high-impact analytical, customer-insight, and product-innovation work. Responsible for managing projects and implementing solutions.",
-    businessIdentity: "I founded BI Solutions Group in Greece. I work remotely with teams across Europe, the United States and Canada on Power BI dashboards, data models and AI workflows. For Risenfire in Ontario, I connected Dataverse to Power BI so managers could see available hours and project workloads.",
-    contactButton: "Get in Touch",
+    headline: "Meet Ioannis Bekas, founder of BI Solutions Group",
+    role: "Power BI consultant and AI developer",
+    introduction: "I work directly with finance and operations teams from my base in Greece. For Risenfire in Ontario, I connected Dataverse to Power BI so managers could compare assigned hours with available time by project.",
+    businessIdentity: "I have more than nine years of experience in data analysis and product development. I work remotely with teams across Europe, the United States and Canada.",
+    contactButton: "Request a call with Ioannis",
     experienceTitle: "Experience",
     experience: [
       "My expertise spans data engineering, statistical analysis, artificial intelligence, and interactive data visualization, with a focus on building advanced analytical tools and scalable data models for predictive analytics and automation.",
@@ -97,10 +100,11 @@ const aboutCopy: Record<Locale, {
     sectionLabels: ["Εισαγωγή", "Εμπειρία", "Εκπαίδευση", "Πιστοποιήσεις", "Επικοινωνία"],
     connect: "Επικοινωνία",
     founderProfile: "Προφίλ ιδρυτή",
-    role: "Επιστήμονας δεδομένων και προγραμματιστής AI",
-    introduction: "Επιστήμονας δεδομένων και προγραμματιστής AI με περισσότερα από 9 χρόνια εμπειρίας σε έργα ανάλυσης, κατανόησης πελατών και καινοτομίας προϊόντων, με ευθύνη διαχείρισης έργων και υλοποίησης λύσεων.",
-    businessIdentity: "Είμαι ο Ιωάννης Μπέκας, ιδρυτής της BI Solutions Group. Με έδρα την Ελλάδα, συνεργάζομαι εξ αποστάσεως με ομάδες στην Ευρώπη, τις ΗΠΑ και τον Καναδά. Για τη Risenfire στο Οντάριο συνέδεσα το Dataverse με το Power BI, ώστε οι υπεύθυνοι να βλέπουν τις διαθέσιμες ώρες της ομάδας και τον φόρτο ανά έργο.",
-    contactButton: "Επικοινωνήστε",
+    headline: "Ιωάννης Μπέκας, ιδρυτής της BI Solutions Group",
+    role: "Σύμβουλος Power BI και προγραμματιστής AI",
+    introduction: "Με έδρα την Ελλάδα, συνεργάζομαι απευθείας με ομάδες οικονομικών και επιχειρησιακού σχεδιασμού. Για τη Risenfire στο Οντάριο συνέδεσα το Dataverse με το Power BI, ώστε οι υπεύθυνοι να συγκρίνουν τις ανατεθειμένες ώρες με τις διαθέσιμες ανά έργο.",
+    businessIdentity: "Έχω πάνω από εννέα χρόνια εμπειρίας στην ανάλυση δεδομένων και την ανάπτυξη προϊόντων. Συνεργάζομαι εξ αποστάσεως με ομάδες στην Ευρώπη, τις ΗΠΑ και τον Καναδά.",
+    contactButton: "Ζητήστε μια κλήση με τον Ιωάννη",
     experienceTitle: "Εμπειρία",
     experience: [
       "Η εξειδίκευσή μου καλύπτει τη μηχανική δεδομένων, τη στατιστική ανάλυση, την τεχνητή νοημοσύνη και τη διαδραστική οπτικοποίηση δεδομένων, με έμφαση στη δημιουργία προηγμένων εργαλείων ανάλυσης και επεκτάσιμων μοντέλων για προβλέψεις και αυτοματισμούς.",
@@ -136,10 +140,11 @@ const aboutCopy: Record<Locale, {
     sectionLabels: ["Einführung", "Erfahrung", "Ausbildung", "Zertifizierungen", "Kontakt"],
     connect: "Kontakt",
     founderProfile: "Gründerprofil",
-    role: "Data Scientist & KI-Entwickler",
-    introduction: "Data Scientist und KI-Entwickler mit mehr als 9 Jahren Erfahrung in wirkungsvollen Analytics-, Customer-Insight- und Produktinnovationsprojekten sowie in Projektleitung und Lösungsumsetzung.",
-    businessIdentity: "Ich habe die BI Solutions Group in Griechenland gegründet. Von hier aus begleite ich Teams in Europa, den USA und Kanada bei Power BI- und KI-Projekten. Für Risenfire in Ontario habe ich Dataverse mit Power BI verbunden, damit die Projektleitung freie Stunden und die Auslastung je Projekt einsehen kann.",
-    contactButton: "Kontakt aufnehmen",
+    headline: "Ioannis Bekas, Gründer der BI Solutions Group",
+    role: "Power-BI-Berater und KI-Entwickler",
+    introduction: "Von Griechenland aus arbeite ich direkt mit Finanzteams und der Einsatzplanung zusammen. Für Risenfire in Ontario habe ich Dataverse mit Power BI verbunden. So kann die Projektleitung eingeplante und verfügbare Stunden je Projekt vergleichen.",
+    businessIdentity: "Ich habe mehr als neun Jahre Erfahrung in Datenanalyse und Produktentwicklung. Ich arbeite remote mit Teams in Europa, den USA und Kanada.",
+    contactButton: "Gespräch mit Ioannis anfragen",
     experienceTitle: "Erfahrung",
     experience: [
       "Meine Expertise umfasst Data Engineering, statistische Analyse, künstliche Intelligenz und interaktive Datenvisualisierung. Der Schwerpunkt liegt auf fortschrittlichen Analysewerkzeugen und skalierbaren Datenmodellen für Predictive Analytics und Automatisierung.",
@@ -342,8 +347,8 @@ export default function About() {
                     <div className="inline-flex items-center rounded-full bg-black/5 px-4 py-2 text-sm font-medium text-gray-600">
                       {copy.founderProfile}
                     </div>
-                    <h1 className="page-title mt-6 mb-8">
-                      Ioannis Bekas
+                    <h1 className="page-title mt-5 mb-5 text-balance [overflow-wrap:anywhere] !text-[clamp(2rem,3.8vw,3.4rem)]">
+                      {copy.headline}
                     </h1>
                     <h2 className="article-heading font-medium text-gray-800 mb-6">{copy.role}</h2>
                     <p className="body-lead text-gray-600 mb-6">
@@ -360,6 +365,9 @@ export default function About() {
                       <a className="underline" href={localizedHref("/case-studies/risenfire-workforce-reporting")}>
                         {locale === "el" ? "Το έργο της Risenfire" : locale === "de" ? "Fallstudie Risenfire" : "Risenfire case study"}
                       </a>
+                      <a className="underline" href={localizedHref("/services/power-bi-consulting")}>
+                        {{ en: "Power BI consulting", el: "Συμβουλευτική Power BI", de: "Power-BI-Beratung" }[locale]}
+                      </a>
                       {Object.entries(directories).map(([name, url]) => (
                         <a key={url} className="underline" href={url} rel="noreferrer" target="_blank">{name}</a>
                       ))}
@@ -368,7 +376,7 @@ export default function About() {
                     <div className="flex flex-wrap gap-4">
                       <Button
                         onClick={() => scrollToSection('contact')}
-                        className="rounded-full px-8 h-12 bg-black hover:bg-gray-800 text-white"
+                        className="h-auto min-h-12 whitespace-normal rounded-full bg-black px-6 py-3 text-white hover:bg-gray-800"
                       >
                         {copy.contactButton}
                       </Button>
@@ -388,9 +396,9 @@ export default function About() {
                     className="surface-card relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden bg-gray-100"
                   >
                     <img
-                      src={founderPhoto}
-                      width={1295}
-                      height={1472}
+                      src={founderPhoto} srcSet={`${founderSmall} 480w, ${founderPhoto} 960w`} sizes="(min-width: 448px) 384px, 90vw"
+                      width={960}
+                      height={1092}
                       alt="Ioannis Bekas"
                       className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                     />
@@ -516,6 +524,13 @@ export default function About() {
                     <p className="text-xl text-gray-600 mb-12">
                       {copy.connectDescription}
                     </p>
+                    {locale === "en" && (
+                      <p className="mb-6 leading-relaxed text-gray-700">
+                        For US teams, see how I scope a{" "}
+                        <a className="font-semibold underline underline-offset-4" href={localizedHref("/us/power-bi-consulting")}>Power BI report repair</a>{" "}
+                        or an <a className="font-semibold underline underline-offset-4" href={localizedHref("/us/ai-automation")}>invoice automation pilot</a>.
+                      </p>
+                    )}
                     <DirectContactPanel placement="about" projectHref={localizedHref("/start-a-project?source=about")} />
                     <div className="space-y-6">
 

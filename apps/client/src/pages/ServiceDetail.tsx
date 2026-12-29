@@ -5,12 +5,14 @@ import { DirectContactPanel, IntroCallLink } from "@/components/contact/DirectCo
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Seo } from "@/components/seo/Seo";
+import { InvoiceCheck } from "@/components/services/InvoiceCheck";
+import { ReportingScopes, SampleReview } from "@/components/services/ReportingScopes";
 import { Button } from "@/components/ui/button";
 import { caseLinks } from "@/data/caseLinks";
 import { fieldCases } from "@/data/fieldCases";
 import { studies, text } from "@/data/engineering";
 import { getServiceDetailBySlug, type ServiceExampleLink } from "@/data/serviceDetails";
-import { exampleLabels, serviceExamples, serviceWorksheet } from "@/data/serviceExamples";
+import { exampleLabels, serviceExamples, serviceShortcuts, serviceWorksheet } from "@/data/serviceExamples";
 import { greekServiceDetailLabels } from "@/data/serviceDetails.el";
 import { specialistServiceDetails } from "@/data/specialistServiceDetails";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
@@ -47,6 +49,7 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
   const contactHref = localizedHref(projectHref);
   const example = serviceExamples[service.slug];
   const featured = example && service.questions[0];
+  const shortcuts = serviceShortcuts(locale)[service.slug] ?? [];
   const engineering = studies.filter(item => item.service === service.slug && item.path !== example?.href);
   const copy = exampleLabels[locale];
   const study = caseLinks.find((item) => item.service === service.slug);
@@ -95,8 +98,13 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
   const specialistServices = locale === "en"
     ? specialistServiceDetails.filter((item) => item.relatedService.href === service.path)
     : [];
-  const trackEnquiry = (placement: "service_intro" | "service_fees" | "service_answer", need = service.need) =>
+  const trackEnquiry = (placement: "service_intro" | "service_fees" | "service_answer" | "service_example", need = service.need) =>
     trackEvent("contact_cta_click", { placement, locale, service: service.slug, selected_need: need });
+  const scopeLink = (
+    <Link href={projectHref} onClick={() => trackEnquiry("service_example")} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
+      {service.enquiry.action} <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+    </Link>
+  );
   const mentorshipLink = (placement: "service_intro" | "service_fees") =>
     service.mentorshipAction && (
       <Link href={projectLink("career-mentorship")} onClick={() => trackEnquiry(placement, "career-mentorship")} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4">
@@ -163,7 +171,7 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
           <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-14">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">{service.eyebrow}</p>
-              <h1 className={`page-title mt-5 [overflow-wrap:anywhere]${locale !== "en" ? " max-sm:text-[clamp(1.75rem,9vw,2.25rem)]" : ""}`}>{service.title}</h1>
+              <h1 className="page-title mt-5 text-[clamp(1.875rem,4.2vw,3.75rem)]">{service.heading}</h1>
               <p className="body-lead reading-width mt-7 text-gray-700">{service.introduction}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Button asChild className="h-auto min-h-12 whitespace-normal rounded-full bg-black px-6 text-center text-white hover:bg-gray-800">
@@ -177,11 +185,30 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
                   className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-gray-400 underline-offset-4"
                 />
               </div>
+              {shortcuts.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-x-5">
+                  {shortcuts.map(({ href, label }) => {
+                    const anchor = href.startsWith("#");
+                    const Icon = anchor ? ArrowDown : ArrowRight;
+                    const props = {
+                      href,
+                      className: "inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-gray-700 underline decoration-gray-400 underline-offset-4 hover:text-black",
+                      onClick: () => trackEvent("service_example_click", {
+                        ...serviceContext, target: anchor ? service.path : href, action: anchor ? href.slice(1) : "related",
+                      }),
+                    };
+                    const content = <>{label} <Icon aria-hidden="true" className="size-4 shrink-0" /></>;
+                    return anchor ? <a {...props} key={href}>{content}</a> : <Link {...props} key={href}>{content}</Link>;
+                  })}
+                </div>
+              )}
             </div>
 
             {featured ? (
               <section id="buyer-question" aria-labelledby="buyer-title" className="scroll-mt-28 rounded-2xl bg-gray-950 p-6 text-white [overflow-wrap:anywhere] md:p-8 lg:p-9">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">{copy.example}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">{service.slug === "ai-automation" ? {
+                  en: "Illustrative example · Fictional invoice", el: "Παράδειγμα · Πλασματικό τιμολόγιο", de: "Beispiel · Fiktive Rechnung",
+                }[locale] : copy.example}</p>
                 <h2 id="buyer-title" className="mt-4 text-balance font-heading text-2xl font-bold leading-tight tracking-tight">{featured.question}</h2>
                 <p className="mt-4 text-base leading-relaxed text-white/85">{featured.answer}</p>
                 <a
@@ -192,6 +219,8 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
                   {example[locale]} <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
                 </a>
               </section>
+            ) : service.slug === "power-bi-performance-audit" ? (
+              <SampleReview>{scopeLink}</SampleReview>
             ) : (
               <aside className="content-panel border-gray-950 bg-gray-950 text-white">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">{label("A useful starting point")}</p>
@@ -211,11 +240,23 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
         </section>
 
         <div className="site-container">
+          {service.slug === "power-bi-consulting" && (
+            <ReportingScopes locale={locale}
+              reviewLink={locale === "en" ? exampleLink({ href: "/services/power-bi-performance-audit#sample-review", label: "Read a sample finding" }) : scopeLink}
+              dashboardLink={exampleLink({
+                href: "/case-studies/risenfire-workforce-reporting#worksheet",
+                label: { en: "Try the Risenfire capacity worksheet", el: "Δοκιμάστε το φύλλο υπολογισμού διαθεσιμότητας της Risenfire", de: "Arbeitsblatt zur Kapazitätsplanung bei Risenfire ausprobieren" }[locale],
+              })}
+            />
+          )}
+          {(service.slug === "ai-automation" || service.slug === "ai-document-processing") && (
+            <InvoiceCheck key={service.slug} locale={locale}>{scopeLink}</InvoiceCheck>
+          )}
           <section id="fit" className="grid scroll-mt-28 gap-8 pb-14 pt-3 lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)] lg:gap-20">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-600">{label("When to bring us in")}</p>
               <h2 className="section-title mt-4">{service.fitHeading}</h2>
-              {featured && <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-700">{service.startingPoint}</p>}
+              {(featured || service.slug === "power-bi-performance-audit") && <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-700">{service.startingPoint}</p>}
             </div>
             <ul className="divide-y divide-gray-950/15 border-y border-gray-950/15">
               {service.fit.map((item) => (
@@ -340,6 +381,9 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
               <div className="mt-7 grid gap-x-8 md:grid-cols-2">
                 {engineering.map(item => (
                   <Link key={item.slug} href={item.path} className="group border-t border-gray-950/20 py-5">
+                    {item.slug === "power-bi-ai-assistant" && (
+                      <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-gray-600">{text("In-house tool", "Δικό μας εργαλείο", "Eigenes Werkzeug")[locale]}</p>
+                    )}
                     <h3 className="flex items-start justify-between gap-4 text-lg group-hover:underline">
                       {item.copy[locale].title}<ArrowRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" />
                     </h3>
@@ -371,20 +415,6 @@ export default function ServiceDetail({ slug: providedSlug }: { slug?: string })
               ))}
             </div>
           </section>
-
-          {specialistServices.length > 0 && (
-            <section className="border-t border-gray-950/20 py-14 md:py-16">
-              <h2 className="section-title">Specialist engagements</h2>
-              <div className="mt-8 grid gap-x-8 sm:grid-cols-2">
-                {specialistServices.map((item) => (
-                  <Link key={item.slug} href={item.path} className="group border-t border-gray-950/20 py-6">
-                    <h3 className="flex items-start justify-between gap-4 font-heading text-lg font-bold tracking-tight underline-offset-4 group-hover:underline">{item.title}<ArrowRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" /></h3>
-                    <p className="mt-3 text-sm leading-relaxed text-gray-700">{item.description}</p>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
 
           {locale === "en" && (service.slug === "power-bi-consulting" || service.slug === "ai-automation") && (
             <div className="mb-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold underline underline-offset-4">

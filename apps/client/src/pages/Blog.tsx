@@ -31,14 +31,18 @@ import { matchesSearch, searchTerms } from "@/lib/search";
 
 const guides = {
   en: {
-    title: "Power BI & AI Guides | BI Consulting Insights",
-    description: "Learn how to define KPIs, check a Power BI semantic model and plan an AI document workflow. Practical examples and project checklists by Ioannis Bekas.",
+    title: "Power BI Troubleshooting & AI Workflow Guides",
+    heading: "Practical guides to Power BI and AI workflows",
+    documents: "Check an invoice mismatch",
+    description: "Start with a report that disagrees with Excel, a DAX measure that counts sales twice or an invoice that needs review. Try a check with your team.",
     featured: "Why do Excel and Power BI show different totals?",
     contact: "Which decision is your team trying to make?",
     brief: "Tell us what you do today and where the numbers, tools or handoffs cause problems. We can help you choose the first change to test.",
   },
   el: {
     title: "Οδηγοί Power BI, ανάλυσης δεδομένων και AI",
+    heading: "Πρακτικοί οδηγοί για Power BI και ροές με AI",
+    documents: "Έλεγχος απόκλισης τιμολογίου",
     description: "Πώς να ορίσετε δείκτες KPI, να ελέγξετε ένα μοντέλο Power BI και να αυτοματοποιήσετε την επεξεργασία εγγράφων με AI. Πρακτικοί οδηγοί του Ιωάννη Μπέκα.",
     featured: "Γιατί διαφέρουν τα σύνολα του Excel και του Power BI;",
     contact: "Ποια απόφαση θέλει να πάρει η ομάδα σας;",
@@ -46,6 +50,8 @@ const guides = {
   },
   de: {
     title: "Power BI und KI in der Praxis | BI-Ratgeber",
+    heading: "Praxisleitfäden zu Power BI und KI-Workflows",
+    documents: "Rechnungsabweichung prüfen",
     description: "KPIs definieren, semantische Modelle in Power BI prüfen und Dokumente mit KI verarbeiten. Praxisbeispiele und Checklisten von Ioannis Bekas.",
     featured: "Warum zeigen Excel und Power BI unterschiedliche Summen?",
     contact: "Welche Entscheidung steht für Ihr Team an?",
@@ -124,7 +130,17 @@ export default function Blog() {
       <main id="main-content" tabIndex={-1} className="pb-20">
         <ResourcePageHero
           eyebrow="Curated resources"
-          title="Practical guides for BI, AI, data strategy, and web app delivery."
+          title={guides[locale].heading}
+          footer={
+            <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm font-semibold">
+              <Link href="/blog/power-bi-consulting-dashboards-business-infrastructure" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-3 text-gray-950">
+                {guides[locale].featured} <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </Link>
+              <Link href="/blog/ai-document-workflows-professional-services" className="inline-flex min-h-11 items-center gap-2 hover:underline">
+                {guides[locale].documents} <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          }
           description={guides[locale].description}
         />
 

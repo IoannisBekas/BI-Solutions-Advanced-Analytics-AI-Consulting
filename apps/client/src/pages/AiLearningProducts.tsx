@@ -32,17 +32,17 @@ const PRODUCT_LOCALES = ["en", "el"] as const;
 
 const copy = {
   en: {
-    title: "Find your AI learning pack",
+    title: "AI Practice Packs in English and Greek",
     description:
       "Find a practical AI learning PDF for your experience and interests. Explore 16 professional prompt packs in English and Greek, delivered by email.",
     eyebrow: "Digital products · Practical AI learning",
-    heading: "Learn AI by doing something useful.",
+    heading: "Choose an AI practice pack for a task you know",
     intro:
-      "Start with a task you understand. Find a pack for your interests, practice with real prompts, and learn how to check and improve the results.",
+      "Select your experience, topic and language to preview a recommendation. Each pack contains 100 prompts. Learn to check the answers on a familiar task.",
     roles: "16 areas of practice",
     prompts: "100 prompts per pack",
     languages: "English & Greek",
-    finder: "Find your starting point",
+    finder: "Find my practice pack",
     finderNote:
       "Each choice takes you to the next step. See your recommendation before sharing your email.",
     steps: ["Your experience", "Your interests", "Your language"],
@@ -111,6 +111,8 @@ const copy = {
       "Choose a familiar subject and learn through tasks you can put into practice.",
     choose: "Explore this pack",
     catalog: "The collection",
+    workshop: "Practise checking AI answers in a team workshop",
+    caseStudy: "How the learning packs were built",
     createPack: "Turn your workshop materials into a digital learning pack",
     footnote:
       "These products help you practice using AI for professional tasks. Each prompt includes inputs, an instruction, and a check for reviewing the result.",
@@ -197,6 +199,8 @@ const copy = {
       "Διάλεξε ένα γνώριμο αντικείμενο και μάθε μέσα από εργασίες που μπορείς να εφαρμόσεις.",
     choose: "Δες αυτό το πακέτο",
     catalog: "Η συλλογή",
+    workshop: "Μάθετε να ελέγχετε τις απαντήσεις του AI σε ομαδικό εργαστήριο",
+    caseStudy: "Πώς δημιουργήσαμε τα πακέτα εκμάθησης",
     createPack: "Μετέτρεψε το υλικό του σεμιναρίου σου σε ψηφιακό πακέτο εκμάθησης",
     footnote:
       "Τα προϊόντα σε βοηθούν να εξασκηθείς στη χρήση AI για επαγγελματικές εργασίες. Κάθε prompt περιλαμβάνει στοιχεία εισόδου, οδηγίες και έναν έλεγχο του αποτελέσματος.",
@@ -865,7 +869,13 @@ export default function AiLearningProducts() {
             <p className="mx-auto mt-6 max-w-3xl text-center text-xs leading-relaxed text-gray-400">
               {c.footnote}
             </p>
-            <div className="mt-4 text-center">
+            <div className="mt-4 flex flex-wrap justify-center gap-x-6 text-center">
+              <Link href="/services/training-mentorship" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">
+                {c.workshop} <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </Link>
+              <Link href="/case-studies/ai-learning-products" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">
+                {c.caseStudy} <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </Link>
               <Link
                 href="/services/content-operations-digital-products"
                 className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"

@@ -52,9 +52,9 @@ interface ArticleGuide extends Copy {
 
 export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
   "power-bi-consulting-dashboards-business-infrastructure": {
-    en: "When Excel and Power BI disagree, compare the refresh times and record IDs first. If the rows match, check the model relationships and DAX measures.",
-    el: "Όταν Excel και Power BI διαφωνούν, συγκρίνετε πρώτα τις ώρες ανανέωσης και τα αναγνωριστικά των εγγραφών. Αν οι γραμμές συμφωνούν, ελέγξτε τις σχέσεις και τα μέτρα DAX.",
-    de: "Weichen Excel und Power BI voneinander ab, vergleichen Sie zuerst Datenstand und Datensatz-IDs. Stimmen die Zeilen überein, prüfen Sie Beziehungen und DAX-Measures.",
+    en: "Can a 40-hour job fit next week? In this fictional example, compare refresh times and booking IDs before changing relationships or DAX.",
+    el: "Χωράει μια εργασία 40 ωρών την επόμενη εβδομάδα; Σε αυτό το υποθετικό παράδειγμα ελέγξτε πρώτα χρόνους ανανέωσης και κωδικούς κρατήσεων και μετά τις σχέσεις ή το DAX.",
+    de: "Passt nächste Woche ein Auftrag mit 40 Stunden in den Plan? Vergleichen Sie im fiktiven Beispiel zuerst Datenstand und Buchungsnummern, dann Beziehungen und DAX.",
     service: "power-bi-consulting",
     related: ["dashboard-requirements-before-power-bi-build", "data-quality-checklist-analytics-projects"],
     specialist: { href: "/services/dataverse-power-bi-reporting", label: "How we connect Microsoft Dataverse to Power BI" },
@@ -66,9 +66,9 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     },
   },
   "semantic-modeling-power-bi-clean-models": {
-    en: "For orders with several items, sum each line’s net amount and count distinct order IDs. Repeating the order total on each line turns €150 of sales into €250 in this example.",
-    el: "Για παραγγελίες με πολλά είδη, αθροίστε την καθαρή αξία κάθε γραμμής και μετρήστε τους μοναδικούς κωδικούς παραγγελίας. Η επανάληψη του συνόλου ανά γραμμή μετατρέπει τα 150 € σε 250 € στο παράδειγμα.",
-    de: "Summieren Sie die Nettobeträge der einzelnen Positionen und zählen Sie eindeutige Bestellnummern. Wer die Auftragssumme je Position addiert, kommt im Beispiel auf 250 € statt 150 €.",
+    en: "Two orders worth €150 can show up as €250 if each item repeats the order total. Test a product filter and check which rows your DAX measure adds up.",
+    el: "Δύο παραγγελίες αξίας 150 € γίνονται 250 € αν το σύνολο επαναλαμβάνεται σε κάθε είδος. Δοκιμάστε ένα φίλτρο προϊόντος και ελέγξτε ποιες γραμμές αθροίζει το μέτρο DAX.",
+    de: "Zwei Aufträge über 150 € ergeben 250 €, wenn die Auftragssumme je Position wiederholt wird. Prüfen Sie mit einem Produktfilter, welche Zeilen das DAX-Measure summiert.",
     service: "power-bi-consulting",
     related: ["power-bi-consulting-dashboards-business-infrastructure", "kpi-dictionary-business-intelligence"],
     example: {
@@ -80,11 +80,12 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     specialist: { href: "/services/power-bi-performance-audit", label: "What a Power BI performance audit covers when a report is slow" },
   },
   "dashboard-requirements-before-power-bi-build": {
-    en: "Before building a Power BI dashboard, identify the decision, user and source for each KPI. Write down an expected result and the filters needed to reproduce it.",
-    el: "Πριν φτιάξετε ένα dashboard στο Power BI, ορίστε για κάθε KPI ποιος το χρησιμοποιεί, για ποια απόφαση και από ποια πηγή. Καταγράψτε ένα αναμενόμενο αποτέλεσμα και τα φίλτρα που το δίνουν.",
-    de: "Klären Sie für jede Kennzahl, wer sie für welche Entscheidung benötigt und woher die Daten stammen. Halten Sie einen Sollwert und die zugehörigen Filter fest.",
+    en: "Pick one decision and its owner. Write down the source, calculation, filters and expected result for one KPI. Try the capacity worksheet to test next week’s schedule.",
+    el: "Επιλέξτε μία απόφαση και έναν υπεύθυνο. Καταγράψτε την πηγή, τον υπολογισμό, τα φίλτρα και το αναμενόμενο αποτέλεσμα για έναν δείκτη. Δοκιμάστε το φύλλο υπολογισμού φόρτου.",
+    de: "Legen Sie Entscheidung und Zuständigkeit fest. Dokumentieren Sie Quelle, Berechnung, Filter und Sollwert für eine Kennzahl. Testen Sie den Wochenplan im Arbeitsblatt.",
     service: "power-bi-consulting",
     related: ["kpi-dictionary-business-intelligence", "analytics-roadmap-first-90-days"],
+    specialist: { href: "/services/dataverse-power-bi-reporting", label: "Plan a dashboard with Dataverse records" },
     example: {
       href: "/case-studies/risenfire-workforce-reporting",
       en: "See how Risenfire tracks scheduled hours and remaining capacity in Power BI",
@@ -217,9 +218,9 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     },
   },
   "ai-document-workflows-professional-services": {
-    en: "Start with one document type. For example, extract the invoice number, date and total, show the source beside each value and send missing or conflicting fields to a reviewer.",
-    el: "Ξεκινήστε με έναν τύπο εγγράφου. Για τιμολόγια, εξαγάγετε αριθμό, ημερομηνία και σύνολο, δείξτε την πηγή δίπλα σε κάθε τιμή και παραπέμψτε κενά ή αντιφάσεις για έλεγχο.",
-    de: "Beginnen Sie mit einem Dokumenttyp. Erfassen Sie bei Rechnungen Nummer, Datum und Summe, zeigen Sie die Fundstelle für jeden Wert und geben Sie fehlende oder widersprüchliche Angaben zur Prüfung weiter.",
+    en: "An invoice exceeds the order by €50. Follow the exception through a review log and compare off-the-shelf software with a custom document workflow.",
+    el: "Ένα τιμολόγιο υπερβαίνει την παραγγελία κατά 50 €. Δείτε το αρχείο ελέγχου και συγκρίνετε έτοιμο λογισμικό με μια προσαρμοσμένη ροή εγγράφων.",
+    de: "Eine Rechnung liegt 50 € über der Bestellung. Verfolgen Sie den Vorgang im Prüfprotokoll und vergleichen Sie Standardsoftware mit einem eigenen Ablauf.",
     service: "ai-automation",
     related: ["prompt-workflow-design-business-teams", "model-monitoring-ai-workflows"],
     specialist: { href: "/services/ai-document-processing", label: "How we scope document extraction and human review" },

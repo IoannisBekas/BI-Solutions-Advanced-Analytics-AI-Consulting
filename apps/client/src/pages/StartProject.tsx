@@ -2,8 +2,10 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { DirectContactPanel, trackDirectContact } from "@/components/contact/DirectContact";
 import { Link } from "wouter";
+import { useSearch } from "wouter/use-browser-location";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { ProjectLanguageSearch } from "@/components/layout/LanguageSwitcher";
 import { Seo } from "@/components/seo/Seo";
 import { consultancy, founder, organizationId } from "@/components/seo/consultancy";
 import { Button } from "@/components/ui/button";
@@ -11,8 +13,9 @@ import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import { LOCALE_TAGS, localePrefix, type Locale } from "@/i18n/config";
 import { inquiryAttribution, trackConfirmedEnquiry, trackEvent } from "@/lib/analytics";
 import { CONTACT_EMAIL, CONTACT_ENDPOINT, DEFAULT_CONTACT_ENDPOINT, isContactSubmissionAcknowledged } from "@/lib/contact";
-import { projectEntryPoint, serviceFamilyFor } from "@/lib/leadAttribution";
-import { projectBriefFor, projectNeedFromLink } from "@/lib/projectBrief";
+import { serviceFamilyFor } from "@/lib/leadAttribution";
+import { projectBriefFor } from "@/lib/projectBrief";
+import { projectLink, projectSearch } from "@/lib/projectLink";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/site";
 import {
   type BudgetCurrency,
@@ -114,15 +117,15 @@ const startProjectCopy: Record<Locale, {
   budgets: Record<string, string>;
 }> = {
   en: {
-    seoTitle: "Start a Project or Request an Intro Call",
+    seoTitle: "Request a Project Review or Intro Call",
     seoDescription: "Contact BI Solutions Group about reporting, AI automation, data strategy, websites and SEO, digital products, training or mentoring. Send a brief or ask for a call.",
     keywords: ["hire Power BI consultant", "international AI consultant", "business intelligence project", "international data strategy consultant", "fractional data leadership", "website development and SEO", "content operations consulting", "corporate AI training", "data career mentorship"],
     schemaName: "Start a project with BI Solutions Group",
     projectEyebrow: "Start a project",
     mentorshipEyebrow: "Mentorship enquiry",
-    projectTitle: "Bring the problem. We’ll clarify the right next step.",
+    projectTitle: "What needs to work better?",
     mentorshipTitle: "Bring your goal. We’ll shape the right next step.",
-    introduction: "A few sentences are enough. Tell us what you want to improve. We’ll review your request and reply by email.",
+    introduction: "Tell us who uses the report, website or workflow and what gets in their way. Leave out confidential details. We’ll reply by email with a suggested next step or arrange a call.",
     startingPointTitle: "What should I include?",
     startingPointBody: "Describe one task, who does it and what gets in the way. A rough deadline helps if you have one. Leave out confidential data.",
     responseTitle: "What happens next?",
@@ -159,7 +162,7 @@ const startProjectCopy: Record<Locale, {
     privacy: "Privacy Policy",
     error: "We couldn’t confirm receipt. Your entries are still here. Try again or email us at",
     sending: "Sending…",
-    sendProject: "Send project brief",
+    sendProject: "Send my project brief",
     sendMentorship: "Send mentorship enquiry",
     needGroups: {
       "Build or improve": "Build or improve",
@@ -183,7 +186,7 @@ const startProjectCopy: Record<Locale, {
     mentorshipEyebrow: "Αίτημα επαγγελματικής καθοδήγησης",
     projectTitle: "Πού χρειάζεστε βοήθεια;",
     mentorshipTitle: "Πείτε μας τον στόχο σας. Θα σχεδιάσουμε το κατάλληλο επόμενο βήμα.",
-    introduction: "Αρκούν λίγες προτάσεις για το τι θέλετε να βελτιώσετε. Θα εξετάσουμε το αίτημά σας και θα σας απαντήσουμε με email.",
+    introduction: "Ποιος χρησιμοποιεί την αναφορά, την ιστοσελίδα ή τη ροή εργασίας και τι τον δυσκολεύει; Αφήστε έξω τα εμπιστευτικά στοιχεία. Θα απαντήσουμε με email ή θα κανονίσουμε μια κλήση.",
     startingPointTitle: "Τι να περιλάβω στην περιγραφή;",
     startingPointBody: "Περιγράψτε μία εργασία, ποιος την αναλαμβάνει και πού δυσκολεύεται. Αν υπάρχει προθεσμία, αναφέρετέ την. Αποφύγετε τα εμπιστευτικά στοιχεία.",
     responseTitle: "Τι ακολουθεί;",
@@ -266,7 +269,7 @@ const startProjectCopy: Record<Locale, {
     mentorshipEyebrow: "Mentoring-Anfrage",
     projectTitle: "Wobei können wir helfen?",
     mentorshipTitle: "Schildern Sie uns Ihr Ziel. Wir planen den passenden nächsten Schritt.",
-    introduction: "Ein paar Sätze genügen. Beschreiben Sie, was Sie verbessern möchten. Wir prüfen Ihre Anfrage und antworten per E-Mail.",
+    introduction: "Wer nutzt den Bericht, die Website oder den Ablauf und wo hakt es? Lassen Sie vertrauliche Angaben weg. Wir melden uns per E-Mail mit einem Vorschlag oder vereinbaren ein Gespräch.",
     startingPointTitle: "Welche Angaben sind hilfreich?",
     startingPointBody: "Beschreiben Sie eine Aufgabe, wer sie übernimmt und wo es hakt. Nennen Sie bei Bedarf einen Zieltermin. Lassen Sie vertrauliche Daten weg.",
     responseTitle: "Wie geht es weiter?",
@@ -400,8 +403,9 @@ export default function StartProject() {
   const [status, setStatus] = useState<SubmissionStatus>("idle");
   const [formReady, setFormReady] = useState(false);
   const [invalidFields, setInvalidFields] = useState<Record<string, boolean>>({});
-  const [market, setMarket] = useState<"US" | "CA" | null>(null);
-  const [isIntroRequest, setIsIntroRequest] = useState(false);
+  const search = useSearch({ ssrSearch: "" });
+  const link = useMemo(() => projectLink(search), [search]);
+  const { market, intro: isIntroRequest } = link;
   const [inquiryReference, setInquiryReference] = useState("");
   const submission = useRef({ payload: "", id: "" });
   const submitLock = useRef(false);
@@ -410,7 +414,6 @@ export default function StartProject() {
   const formHeading = useRef<HTMLHeadingElement>(null);
   const hasTrackedStart = useRef(false);
   const hasTrackedValidationError = useRef(false);
-  const attribution = useRef({ entryPoint: "other", context: "start-project-page" });
   const isMentorship = form.need === "career-mentorship";
   const brief = projectBriefFor(form.need, locale);
   const timing = resolveProjectTiming(form.timing);
@@ -429,51 +432,24 @@ export default function StartProject() {
   // Switch between the two requests without reloading or putting typed details in the URL.
   const switchRequest = () => {
     if (submitLock.current) return;
-    const url = new URL(window.location.href);
-    if (isIntroRequest) url.searchParams.delete("meeting");
-    else url.searchParams.set("meeting", "intro");
+    const url = window.location.pathname + projectSearch(link, form, !isIntroRequest);
     window.history.replaceState(window.history.state, "", url);
-    setIsIntroRequest(!isIntroRequest);
     setStatus("idle");
     requestAnimationFrame(() => formHeading.current?.focus());
   };
 
   useEffect(() => {
     setFormReady(true);
-    const params = new URLSearchParams(window.location.search);
-    const requestedMarket = params.get("market")?.toUpperCase();
-    if (requestedMarket === "US" || requestedMarket === "CA") setMarket(requestedMarket);
-    const currency = resolveBudgetCurrency(params.get("currency"));
-    setIsIntroRequest(params.get("meeting") === "intro");
-    const service = params.get("service")?.trim().toLowerCase() || "";
-    const product = params.get("product")?.trim().toLowerCase() || "";
-    const demo = params.get("demo")?.trim().toLowerCase() || "";
-    const article = params.get("article")?.trim() || "";
-    const matchingNeed = projectNeedFromLink(params.get("need"), service, product);
-    const matchingTiming = resolveProjectTiming(params.get("timing"));
-
-    if (matchingNeed || matchingTiming || currency !== initialFormValues.currency) {
-      setForm((current) => ({
-        ...current,
-        need: matchingNeed?.value ?? current.need,
-        timing: matchingTiming?.label ?? current.timing,
-        currency,
-      }));
-    }
-
-    const contextParts = [
-      service && `service:${service}`,
-      product && `product:${product}`,
-      demo && `demo:${demo}`,
-      article && `article:${article}`,
-    ].filter(Boolean);
-
-    const context = params.get("context")?.trim() || contextParts.join(" | ") || "start-project-page";
-    attribution.current = {
-      entryPoint: projectEntryPoint(params.get("source")?.trim() || "", context),
-      context: /^[\w: |.-]{1,160}$/.test(context) ? context : "start-project-page",
-    };
-  }, []);
+    // Same-route navigation and back/forward can update the search without
+    // remounting. Only touch the prefilled controls, never a customer's text.
+    setForm((current) => ({
+      ...current,
+      need: link.need,
+      timing: link.timing,
+      currency: link.currency,
+      budget: current.currency === link.currency ? current.budget : "",
+    }));
+  }, [link]);
 
   const updateField = <Field extends keyof FormValues>(
     field: Field,
@@ -487,7 +463,9 @@ export default function StartProject() {
     locale,
     selected_need: resolveProjectNeed(need)?.value ?? "unspecified",
     next_step: isIntroRequest ? "intro_call" : need === "career-mentorship" ? "mentorship" : "project_brief",
-    entry_point: attribution.current.entryPoint,
+    entry_point: link.entryPoint,
+    ...(link.offer && { offer: link.offer }),
+    ...(market && { market }),
   });
 
   const trackFormStart = (need = form.need) => {
@@ -496,6 +474,7 @@ export default function StartProject() {
   };
 
   const handleChange = ({ target }: FormEvent<HTMLFormElement>) => {
+    if (target instanceof HTMLSelectElement && target.form) target.form.dataset.edited = "true";
     // Capture runs before the field's own state update. Only pass known service options to analytics.
     trackFormStart(target instanceof HTMLSelectElement && target.name === "need" ? target.value : form.need);
     if (target instanceof HTMLTextAreaElement) {
@@ -553,9 +532,9 @@ export default function StartProject() {
       "",
       "Submission context:",
       ...(market ? [`Landing market: ${market}`] : []),
-      `Entry point: ${attribution.current.entryPoint}`,
+      `Entry point: ${link.entryPoint}`,
       `Service family: ${serviceFamilyFor(form.need) ?? "unspecified"}`,
-      `Context: ${attribution.current.context}`,
+      `Context: ${link.description}`,
       `Page: ${window.location.pathname}`,
       ...Object.entries(inquiryAttribution()).map(([key, value]) => `${key}: ${value}`),
     ].join("\n").slice(0, 5000); // Keep the entire brief ahead of optional attribution.
@@ -613,7 +592,9 @@ export default function StartProject() {
         keywords={copy.keywords}
         structuredData={structuredData}
       />
-      <Navbar />
+      <ProjectLanguageSearch.Provider value={projectSearch(link, form)}>
+        <Navbar />
+      </ProjectLanguageSearch.Provider>
 
       <main className="page-main relative overflow-hidden">
         <div className="bi-hero-backdrop pointer-events-none absolute inset-x-0 top-0 h-[34rem]" />
@@ -628,9 +609,18 @@ export default function StartProject() {
                 : copy.projectTitle}
             </h1>
             <p className="body-lead reading-width mt-3 text-gray-600 lg:mt-6">
-              {isIntroRequest ? introCopy.body : northAmericanService ? "Share the problem, your current tools, and what a useful result would look like. Add a planning budget and time zone if you know them. We’ll review the fit and discuss the scope and next steps by email." : copy.introduction}
+              {isIntroRequest ? introCopy.body : northAmericanService ? "Share the problem, your current tools, and what a useful result would look like. Add a planning budget and time zone if you know them. We’ll review the fit and discuss the scope and next steps by email." : isMentorship ? ({
+                en: "Describe your current role and a skill you want to practise. Leave out personal records. We’ll suggest a first step by email.",
+                el: "Περιγράψτε τον ρόλο σας και μια δεξιότητα που θέλετε να αναπτύξετε. Αποφύγετε προσωπικά αρχεία. Θα προτείνουμε ένα πρώτο βήμα με email.",
+                de: "Beschreiben Sie Ihre Rolle und eine Fähigkeit, die Sie üben möchten. Lassen Sie persönliche Unterlagen weg. Wir melden uns per E-Mail mit einem Vorschlag.",
+              })[locale] : copy.introduction}
             </p>
 
+            {!isIntroRequest && !isMentorship && (
+              <Link href="/reviews" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
+                {{ en: "Read client feedback", el: "Διαβάστε τις κριτικές πελατών", de: "Kundenstimmen lesen" }[locale]}
+              </Link>
+            )}
             {!isIntroRequest && !northAmericanService && <div className="mt-10 hidden space-y-4 lg:block">
               <div className="surface-card card-padding">
                 <h2 className="text-base font-semibold">{copy.startingPointTitle}</h2>
@@ -690,29 +680,6 @@ export default function StartProject() {
                   onInvalidCapture={handleInvalid}
                   onSubmit={handleSubmit}
                 >
-                  <label className="block text-sm font-medium text-gray-800">
-                    {copy.achievement} <span className="text-gray-500">({copy.optional})</span>
-                    <select
-                      name="need"
-                      value={form.need}
-                      onChange={(event) => updateField("need", event.target.value)}
-                      className={fieldClassName}
-                    >
-                      <option value="">
-                        {copy.selectNeed}
-                      </option>
-                      {projectNeedGroups.map((group) => (
-                        <optgroup key={group.label} label={copy.needGroups[group.label]}>
-                          {group.options.map((option) => (
-                            <option key={option.value} value={option.value}>
-                              {copy.needs[option.value]}
-                            </option>
-                          ))}
-                        </optgroup>
-                      ))}
-                    </select>
-                  </label>
-
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div className="text-sm font-medium text-gray-800">
                       <label htmlFor="project-name">{copy.name} <span aria-hidden="true">*</span></label>
@@ -751,6 +718,29 @@ export default function StartProject() {
                       {fieldError("email")}
                     </div>
                   </div>
+
+                  <label className="block text-sm font-medium text-gray-800">
+                    {copy.achievement} <span className="text-gray-500">({copy.optional})</span>
+                    <select
+                      name="need"
+                      value={form.need}
+                      onChange={(event) => updateField("need", event.target.value)}
+                      className={fieldClassName}
+                    >
+                      <option value="">
+                        {copy.selectNeed}
+                      </option>
+                      {projectNeedGroups.map((group) => (
+                        <optgroup key={group.label} label={copy.needGroups[group.label]}>
+                          {group.options.map((option) => (
+                            <option key={option.value} value={option.value}>
+                              {copy.needs[option.value]}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </label>
 
                   <div className="text-sm font-medium text-gray-800">
                     <label htmlFor="project-description">

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy as reactLazy, Suspense, useEffect, type ComponentType } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { useBrowserLocation } from "wouter/use-browser-location";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -10,6 +10,24 @@ import {
   LocaleProvider,
 } from "@/i18n/LocaleProvider";
 import { localePrefix, splitLocaleFromPath, type Locale } from "@/i18n/config";
+import { recoverRoute } from "@/lib/routeRecovery";
+
+// Scope recovery to route imports. Checkout libraries, form requests and
+// arbitrary runtime errors never trigger automatic navigation.
+function lazy<T extends ComponentType<any>>(load: () => Promise<{ default: T }>) {
+  return reactLazy(async () => {
+    const target = typeof window !== "undefined" ? window.location.href : "";
+    try {
+      return await load();
+    } catch (error) {
+      if (recoverRoute(error, target)) {
+        // Keep Suspense visible while the browser replaces this document.
+        return new Promise<never>(() => {});
+      }
+      throw error;
+    }
+  });
+}
 
 // Prerendering provides the first paint. Hydrate only the active route's code.
 const Home = lazy(() => import("@/pages/Home"));

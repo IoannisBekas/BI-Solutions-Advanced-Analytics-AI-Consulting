@@ -162,32 +162,53 @@ function servicesStructuredData(locale: Locale) {
 
 const overviewCopy = {
   en: {
-    title: "BI Consulting, AI, Web Development & Training",
+    title: "Power BI, Automation & Data Services | BI Solutions Group",
     description: "Compare BI Solutions Group services for Power BI, AI automation, cloud data, websites, digital products and training. See project examples and what affects fees.",
     eyebrow: "BI Solutions Group · Greece",
-    heading: "Data, AI and digital services",
-    summary: "Compare projects in reporting, AI automation, cloud data, web development, digital publishing and training. See a practical example and what affects the cost of each service. Work directly with Ioannis Bekas in Greece or remotely across Europe, the US and Canada.",
+    heading: "What would you like to fix or build?",
+    summary: "Start with a slow Power BI report, a weekly Dataverse export or a document queue. You can also explore cloud projects, websites, digital products and training.",
+    browse: "Find the right service",
+    routes: [
+      ["Audit a slow report", "/services/power-bi-performance-audit"],
+      ["Build a dashboard", "/services/power-bi-consulting#first-dashboard"],
+      ["Build a Dataverse report", "/services/dataverse-power-bi-reporting"],
+      ["Check an invoice", "/services/ai-document-processing#invoice-check"],
+    ],
   },
   el: {
     title: "Υπηρεσίες Power BI, AI, ιστοσελίδων και εκπαίδευσης",
     description: "Δείτε παραδείγματα έργων και τι επηρεάζει το κόστος για Power BI, αυτοματοποίηση με AI, δεδομένα στο cloud, ιστοσελίδες, ψηφιακά προϊόντα και εκπαίδευση.",
     eyebrow: "BI Solutions Group · Ελλάδα",
-    heading: "Υπηρεσίες δεδομένων, AI και ψηφιακής ανάπτυξης",
-    summary: "Συγκρίνετε έργα αναφορών, αυτοματισμών με AI, δεδομένων στο cloud, ανάπτυξης ιστοσελίδων, ψηφιακών προϊόντων και εκπαίδευσης. Δείτε ένα πρακτικό παράδειγμα και τι επηρεάζει το κόστος κάθε υπηρεσίας. Συνεργάζεστε απευθείας με τον Ιωάννη Μπέκα.",
+    heading: "Τι θέλετε να βελτιώσετε ή να δημιουργήσετε;",
+    summary: "Ξεκινήστε με μια αργή αναφορά Power BI, μια εβδομαδιαία εξαγωγή από το Dataverse ή τα τιμολόγια που περιμένουν έλεγχο. Δείτε επίσης έργα cloud, ιστοσελίδες, ψηφιακά προϊόντα και εκπαίδευση.",
+    browse: "Βρείτε την κατάλληλη υπηρεσία",
+    routes: [
+      ["Έλεγχος αναφοράς", "/services/power-bi-consulting#report-review"],
+      ["Νέο dashboard", "/services/power-bi-consulting#first-dashboard"],
+      ["Παράδειγμα Dataverse", "/case-studies/risenfire-workforce-reporting"],
+      ["Έλεγχος τιμολογίων", "/services/ai-automation#invoice-check"],
+    ],
   },
   de: {
     title: "BI-Beratung, KI, Webentwicklung und Schulungen",
     description: "Vergleichen Sie Leistungen, Beispiele und Kostenfaktoren für Power BI, KI-Automatisierung, Cloud-Daten, Websites, digitale Produkte und Schulungen.",
     eyebrow: "BI Solutions Group · Griechenland",
-    heading: "Daten, KI und digitale Produkte",
-    summary: "Vergleichen Sie Projekte für Berichte, KI-Automatisierung, Cloud-Daten, Webentwicklung, digitale Produkte und Schulungen. Für jede Leistung finden Sie ein Praxisbeispiel und die wichtigsten Kostenfaktoren. Sie arbeiten direkt mit Ioannis Bekas zusammen.",
+    heading: "Was möchten Sie verbessern oder neu entwickeln?",
+    summary: "Starten Sie mit einem langsamen Power BI-Bericht, einem wöchentlichen Dataverse-Export oder der Rechnungsprüfung. Entdecken Sie auch Cloud-Projekte, Websites, digitale Produkte und Schulungen.",
+    browse: "Passende Leistung finden",
+    routes: [
+      ["Bericht prüfen", "/services/power-bi-consulting#report-review"],
+      ["Dashboard erstellen", "/services/power-bi-consulting#first-dashboard"],
+      ["Dataverse-Beispiel", "/case-studies/risenfire-workforce-reporting"],
+      ["Rechnungen prüfen", "/services/ai-automation#invoice-check"],
+    ],
   },
 };
 
 const browserCopy = {
-  en: { compact: "Compact", details: "Details", view: "Service view", search: "Search services", placeholder: "Search services or capabilities…", clear: "Clear search", empty: "No services match your search.", sections: "sections" },
-  el: { compact: "Σύνοψη", details: "Αναλυτικά", view: "Προβολή υπηρεσιών", search: "Αναζήτηση υπηρεσιών", placeholder: "Αναζήτηση υπηρεσιών ή δυνατοτήτων…", clear: "Καθαρισμός αναζήτησης", empty: "Δεν βρέθηκαν υπηρεσίες για αυτή την αναζήτηση.", sections: "ενότητες" },
-  de: { compact: "Kompakt", details: "Details", view: "Leistungsansicht", search: "Leistungen durchsuchen", placeholder: "Leistungen oder Kompetenzen suchen…", clear: "Suche löschen", empty: "Keine Leistungen entsprechen Ihrer Suche.", sections: "Bereiche" },
+  en: { compact: "Compact", details: "Details", view: "Service view", search: "Search services", placeholder: "Search services or capabilities…", clear: "Clear search", empty: "No services match your search.", results: "Results" },
+  el: { compact: "Σύνοψη", details: "Αναλυτικά", view: "Προβολή υπηρεσιών", search: "Αναζήτηση υπηρεσιών", placeholder: "Αναζήτηση υπηρεσιών ή δυνατοτήτων…", clear: "Καθαρισμός αναζήτησης", empty: "Δεν βρέθηκαν υπηρεσίες για αυτή την αναζήτηση.", results: "Αποτελέσματα" },
+  de: { compact: "Kompakt", details: "Details", view: "Leistungsansicht", search: "Leistungen durchsuchen", placeholder: "Leistungen oder Kompetenzen suchen…", clear: "Suche löschen", empty: "Keine Leistungen entsprechen Ihrer Suche.", results: "Treffer" },
 };
 
 function matchesText(values: string[], query: string, locale: Locale) {
@@ -481,10 +502,9 @@ export default function Services() {
   const search = normalizeSearch(query.trim());
   const visibleSections = matchingSections(search);
   const specialists = locale === "en"
-    ? specialistServiceDetails.filter((item) => !search || matchesText([item.title, item.description, ...item.fit], search, locale))
+    ? specialistServiceDetails.filter((item) => !search || matchesText([item.title, item.heading, item.description, ...item.fit], search, locale))
     : [];
-  const visibleCount = visibleSections.length + Number(specialists.length > 0);
-  const sectionCount = serviceNavigation.length + Number(locale === "en");
+  const searchResults = visibleSections.length + specialists.length;
   const allExpanded = serviceNavigation.every((section) => expandedSections.includes(section.id));
   const setSectionOpen = (id: string, open: boolean) => setExpandedSections((current) => {
     if (current.includes(id) === open) return current;
@@ -564,6 +584,15 @@ export default function Services() {
                   <h1 className="services-hero__title page-title mt-6 break-words">
                     {overview.heading}
                   </h1>
+                  <div className="mt-5 grid gap-x-6 sm:grid-cols-2">
+                    {overview.routes.map(([label, href]) => (
+                      <Link key={href} href={href}
+                        onClick={() => trackEvent("service_card_click", { locale, target: href, placement: "catalogue_intro" })}
+                        className="flex min-h-11 items-center justify-between gap-2 border-t border-white/25 py-2 text-sm font-semibold text-white underline-offset-4 hover:underline">
+                        {label}<ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                      </Link>
+                    ))}
+                  </div>
                 </div>
                 <div className="max-w-xl lg:pb-2">
                   <p className="services-hero__description text-lg leading-relaxed text-white/65 md:text-xl">
@@ -584,9 +613,9 @@ export default function Services() {
                     </Button>
                     <a
                       href="#service-index"
-                      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 px-5 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-white/10"
                     >
-                      See every service
+                      {overview.browse}
                       <ArrowDown aria-hidden="true" className="h-4 w-4" />
                     </a>
                   </div>
@@ -632,7 +661,7 @@ export default function Services() {
                 <Button type="button" variant={allExpanded ? "outline" : "default"} aria-pressed={!allExpanded} aria-controls="service-results" className="px-3" onClick={() => setExpandedSections([])}><List aria-hidden="true" />{copy.compact}</Button>
                 <Button type="button" variant={allExpanded ? "default" : "outline"} aria-pressed={allExpanded} aria-controls="service-results" className="px-3" onClick={() => setExpandedSections(serviceNavigation.map((section) => section.id))}><Rows3 aria-hidden="true" />{copy.details}</Button>
               </div>
-              <p role="status" aria-live="polite" aria-atomic="true" className="whitespace-nowrap text-xs text-gray-600">{visibleCount} / {sectionCount} · {copy.sections}</p>
+              <p role="status" aria-live="polite" aria-atomic="true" className="whitespace-nowrap text-xs text-gray-600">{search ? `${copy.results} · ${searchResults}` : ""}</p>
             </div>
           </div>
           <div ref={resultsRef} id="service-results" className="services-list">
@@ -680,7 +709,7 @@ export default function Services() {
                 ))}
               </div>
             </ServiceSection>
-            {visibleCount === 0 && <div className="content-panel text-center"><p>{copy.empty}</p><Button type="button" variant="outline" className="mt-4" onClick={clearSearch}>{copy.clear}</Button></div>}
+            {searchResults === 0 && <div className="content-panel text-center"><p>{copy.empty}</p><Button type="button" variant="outline" className="mt-4" onClick={clearSearch}>{copy.clear}</Button></div>}
           </div>
         </div>
         <section className="bg-[#0a0b0d] py-20 text-white md:py-24">

@@ -48,6 +48,9 @@ function setStaticCacheHeaders(res: Response, filePath: string) {
   const baseName = path.basename(normalizedPath);
   const ext = path.extname(normalizedPath).toLowerCase();
 
+  // Express 4's bundled MIME table predates AVIF.
+  if (ext === ".avif") res.setHeader("Content-Type", "image/avif");
+
   if (
     ext === ".html" ||
     baseName === "service-worker.js" ||
@@ -405,17 +408,17 @@ const routeMetaMap: Record<string, RouteMeta> = {
     path: service.path,
   }])),
   "/": {
-    title: "Technology Consulting & Digital Services | BI Solutions Group",
-    description: "Ioannis Bekas helps teams in Europe, the US and Canada with business intelligence, AI, cloud data, web development, content and training.",
+    title: "Power BI Consulting & AI Automation | BI Solutions Group",
+    description: "Fix a slow Power BI report, reconcile sales figures or test an invoice workflow with Ioannis Bekas. Based in Greece, working remotely with teams in Europe and the US.",
     path: "/",
   },
   "/tools": {
-    title: "Products & Tools | BI Solutions Group",
-    description: "Open the BI Solutions Group product workspaces for investment research, Power BI model diagnostics, and customer loyalty.",
+    title: "Power BI Model Diagnostics & Other Tools | BI Solutions Group",
+    description: "Inspect a Power BI model for performance or maintenance issues. For a slow report, see how we time the problem and plan a repair.",
     path: "/tools",
   },
   "/services": {
-    title: "Analytics, AI, Data, Web & Mentorship Services - BI Solutions Group",
+    title: "Power BI, Automation & Data Services | BI Solutions Group",
     description: "Explore every BI Solutions Group service on one page: business intelligence, Power BI, AI consulting, automation, data strategy, cloud foundations, web applications, and data career mentorship.",
     path: "/services",
   },
@@ -440,12 +443,12 @@ const routeMetaMap: Record<string, RouteMeta> = {
     path: "/about",
   },
   "/start-a-project": {
-    title: "Start a Project - BI Solutions Group",
+    title: "Request a Project Review or Intro Call | BI Solutions Group",
     description: "Tell BI Solutions Group about your business intelligence, AI, data strategy, web application, product-workspace, or data career mentorship requirement.",
     path: "/start-a-project",
   },
   "/blog": {
-    title: "Insights - BI Solutions Group",
+    title: "Power BI Troubleshooting & AI Workflow Guides | BI Solutions",
     description: "Curated BI Solutions resources on business intelligence, semantic modeling, AI workflows, data strategy, and web app delivery.",
     path: "/blog",
   },
@@ -471,7 +474,7 @@ function getOrganizationSchema() {
     logo: ORGANIZATION_LOGO_IMAGE,
     image: DEFAULT_OG_IMAGE,
     description:
-      "Ioannis Bekas helps teams in Europe, the US and Canada with business intelligence, AI, cloud data, web development, content and training.",
+      "Fix a slow Power BI report, reconcile sales figures or test an invoice workflow with Ioannis Bekas. Based in Greece, working remotely with teams in Europe and the US.",
     areaServed: "Worldwide",
     address: { "@type": "PostalAddress", addressCountry: "GR" },
     founder: {

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, LayoutGrid, List, Search, X } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -42,6 +42,11 @@ export default function Projects({
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Apply searches typed into the prerendered input before hydration.
+    const value = searchRef.current?.value;
+    if (value) setQuery(value);
+  }, []);
   const discipline = disciplines.find(item => item.slug === categorySlug);
   const category = discipline ?? portfolioCategories.find(item => item.slug === categorySlug);
   if (categorySlug && !category) return <NotFound />;
@@ -50,7 +55,11 @@ export default function Projects({
   const projects = portfolioProjects.filter(item => category ? item.category === category.slug : !findStudy(item.slug));
   const categories = category ? [category] : portfolioCategories;
   const path = category ? `/projects/category/${category.slug}` : "/projects";
-  const title = category ? category.name[locale] : copy.title[locale];
+  const title = category ? category.name[locale] : text(
+    "Explore Power BI, AI and data engineering projects",
+    "Έργα Power BI, τεχνητής νοημοσύνης και μηχανικής δεδομένων",
+    "Projekte mit Power BI, KI und Data Engineering",
+  )[locale];
   const description = category
     ? category.description[locale]
     : copy.description[locale];
@@ -147,7 +156,7 @@ export default function Projects({
     <div className="projects-page work-directory min-h-screen bg-white font-sans text-foreground [overflow-wrap:anywhere]" data-view={view}>
       <Seo
         title={discipline ? text(title + " projects", "Έργα | " + title, title + " – Projekte")[locale]
-          : category ? title : text("AI Engineering, Data & BI Projects", "Έργα AI, δεδομένων και Business Intelligence", "KI-, Daten- und Business-Intelligence-Projekte")[locale]}
+          : category ? title : text("Power BI, AI Engineering & Data Projects", "Έργα Power BI, AI και μηχανικής δεδομένων", "Projekte mit Power BI, KI und Data Engineering")[locale]}
         description={description}
         path={path}
         image={engineering[0]?.social ?? projectImage(projects[0], "social")}
@@ -205,7 +214,21 @@ export default function Projects({
           <header className="work-intro">
             <div>
               <h1>{title}</h1>
-              <p>{description}</p>
+              {category ? <p>{description}</p> : (
+                <p translate="no">
+                  {text("See how ", "Δείτε πώς ", "Erfahren Sie, wie ")[locale]}
+                  <Link href="/case-studies/risenfire-workforce-reporting" className="font-semibold underline underline-offset-4">
+                    {text("Risenfire plans work with Dataverse", "η Risenfire προγραμματίζει εργασίες με το Dataverse", "Risenfire mit Dataverse Einsätze plant")[locale]}
+                  </Link>
+                  {text(", or explore ", " ή γνωρίστε ", ", oder entdecken Sie ")[locale]}
+                  <Link href="/projects/power-bi-ai-assistant" className="font-semibold underline underline-offset-4">
+                    {text("our own Power BI assistant", "τον δικό μας βοηθό Power BI", "unseren eigenen Power-BI-Assistenten")[locale]}
+                  </Link>
+                  {text(" for reviewing semantic models. The engineering projects cover data pipelines, AI tools and research.",
+                    " για τον έλεγχο σημασιολογικών μοντέλων. Τα τεχνικά έργα καλύπτουν ροές δεδομένων, εργαλεία AI και έρευνα.",
+                    " zur Prüfung semantischer Modelle. Weitere Projekte zeigen Datenpipelines, KI-Werkzeuge und Forschung.")[locale]}
+                </p>
+              )}
             </div>
             <div className="work-search">
               <Search size={19} aria-hidden />
@@ -280,7 +303,7 @@ export default function Projects({
             {filteredEngineering.length > 0 && (
               <section aria-label={title} className="work-gallery">
                 <h2 className="sr-only">{discipline ? title : text("Engineering case studies", "Τεχνικές μελέτες", "Technische Fallstudien")[locale]}</h2>
-                {filteredEngineering.map((study, index) => <EngineeringCard key={study.slug} study={study} eager={index < 3} />)}
+                {filteredEngineering.map((study, index) => <EngineeringCard key={study.slug} study={study} eager={index === 0} deferMobile={index !== 0} />)}
               </section>
             )}
             {!category && filteredCaseStudies.length > 0 && (
@@ -299,9 +322,13 @@ export default function Projects({
                   <p className="mt-4 leading-relaxed text-gray-600">
                     {copy.caseStudiesDescription[locale]}
                   </p>
-                  <Link href="/services" className="mt-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
-                    {serviceNames.get("/services")}
-                  </Link>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-6 text-sm font-semibold underline-offset-4">
+                    <Link href="/services" className="inline-flex min-h-11 items-center underline">{serviceNames.get("/services")}</Link>
+                    {locale === "en" && <>
+                      <Link href="/us/power-bi-consulting" className="inline-flex min-h-11 items-center underline">Power BI consulting for US teams</Link>
+                      <Link href="/us/ai-automation" className="inline-flex min-h-11 items-center underline">US invoice automation pilot</Link>
+                    </>}
+                  </div>
                 </div>
                 <div className="grid gap-[var(--space-grid)] md:grid-cols-2">
                   {filteredCaseStudies.map((caseStudy) => "copy" in caseStudy ? (

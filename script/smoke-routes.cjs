@@ -4,6 +4,19 @@ const baseUrl = (process.argv[2] || process.env.SMOKE_BASE_URL || "http://localh
 
 const publicRoutes = [
   {
+    path: "/projects",
+    title: "AI Engineering",
+    body: ['id="project-search"', 'id="project-results"', "/case-studies/risenfire-workforce-reporting"],
+    canonical: "https://www.bisolutions.group/projects",
+  },
+  {
+    path: "/case-studies/risenfire-workforce-reporting",
+    title: "Risenfire workforce planning",
+    body: ['id="worksheet"', "risenfire-workforce-reporting-640.avif"],
+    mobileCover: "/assets/engineering/risenfire-workforce-reporting-640.avif",
+    canonical: "https://www.bisolutions.group/case-studies/risenfire-workforce-reporting",
+  },
+  {
     path: "/services/power-bi-consulting",
     title: "Power BI Consulting",
     body: ["Semantic models and DAX", "What determines scope and fees", "Based in Greece"],
@@ -12,14 +25,14 @@ const publicRoutes = [
   },
   {
     path: "/services/ai-automation",
-    title: "AI Automation Consulting in Greece",
+    title: "AI Consulting in Greece | Invoice & Workflow Automation",
     body: ["Integration and human review", "What determines scope and fees", "Based in Greece"],
     canonical: "https://www.bisolutions.group/services/ai-automation",
     robots: "index,follow",
   },
   {
     path: "/el/services/power-bi-consulting",
-    title: "Συμβουλευτική Power BI στην Ελλάδα",
+    title: "Σύμβουλος Power BI στην Ελλάδα",
     body: ["Συμβουλευτική Power BI", "Risenfire", "Dataverse", "/el/case-studies/risenfire-workforce-reporting"],
     canonical: "https://www.bisolutions.group/el/services/power-bi-consulting",
     robots: "index,follow",
@@ -47,8 +60,8 @@ const publicRoutes = [
   },
   {
     path: "/",
-    title: "Technology Consulting & Digital Services",
-    body: ["Technology that fits how you work.", 'id="home-services-title"', 'id="hero-need"', 'id="hero-timing"', "What are you trying to improve?"],
+    title: "Power BI Consulting & AI Automation",
+    body: ["Power BI reports you can trust.", 'id="home-services-title"', 'id="hero-need"', 'id="hero-timing"', "Bring one example", "Describe the problem", "/case-studies/risenfire-workforce-reporting#worksheet"],
     absent: [
       "Can we take on another project?",
       "Which documents need a human check?",
@@ -68,29 +81,29 @@ const publicRoutes = [
   },
   {
     path: "/ca/power-bi-consulting",
-    title: "Power BI Consulting for Canadian Teams",
+    title: "Power BI Capacity Planning for Canadian Teams",
     body: ["Risenfire", "Dataverse", "Toronto bookings in hours", "currency=CAD", "market=CA"],
     canonical: "https://www.bisolutions.group/ca/power-bi-consulting",
     robots: "index,follow",
   },
   {
     path: "/us/power-bi-consulting",
-    title: "Power BI Consulting for US Teams",
-    body: "Power BI consulting for US teams.",
+    title: "Remote Power BI Consulting for US Teams",
+    body: "Power BI report repair and consulting for US teams",
     canonical: "https://www.bisolutions.group/us/power-bi-consulting",
     robots: "index,follow",
   },
   {
     path: "/us/ai-automation",
-    title: "AI Automation Consulting for US Teams",
-    body: ["AI automation consulting for US teams.", "/services/ai-document-processing", "Which invoices need a human check?"],
+    title: "AI Invoice and Document Automation for US Teams",
+    body: ["Test AI invoice checks with your US finance team", "/services/ai-document-processing", "Which invoices need a human check?"],
     canonical: "https://www.bisolutions.group/us/ai-automation",
     robots: "index,follow",
   },
   {
     path: "/services",
-    title: "BI Consulting, AI, Web Development",
-    body: ["Data, AI and digital services", "/us/power-bi-consulting", "/us/ai-automation", "/ca/power-bi-consulting"],
+    title: "Power BI, Automation & Data Services",
+    body: ["What would you like to fix or build?", "/us/power-bi-consulting", "/us/ai-automation", "/ca/power-bi-consulting"],
   },
   {
     path: "/case-studies/unicef-audit-compliance",
@@ -112,14 +125,14 @@ const publicRoutes = [
   },
   {
     path: "/start-a-project",
-    title: "Start a Project",
-    body: "Bring the problem.",
+    title: "Request a Project Review or Intro Call",
+    body: ["What needs to work better?", "Send my project brief", "/reviews", "/privacy-policy"],
     canonical: "https://www.bisolutions.group/start-a-project",
   },
   {
     path: "/blog",
-    title: "Power BI & AI Guides",
-    body: "Practical guides for BI, AI, data strategy, and web app delivery.",
+    title: "Power BI Troubleshooting & AI Workflow Guides",
+    body: "Practical guides to Power BI and AI workflows",
   },
   {
     path: "/blog/ai-consulting-greek-businesses-practical-use-cases",
@@ -391,6 +404,13 @@ async function smokeHtmlRoute(route) {
       throw new Error(
         `${route.path} canonicals were [${canonicals.join(", ") || "none"}], expected only ${route.canonical}`,
       );
+    }
+  }
+
+  if (route.mobileCover) {
+    const cover = await fetch(baseUrl + route.mobileCover, { method: "HEAD", redirect: "manual" });
+    if (!cover.ok || cover.headers.get("content-type")?.split(";")[0] !== "image/avif") {
+      throw new Error(`${route.mobileCover} returned ${cover.status} ${cover.headers.get("content-type")}`);
     }
   }
 

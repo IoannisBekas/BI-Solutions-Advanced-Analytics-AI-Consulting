@@ -259,10 +259,10 @@ export const field = {
   },
   "risenfire-workforce-reporting": {
     en: {
-      title: "Risenfire Workforce Planning",
+      title: "How Risenfire tracks assigned and available hours in Power BI",
       seoTitle: "Risenfire workforce planning in Power BI and Dataverse",
-      summary: "I connected Microsoft Dataverse to Power BI so Risenfire could compare available staff hours with scheduled work and see which projects needed time.",
-      role: "BI Solutions Group · Power BI consultant for Risenfire",
+      summary: "I connected Microsoft Dataverse to Power BI so Risenfire could compare available staff hours with scheduled work. I delivered the report in under 30 hours.",
+      role: "Client project · Ontario, Canada",
       problem: "Before accepting another job, the owner of Risenfire needed to know who had hours available and which projects already occupied the team. The company provides fire protection and suppression services in Orangeville, Ontario. Its goal was to replace manual tracking with a report that would stay current as assignments changed.",
       steps: [
         [
@@ -299,10 +299,10 @@ export const field = {
       ],
     },
     el: {
-      title: "Προγραμματισμός προσωπικού στη Risenfire",
+      title: "Πώς η Risenfire συγκρίνει ανατεθειμένες και διαθέσιμες ώρες στο Power BI",
       seoTitle: "Προγραμματισμός προσωπικού στη Risenfire με Power BI",
-      summary: "Συνέδεσα το Dataverse με το Power BI ώστε η Risenfire να βλέπει ποιοι έχουν διαθέσιμες ώρες και ποιες εργασίες εκκρεμούν ανά έργο.",
-      role: "BI Solutions Group · Σύμβουλος Power BI για τη Risenfire",
+      summary: "Συνέδεσα το Dataverse με το Power BI για να συγκρίνει η Risenfire τις διαθέσιμες ώρες με τις προγραμματισμένες εργασίες. Παρέδωσα την αναφορά σε λιγότερες από 30 ώρες.",
+      role: "Έργο πελάτη · Οντάριο, Καναδάς",
       problem: "Πριν αναλάβει μια νέα δουλειά, ο ιδιοκτήτης της Risenfire έπρεπε να ξέρει ποιος έχει χρόνο και ποια έργα απασχολούν ήδη την ομάδα. Η εταιρεία πυροπροστασίας στο Οντάριο χρειαζόταν μια αναφορά που ανανεώνεται αυτόματα.",
       steps: [
         [
@@ -339,10 +339,10 @@ export const field = {
       ],
     },
     de: {
-      title: "Personalplanung bei Risenfire",
+      title: "So vergleicht Risenfire geplante und verfügbare Stunden in Power BI",
       seoTitle: "Personalplanung bei Risenfire mit Power BI und Dataverse",
-      summary: "Ich verband Dataverse mit Power BI, damit Risenfire freie Stunden je Mitarbeiter und den verbleibenden Aufwand je Projekt prüfen kann.",
-      role: "BI Solutions Group · Power-BI-Berater für Risenfire",
+      summary: "Ich verband Dataverse mit Power BI, damit Risenfire verfügbare und verplante Stunden vergleichen kann. In weniger als 30 Stunden war der Bericht fertig.",
+      role: "Kundenprojekt · Ontario, Kanada",
       problem: "Bevor der Inhaber von Risenfire einen neuen Auftrag zusagte, musste er wissen, wer Zeit hatte und welche Projekte das Team bereits auslasteten. Das Brandschutzunternehmen in Orangeville, Ontario, wollte die manuelle Übersicht durch einen regelmäßig aktualisierten Bericht ersetzen.",
       steps: [
         [
