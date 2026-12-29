@@ -457,7 +457,8 @@ test("portfolio preloads match the first visible cover in each language", () => 
         assert.ok(first?.includes('src="' + href + '"'), href);
       } else {
         const source = html.match(/<picture><source\b[^>]+>/)?.[0];
-        assert.ok(source?.toLowerCase().includes('srcset="' + href + '"'), href);
+        // Attribute names are case-insensitive, but the Pages base path is not.
+        assert.equal(source?.match(/\bsrcset="([^"]+)"/i)?.[1], href, href);
         assert.match(hint, /type="image\/avif"/);
         assert.match(source, /type="image\/avif"/);
         const media = hint.match(/media="([^"]+)"/)[1];
