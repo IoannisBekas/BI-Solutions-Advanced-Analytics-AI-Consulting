@@ -5,11 +5,13 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Seo } from "@/components/seo/Seo";
 import { EngineeringCard } from "@/components/projects/EngineeringCard";
+import { EngineeringComparison, engineeringChecks } from "@/components/projects/EngineeringComparison";
 import { disciplines, findStudy, risenfire, studies, text } from "@/data/engineering";
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { WebAppComparison, webAppExamples } from "@/components/projects/WebAppComparison";
 import { CaseStudyCard } from "@/components/projects/CaseStudyCard";
-import { FieldCaseCard } from "@/components/projects/FieldCaseCard";
+import { caseGallery } from "@/data/caseGallery";
 import { caseStudies, getCaseStudyBySlug } from "@/data/caseStudies";
 import { fieldCases } from "@/data/fieldCases";
 import { projectEnquiry, projectTopic } from "@/data/projectTopics";
@@ -28,6 +30,24 @@ import {
 } from "@/data/portfolio";
 import { LOCALES } from "@/i18n/config";
 import NotFound from "@/pages/NotFound";
+
+const directoryIntro = [
+  { copy: text("See how ", "Δείτε πώς ", "Erfahren Sie, wie ") },
+  {
+    href: "/case-studies/risenfire-workforce-reporting",
+    copy: text("Risenfire checks team capacity", "η Risenfire προγραμματίζει εργασίες", "Risenfire Einsätze plant"),
+  },
+  { copy: text(", how we ", ", πώς ", ", wie wir ") },
+  {
+    href: "/projects/opendoor-telemetry",
+    copy: text("reconcile loan balances in public filings", "διασταυρώνουμε υπόλοιπα δανείων σε ισολογισμούς", "Kreditsalden in Finanzberichten abgleichen"),
+  },
+  { copy: text(" and how ", " και πώς ", " und wie ") },
+  {
+    href: "/projects/power-bi-ai-assistant",
+    copy: text("our AI assistant reviews reporting models", "ο βοηθός AI ελέγχει μοντέλα δεδομένων", "unser KI-Assistent Datenmodelle prüft"),
+  },
+];
 
 export default function Projects({
   category: categorySlug,
@@ -50,19 +70,20 @@ export default function Projects({
   const discipline = disciplines.find(item => item.slug === categorySlug);
   const category = discipline ?? portfolioCategories.find(item => item.slug === categorySlug);
   if (categorySlug && !category) return <NotFound />;
+  const isWebApps = category?.slug === "web-apps-dashboards";
   // Give existing studies a single slot in the directory while keeping their original category pages.
   const engineering = studies.filter(item => category ? item.group === discipline : item.slug !== risenfire);
   const projects = portfolioProjects.filter(item => category ? item.category === category.slug : !findStudy(item.slug));
   const categories = category ? [category] : portfolioCategories;
   const path = category ? `/projects/category/${category.slug}` : "/projects";
   const title = category ? category.name[locale] : text(
-    "Explore Power BI, AI and data engineering projects",
-    "Έργα Power BI, τεχνητής νοημοσύνης και μηχανικής δεδομένων",
-    "Projekte mit Power BI, KI und Data Engineering",
+    "BI, data engineering and AI projects",
+    "Έργα BI, μηχανικής δεδομένων και τεχνητής νοημοσύνης",
+    "Projekte für BI, Data Engineering und KI",
   )[locale];
   const description = category
     ? category.description[locale]
-    : copy.description[locale];
+    : directoryIntro.map(part => part.copy[locale]).join("") + ".";
   const url = portfolioCanonicalUrl(path, locale);
   const serviceNames = new Map<string, string>(servicesForLocale(locale).map(({ href, name }) => [href, name]));
   const reports = category ? [] : caseStudies.map((study) => getCaseStudyBySlug(study.slug, locale) ?? study);
@@ -74,9 +95,7 @@ export default function Projects({
   const entries = [
     ...engineering.map(item => ({ name: item.copy[locale].title, url: portfolioCanonicalUrl(item.path, locale) })),
     ...visibleCaseStudies.map((caseStudy) => ({
-      name: "copy" in caseStudy
-        ? caseStudy.copy[locale].shortTitle
-        : translatePageCopy(caseStudy.cardTitle, locale),
+      name: caseGallery[caseStudy.slug].title[locale],
       url: portfolioCanonicalUrl(
         `/case-studies/${caseStudy.slug}`,
         "copy" in caseStudy ? locale : caseStudyLocale(caseStudy, locale),
@@ -92,6 +111,8 @@ export default function Projects({
     const article = study.copy[locale];
     return !search.length || matchesSearch(searchTerms([
       article.title, study.copy.en.title, article.role, article.summary, article.problem,
+      discipline && engineeringChecks[study.slug] ? article.example[0] : "",
+      discipline ? engineeringChecks[study.slug]?.[locale] : "",
       study.group.name[locale], study.group.name.en, study.group === disciplines[1] ? "FDE" : "",
       serviceNames.get("/services/" + study.service), ...study.stack,
     ].join(" ")), search);
@@ -102,6 +123,7 @@ export default function Projects({
       project.title,
       projectTopic(project, locale),
       project.summary[locale],
+      isWebApps ? webAppExamples[project.slug]?.[locale] : "",
       ...project.features[locale],
       serviceNames.get(projectEnquiry(project).service),
       portfolioCategories.find((item) => item.slug === project.category)?.name[locale],
@@ -109,6 +131,8 @@ export default function Projects({
   );
   const filteredCaseStudies = visibleCaseStudies.filter((caseStudy) => {
     if (!search.length) return true;
+    const card = caseGallery[caseStudy.slug];
+    if (matchesSearch(searchTerms([card.title[locale], card.summary[locale], card.label[locale]].join(" ")), search)) return true;
     const engineeringStudy = findStudy(caseStudy.slug);
     if (engineeringStudy && matchesStudy(engineeringStudy)) return true;
     if ("copy" in caseStudy) {
@@ -156,7 +180,7 @@ export default function Projects({
     <div className="projects-page work-directory min-h-screen bg-white font-sans text-foreground [overflow-wrap:anywhere]" data-view={view}>
       <Seo
         title={discipline ? text(title + " projects", "Έργα | " + title, title + " – Projekte")[locale]
-          : category ? title : text("Power BI, AI Engineering & Data Projects", "Έργα Power BI, AI και μηχανικής δεδομένων", "Projekte mit Power BI, KI und Data Engineering")[locale]}
+          : title}
         description={description}
         path={path}
         image={engineering[0]?.social ?? projectImage(projects[0], "social")}
@@ -216,17 +240,11 @@ export default function Projects({
               <h1>{title}</h1>
               {category ? <p>{description}</p> : (
                 <p translate="no">
-                  {text("See how ", "Δείτε πώς ", "Erfahren Sie, wie ")[locale]}
-                  <Link href="/case-studies/risenfire-workforce-reporting" className="font-semibold underline underline-offset-4">
-                    {text("Risenfire plans work with Dataverse", "η Risenfire προγραμματίζει εργασίες με το Dataverse", "Risenfire mit Dataverse Einsätze plant")[locale]}
-                  </Link>
-                  {text(", or explore ", " ή γνωρίστε ", ", oder entdecken Sie ")[locale]}
-                  <Link href="/projects/power-bi-ai-assistant" className="font-semibold underline underline-offset-4">
-                    {text("our own Power BI assistant", "τον δικό μας βοηθό Power BI", "unseren eigenen Power-BI-Assistenten")[locale]}
-                  </Link>
-                  {text(" for reviewing semantic models. The engineering projects cover data pipelines, AI tools and research.",
-                    " για τον έλεγχο σημασιολογικών μοντέλων. Τα τεχνικά έργα καλύπτουν ροές δεδομένων, εργαλεία AI και έρευνα.",
-                    " zur Prüfung semantischer Modelle. Weitere Projekte zeigen Datenpipelines, KI-Werkzeuge und Forschung.")[locale]}
+                  {directoryIntro.map(part => part.href ? (
+                    <Link key={part.href} href={part.href} className="font-semibold underline underline-offset-4">
+                      {part.copy[locale]}
+                    </Link>
+                  ) : part.copy[locale])}.
                 </p>
               )}
             </div>
@@ -300,6 +318,9 @@ export default function Projects({
             </div>
           </div>
           <div ref={resultsRef} id="project-results">
+            {discipline && !search.length && view === "cards" && (
+              <EngineeringComparison studies={engineering} locale={locale} />
+            )}
             {filteredEngineering.length > 0 && (
               <section aria-label={title} className="work-gallery">
                 <h2 className="sr-only">{discipline ? title : text("Engineering case studies", "Τεχνικές μελέτες", "Technische Fallstudien")[locale]}</h2>
@@ -322,20 +343,18 @@ export default function Projects({
                   <p className="mt-4 leading-relaxed text-gray-600">
                     {copy.caseStudiesDescription[locale]}
                   </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-6 text-sm font-semibold underline-offset-4">
-                    <Link href="/services" className="inline-flex min-h-11 items-center underline">{serviceNames.get("/services")}</Link>
-                    {locale === "en" && <>
-                      <Link href="/us/power-bi-consulting" className="inline-flex min-h-11 items-center underline">Power BI consulting for US teams</Link>
-                      <Link href="/us/ai-automation" className="inline-flex min-h-11 items-center underline">US invoice automation pilot</Link>
-                    </>}
-                  </div>
                 </div>
-                <div className="grid gap-[var(--space-grid)] md:grid-cols-2">
-                  {filteredCaseStudies.map((caseStudy) => "copy" in caseStudy ? (
-                    <FieldCaseCard key={caseStudy.slug} study={caseStudy} compact={view === "compact"} />
-                  ) : (
+                <div className="work-gallery">
+                  {filteredCaseStudies.map((caseStudy) => (
                     <CaseStudyCard key={caseStudy.slug} caseStudy={caseStudy} compact={view === "compact"} />
                   ))}
+                </div>
+                <div className="mt-7 flex flex-wrap items-center gap-x-6 text-sm font-semibold underline-offset-4">
+                  <Link href="/services" className="inline-flex min-h-11 items-center underline">{serviceNames.get("/services")}</Link>
+                  {locale === "en" && <>
+                    <Link href="/us/power-bi-consulting" className="inline-flex min-h-11 items-center underline">Power BI consulting for US teams</Link>
+                    <Link href="/us/ai-automation" className="inline-flex min-h-11 items-center underline">US invoice automation pilot</Link>
+                  </>}
                 </div>
               </section>
             )}
@@ -343,19 +362,22 @@ export default function Projects({
               <section
                 key={item.slug}
                 aria-labelledby={`category-${item.slug}`}
-                className="projects-section section-gap scroll-mt-28"
+                className={category ? "projects-section scroll-mt-28" : "projects-section section-gap scroll-mt-28"}
               >
-                <div className="projects-section__intro mb-8 max-w-3xl">
-                  <h2
-                    id={`category-${item.slug}`}
-                    className="section-title text-gray-950"
-                  >
-                    {item.name[locale]}
-                  </h2>
-                  <p className="mt-4 leading-relaxed text-gray-600">
-                    {item.description[locale]}
-                  </p>
-                </div>
+                {!category ? (
+                  <div className="projects-section__intro mb-8 max-w-3xl">
+                    <h2 id={`category-${item.slug}`} className="section-title text-gray-950">
+                      {item.name[locale]}
+                    </h2>
+                    <p className="mt-4 leading-relaxed text-gray-600">
+                      {item.description[locale]}
+                    </p>
+                  </div>
+                ) : isWebApps && !search.length && view === "cards" ? (
+                  <WebAppComparison locale={locale} headingId={`category-${item.slug}`} />
+                ) : (
+                  <h2 id={`category-${item.slug}`} className="sr-only">{copy.nav[locale]}</h2>
+                )}
                 <div className="card-grid">
                   {filteredProjects
                     .filter((project) => project.category === item.slug)

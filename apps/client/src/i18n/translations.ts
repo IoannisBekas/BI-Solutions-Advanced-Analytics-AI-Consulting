@@ -9,6 +9,7 @@ import type { Locale } from "./config";
  */
 export interface TranslationCatalogue {
   home: {
+    agency: string;
     seoTitle: string;
     seoDescription: string;
   };
@@ -23,8 +24,9 @@ export interface TranslationCatalogue {
   };
   hero: {
     eyebrow: string;
-    title: string;
+    title: readonly [string, string];
     subtitle: string;
+    projects: string;
     needLabel: string;
     timingLabel: string;
     submit: string;
@@ -56,9 +58,10 @@ export interface TranslationCatalogue {
 
 const en: TranslationCatalogue = {
   home: {
-    seoTitle: "Power BI Consulting & AI Automation",
+    agency: "BI & AI Agency",
+    seoTitle: "Tool-Agnostic BI & AI Agency",
     seoDescription:
-      "Fix a slow Power BI report, reconcile sales figures or test an invoice workflow with Ioannis Bekas. Based in Greece, working remotely with teams in Europe and the US.",
+      "BI Solutions Group is a BI and AI agency in Greece. We build dashboards, data pipelines and AI workflows for teams in Europe and the US, using tools that fit.",
   },
   nav: {
     services: "Services",
@@ -71,9 +74,10 @@ const en: TranslationCatalogue = {
   },
   hero: {
     eyebrow: "Greece · Remote across Europe & the US",
-    title: "Power BI reports you can trust. Fewer manual checks.",
+    title: ["Business intelligence and AI", "that fit how you work."],
     subtitle:
-      "Work directly with Ioannis Bekas to trace differences between Excel and Power BI or flag invoices that need a closer look.",
+      "We build dashboards, data pipelines and AI workflows. Keep the tools you already use or let us help you choose the right ones.",
+    projects: "Explore our work",
     needLabel: "I want to",
     timingLabel: "Timeline",
     submit: "Describe the problem",
@@ -116,7 +120,7 @@ const en: TranslationCatalogue = {
   },
   footer: {
     tagline:
-      "Business intelligence, AI, data foundations, web applications, search visibility, content operations, managed support, enablement, and mentorship for practical progress.",
+      "We help teams across Europe and the US connect their data and automate everyday work. We choose the technology with you.",
     company: "Company",
     services: "Services",
     resources: "Resources",
@@ -132,9 +136,10 @@ const en: TranslationCatalogue = {
 
 const el: TranslationCatalogue = {
   home: {
-    seoTitle: "Συμβουλευτική Power BI και αυτοματισμοί AI",
+    agency: "Εταιρεία BI & AI",
+    seoTitle: "Εταιρεία επιχειρηματικής ευφυΐας και AI",
     seoDescription:
-      "Ελέγξτε με τον Ιωάννη Μπέκα γιατί διαφέρουν τα ποσά στο Power BI και στο Excel ή δοκιμάστε μια ροή ελέγχου τιμολογίων με AI.",
+      "Η BI Solutions Group σχεδιάζει αναφορές, υποδομές δεδομένων και αυτοματισμούς AI για ομάδες στην Ευρώπη και τις ΗΠΑ, με τα εργαλεία που σας ταιριάζουν.",
   },
   nav: {
     services: "Υπηρεσίες",
@@ -147,9 +152,10 @@ const el: TranslationCatalogue = {
   },
   hero: {
     eyebrow: "Ελλάδα · Εξ αποστάσεως σε Ευρώπη και ΗΠΑ",
-    title: "Αξιόπιστες αναφορές Power BI. Λιγότεροι έλεγχοι με το χέρι.",
+    title: ["Επιχειρηματική ευφυΐα και AI", "στα μέτρα της ομάδας σας."],
     subtitle:
-      "Με τον Ιωάννη Μπέκα βρίσκετε γιατί διαφέρουν τα ποσά στο Excel και στο Power BI ή εντοπίζετε τα τιμολόγια που χρειάζονται έλεγχο.",
+      "Δημιουργούμε αναφορές και λύσεις AI με τα εργαλεία σας ή με όσα επιλέξουμε μαζί.",
+    projects: "Δείτε τα έργα μας",
     needLabel: "Θέλω να",
     timingLabel: "Χρονοδιάγραμμα",
     submit: "Περιγράψτε το πρόβλημα",
@@ -212,7 +218,7 @@ const el: TranslationCatalogue = {
   },
   footer: {
     tagline:
-      "Επιχειρηματική ευφυΐα, AI, υποδομές δεδομένων, διαδικτυακές εφαρμογές, προβολή στην αναζήτηση, διαχείριση περιεχομένου, συνεχής υποστήριξη, εκπαίδευση και επαγγελματική καθοδήγηση.",
+      "Βοηθάμε ομάδες στην Ευρώπη και τις ΗΠΑ να συνδέσουν τα δεδομένα τους και να αυτοματοποιήσουν καθημερινές εργασίες. Επιλέγουμε την τεχνολογία μαζί σας.",
     company: "Εταιρεία",
     services: "Υπηρεσίες",
     resources: "Πόροι",
@@ -228,9 +234,10 @@ const el: TranslationCatalogue = {
 
 const de: TranslationCatalogue = {
   home: {
-    seoTitle: "Power BI-Beratung und KI-Automatisierung",
+    agency: "Agentur für BI & KI",
+    seoTitle: "Plattformunabhängige BI- und KI-Agentur",
     seoDescription:
-      "Klären Sie mit Ioannis Bekas abweichende Summen in Excel und Power BI oder testen Sie die Rechnungsprüfung mit KI. Remote aus Griechenland für Europa und die USA.",
+      "BI Solutions Group entwickelt Dashboards, Datenpipelines und KI-Anwendungen für Teams in Europa und den USA. Wir wählen die passenden Werkzeuge mit Ihnen aus.",
   },
   nav: {
     services: "Leistungen",
@@ -243,9 +250,10 @@ const de: TranslationCatalogue = {
   },
   hero: {
     eyebrow: "Griechenland · Remote für Europa und die USA",
-    title: "Verlässliche Power BI-Berichte. Weniger manuelle Prüfungen.",
+    title: ["Business Intelligence und KI,", "die zu Ihrem Team passen."],
     subtitle:
-      "Klären Sie mit Ioannis Bekas, warum Summen in Excel und Power BI abweichen oder welche Rechnungen Ihr Team prüfen muss.",
+      "Wir entwickeln Dashboards, Datenpipelines und KI-Anwendungen. Wir nutzen Ihre vorhandenen Systeme oder wählen gemeinsam mit Ihnen neue aus.",
+    projects: "Projekte ansehen",
     needLabel: "Ich möchte",
     timingLabel: "Zeitrahmen",
     submit: "Problem beschreiben",
@@ -308,7 +316,7 @@ const de: TranslationCatalogue = {
   },
   footer: {
     tagline:
-      "Business Intelligence, KI, Datengrundlagen, Webanwendungen, Sichtbarkeit in der Suche, Content-Prozesse, laufender Support, Weiterbildung und Mentoring.",
+      "Wir helfen Teams in Europa und den USA, ihre Daten zu verknüpfen und Routineaufgaben zu automatisieren. Die Technologie wählen wir gemeinsam mit Ihnen aus.",
     company: "Unternehmen",
     services: "Leistungen",
     resources: "Ressourcen",

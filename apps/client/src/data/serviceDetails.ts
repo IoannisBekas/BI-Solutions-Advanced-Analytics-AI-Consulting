@@ -599,6 +599,21 @@ export const serviceDetails: ServiceDetail[] = [
         href: "/blog/internal-tools-vs-saas-build-buy",
         description: "Weigh workflow fit, maintenance and ownership before commissioning an application.",
       },
+      {
+        label: "Multilingual accounting website template",
+        href: "/projects/accounting-website-template",
+        description: "Find payroll services, switch languages and check where to request a consultation.",
+      },
+      {
+        label: "Pilates class booking",
+        href: "/projects/boutique-pilates-wellness",
+        description: "Follow the path from choosing a Reformer class to checking available times on a phone.",
+      },
+      {
+        label: "EveryWatch market dashboard",
+        href: "/projects/everywatch-market-dashboard",
+        description: "Compare watch sales across two channels using the demo’s filters and synthetic data.",
+      },
     ],
     relatedService: {
       label: "Content operations and digital products",

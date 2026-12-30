@@ -46,6 +46,8 @@
   position: sticky;
   z-index: 20;
   top: 4.65rem;
+  /* Cover the narrow gap between the fixed header and the sticky filters. */
+  box-shadow: 0 -7px 0 #fff;
   background: #fff;
   justify-content: space-between;
   gap: 1rem;

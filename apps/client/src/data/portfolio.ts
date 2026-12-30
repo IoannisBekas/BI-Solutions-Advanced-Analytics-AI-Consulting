@@ -91,9 +91,9 @@ export const portfolioCopy = {
     de: "Entdecken Sie die Einsatzplanung bei Risenfire mit Dataverse und Power BI, unseren Assistenten zur Modellprüfung und weitere KI- und Datenprojekte.",
   },
   caseStudiesDescription: {
-    en: "Start with one example from each service. See what the team did, what the sources confirm and which questions to ask about your own project. Independent Power BI demos follow.",
-    el: "Ξεκινήστε με ένα παράδειγμα από κάθε υπηρεσία. Δείτε τι έκανε η ομάδα, τι επιβεβαιώνουν οι πηγές και ποιες ερωτήσεις αξίζει να κάνετε για το δικό σας έργο. Ακολουθούν ανεξάρτητα δείγματα Power BI.",
-    de: "Zu jeder Leistung finden Sie ein Beispiel. Lesen Sie, was das Team umgesetzt hat, was die Quellen belegen und welche Fragen für Ihr Projekt wichtig sind. Danach folgen unabhängige Power-BI-Demos.",
+    en: "Explore client work, in-house projects and independent demos across BI and AI.",
+    el: "Δείτε έργα για πελάτες, εσωτερικές εφαρμογές και ανεξάρτητα δείγματα δουλειάς σε BI και AI.",
+    de: "Entdecken Sie Kundenprojekte, eigene Anwendungen und unabhängige Demos für BI und KI.",
   },
   caseStudyDetails: {
     en: "Read the case study",

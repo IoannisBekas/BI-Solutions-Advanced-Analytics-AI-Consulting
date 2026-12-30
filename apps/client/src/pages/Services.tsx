@@ -11,7 +11,7 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Button } from "@/components/ui/button";
 import { specialistServiceDetails } from "@/data/specialistServiceDetails";
 import { serviceGuides } from "@/data/serviceGuides";
-import { servicesForLocale } from "@/data/serviceNavigation";
+import { biOverview, servicesForLocale } from "@/data/serviceNavigation";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import { translatePageCopy } from "@/i18n/localizeDocument";
 import { pathForLocale, type Locale } from "@/i18n/config";
@@ -29,9 +29,9 @@ const pillarCopy: Record<string, { number: string; eyebrow: string; example: Rec
     number: "01",
     eyebrow: "Business intelligence",
     example: {
-      en: "Find out why the monthly sales total in Excel differs from the Power BI report.",
-      el: "Εντοπίστε γιατί οι πωλήσεις του μήνα στο Excel διαφέρουν από την αναφορά Power BI.",
-      de: "Klären Sie, warum Excel und Power BI für denselben Monat unterschiedliche Umsätze zeigen.",
+      en: "Find out why finance and sales report different revenue totals for the same month.",
+      el: "Εντοπίστε γιατί το λογιστήριο και το τμήμα πωλήσεων αναφέρουν διαφορετικά έσοδα για τον ίδιο μήνα.",
+      de: "Klären Sie, warum Buchhaltung und Vertrieb für denselben Monat unterschiedliche Umsätze melden.",
     },
   },
   "advanced-analytics-ai": {
@@ -120,7 +120,10 @@ const deliveryFlow = [
 ];
 
 const listedServices = [
-  ...servicePillarPages,
+  ...servicePillarPages.map(({ title, path, slug }) => ({
+    title,
+    path: slug === "business-intelligence-semantic-modeling" ? biOverview : path,
+  })),
   ...aiCapabilityPages.map(({ navLabel, path }) => ({ title: navLabel, path })),
 ];
 
@@ -141,8 +144,8 @@ function servicesStructuredData(locale: Locale) {
     "@id": `${pageUrl}#services`,
     mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
     numberOfItems: services.length,
-    name: locale === "el" ? "Υπηρεσίες BI Solutions Group"
-      : locale === "de" ? "Leistungen der BI Solutions Group" : "BI Solutions Group services",
+    name: overviewCopy[locale].title,
+    description: overviewCopy[locale].description,
     itemListElement: services.map(({ title, path }, index) => {
       const url = `${CANONICAL_SITE_ORIGIN}${pathForLocale(path, locale)}`;
       return {
@@ -162,44 +165,44 @@ function servicesStructuredData(locale: Locale) {
 
 const overviewCopy = {
   en: {
-    title: "Power BI, Automation & Data Services | BI Solutions Group",
-    description: "Compare BI Solutions Group services for Power BI, AI automation, cloud data, websites, digital products and training. See project examples and what affects fees.",
-    eyebrow: "BI Solutions Group · Greece",
+    title: "Business Intelligence and AI Services",
+    description: "Explore BI and AI services across platforms, from dashboards to invoice checks. See project examples, training options and what affects the cost.",
+    eyebrow: "BI and AI agency · Greece",
     heading: "What would you like to fix or build?",
-    summary: "Start with a slow Power BI report, a weekly Dataverse export or a document queue. You can also explore cloud projects, websites, digital products and training.",
+    summary: "We build dashboards, connect data sources and automate tasks like invoice checks. We can work with your current tools or compare alternatives by cost, integration and upkeep.",
     browse: "Find the right service",
     routes: [
-      ["Audit a slow report", "/services/power-bi-performance-audit"],
-      ["Build a dashboard", "/services/power-bi-consulting#first-dashboard"],
-      ["Build a Dataverse report", "/services/dataverse-power-bi-reporting"],
+      ["Build a dashboard", biOverview],
+      ["Connect data sources", "/services/data-strategy-cloud"],
+      ["Automate a workflow", "/services/ai-automation"],
       ["Check an invoice", "/services/ai-document-processing#invoice-check"],
     ],
   },
   el: {
-    title: "Υπηρεσίες Power BI, AI, ιστοσελίδων και εκπαίδευσης",
-    description: "Δείτε παραδείγματα έργων και τι επηρεάζει το κόστος για Power BI, αυτοματοποίηση με AI, δεδομένα στο cloud, ιστοσελίδες, ψηφιακά προϊόντα και εκπαίδευση.",
-    eyebrow: "BI Solutions Group · Ελλάδα",
+    title: "Υπηρεσίες επιχειρηματικής ευφυΐας και AI",
+    description: "Δείτε έργα BI και AI σε διαφορετικές πλατφόρμες, από dashboards έως ελέγχους τιμολογίων. Μάθετε τι επηρεάζει το κόστος και πώς εκπαιδεύουμε την ομάδα σας.",
+    eyebrow: "Εταιρεία BI και AI · Ελλάδα",
     heading: "Τι θέλετε να βελτιώσετε ή να δημιουργήσετε;",
-    summary: "Ξεκινήστε με μια αργή αναφορά Power BI, μια εβδομαδιαία εξαγωγή από το Dataverse ή τα τιμολόγια που περιμένουν έλεγχο. Δείτε επίσης έργα cloud, ιστοσελίδες, ψηφιακά προϊόντα και εκπαίδευση.",
+    summary: "Δημιουργούμε dashboards, συνδέουμε πηγές δεδομένων και αυτοματοποιούμε εργασίες όπως ο έλεγχος τιμολογίων. Αξιοποιούμε τα εργαλεία που ήδη έχετε ή συγκρίνουμε εναλλακτικές με βάση το κόστος, τη διασύνδεση και τη συντήρηση.",
     browse: "Βρείτε την κατάλληλη υπηρεσία",
     routes: [
-      ["Έλεγχος αναφοράς", "/services/power-bi-consulting#report-review"],
-      ["Νέο dashboard", "/services/power-bi-consulting#first-dashboard"],
-      ["Παράδειγμα Dataverse", "/case-studies/risenfire-workforce-reporting"],
+      ["Νέο dashboard", biOverview],
+      ["Σύνδεση πηγών δεδομένων", "/services/data-strategy-cloud"],
+      ["Αυτοματοποίηση εργασιών", "/services/ai-automation"],
       ["Έλεγχος τιμολογίων", "/services/ai-automation#invoice-check"],
     ],
   },
   de: {
-    title: "BI-Beratung, KI, Webentwicklung und Schulungen",
-    description: "Vergleichen Sie Leistungen, Beispiele und Kostenfaktoren für Power BI, KI-Automatisierung, Cloud-Daten, Websites, digitale Produkte und Schulungen.",
-    eyebrow: "BI Solutions Group · Griechenland",
+    title: "Leistungen für Business Intelligence und KI",
+    description: "Entdecken Sie plattformunabhängige BI- und KI-Lösungen für Dashboards und Rechnungsprüfung. Erfahren Sie, wovon die Projektkosten abhängen.",
+    eyebrow: "Agentur für BI und KI · Griechenland",
     heading: "Was möchten Sie verbessern oder neu entwickeln?",
-    summary: "Starten Sie mit einem langsamen Power BI-Bericht, einem wöchentlichen Dataverse-Export oder der Rechnungsprüfung. Entdecken Sie auch Cloud-Projekte, Websites, digitale Produkte und Schulungen.",
+    summary: "Wir erstellen Dashboards, verbinden Datenquellen und automatisieren Aufgaben wie die Rechnungsprüfung. Wir nutzen Ihre vorhandene Software oder vergleichen Alternativen nach Kosten, Integration und Wartungsaufwand.",
     browse: "Passende Leistung finden",
     routes: [
-      ["Bericht prüfen", "/services/power-bi-consulting#report-review"],
-      ["Dashboard erstellen", "/services/power-bi-consulting#first-dashboard"],
-      ["Dataverse-Beispiel", "/case-studies/risenfire-workforce-reporting"],
+      ["Dashboard erstellen", biOverview],
+      ["Datenquellen verbinden", "/services/data-strategy-cloud"],
+      ["Ablauf automatisieren", "/services/ai-automation"],
       ["Rechnungen prüfen", "/services/ai-automation#invoice-check"],
     ],
   },
@@ -280,7 +283,9 @@ function ServiceSection({ id, number, eyebrow, title, icon: Icon, expanded, hidd
             {pillarCopy[id].example[locale]} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
           </Link>
           <Link href={detail.href} onClick={() => trackEvent("service_card_click", { locale, target: detail.href, placement: "catalogue_detail" })} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gray-950 underline decoration-gray-400 underline-offset-4">
-            {detail.name} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+            {id === "business-intelligence-semantic-modeling"
+              ? { en: "Power BI consulting", el: "Συμβουλευτική Power BI", de: "Power BI-Beratung" }[locale]
+              : detail.name} <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
           </Link>
         </div>
       )}
@@ -586,11 +591,11 @@ export default function Services() {
                   </h1>
                   <div className="mt-5 grid gap-x-6 sm:grid-cols-2">
                     {overview.routes.map(([label, href]) => (
-                      <Link key={href} href={href}
+                      <a key={href} href={localizedHref(href)}
                         onClick={() => trackEvent("service_card_click", { locale, target: href, placement: "catalogue_intro" })}
                         className="flex min-h-11 items-center justify-between gap-2 border-t border-white/25 py-2 text-sm font-semibold text-white underline-offset-4 hover:underline">
                         {label}<ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-                      </Link>
+                      </a>
                     ))}
                   </div>
                 </div>

@@ -39,7 +39,7 @@ export function CinematicHero() {
       <div className="cinematic-hero__content">
         <p className="cinematic-hero__eyebrow">{t.hero.eyebrow}</p>
         <h1 className="cinematic-hero__title">
-          {t.hero.title.split(/(?<=\.) /).map((sentence, i) => <span key={sentence}>{i > 0 && " "}{sentence}</span>)}
+          {t.hero.title.map((sentence, i) => <span key={sentence}>{i > 0 && " "}{sentence}</span>)}
         </h1>
         <p className="cinematic-hero__subtitle">{t.hero.subtitle}</p>
 
@@ -51,8 +51,8 @@ export function CinematicHero() {
           >
             {t.hero.submit} <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
-          <Link href="/case-studies/risenfire-workforce-reporting" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline underline-offset-4">
-            {{ en: "See the workforce report", el: "Δείτε την αναφορά στελέχωσης", de: "Zur Kapazitätsplanung" }[locale]}
+          <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline underline-offset-4">
+            {t.hero.projects}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>

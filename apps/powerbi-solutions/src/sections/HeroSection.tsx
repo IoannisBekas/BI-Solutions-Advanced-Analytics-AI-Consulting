@@ -48,9 +48,9 @@ const features = [
 ];
 
 const workflowSteps = [
-  'Choose Load sample to try the sales model, or upload your own TMDL file.',
-  'Select Analyze model to inspect measures and see how the tables connect.',
-  'Ask the AI assistant about a measure and check its suggestion against the model.',
+  'Choose Load sample, then Analyze model. Find AverageOrderValue under Measures.',
+  'It divides TotalSales by OrderCount, which uses COUNTROWS(Orders). Does each row represent a whole order?',
+  'Imagine one order with two lines worth $20 and $40. Counting both rows gives an average of $30, even though the only order is worth $60.',
 ];
 
 export function HeroSection({ onScrollToInput }: HeroSectionProps) {
@@ -117,7 +117,7 @@ export function HeroSection({ onScrollToInput }: HeroSectionProps) {
                 Model review
               </div>
               <h2 className="mt-5 font-heading text-3xl font-bold tracking-tight text-black">
-                How to check a model
+                Check the average order value
               </h2>
               <div className="mt-6 space-y-3">
                 {workflowSteps.map((step, index) => (
@@ -125,10 +125,16 @@ export function HeroSection({ onScrollToInput }: HeroSectionProps) {
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black text-sm font-semibold text-white">
                       {index + 1}
                     </div>
-                    <p className="text-sm leading-relaxed text-gray-600">{step}</p>
+                    <p className="min-w-0 break-words text-sm leading-relaxed text-gray-600">{step}</p>
                   </div>
                 ))}
               </div>
+              <a
+                className="mt-4 inline-block text-sm text-gray-700 underline underline-offset-4 hover:text-black"
+                href="https://www.bisolutions.group/blog/semantic-modeling-power-bi-clean-models"
+              >
+                See how to count distinct order IDs in DAX
+              </a>
             </div>
           </div>
 

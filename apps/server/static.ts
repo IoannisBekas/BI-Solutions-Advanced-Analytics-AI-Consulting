@@ -408,8 +408,8 @@ const routeMetaMap: Record<string, RouteMeta> = {
     path: service.path,
   }])),
   "/": {
-    title: "Power BI Consulting & AI Automation | BI Solutions Group",
-    description: "Fix a slow Power BI report, reconcile sales figures or test an invoice workflow with Ioannis Bekas. Based in Greece, working remotely with teams in Europe and the US.",
+    title: "Tool-Agnostic BI & AI Agency | BI Solutions Group",
+    description: "BI Solutions Group is a BI and AI agency in Greece. We build dashboards, data pipelines and AI workflows for teams in Europe and the US, using tools that fit.",
     path: "/",
   },
   "/tools": {
@@ -418,8 +418,8 @@ const routeMetaMap: Record<string, RouteMeta> = {
     path: "/tools",
   },
   "/services": {
-    title: "Power BI, Automation & Data Services | BI Solutions Group",
-    description: "Explore every BI Solutions Group service on one page: business intelligence, Power BI, AI consulting, automation, data strategy, cloud foundations, web applications, and data career mentorship.",
+    title: "Business Intelligence and AI Services | BI Solutions Group",
+    description: "Explore BI and AI services across platforms, from dashboards and data integration to invoice automation. Compare project examples, training and pricing factors.",
     path: "/services",
   },
   "/case-studies/unicef-audit-compliance": {
@@ -438,8 +438,8 @@ const routeMetaMap: Record<string, RouteMeta> = {
     path: "/case-studies/ifc-talent-strategy",
   },
   "/about": {
-    title: "About Ioannis Bekas and BI Solutions Group",
-    description: "Meet Ioannis Bekas and learn how BI Solutions Group delivers business intelligence, AI, data strategy, and focused web applications for organizations worldwide.",
+    title: "Ioannis Bekas, BI Consultant and AI Developer | BI Solutions Group",
+    description: "Meet Ioannis Bekas, founder of BI Solutions Group, a tool-agnostic BI and AI agency in Greece. See how he helped an Ontario team plan project hours.",
     path: "/about",
   },
   "/start-a-project": {
@@ -474,7 +474,7 @@ function getOrganizationSchema() {
     logo: ORGANIZATION_LOGO_IMAGE,
     image: DEFAULT_OG_IMAGE,
     description:
-      "Fix a slow Power BI report, reconcile sales figures or test an invoice workflow with Ioannis Bekas. Based in Greece, working remotely with teams in Europe and the US.",
+      "BI Solutions Group is a BI and AI agency in Greece. We build dashboards, data pipelines and AI workflows for teams in Europe and the US, using tools that fit.",
     areaServed: "Worldwide",
     address: { "@type": "PostalAddress", addressCountry: "GR" },
     founder: {

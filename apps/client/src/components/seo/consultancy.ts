@@ -49,13 +49,13 @@ export function founder(locale: Locale) {
     "@id": founderId,
     name: "Ioannis Bekas",
     alternateName: "Ιωάννης Μπέκας",
-    jobTitle: "Data Scientist & AI Developer",
+    jobTitle: { en: "BI consultant and AI developer", el: "Σύμβουλος BI και προγραμματιστής AI", de: "BI-Berater und KI-Entwickler" }[locale],
     url: origin + pathForLocale("/about", locale),
     worksFor: { "@id": organizationId },
     sameAs: [
       "https://www.linkedin.com/in/ioannisbekas/",
       "https://github.com/IoannisBekas",
     ],
-    knowsAbout: ["Power BI", "DAX", "Semantic modeling", "Data engineering", "AI workflow automation"],
+    knowsAbout: ["Business intelligence", "Artificial intelligence", "Data engineering", "Workflow automation", "Semantic modeling", "Power BI"],
   };
 }

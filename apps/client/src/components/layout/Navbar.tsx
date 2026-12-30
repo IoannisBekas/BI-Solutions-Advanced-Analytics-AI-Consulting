@@ -7,7 +7,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { servicesForLocale } from "@/data/serviceNavigation";
+import { agencyNavigation } from "@/data/serviceNavigation";
 import { Button } from "@/components/ui/button";
 import { ResourceLink } from "./ResourceLink";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
@@ -77,7 +77,7 @@ export function Navbar({ untranslatedPath }: { untranslatedPath?: string } = {})
   const [location] = useLocation();
   const { locale, t } = useLocale();
   const localizedHref = useLocalizedHref();
-  const localizedServiceLinks = servicesForLocale(locale);
+  const localizedServiceLinks = agencyNavigation(locale);
   const navCopy = navigationCopy[locale];
   const desktopNavRef = useRef<HTMLElement>(null);
   const mobileDialogRef = useRef<HTMLDivElement>(null);
@@ -234,7 +234,7 @@ export function Navbar({ untranslatedPath }: { untranslatedPath?: string } = {})
                         BI Solutions Group
                       </div>
                       <div className="truncate text-xs font-medium text-gray-500">
-                        Advanced Analytics & AI Consulting
+                        {t.home.agency}
                       </div>
                     </div>
                   </Link>
@@ -372,20 +372,20 @@ export function Navbar({ untranslatedPath }: { untranslatedPath?: string } = {})
         <div className="site-container flex items-center justify-between gap-2">
           <Link
             href="/"
-            className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
+            className="group flex min-w-0 items-center gap-1 min-[400px]:gap-2.5 sm:gap-3"
             onClick={() => trackNavClick("BI Solutions Group", "/", "header")}
           >
             <img
               src={withAssetBase("bi-solutions-logo.png")} width={40} height={40}
               alt=""
-              className="h-9 w-9 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-10 sm:w-10"
+              className="h-8 w-8 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 min-[400px]:h-9 min-[400px]:w-9 sm:h-10 sm:w-10"
             />
             <div className="min-w-0">
               <div className="truncate text-sm font-bold tracking-tight transition-colors font-heading group-hover:text-gray-700 sm:text-lg">
                 BI Solutions Group
               </div>
-              <div className="hidden truncate text-xs font-medium text-gray-500 sm:block">
-                Advanced Analytics & AI Consulting
+              <div className="truncate text-[11px] font-medium leading-4 text-gray-500 sm:text-xs">
+                {t.home.agency}
               </div>
             </div>
           </Link>

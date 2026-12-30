@@ -576,6 +576,21 @@ export const germanServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "
         href: "/blog/internal-tools-vs-saas-build-buy",
         description: "Vergleichen Sie Funktionen, Pflege und Zuständigkeiten.",
       },
+      {
+        label: "Mehrsprachige Website-Vorlage für eine Steuerkanzlei",
+        href: "/projects/accounting-website-template",
+        description: "Suchen Sie die Lohnbuchhaltung, wechseln Sie die Sprache und prüfen Sie, wo Sie ein Gespräch anfragen können.",
+      },
+      {
+        label: "Pilates-Kurs buchen",
+        href: "/projects/boutique-pilates-wellness",
+        description: "So wählen Sie am Smartphone einen Reformer-Kurs aus und prüfen die freien Termine.",
+      },
+      {
+        label: "EveryWatch-Dashboard für den Uhrenmarkt",
+        href: "/projects/everywatch-market-dashboard",
+        description: "Vergleichen Sie mit den Filtern der Demo zwei Vertriebskanäle anhand synthetischer Verkaufsdaten.",
+      },
     ],
     relatedService: {
       label: "Redaktionsprozesse und digitale Produkte",

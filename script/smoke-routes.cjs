@@ -5,7 +5,7 @@ const baseUrl = (process.argv[2] || process.env.SMOKE_BASE_URL || "http://localh
 const publicRoutes = [
   {
     path: "/projects",
-    title: "AI Engineering",
+    title: "BI, data engineering and AI projects",
     body: ['id="project-search"', 'id="project-results"', "/case-studies/risenfire-workforce-reporting"],
     canonical: "https://www.bisolutions.group/projects",
   },
@@ -60,8 +60,8 @@ const publicRoutes = [
   },
   {
     path: "/",
-    title: "Power BI Consulting & AI Automation",
-    body: ["Power BI reports you can trust.", 'id="home-services-title"', 'id="hero-need"', 'id="hero-timing"', "Bring one example", "Describe the problem", "/case-studies/risenfire-workforce-reporting#worksheet"],
+    title: "Tool-Agnostic BI & AI Agency",
+    body: ["Business intelligence and AI", "that fit how you work.", "Explore our work", 'id="home-services-title"', 'id="hero-need"', 'id="hero-timing"', "Bring one example", "Describe the problem", "/case-studies/risenfire-workforce-reporting#worksheet"],
     absent: [
       "Can we take on another project?",
       "Which documents need a human check?",
@@ -102,7 +102,7 @@ const publicRoutes = [
   },
   {
     path: "/services",
-    title: "Power BI, Automation & Data Services",
+    title: "Business Intelligence and AI Services",
     body: ["What would you like to fix or build?", "/us/power-bi-consulting", "/us/ai-automation", "/ca/power-bi-consulting"],
   },
   {

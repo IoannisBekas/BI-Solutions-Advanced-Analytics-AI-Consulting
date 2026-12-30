@@ -102,7 +102,7 @@ export function RestaurantLandingLayout({
         <div className="restaurant-container restaurant-header__inner">
           <a href={withSiteBase("/el/")} className="restaurant-brand" aria-label="BI Solutions Group — αρχική σελίδα">
             <img src={withAssetBase("bi-solutions-logo.png")} width="40" height="40" alt="" />
-            <span>BI Solutions Group<span>Advanced Analytics & AI Consulting</span></span>
+            <span>BI Solutions Group<span>Εταιρεία BI &amp; AI</span></span>
           </a>
           <nav className="restaurant-header__nav" aria-label="Πλοήγηση για την εστίαση">
             <a href={withSiteBase("/el/")}>Αρχική</a>

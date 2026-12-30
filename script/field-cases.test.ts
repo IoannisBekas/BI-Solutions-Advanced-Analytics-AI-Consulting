@@ -19,7 +19,7 @@ const readme = readFileSync("README.md", "utf8");
 
 test("each service has a distinct, sourced reference and the same three independent review options", () => {
   assert.deepEqual(servicesForLocale("en").slice(1).map(item => item.name), [
-    "Business Intelligence & Power BI", "AI Consulting & Automation", "Data Strategy & Cloud",
+    "Business Intelligence & Analytics", "AI Consulting & Automation", "Data Strategy & Cloud",
     "Web & Search Visibility", "Content Operations & Digital Products", "Training & Mentorship",
   ]);
   assert.deepEqual(Object.keys(serviceProof).sort(), caseLinks.map(item => item.service).sort());
@@ -116,3 +116,28 @@ for (const { service, slug, need } of caseLinks) {
     }
   });
 }
+
+test("each homepage presents a tool-agnostic BI and AI agency and links to the full portfolio", () => {
+  for (const locale of LOCALES) {
+    const local = (path: string) => base + pathForLocale(path, locale);
+    const home = read(pathForLocale("/", locale).slice(1) + "index.html");
+    const hero = home.match(/<section class="cinematic-hero"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(hero, locale);
+    assert.doesNotMatch(hero, /Power BI|Excel|Dataverse/i);
+    assert.match(hero, /intelligence|ευφυΐα/i);
+    assert.match(hero, /\b(AI|KI)\b/);
+    assert.ok(hero.includes('href="' + local("/projects") + '"'), locale);
+    assert.ok(home.includes('href="' + local("/services") + '#business-intelligence-semantic-modeling"'), locale);
+    const catalogue = page(pathForLocale("/services", locale));
+    assert.ok(catalogue.includes('id="business-intelligence-semantic-modeling"'));
+    const intro = catalogue.match(/<div class="services-hero [^>]+>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(intro, locale);
+    assert.doesNotMatch(intro, /power[- ]bi|dataverse/i);
+    for (const href of ["/services#business-intelligence-semantic-modeling", "/services/data-strategy-cloud", "/services/ai-automation"]) {
+      assert.ok(intro.includes('href="' + local(href) + '"'), locale + " " + href);
+    }
+    const head = home.split("</head>")[0];
+    assert.match(head, /<title>[^<]*(?:AI|KI)[^<]*\| BI Solutions Group<\/title>/);
+    assert.doesNotMatch(head, /<(?:title>|meta [^>]*(?:description|title)[^>]*content=")[^<">]*Power BI/i);
+  }
+});

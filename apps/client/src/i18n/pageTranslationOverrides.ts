@@ -3,6 +3,59 @@ type PageTranslationOverrides = Record<string, { el: string; de: string }>;
 // Curated corrections for phrases where literal machine translation changes the
 // business meaning. These are applied after the generated translation catalogue.
 export const pageTranslationOverrides: PageTranslationOverrides = {
+  // BI overview and product names.
+  "Business intelligence and analytics": {
+    el: "Επιχειρηματική ευφυΐα και ανάλυση δεδομένων",
+    de: "Business Intelligence und Datenanalyse",
+  },
+  "We work with the reporting tools you use. Together we define each KPI, check it against source records and build dashboards for decisions about sales, margins and capacity.": {
+    el: "Δουλεύουμε με τα εργαλεία αναφορών που ήδη χρησιμοποιείτε. Ορίζουμε μαζί σας κάθε δείκτη, τον ελέγχουμε στην πηγή και δημιουργούμε πίνακες για αποφάσεις σχετικά με τις πωλήσεις, τα περιθώρια κέρδους και τη διαθεσιμότητα της ομάδας.",
+    de: "Wir arbeiten mit Ihren vorhandenen Berichtswerkzeugen. Gemeinsam definieren wir jede Kennzahl, prüfen sie anhand der Quelldaten und erstellen Dashboards für Entscheidungen zu Umsatz, Marge und Auslastung.",
+  },
+  "Tableau": { el: "Tableau", de: "Tableau" },
+  "Looker": { el: "Looker", de: "Looker" },
+  "KPI definitions": { el: "Ορισμοί δεικτών", de: "Kennzahlendefinitionen" },
+  "Semantic models": { el: "Σημασιολογικά μοντέλα", de: "Semantische Modelle" },
+  "A KPI dictionary with formulas, source fields and an owner for each metric": {
+    el: "Λεξικό δεικτών με τύπους υπολογισμού, πεδία προέλευσης και υπεύθυνο για κάθε δείκτη",
+    de: "Kennzahlenverzeichnis mit Formeln, Quellfeldern und Zuständigkeiten",
+  },
+  "Shared semantic models with access rules for each role": {
+    el: "Κοινά σημασιολογικά μοντέλα με κανόνες πρόσβασης ανά ρόλο",
+    de: "Gemeinsame semantische Modelle mit Zugriffsrechten je Rolle",
+  },
+  "Dashboards that break down changes in margin by product and region": {
+    el: "Πίνακες που αναλύουν τις μεταβολές στο περιθώριο κέρδους ανά προϊόν και περιοχή",
+    de: "Dashboards, die Margenänderungen nach Produkt und Region aufschlüsseln",
+  },
+  "Tests for duplicate orders, stale data and slow queries": {
+    el: "Έλεγχοι για διπλές παραγγελίες, παρωχημένα δεδομένα και αργά ερωτήματα",
+    de: "Tests auf doppelte Bestellungen, veraltete Daten und langsame Abfragen",
+  },
+  "Finance and sales can trace a difference in revenue to specific transactions.": {
+    el: "Το λογιστήριο και οι πωλήσεις μπορούν να εντοπίσουν ποιες συναλλαγές εξηγούν μια διαφορά στα έσοδα.",
+    de: "Buchhaltung und Vertrieb können Umsatzabweichungen auf einzelne Geschäftsvorfälle zurückführen.",
+  },
+  "Analysts can reuse the same calculation across reports.": {
+    el: "Οι αναλυτές μπορούν να χρησιμοποιούν τον ίδιο υπολογισμό σε πολλές αναφορές.",
+    de: "Analysten können dieselbe Berechnung in mehreren Berichten verwenden.",
+  },
+  "Managers can see when the data last changed before assigning work.": {
+    el: "Οι υπεύθυνοι βλέπουν πότε ενημερώθηκαν τα δεδομένα πριν αναθέσουν εργασίες.",
+    de: "Vor der Aufgabenverteilung sehen Führungskräfte, wann die Daten zuletzt aktualisiert wurden.",
+  },
+  "Two dashboards count returned orders differently.": {
+    el: "Δύο πίνακες υπολογίζουν διαφορετικά τις επιστροφές παραγγελιών.",
+    de: "Zwei Dashboards berücksichtigen Retouren unterschiedlich.",
+  },
+  "A team needs to compare margin by region without sharing individual invoices.": {
+    el: "Μια ομάδα θέλει να συγκρίνει το περιθώριο κέρδους ανά περιοχή χωρίς να κοινοποιεί μεμονωμένα τιμολόγια.",
+    de: "Ein Team möchte Margen nach Region vergleichen, ohne einzelne Rechnungen offenzulegen.",
+  },
+  "A new reporting platform must reproduce the agreed month-end totals.": {
+    el: "Η νέα πλατφόρμα αναφορών πρέπει να εμφανίζει τα συμφωνημένα σύνολα στο κλείσιμο του μήνα.",
+    de: "Eine neue Berichtsplattform soll dieselben abgestimmten Monatsabschlusszahlen liefern.",
+  },
   "Why Excel and Power BI Show Different Totals": {
     el: "Γιατί διαφέρουν τα σύνολα σε Excel και Power BI",
     de: "Warum Excel und Power BI andere Summen zeigen",
@@ -51,6 +104,7 @@ export const pageTranslationOverrides: PageTranslationOverrides = {
     el: "Ένα τιμολόγιο υπερβαίνει την παραγγελία κατά 50 €. Δείτε το αρχείο ελέγχου και συγκρίνετε έτοιμο λογισμικό με μια προσαρμοσμένη ροή εγγράφων.",
     de: "Eine Rechnung liegt 50 € über der Bestellung. Verfolgen Sie den Vorgang im Prüfprotokoll und vergleichen Sie Standardsoftware mit einem eigenen Ablauf.",
   },
+  "December 30, 2026": { el: "30 Δεκεμβρίου 2026", de: "30. Dezember 2026" },
   "December 29, 2026": { el: "29 Δεκεμβρίου 2026", de: "29. Dezember 2026" },
   "December 19, 2026": {
     el: "19 Δεκεμβρίου 2026",

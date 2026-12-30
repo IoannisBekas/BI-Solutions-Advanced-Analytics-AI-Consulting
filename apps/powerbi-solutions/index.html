@@ -88,10 +88,16 @@
           change a report. Start with the sample model or paste a Tabular Model Definition Language
           (TMDL) export from Power BI Desktop.
         </p>
+        <h2 class="mt-6 font-heading text-2xl font-bold">Check the average order value</h2>
         <p class="mt-4 leading-relaxed">
-          Choose <strong>Load sample</strong> and then <strong>Analyze model</strong> to explore
-          the sales example. Inspect how the tables connect and use the AI assistant to ask about
-          a measure.
+          Choose <strong>Load sample</strong>, then <strong>Analyze model</strong>. Find
+          AverageOrderValue under Measures. It divides TotalSales by OrderCount, which uses
+          COUNTROWS(Orders). Does each row represent a whole order?
+        </p>
+        <p class="mt-4 leading-relaxed">
+          Imagine one order with two lines worth $20 and $40. Counting both rows gives an
+          average of $30, even though the only order is worth $60.
+          <a class="underline underline-offset-4" href="https://www.bisolutions.group/blog/semantic-modeling-power-bi-clean-models">See how to count distinct order IDs in DAX</a>.
         </p>
         <noscript><p class="mt-4">Enable JavaScript to run the interactive analyzer.</p></noscript>
         <p class="mt-6 border-t pt-6 leading-relaxed text-gray-700">

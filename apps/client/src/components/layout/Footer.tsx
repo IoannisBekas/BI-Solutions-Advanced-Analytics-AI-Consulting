@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, START_PROJECT_PATH } from "@/lib/contact";
 import { IntroCallLink, trackDirectContact } from "@/components/contact/DirectContact";
 import { withAssetBase } from "@/lib/site";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
-import { servicesForLocale } from "@/data/serviceNavigation";
+import { agencyNavigation } from "@/data/serviceNavigation";
 
 export function Footer() {
   const { t, locale } = useLocale();
@@ -15,7 +15,7 @@ export function Footer() {
 
   const serviceLinks = [
     { label: t.footer.servicesOverview, href: "/services" },
-    ...servicesForLocale(locale).slice(1).map(({ name, href }) => ({ label: name, href })),
+    ...agencyNavigation(locale).slice(1).map(({ name, href }) => ({ label: name, href })),
     ...(locale === "el" ? [{ label: "Online παραγγελίες για εστίαση", href: "/online-paraggelies" }] : []),
   ];
 
@@ -59,7 +59,7 @@ export function Footer() {
                   BI Solutions Group
                 </div>
                 <div className="text-xs text-gray-400">
-                  Advanced Analytics & AI Consulting
+                  {t.home.agency}
                 </div>
               </div>
             </Link>

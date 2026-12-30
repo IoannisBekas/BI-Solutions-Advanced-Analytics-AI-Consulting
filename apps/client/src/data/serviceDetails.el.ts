@@ -575,6 +575,21 @@ export const greekServiceDetails: Record<string, Omit<ServiceDetail, "slug" | "p
         href: "/blog/internal-tools-vs-saas-build-buy",
         description: "Συγκρίνετε λειτουργίες, συντήρηση και αρμοδιότητες.",
       },
+      {
+        label: "Πολύγλωσσο πρότυπο ιστοσελίδας για λογιστικό γραφείο",
+        href: "/projects/accounting-website-template",
+        description: "Βρείτε τις υπηρεσίες μισθοδοσίας, αλλάξτε γλώσσα και δείτε πού μπορείτε να ζητήσετε ραντεβού.",
+      },
+      {
+        label: "Κράτηση μαθήματος Pilates",
+        href: "/projects/boutique-pilates-wellness",
+        description: "Δείτε πώς επιλέγετε μάθημα Reformer και ελέγχετε τις διαθέσιμες ώρες από το κινητό.",
+      },
+      {
+        label: "Ανάλυση αγοράς ρολογιών με το EveryWatch",
+        href: "/projects/everywatch-market-dashboard",
+        description: "Χρησιμοποιήστε τα φίλτρα της εφαρμογής για να συγκρίνετε δύο κανάλια πωλήσεων με συνθετικά δεδομένα.",
+      },
     ],
     relatedService: {
       label: "Περιεχόμενο και ψηφιακά προϊόντα",

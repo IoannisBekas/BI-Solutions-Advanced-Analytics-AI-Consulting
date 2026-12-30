@@ -140,11 +140,23 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     },
   },
   "data-quality-checklist-analytics-projects": {
-    en: "Compare row counts before and after each join, check for missing IDs and reconcile one total to the source. Assign someone to investigate any difference before the next refresh.",
-    el: "Συγκρίνετε το πλήθος γραμμών πριν και μετά από κάθε ένωση, ελέγξτε για κενά αναγνωριστικά και αντιπαραβάλετε ένα σύνολο με την πηγή. Ορίστε ποιος ερευνά τυχόν διαφορές πριν την επόμενη ανανέωση.",
-    de: "Vergleichen Sie die Zeilenzahl vor und nach jedem Join, prüfen Sie fehlende IDs und gleichen Sie eine Summe mit der Quelle ab. Legen Sie fest, wer Abweichungen vor der nächsten Aktualisierung klärt.",
+    en: "An import can match the row count and total yet drop an invoice. Compare invoice IDs and how often each occurs before you refresh the dashboard.",
+    el: "Μια εισαγωγή μπορεί να δίνει σωστό πλήθος γραμμών και σύνολο, αλλά να λείπει τιμολόγιο. Ελέγξτε πόσες φορές εμφανίζεται κάθε κωδικός πριν ανανεώσετε την αναφορά.",
+    de: "Zeilenzahl und Summe stimmen, trotzdem fehlt eine Rechnung. Prüfen Sie vor der Aktualisierung, wie oft jede Rechnungsnummer in Quelle und Import vorkommt.",
     service: "data-strategy-governance",
     related: ["semantic-modeling-power-bi-clean-models", "cloud-data-warehouse-vs-spreadsheets"],
+    practice: {
+      question: {
+        en: "Three invoices and €200 in both files. What went wrong?",
+        el: "Τρία τιμολόγια και 200 € και στα δύο αρχεία. Πού είναι το λάθος;",
+        de: "Drei Rechnungen und 200 € in beiden Dateien. Wo liegt der Fehler?",
+      },
+      answer: {
+        en: "Try an import with one row per invoice. The source lists A for €90, B for €55 and C for €55. A join produces A, B and B. Both files have three rows and total €200. Only two distinct invoice IDs survive the join.\n\nGroup each file by invoice ID and compare the counts for every ID in either file. Treat an absent ID as zero. B goes from 1 to 2 and C from 1 to 0. Check the join keys for both invoices and repeat the import. Publish only when each expected ID appears once and its amount matches the source.",
+        el: "Δοκιμάστε μια εισαγωγή με μία γραμμή ανά τιμολόγιο. Στην πηγή υπάρχουν τα τιμολόγια A των 90 €, B των 55 € και C των 55 €. Μετά τη συνένωση βλέπετε A, B και B. Και τα δύο αρχεία έχουν τρεις γραμμές με σύνολο 200 €, αλλά στο δεύτερο υπάρχουν μόνο δύο διαφορετικοί κωδικοί.\n\nΟμαδοποιήστε κάθε αρχείο ανά κωδικό και συγκρίνετε τις εμφανίσεις όλων των κωδικών, βάζοντας μηδέν όπου κάποιος λείπει. Το B περνά από 1 σε 2 και το C από 1 σε 0. Ελέγξτε τα κλειδιά συνένωσης και για τα δύο τιμολόγια και επαναλάβετε την εισαγωγή. Δημοσιεύστε την αναφορά μόνο όταν κάθε αναμενόμενος κωδικός εμφανίζεται μία φορά με το ποσό της πηγής.",
+        de: "Testen Sie einen Import mit einer Zeile pro Rechnung. In der Quelle stehen A über 90 €, B über 55 € und C über 55 €. Nach dem Join enthält die Tabelle A, B und B. Beide Dateien haben drei Zeilen und ergeben 200 €. Im Import bleiben nur zwei verschiedene Rechnungsnummern.\n\nGruppieren Sie beide Dateien nach Rechnungsnummer. Vergleichen Sie die Häufigkeit jeder Nummer aus beiden Listen und setzen Sie für fehlende Nummern eine Null ein. B steigt von 1 auf 2, C fällt von 1 auf 0. Prüfen Sie die Schlüssel für beide Rechnungen und wiederholen Sie den Import. Geben Sie den Bericht erst frei, wenn jede erwartete Nummer einmal mit dem richtigen Betrag vorkommt.",
+      },
+    },
     example: {
       href: "/case-studies/iaea-scientific-analysis",
       en: "Explore how a Power BI demo compares laboratory measurements by location, date and accuracy",
@@ -172,11 +184,23 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     },
   },
   "data-governance-gdpr-scale-analytics-control": {
-    en: "For each analytics dataset, record its purpose, owner, sensitive fields and access rules. Set a review date for permissions and document how long the team keeps the data.",
-    el: "Για κάθε σύνολο δεδομένων καταγράψτε σκοπό, υπεύθυνο, ευαίσθητα πεδία και κανόνες πρόσβασης. Ορίστε ημερομηνία επανελέγχου δικαιωμάτων και τεκμηριώστε τον χρόνο διατήρησης.",
-    de: "Dokumentieren Sie für jeden Datensatz Zweck, Zuständigkeit, sensible Felder und Zugriffsregeln. Legen Sie fest, wann Sie Berechtigungen prüfen und wie lange Sie die Daten aufbewahren.",
+    en: "When a manager changes branches, test the dashboard, old links and exports with the new role. Record which rows and fields each route exposes.",
+    el: "Όταν ένας υπεύθυνος αλλάζει κατάστημα, ελέγξτε με τον νέο ρόλο την αναφορά, τους παλιούς συνδέσμους και τις εξαγωγές. Καταγράψτε ποιες γραμμές και ποια πεδία βλέπει.",
+    de: "Wechselt eine Führungskraft die Filiale, prüfen Sie mit der neuen Rolle den Bericht, alte Links und den Export. Welche Zeilen und Felder bleiben sichtbar?",
     service: "data-strategy-governance",
     related: ["ai-assistant-governance-company-policy", "kpi-dictionary-business-intelligence"],
+    practice: {
+      question: {
+        en: "What can a manager still see after a transfer?",
+        el: "Τι βλέπει ο υπεύθυνος μετά τη μετακίνησή του σε άλλο κατάστημα;",
+        de: "Welche Daten bleiben nach einem Filialwechsel sichtbar?",
+      },
+      answer: {
+        en: "Set up eight fictional bookings for the North branch and five for South. In this example a manager may see booking dates and amounts for one branch. Customer names and phone numbers stay out of the report. Move a test account from North to South and sign in again.\n\nOpen the report from an old bookmark and make a fresh export. Expect five South bookings in each, with no contact fields. If the screen shows five rows but the export contains all 13, suspend that export. Record the role, date and result for each check so the report owner can repeat the test after the fix.",
+        el: "Δημιουργήστε οκτώ δοκιμαστικές κρατήσεις για το κατάστημα Βορρά και πέντε για το κατάστημα Νότου. Στο παράδειγμα ο υπεύθυνος βλέπει μόνο ημερομηνίες και ποσά κρατήσεων για ένα κατάστημα. Η αναφορά δεν περιλαμβάνει ονόματα ή τηλέφωνα πελατών. Μεταφέρετε έναν δοκιμαστικό λογαριασμό από τον Βορρά στον Νότο και συνδεθείτε ξανά.\n\nΑνοίξτε την αναφορά από έναν παλιό σελιδοδείκτη και κάντε νέα εξαγωγή. Και στις δύο περιπτώσεις περιμένετε μόνο τις πέντε κρατήσεις του Νότου, χωρίς στοιχεία επικοινωνίας. Αν η οθόνη δείχνει πέντε γραμμές αλλά το αρχείο περιέχει και τις 13, απενεργοποιήστε προσωρινά την εξαγωγή. Καταγράψτε ρόλο, ημερομηνία και αποτέλεσμα ανά έλεγχο, ώστε ο υπεύθυνος της αναφοράς να τον επαναλάβει μετά τη διόρθωση.",
+        de: "Legen Sie acht fiktive Buchungen für die Filiale Nord und fünf für Süd an. In diesem Beispiel darf die Filialleitung nur das Datum und den Betrag jeder Buchung der eigenen Filiale sehen. Namen und Telefonnummern gehören nicht in den Bericht. Wechseln Sie mit einem Testkonto von Nord nach Süd und melden Sie sich neu an.\n\nÖffnen Sie den Bericht über ein altes Lesezeichen und erstellen Sie einen neuen Export. Beide sollten nur die fünf Buchungen aus Süd und keine Kontaktfelder enthalten. Zeigt der Bericht fünf Zeilen, die Datei aber alle 13, sperren Sie den Export vorläufig. Halten Sie Rolle, Datum und Ergebnis je Prüfung fest, damit die zuständige Person den Test nach der Korrektur wiederholen kann.",
+      },
+    },
     example: {
       href: "/case-studies/unicef-audit-compliance",
       en: "Explore a Power BI audit dashboard built with synthetic data",
@@ -205,11 +229,23 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     specialist: { href: "/services/microsoft-fabric-migration", label: "How to plan a reporting migration to Microsoft Fabric" },
   },
   "internal-tools-vs-saas-build-buy": {
-    en: "Buy SaaS when a standard tool fits the workflow. Consider a custom app when manual workarounds are costly. Compare licensing and integration costs with development, hosting and maintenance.",
-    el: "Επιλέξτε SaaS όταν ένα έτοιμο εργαλείο καλύπτει τη διαδικασία. Εξετάστε ειδική εφαρμογή όταν οι χειροκίνητες λύσεις κοστίζουν. Συγκρίνετε άδειες και διασυνδέσεις με ανάπτυξη, φιλοξενία και συντήρηση.",
-    de: "Kaufen Sie SaaS, wenn eine Standardlösung zum Ablauf passt. Bei teuren manuellen Umwegen lohnt sich ein Vergleich der Lizenz- und Integrationskosten mit Entwicklung, Hosting und Wartung.",
+    en: "How much time does your team spend entering the same data twice? Compare a SaaS subscription with a custom tool over one year using the hours each option saves.",
+    el: "Πόσο κοστίζει να περνάτε τις κρατήσεις δύο φορές; Συγκρίνετε το κόστος μιας συνδρομής SaaS και μιας εφαρμογής κατά παραγγελία για τον πρώτο χρόνο.",
+    de: "Wie viel Zeit kostet die doppelte Dateneingabe? Vergleichen Sie die Kosten für SaaS und eine Eigenentwicklung im ersten Jahr anhand der eingesparten Arbeitsstunden.",
     service: "website-app-development",
     related: ["website-web-app-development-greece-business-needs", "cloud-data-warehouse-vs-spreadsheets"],
+    practice: {
+      question: {
+        en: "How many hours of duplicate entry would justify a custom tool?",
+        el: "Πόσες ώρες διπλής καταχώρισης δικαιολογούν μια εφαρμογή κατά παραγγελία;",
+        de: "Ab wie vielen Stunden Doppelerfassung lohnt sich eine Eigenentwicklung?",
+      },
+      answer: {
+        en: "Suppose a subscription costs €120 a month and staff spend six hours a month retyping bookings at €25 an hour. That costs €270 a month, or €3,240 in year one. A custom tool that eliminates retyping costs €2,700 to build plus €45 a month for hosting and support. Its first year also costs €3,240.\n\nWith other costs equal, four hours a month make the subscription €600 cheaper in year one. At eight hours, the custom tool saves €600. Time a month of real bookings, including changes and cancellations, before choosing.",
+        el: "Ας υποθέσουμε ότι η συνδρομή κοστίζει 120 € τον μήνα και η ομάδα αφιερώνει έξι ώρες τον μήνα για να ξαναπερνά τις κρατήσεις, με κόστος 25 € την ώρα. Το σύνολο είναι 270 € τον μήνα, δηλαδή 3.240 € τον πρώτο χρόνο. Αν μια εφαρμογή εξαλείφει τη διπλή καταχώριση και κοστίζει 2.700 € για ανάπτυξη και 45 € τον μήνα για φιλοξενία και υποστήριξη, το κόστος του πρώτου έτους είναι επίσης 3.240 €.\n\nΜε τα υπόλοιπα κόστη ίδια, στις τέσσερις ώρες τον μήνα η συνδρομή συμφέρει κατά 600 € τον πρώτο χρόνο. Στις οκτώ ώρες η εφαρμογή εξοικονομεί 600 €. Πριν αποφασίσετε, μετρήστε για έναν μήνα τον χρόνο που απαιτούν οι πραγματικές κρατήσεις, οι αλλαγές και οι ακυρώσεις.",
+        de: "Angenommen, das Abo kostet monatlich 120 €. Für die erneute Eingabe von Buchungen braucht das Team jeden Monat sechs Stunden zu je 25 €. Das ergibt monatlich 270 € und im ersten Jahr 3.240 €. Eine Eigenentwicklung ohne Doppelerfassung kostet einmalig 2.700 € und monatlich 45 € für Hosting und Support. Auch das ergibt im ersten Jahr 3.240 €.\n\nBei sonst gleichen Kosten ist das Abo mit vier Stunden pro Monat im ersten Jahr 600 € günstiger. Bei acht Stunden spart die Eigenentwicklung 600 €. Messen Sie einen Monat lang den Aufwand für echte Buchungen, einschließlich Änderungen und Stornierungen.",
+      },
+    },
     example: {
       href: "/projects/category/web-apps-dashboards",
       en: "Compare interactive web apps and dashboard examples",
@@ -257,11 +293,23 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     },
   },
   "ai-assistant-governance-company-policy": {
-    en: "An AI assistant policy should name permitted tools and data, define which outputs need approval and tell staff where to report mistakes. Include an example for each role.",
-    el: "Η πολιτική για βοηθούς AI πρέπει να ορίζει επιτρεπόμενα εργαλεία και δεδομένα, ποια αποτελέσματα χρειάζονται έγκριση και πού αναφέρονται τα λάθη. Δώστε ένα παράδειγμα για κάθε ρόλο.",
-    de: "Eine Richtlinie für KI-Assistenten sollte erlaubte Tools und Daten, Freigaben und Meldewege für Fehler benennen. Ergänzen Sie für jede Rolle ein Beispiel.",
+    en: "Give support staff a rule they can apply to a real ticket. Specify what goes into the AI assistant, who checks the draft and who can approve an exception.",
+    el: "Δώστε στην ομάδα υποστήριξης έναν κανόνα για τα αιτήματα πελατών. Ορίστε τι εισάγεται στον βοηθό AI, ποιος ελέγχει το κείμενο και ποιος εγκρίνει εξαιρέσεις.",
+    de: "Welche Daten darf der Support in einen KI-Assistenten eingeben? Eine Beispielrichtlinie regelt die Prüfung von Antworten und die Freigabe von Ausnahmen.",
     service: "ai-governance-literacy-adoption",
     related: ["ai-literacy-teams-adopt-ai-without-operational-risk", "data-governance-gdpr-scale-analytics-control"],
+    practice: {
+      question: {
+        en: "Can support staff paste a return request into an AI assistant?",
+        el: "Μπορεί η ομάδα υποστήριξης να αντιγράψει ένα αίτημα επιστροφής στον βοηθό AI;",
+        de: "Darf der Support eine Rückgabeanfrage in den KI-Assistenten kopieren?",
+      },
+      answer: {
+        en: "Under this sample policy, the team can use the approved assistant to draft a reply from the published returns policy. The original ticket, order number and attachments stay in the support system. Try this prompt on the public text. “Draft a reply with a blank for the order number. Quote the sentence that sets the return window. If the policy gives no deadline, flag it for review.”\n\nThe agent checks the quote against the current policy and adds order details in the support system. If the deadline has passed, only the shift lead can approve an exception. Record that decision in the ticket before sending a reply.",
+        el: "Σε αυτό το παράδειγμα πολιτικής, η ομάδα μπορεί να συντάξει μια πρόχειρη απάντηση με τον εγκεκριμένο βοηθό χρησιμοποιώντας τη δημοσιευμένη πολιτική επιστροφών. Το αρχικό αίτημα, ο αριθμός παραγγελίας και τα συνημμένα μένουν στο σύστημα υποστήριξης. Δοκιμάστε την ακόλουθη οδηγία με το δημόσιο κείμενο. «Γράψε μια απάντηση αφήνοντας κενό τον αριθμό παραγγελίας. Παράθεσε την πρόταση που ορίζει την προθεσμία επιστροφής. Αν δεν υπάρχει προθεσμία, επισήμανέ το για έλεγχο.»\n\nΟ υπάλληλος συγκρίνει την παράθεση με την ισχύουσα πολιτική και συμπληρώνει τα στοιχεία της παραγγελίας στο σύστημα υποστήριξης. Αν η προθεσμία έχει λήξει, μόνο ο υπεύθυνος βάρδιας μπορεί να εγκρίνει εξαίρεση. Καταγράψτε την απόφαση στο αίτημα πριν στείλετε απάντηση.",
+        de: "In dieser Beispielrichtlinie darf das Team mit dem freigegebenen Assistenten eine Antwort auf Basis der veröffentlichten Rückgabebedingungen entwerfen. Das Ticket, die Bestellnummer und die Anhänge bleiben im Supportsystem. Testen Sie folgende Anweisung mit dem öffentlichen Text. „Entwirf eine Antwort mit einem Platzhalter für die Bestellnummer. Zitiere den Satz zur Rückgabefrist. Fehlt die Frist, markiere die Stelle zur Prüfung.“\n\nDie zuständige Person prüft das Zitat anhand der aktuellen Bedingungen und ergänzt die Bestelldaten im Supportsystem. Ist die Frist abgelaufen, darf nur die Schichtleitung eine Ausnahme genehmigen. Halten Sie die Entscheidung vor dem Versand im Ticket fest.",
+      },
+    },
   },
   "predictive-analytics-forecasting-mistakes": {
     en: "Define when the forecast must arrive and what it will change. A staffing forecast delivered after the roster closes can be accurate and still miss its purpose.",
@@ -303,21 +351,21 @@ export const articleGuides: Record<VisibleBlogSlug, ArticleGuide> = {
     related: ["model-monitoring-ai-workflows", "predictive-analytics-forecasting-mistakes"],
   },
   "model-monitoring-ai-workflows": {
-    en: "Track input changes, output errors, latency and cost. Review a sample of results each week and agree in advance which failures should pause the workflow.",
-    el: "Παρακολουθήστε αλλαγές στα δεδομένα εισόδου, λάθη στα αποτελέσματα, καθυστέρηση και κόστος. Ελέγχετε δείγμα κάθε εβδομάδα και ορίστε εκ των προτέρων ποια σφάλματα διακόπτουν τη ροή.",
-    de: "Beobachten Sie Änderungen der Eingaben, Fehler, Latenz und Kosten. Prüfen Sie wöchentlich eine Stichprobe und vereinbaren Sie vorab, bei welchen Fehlern Sie den Ablauf anhalten.",
+    en: "A 4% error rate can hide a 40% failure rate for one invoice layout. Break down the sample by supplier format to decide which invoices need manual review.",
+    el: "Το συνολικό ποσοστό σφάλματος 4% κρύβει ποσοστό 40% σε μία μορφή τιμολογίου. Χωρίστε το δείγμα ανά μορφή για να δείτε ποια τιμολόγια χρειάζονται έλεγχο.",
+    de: "Eine Fehlerquote von 4 % kann bei einer Rechnungsvorlage 40 % bedeuten. Prüfen Sie die Stichprobe je Vorlage, um gezielt auf manuelle Prüfung umzustellen.",
     service: "mlops-model-monitoring",
     related: ["mlops-small-mid-sized-teams-productionize-ai", "prompt-workflow-design-business-teams"],
     practice: {
       question: {
-        en: "When should an invoice workflow pause?",
-        el: "Πότε πρέπει να σταματά η αυτόματη επεξεργασία τιμολογίων;",
-        de: "Wann sollte die automatische Rechnungsverarbeitung pausieren?",
+        en: "Which invoices should leave the automated workflow?",
+        el: "Ποια τιμολόγια χρειάζονται χειροκίνητο έλεγχο;",
+        de: "Welche Rechnungen sollte das Team manuell prüfen?",
       },
       answer: {
-        en: "In a test batch of 50 invoices, suppose two totals differ from the source. That is a 4% error rate in this sample. Hold both invoices for review. If the errors share a supplier layout, route that layout to a person until the team fixes the extraction and reruns the failed cases. Set the pause rule with the finance team before launch.",
-        el: "Σε μια δοκιμή με 50 τιμολόγια, υποθέστε ότι δύο σύνολα διαφέρουν από το πρωτότυπο. Το ποσοστό σφάλματος στο δείγμα είναι 4%. Κρατήστε και τα δύο τιμολόγια για έλεγχο. Αν έχουν την ίδια διάταξη προμηθευτή, παραπέμψτε όλα τα τιμολόγια αυτής της μορφής σε υπάλληλο μέχρι να διορθωθεί η εξαγωγή και να επανελεγχθούν οι δύο περιπτώσεις. Συμφωνήστε τον κανόνα διακοπής με το λογιστήριο πριν από την έναρξη.",
-        de: "Angenommen, bei einem Test mit 50 Rechnungen weichen zwei Beträge vom Original ab. Die Fehlerquote in dieser Stichprobe beträgt 4 %. Halten Sie beide Rechnungen zur Prüfung zurück. Nutzen beide dieselbe Lieferantenvorlage, lassen Sie alle Rechnungen dieser Vorlage manuell prüfen, bis das Team die Extraktion korrigiert und die Fehlerfälle erneut getestet hat. Vereinbaren Sie die Stoppregel vorab mit der Buchhaltung.",
+        en: "In a sample of 50 invoices, two extracted totals differ from the originals. That gives an overall error rate of 4%. Both errors occur among the five invoices that use one supplier’s new layout. In that group the rate is 2 out of 5, or 40%. The other 45 passed this check.\n\nRoute that layout to the finance team and record the template version in the <a href=\"/blog/ai-document-workflows-professional-services#article\">invoice review log</a>. After the fix, retest both failures and a fresh sample of the same layout. Have finance verify the amounts before resuming automation. Five invoices give a reason to investigate, but too little evidence to forecast future error rates.",
+        el: "Σε δείγμα 50 τιμολογίων, δύο ποσά που διάβασε το σύστημα διαφέρουν από τα πρωτότυπα. Το συνολικό ποσοστό σφάλματος είναι 4%. Και τα δύο λάθη εμφανίζονται στα πέντε τιμολόγια με τη νέα μορφή ενός προμηθευτή. Σε αυτή την ομάδα το ποσοστό είναι 2 στα 5, δηλαδή 40%. Τα υπόλοιπα 45 πέρασαν τον συγκεκριμένο έλεγχο.\n\nΣτείλτε τα τιμολόγια αυτής της μορφής στο λογιστήριο και σημειώστε την έκδοση του προτύπου στο <a href=\"/blog/ai-document-workflows-professional-services#article\">αρχείο ελέγχου τιμολογίων</a>. Μετά τη διόρθωση, δοκιμάστε ξανά τις δύο προβληματικές περιπτώσεις και ένα νέο δείγμα της ίδιας μορφής. Ζητήστε από το λογιστήριο να επιβεβαιώσει τα ποσά πριν επανεκκινήσετε τον αυτοματισμό. Οι πέντε περιπτώσεις αξίζουν διερεύνηση, αλλά δεν αρκούν για πρόβλεψη του ποσοστού σφάλματος.",
+        de: "In einer Stichprobe von 50 Rechnungen weichen zwei ausgelesene Beträge vom Original ab. Die Fehlerquote liegt damit bei 4 %. Beide Fehler betreffen die fünf Rechnungen mit der neuen Vorlage eines Lieferanten. In dieser Gruppe sind es 2 von 5, also 40 %. Die übrigen 45 Rechnungen haben diese Prüfung bestanden.\n\nLeiten Sie Rechnungen mit dieser Vorlage an die Buchhaltung weiter und vermerken Sie die Vorlagenversion im <a href=\"/blog/ai-document-workflows-professional-services#article\">Prüfprotokoll für Rechnungen</a>. Testen Sie nach der Korrektur beide Fehlerfälle und eine neue Stichprobe mit derselben Vorlage. Lassen Sie die Buchhaltung vor dem Neustart die Beträge bestätigen. Fünf Rechnungen geben Anlass zur Prüfung, reichen für eine Prognose der Fehlerquote aber kaum aus.",
       },
     },
     specialist: { href: "/us/ai-automation", label: "Plan an AI automation pilot with human review for a US team" },

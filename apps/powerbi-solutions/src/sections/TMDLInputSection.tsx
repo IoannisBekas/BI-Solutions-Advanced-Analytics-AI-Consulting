@@ -43,6 +43,8 @@ const sampleTMDL = `model SalesModel
       dataType: int64
     column CustomerID
       dataType: int64
+    column ProductID
+      dataType: int64
     column OrderDate
       dataType: dateTime
     column Amount

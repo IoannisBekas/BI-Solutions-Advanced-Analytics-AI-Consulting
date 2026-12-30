@@ -166,6 +166,14 @@ test("Projects leads with engineering work, then Risenfire and all existing case
       [...section.matchAll(/<article\b[^>]*>\s*<a href="([^"]+)"/g)].map((match) => match[1]),
       expected.map((route) => buildBase + route),
     );
+    const covers = [...section.matchAll(/<img\b[^>]*>/g)].map(([image]) => image);
+    assert.equal(covers.length, caseStudySlugs.length, locale);
+    caseStudySlugs.forEach((slug, index) => {
+      const file = "/assets/case-studies/" + slug + ".svg";
+      assert.ok(covers[index].includes('src="' + buildBase + file + '"'), file);
+      assert.match(covers[index], /loading="lazy"/);
+      assert.ok(fs.statSync(path.join(root, "dist/public", file)).size < 8192, file);
+    });
     const urls = list.itemListElement.map((item) => item.url);
     const caseStart = engineeringProjects.length;
     assert.deepEqual(

@@ -164,11 +164,11 @@
   </section>
 
   <!-- ========== MATRIX ========== -->
-  <section id="matrix" class="bg-paper py-20 sm:py-24 scroll-mt-24">
+  <section id="matrix" aria-labelledby="ledger-title" class="bg-paper py-20 sm:py-24 scroll-mt-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="eyebrow text-ink/50">CEBE matrix</p>
-      <h2 class="section-title mt-3">Corporate BNB treasuries, net of senior claims.</h2>
-      <p class="section-lead">Every step of the math is shown, from BNB held to wipe-out price, so you can check each result against the rows above it. Status follows EV mNAV, which prices the whole balance sheet. Select a company for its sources.</p>
+      <h2 id="ledger-title" class="section-title mt-3">Corporate BNB treasuries, net of senior claims.</h2>
+      <p id="ledger-guide" class="section-lead">The ledger counts pledged BNB in total holdings. Open BNB Standard to see how collateral enters the calculation. Follow the loan and cash amounts down to common equity BNB to see the effect of borrowing. Select a company for its sources. EV mNAV determines the discount and premium filters.</p>
 
       <!-- Scenario sandbox -->
       <div class="card mt-10 p-5 sm:p-7">
@@ -192,10 +192,10 @@
               <span class="text-ink/60 font-medium">Simulated BNB price ($100 – $2,000)</span>
               <div class="flex items-center gap-1">
                 <span class="text-ink/50">$</span>
-                <input type="number" id="simPriceInput" step="1" min="1" max="5000" class="field num w-24 text-right font-semibold">
+                <input type="number" id="simPriceInput" aria-label="Simulated BNB price in US dollars" step="1" min="1" max="5000" class="field num w-24 text-right font-semibold">
               </div>
             </div>
-            <input type="range" id="simPriceSlider" min="100" max="2000" step="1" value="766.30" class="w-full">
+            <input type="range" id="simPriceSlider" aria-label="Adjust simulated BNB price in US dollars" min="100" max="2000" step="1" value="766.30" class="w-full">
           </div>
           <div class="lg:col-span-5 flex flex-wrap gap-2 lg:justify-end">
             <button data-scenario-price="766.30" class="chip">Baseline $766.30</button>
@@ -231,7 +231,7 @@
             </label>
             <button id="sortDirectionBtn" class="btn-ghost" title="Reverse the order">Low → high</button>
             <div class="relative w-full sm:w-56">
-              <input type="text" id="tableSearchInput" placeholder="Search company or ticker" class="field !rounded-full pl-9 pr-4 w-full">
+              <input type="text" id="tableSearchInput" aria-label="Search company or ticker" placeholder="Search company or ticker" class="field !rounded-full pl-9 pr-4 w-full">
               <svg class="w-3.5 h-3.5 text-ink/40 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
             </div>
             <label class="flex items-center gap-2 text-xs text-ink/60 cursor-pointer select-none">
@@ -242,7 +242,9 @@
         </div>
 
         <!-- Calculation ledger: one column per company on wide screens, one card per company below that -->
-        <div id="cebeMatrix" aria-label="Calculation ledger, one column per company"></div>
+        <div id="cebeMatrix">
+          <p class="p-5 text-sm text-ink/70">The interactive ledger requires JavaScript. You can also <a href="#methodology" class="link-ink">review the BNB formulas</a> below.</p>
+        </div>
 
         <div class="p-4 sm:p-5 border-t border-gray-200 flex flex-wrap items-center justify-between gap-4">
           <p id="dataAsOfNote" class="text-xs text-ink/50">All figures in USD.</p>
@@ -253,6 +255,12 @@
           </div>
         </div>
       </div>
+
+      <nav class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm" aria-label="Related treasury trackers and tools">
+        <a class="link-ink" href="../btc-companies/">Bitcoin treasury tracker</a>
+        <a class="link-ink" href="../sol-companies/">Solana treasury tracker</a>
+        <a class="link-ink" href="../tools">All BI Solutions tools</a>
+      </nav>
     </div>
   </section>
 

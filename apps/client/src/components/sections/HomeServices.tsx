@@ -1,43 +1,43 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import type { servicesForLocale } from "@/data/serviceNavigation";
+import { biOverview, type servicesForLocale } from "@/data/serviceNavigation";
 import { useLocale, useLocalizedHref } from "@/i18n/LocaleProvider";
 import { trackEvent } from "@/lib/analytics";
 
 const focus = {
   en: {
     heading: "Which problem are you working on?",
-    reports: "Build or repair a dashboard",
-    reportText: "Trace a disputed total, find a slow calculation or design a first report around a decision your team makes every week.",
-    reportLink: "Explore Power BI consulting",
-    workflow: "Test an AI workflow",
-    workflowText: "Follow an invoice that doesn’t match the purchase order. See what the reviewer checks before deciding whether to approve it.",
-    workflowLink: "Explore AI consulting in Greece",
+    reports: "Business intelligence",
+    reportText: "Connect sales, costs and operations so your team can see which products earn a margin and where costs are rising.",
+    reportLink: "Explore BI services",
+    workflow: "AI and automation",
+    workflowText: "Route incoming requests, extract details from documents and flag exceptions for someone on your team to review.",
+    workflowLink: "Explore AI services",
     proof: "Can the team take on another job?",
-    proofText: "For Risenfire in Ontario, Ioannis connected scheduled work in Dataverse with available staff hours in Power BI. The owner can check capacity before promising a date.",
+    proofText: (tool: React.ReactNode) => <>For Risenfire in Ontario, Ioannis connected scheduled work in Dataverse with available staff hours in {tool}. The owner can check capacity before promising a date.</>,
     proofLink: "Try the capacity worksheet",
   },
   el: {
     heading: "Τι θέλετε να αντιμετωπίσετε;",
-    reports: "Δημιουργία ή διόρθωση αναφοράς",
-    reportText: "Εντοπίστε γιατί διαφέρει ένα σύνολο, βρείτε ποιος υπολογισμός αργεί ή σχεδιάστε μια αναφορά για μια απόφαση που παίρνετε κάθε εβδομάδα.",
-    reportLink: "Συμβουλευτική Power BI",
-    workflow: "Δοκιμή μιας ροής με AI",
-    workflowText: "Δείτε τι συμβαίνει όταν το τιμολόγιο διαφέρει από την παραγγελία και τι ελέγχει ο υπεύθυνος πριν από την έγκριση.",
-    workflowLink: "Συμβουλευτική AI στην Ελλάδα",
+    reports: "Επιχειρηματική ευφυΐα",
+    reportText: "Συνδυάστε πωλήσεις και κόστη για να δείτε ποια προϊόντα αποφέρουν κέρδος και πού αυξάνονται τα έξοδα.",
+    reportLink: "Υπηρεσίες BI",
+    workflow: "AI και αυτοματισμοί",
+    workflowText: "Ταξινομήστε εισερχόμενα αιτήματα, αντλήστε στοιχεία από έγγραφα και προωθήστε τις εξαιρέσεις στην ομάδα σας για έλεγχο.",
+    workflowLink: "Υπηρεσίες AI",
     proof: "Μπορεί η ομάδα να αναλάβει άλλο ένα έργο;",
-    proofText: "Για τη Risenfire στο Οντάριο, ο Ιωάννης συνέδεσε τις εργασίες του Dataverse με τις διαθέσιμες ώρες προσωπικού στο Power BI. Ο ιδιοκτήτης ελέγχει τον φόρτο πριν δώσει ημερομηνία.",
+    proofText: (tool: React.ReactNode) => <>Για τη Risenfire στο Οντάριο, ο Ιωάννης συνέδεσε τις εργασίες του Dataverse με τις διαθέσιμες ώρες προσωπικού στο {tool}. Ο ιδιοκτήτης ελέγχει τον φόρτο πριν δώσει ημερομηνία.</>,
     proofLink: "Δοκιμάστε το φύλλο υπολογισμού",
   },
   de: {
     heading: "Was möchten Sie lösen?",
-    reports: "Ein Dashboard erstellen oder korrigieren",
-    reportText: "Klären Sie eine Differenz, finden Sie eine langsame Berechnung oder planen Sie Ihren ersten Bericht für eine wöchentliche Entscheidung.",
-    reportLink: "Zur Power BI-Beratung",
-    workflow: "Einen KI-Ablauf testen",
-    workflowText: "Eine Rechnung weicht von der Bestellung ab. Sehen Sie, wie der Fall zur Prüfung gelangt und wer über die Freigabe entscheidet.",
+    reports: "Business Intelligence",
+    reportText: "Führen Sie Verkaufszahlen und Kosten zusammen. So sieht Ihr Team, welche Produkte rentabel sind und wo die Ausgaben steigen.",
+    reportLink: "Zur BI-Beratung",
+    workflow: "KI und Automatisierung",
+    workflowText: "Sortieren Sie Anfragen, lesen Sie Daten aus Dokumenten aus und leiten Sie Sonderfälle zur Prüfung an Ihr Team weiter.",
     workflowLink: "Zur KI-Beratung",
     proof: "Hat das Team Platz für einen weiteren Auftrag?",
-    proofText: "Für Risenfire in Ontario hat Ioannis geplante Arbeit aus Dataverse mit den verfügbaren Personalstunden in Power BI verbunden. Der Inhaber kann die Auslastung vor einer Terminzusage prüfen.",
+    proofText: (tool: React.ReactNode) => <>Für Risenfire in Ontario hat Ioannis geplante Arbeit aus Dataverse mit den verfügbaren Personalstunden in {tool} verbunden. Der Inhaber kann die Auslastung vor einer Terminzusage prüfen.</>,
     proofLink: "Kapazität im Arbeitsblatt prüfen",
   },
 };
@@ -53,8 +53,9 @@ export function HomeServices({ services }: { services: ReturnType<typeof service
   const localizedHref = useLocalizedHref();
 
   const copy = focus[locale];
+  const biService = "/services/power-bi-consulting";
   const choices = [
-    [copy.reports, copy.reportText, copy.reportLink, "/services/power-bi-consulting"],
+    [copy.reports, copy.reportText, copy.reportLink, biOverview],
     [copy.workflow, copy.workflowText, copy.workflowLink, "/services/ai-automation"],
   ];
   return (
@@ -76,7 +77,7 @@ export function HomeServices({ services }: { services: ReturnType<typeof service
         <div className="my-12 grid gap-6 rounded-3xl bg-gray-950 p-7 text-white md:grid-cols-[1fr_auto] md:items-center md:p-10">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-semibold tracking-tight">{copy.proof}</h2>
-            <p className="mt-3 leading-relaxed text-gray-300">{copy.proofText}</p>
+            <p className="mt-3 leading-relaxed text-gray-300">{copy.proofText(<a className="text-white underline underline-offset-4" href={localizedHref(biService)}>Power BI</a>)}</p>
           </div>
           <a href={localizedHref("/case-studies/risenfire-workforce-reporting#worksheet")} className="inline-flex min-h-11 items-center gap-2 font-semibold hover:underline">
             {copy.proofLink} <ArrowRight className="size-4" aria-hidden="true" />
@@ -89,7 +90,7 @@ export function HomeServices({ services }: { services: ReturnType<typeof service
           </a>
         </div>
         <ul className="grid gap-x-9 md:grid-cols-2 xl:grid-cols-4 xl:gap-x-12">
-          {services.filter(service => !choices.some(([, , , href]) => href === service.href)).map(({ name, href, icon: Icon, description }) => (
+          {services.filter(service => service.href !== biService && !choices.some(([, , , href]) => href === service.href)).map(({ name, href, icon: Icon, description }) => (
             <li key={href} className="border-t border-black/20">
               <a
                 href={localizedHref(href)}

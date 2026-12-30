@@ -17,6 +17,7 @@ import {
   projectCategory,
 } from "@/data/portfolio";
 import { projectEnquiry, projectTopic, relatedProjects } from "@/data/projectTopics";
+import { projectWalkthrough } from "@/data/projectWalkthroughs";
 import { servicesForLocale } from "@/data/serviceNavigation";
 import { withAssetBase } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
@@ -35,6 +36,7 @@ export default function ProjectDetail() {
   const related = relatedProjects(project);
   const topic = projectTopic(project, locale) ?? category.name[locale];
   const enquiry = projectEnquiry(project);
+  const walkthrough = projectWalkthrough(project.slug, locale);
   const isSynergo = project.slug === "e-synergo";
   const service = servicesForLocale(locale).find((item) => item.href === enquiry.service);
   return (
@@ -179,16 +181,24 @@ export default function ProjectDetail() {
             {isSynergo ? (
               <SynergoCaseStudy locale={locale} site={project.url} />
             ) : (
-              <section className="content-panel">
+              <section className="content-panel" translate={walkthrough ? "no" : undefined}>
                 <h2 className="article-heading">
-                  {copy.overview[locale]}
+                  {walkthrough?.heading ?? copy.overview[locale]}
                 </h2>
                 <p className="mt-5 leading-relaxed text-gray-600">
-                  {category.description[locale]}
+                  {walkthrough?.example ?? category.description[locale]}
                 </p>
                 <p className="mt-5 text-sm leading-relaxed text-gray-500">
-                  {copy.note[locale]}
+                  {walkthrough?.check ?? copy.note[locale]}
                 </p>
+                {walkthrough && (
+                  <Link
+                    href={walkthrough.href}
+                    className="mt-5 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                  >
+                    {walkthrough.link}
+                  </Link>
+                )}
               </section>
             )}
             <section className="content-panel">

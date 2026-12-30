@@ -24,14 +24,12 @@ interface Section {
 const aboutCopy: Record<Locale, {
   seoTitle: string;
   seoDescription: string;
-  schemaJobTitle: string;
   schemaDescription: string;
   schemaTopics: string[];
   sectionLabels: string[];
   connect: string;
   founderProfile: string;
   headline: string;
-  role: string;
   introduction: string;
   businessIdentity: string;
   contactButton: string;
@@ -52,17 +50,15 @@ const aboutCopy: Record<Locale, {
   companyLinkedIn: string;
 }> = {
   en: {
-    seoTitle: "Ioannis Bekas, Power BI Consultant",
-    seoDescription: "Meet Ioannis Bekas, a Power BI consultant based in Greece. See his Dataverse reporting work in Ontario and discuss a dashboard or AI workflow with him.",
-    schemaJobTitle: "Data Scientist & AI Developer",
-    schemaDescription: "Founder of BI Solutions Group, working across business intelligence, applied AI, data strategy, and analytics engineering.",
-    schemaTopics: ["Business intelligence", "Power BI", "Semantic modeling", "Applied AI", "Data strategy", "Analytics engineering"],
+    seoTitle: "Ioannis Bekas, BI Consultant and AI Developer",
+    seoDescription: "Meet Ioannis Bekas, founder of BI Solutions Group, a tool-agnostic BI and AI agency in Greece. See how he helped an Ontario team plan project hours.",
+    schemaDescription: "Founder of BI Solutions Group, a BI and AI agency in Greece that works across software platforms.",
+    schemaTopics: ["Business intelligence", "Applied AI", "Semantic modeling", "Data strategy", "Analytics engineering"],
     sectionLabels: ["Introduction", "Experience", "Education", "Certifications", "Get in Touch"],
     connect: "Connect",
     founderProfile: "Founder profile",
     headline: "Meet Ioannis Bekas, founder of BI Solutions Group",
-    role: "Power BI consultant and AI developer",
-    introduction: "I work directly with finance and operations teams from my base in Greece. For Risenfire in Ontario, I connected Dataverse to Power BI so managers could compare assigned hours with available time by project.",
+    introduction: "I run a tool-agnostic BI and AI agency in Greece. I help finance and operations teams choose software that fits their existing systems and budget. For Risenfire in Ontario, I connected Dataverse to Power BI so managers could compare assigned hours with available time by project.",
     businessIdentity: "I have more than nine years of experience in data analysis and product development. I work remotely with teams across Europe, the United States and Canada.",
     contactButton: "Request a call with Ioannis",
     experienceTitle: "Experience",
@@ -92,17 +88,15 @@ const aboutCopy: Record<Locale, {
     companyLinkedIn: "Company LinkedIn",
   },
   el: {
-    seoTitle: "Ιωάννης Μπέκας | Σύμβουλος Power BI και AI",
-    seoDescription: "Γνωρίστε τον Ιωάννη Μπέκα, την BI Solutions Group και την εμπειρία πίσω από τις υπηρεσίες ανάλυσης δεδομένων, AI και στρατηγικής δεδομένων.",
-    schemaJobTitle: "Επιστήμονας δεδομένων και προγραμματιστής AI",
-    schemaDescription: "Ιδρυτής της BI Solutions Group με αντικείμενο την επιχειρηματική ευφυΐα, την εφαρμοσμένη AI, τη στρατηγική δεδομένων και τη μηχανική ανάλυσης δεδομένων.",
-    schemaTopics: ["Επιχειρηματική ευφυΐα", "Power BI", "Σημασιολογική μοντελοποίηση", "Εφαρμοσμένη AI", "Στρατηγική δεδομένων", "Μηχανική ανάλυσης δεδομένων"],
+    seoTitle: "Ιωάννης Μπέκας, σύμβουλος BI και προγραμματιστής AI",
+    seoDescription: "Γνωρίστε τον Ιωάννη Μπέκα, ιδρυτή της BI Solutions Group, εταιρείας BI και AI στην Ελλάδα. Δείτε το έργο του για τον προγραμματισμό εργασιών στο Οντάριο.",
+    schemaDescription: "Ιδρυτής της BI Solutions Group, εταιρείας BI και AI με έδρα την Ελλάδα που αναπτύσσει λύσεις σε διαφορετικές πλατφόρμες.",
+    schemaTopics: ["Επιχειρηματική ευφυΐα", "Εφαρμοσμένη AI", "Σημασιολογική μοντελοποίηση", "Στρατηγική δεδομένων", "Μηχανική ανάλυσης δεδομένων"],
     sectionLabels: ["Εισαγωγή", "Εμπειρία", "Εκπαίδευση", "Πιστοποιήσεις", "Επικοινωνία"],
     connect: "Επικοινωνία",
     founderProfile: "Προφίλ ιδρυτή",
     headline: "Ιωάννης Μπέκας, ιδρυτής της BI Solutions Group",
-    role: "Σύμβουλος Power BI και προγραμματιστής AI",
-    introduction: "Με έδρα την Ελλάδα, συνεργάζομαι απευθείας με ομάδες οικονομικών και επιχειρησιακού σχεδιασμού. Για τη Risenfire στο Οντάριο συνέδεσα το Dataverse με το Power BI, ώστε οι υπεύθυνοι να συγκρίνουν τις ανατεθειμένες ώρες με τις διαθέσιμες ανά έργο.",
+    introduction: "Διευθύνω μια εταιρεία BI και AI με έδρα την Ελλάδα. Βοηθώ ομάδες οικονομικών και επιχειρησιακού σχεδιασμού να επιλέξουν εργαλεία που ταιριάζουν στα συστήματα και τον προϋπολογισμό τους. Για τη Risenfire στο Οντάριο συνέδεσα το Dataverse με το Power BI, ώστε οι υπεύθυνοι να συγκρίνουν τις ανατεθειμένες ώρες με τις διαθέσιμες ανά έργο.",
     businessIdentity: "Έχω πάνω από εννέα χρόνια εμπειρίας στην ανάλυση δεδομένων και την ανάπτυξη προϊόντων. Συνεργάζομαι εξ αποστάσεως με ομάδες στην Ευρώπη, τις ΗΠΑ και τον Καναδά.",
     contactButton: "Ζητήστε μια κλήση με τον Ιωάννη",
     experienceTitle: "Εμπειρία",
@@ -132,17 +126,15 @@ const aboutCopy: Record<Locale, {
     companyLinkedIn: "LinkedIn εταιρείας",
   },
   de: {
-    seoTitle: "Ioannis Bekas | Berater für Power BI und KI",
-    seoDescription: "Erfahren Sie mehr über Ioannis Bekas, BI Solutions Group und die Erfahrung hinter der Analytics-, KI- und Datenstrategie-Beratung.",
-    schemaJobTitle: "Data Scientist & KI-Entwickler",
-    schemaDescription: "Gründer der BI Solutions Group mit Schwerpunkt auf Business Intelligence, angewandter KI, Datenstrategie und Analytics Engineering.",
-    schemaTopics: ["Business Intelligence", "Power BI", "Semantische Modellierung", "Angewandte KI", "Datenstrategie", "Analytics Engineering"],
+    seoTitle: "Ioannis Bekas, BI-Berater und KI-Entwickler",
+    seoDescription: "Ioannis Bekas leitet die BI Solutions Group, eine plattformunabhängige Agentur für BI und KI in Griechenland. Lernen Sie sein Projekt in Ontario kennen.",
+    schemaDescription: "Gründer der BI Solutions Group, einer plattformunabhängigen Agentur für BI und KI mit Sitz in Griechenland.",
+    schemaTopics: ["Business Intelligence", "Angewandte KI", "Semantische Modellierung", "Datenstrategie", "Analytics Engineering"],
     sectionLabels: ["Einführung", "Erfahrung", "Ausbildung", "Zertifizierungen", "Kontakt"],
     connect: "Kontakt",
     founderProfile: "Gründerprofil",
     headline: "Ioannis Bekas, Gründer der BI Solutions Group",
-    role: "Power-BI-Berater und KI-Entwickler",
-    introduction: "Von Griechenland aus arbeite ich direkt mit Finanzteams und der Einsatzplanung zusammen. Für Risenfire in Ontario habe ich Dataverse mit Power BI verbunden. So kann die Projektleitung eingeplante und verfügbare Stunden je Projekt vergleichen.",
+    introduction: "Ich leite eine plattformunabhängige Agentur für BI und KI in Griechenland. Ich helfe Teams aus Finanzwesen und Einsatzplanung, Software auszuwählen, die zu ihren Systemen und ihrem Budget passt. Für Risenfire in Ontario habe ich Dataverse mit Power BI verbunden. So kann die Projektleitung eingeplante und verfügbare Stunden je Projekt vergleichen.",
     businessIdentity: "Ich habe mehr als neun Jahre Erfahrung in Datenanalyse und Produktentwicklung. Ich arbeite remote mit Teams in Europa, den USA und Kanada.",
     contactButton: "Gespräch mit Ioannis anfragen",
     experienceTitle: "Erfahrung",
@@ -178,6 +170,7 @@ export default function About() {
   const { locale } = useLocale();
   const localizedHref = useLocalizedHref();
   const copy = aboutCopy[locale];
+  const profile = founder(locale);
   const [activeSection, setActiveSection] = useState("introduction");
 
   const sections: Section[] = [
@@ -268,8 +261,7 @@ export default function About() {
               mainEntity: { "@id": founderId },
             },
             {
-              ...founder(locale),
-              jobTitle: copy.schemaJobTitle,
+              ...profile,
               description: copy.schemaDescription,
               image: new URL(founderPhoto, CANONICAL_SITE_ORIGIN).href,
               knowsAbout: copy.schemaTopics,
@@ -350,7 +342,7 @@ export default function About() {
                     <h1 className="page-title mt-5 mb-5 text-balance [overflow-wrap:anywhere] !text-[clamp(2rem,3.8vw,3.4rem)]">
                       {copy.headline}
                     </h1>
-                    <h2 className="article-heading font-medium text-gray-800 mb-6">{copy.role}</h2>
+                    <h2 className="article-heading font-medium text-gray-800 mb-6">{profile.jobTitle}</h2>
                     <p className="body-lead text-gray-600 mb-6">
                       {copy.introduction}
                     </p>

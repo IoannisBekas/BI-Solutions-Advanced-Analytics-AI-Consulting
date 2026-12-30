@@ -16,7 +16,11 @@
     }
 
     & #case-studies article:not(:focus-within) {
-      contain-intrinsic-block-size: auto calc(56.25vw + 20rem);
+      contain-intrinsic-block-size: auto calc(56.25vw + 10rem);
     }
   }
 }
+
+.case-study-card .work-tile__meta { color: #596372; }
+.case-study-card .work-tile__text p { margin-bottom: 0; }
+.case-study-card h3 { text-wrap: balance; }

@@ -37,6 +37,9 @@ test("each published article has localized answers, two relevant onward links an
       if (guide.practice) {
         assert(guide.practice.question[locale].length > 15, slug);
         assert(guide.practice.answer[locale].length > 100, slug);
+        for (const [, path] of guide.practice.answer[locale].matchAll(/<a href="([^"#]+)#article">/g)) {
+          assert(pages.get(path)?.includes(locale), `${slug} links to missing ${locale} guide ${path}`);
+        }
       }
       for (const target of guide.related) {
         assert(pages.get("/blog/" + target)?.includes(locale), target);
@@ -46,6 +49,25 @@ test("each published article has localized answers, two relevant onward links an
   }
   assert.deepEqual([...linked].sort(), published, "Every guide should have an incoming related-article link");
   assert.deepEqual(examples, new Set(servicesForLocale("en").slice(1).map(link => link.href)));
+});
+
+test("worked examples preserve the same figures and use distinct localized instructions", () => {
+  const examples = {
+    "data-quality-checklist-analytics-projects": [90, 55, 200],
+    "data-governance-gdpr-scale-analytics-control": [13],
+    "ai-assistant-governance-company-policy": [],
+    "model-monitoring-ai-workflows": [50, 4, 40, 45],
+    "internal-tools-vs-saas-build-buy": [120, 25, 270, 3240, 2700, 45, 600],
+  } as const;
+  for (const slug of Object.keys(examples) as Array<keyof typeof examples>) {
+    const practice = articleGuides[slug].practice;
+    assert(practice, slug);
+    assert.equal(new Set(Object.values(practice.answer)).size, LOCALES.length, slug);
+    for (const locale of LOCALES) {
+      const amounts = practice.answer[locale].replace(/[.,](?=\d{3}\b)/g, "").match(/\d+/g)?.map(Number) ?? [];
+      for (const n of examples[slug]) assert(amounts.includes(n), `${slug} missing ${n} in ${locale}`);
+    }
+  }
 });
 
 test("article search combines fields, headings and FAQ answers and handles localized terms", () => {

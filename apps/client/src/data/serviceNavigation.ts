@@ -9,7 +9,7 @@ const serviceLinks = [
     icon: ArrowUpRight,
   },
   {
-    name: "Business Intelligence & Power BI",
+    name: "Business Intelligence & Analytics",
     href: "/services/power-bi-consulting",
     description: "Bring sales, costs and performance into one set of reports.",
     icon: BarChart3,
@@ -53,7 +53,7 @@ const serviceLinkCopy: Record<
   en: serviceLinks,
   el: [
     { name: "Όλες οι υπηρεσίες", description: "Δείτε όλες τις δυνατότητες σε μία σελίδα." },
-    { name: "Business Intelligence & Power BI", description: "Δείτε πωλήσεις, κόστος και απόδοση σε κοινές αναφορές." },
+    { name: "Επιχειρηματική ευφυΐα", description: "Δείτε πωλήσεις, κόστος και απόδοση σε κοινές αναφορές." },
     { name: "Συμβουλευτική AI & αυτοματοποίηση", description: "Αυτοματοποιήστε εργασίες και ελέγξτε μόνο τις εξαιρέσεις." },
     { name: "Στρατηγική δεδομένων & cloud", description: "Συνδέστε τις πηγές δεδομένων και ορίστε ποιος έχει πρόσβαση." },
     { name: "Ιστοσελίδες και SEO", description: "Δημιουργήστε ιστοσελίδες και εφαρμογές που βρίσκουν εύκολα οι πελάτες σας." },
@@ -62,7 +62,7 @@ const serviceLinkCopy: Record<
   ],
   de: [
     { name: "Alle Leistungen", description: "Alle Kompetenzen auf einer Seite ansehen." },
-    { name: "Business Intelligence & Power BI", description: "Behalten Sie Umsatz, Kosten und Leistung in gemeinsamen Berichten im Blick." },
+    { name: "BI und Datenanalyse", description: "Behalten Sie Umsatz, Kosten und Leistung in gemeinsamen Berichten im Blick." },
     { name: "KI-Beratung & Automatisierung", description: "Automatisieren Sie Routineaufgaben und prüfen Sie gezielt Ausnahmen." },
     { name: "Datenstrategie & Cloud", description: "Verbinden Sie Datenquellen und regeln Sie den Zugriff." },
     { name: "Web & Suchsichtbarkeit", description: "Entwickeln Sie Websites und Apps, die Kunden leicht finden und nutzen." },
@@ -77,4 +77,13 @@ export function servicesForLocale(locale: Locale) {
     ...item,
     ...serviceLinkCopy[locale][index],
   }));
+}
+
+/** General BI enquiries start in the catalogue. Specific case links retain their platform detail. */
+export const biOverview = "/services#business-intelligence-semantic-modeling";
+
+export function agencyNavigation(locale: Locale) {
+  return servicesForLocale(locale).map(link =>
+    link.href === "/services/power-bi-consulting" ? { ...link, href: biOverview } : link,
+  );
 }
