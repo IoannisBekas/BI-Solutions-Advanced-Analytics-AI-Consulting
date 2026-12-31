@@ -1,46 +1,46 @@
 {
   "currency": "USD",
   "source": "Daily closes from Yahoo Finance; company dashboard feeds",
-  "updatedAt": "2026-12-30T02:22:18.240Z",
+  "updatedAt": "2026-12-31T02:05:59.429Z",
   "quotes": {
     "SKYA": {
-      "close": 0.97,
-      "date": "2026-12-28",
+      "close": 0.92,
+      "date": "2026-12-29",
       "source": "Yahoo Finance"
     },
     "DFDV": {
-      "close": 1.95,
-      "date": "2026-12-28",
+      "close": 1.78,
+      "date": "2026-12-29",
       "source": "Yahoo Finance"
     },
     "FWDI": {
-      "close": 2.63,
-      "date": "2026-12-28",
+      "close": 2.53,
+      "date": "2026-12-29",
       "source": "Yahoo Finance"
     },
     "HSDT": {
-      "close": 1.24,
-      "date": "2026-12-28",
+      "close": 1.2,
+      "date": "2026-12-29",
       "source": "Yahoo Finance"
     },
     "UPXI": {
-      "close": 0.287,
-      "date": "2026-12-28",
+      "close": 0.238,
+      "date": "2026-12-29",
       "source": "Yahoo Finance"
     },
     "STKE": {
-      "close": 0.624,
-      "date": "2026-12-28",
+      "close": 0.584,
+      "date": "2026-12-29",
       "source": "Yahoo Finance"
     },
     "GLXY": {
-      "close": 10.65,
-      "date": "2026-12-28",
+      "close": 9.98,
+      "date": "2026-12-29",
       "source": "Yahoo Finance"
     },
     "YDKG": {
       "close": 0.5,
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "source": "Yahoo Finance"
     }
   },
@@ -54,7 +54,7 @@
       "marketCapShares": 39742137,
       "asOf": {
         "sol": "2026-12-21",
-        "balanceSheet": "2026-12-30",
+        "balanceSheet": "2026-12-31",
         "shares": "2026-10-23"
       }
     }
